@@ -1,68 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795821728;
-	b=glVDgOLX5mOHfP/lcp4xImFDT2My9WYZQ/GT869VbigrNdWMaIb+emSkcHVm7E3pzQdF
-	 szL4VaBat68dMQRSjbXUTI0UysMo2B4NMSSB8s79aw4FH8UDih1uahkicTnbJb+YAzmTn
-	 DxjKr2Gd3K0T4iEwl0Tos0xKIJSb6TKRCSyiLltfqrjXALXl5E7NL58tqlAt3Bx/xI7Q1
-	 I3KbNjQgOLtzGjWZRuqojK8ibaeRcmC8dvj5fbx1jH04sKGKm84V5F0VlogTu+/zBPa9B
-	 W1Pvw3fFzE27BHWhFq8/RUrgef9yJaXK/XNnB/G4hvz8es447R+UWgYjY5LUJAOQqmQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795821728;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=4Jj7arnuaVZ1PVynNzLYmGCV2upmIWevRcqZdV9tnzc=;
-	b=x5eI0frwy4Y576mwRAoVg9hWrQj4YRJkUx4cxlXA9XNyM0IaVidlF4MDbd04LtbB+Xbr
-	 /rZlEWHdfSX2GVggZr8mn5dqOId7rB3FZpifb7rVReYOzEyuwSTsJX3+KXeLiMqI5I+i9
-	 yl4GfDKxE0SoXFnqRhWUv9OzAtrfoJdhxe1O9bDd0tmGyJi036EsDzDSuqpwxwsw/30n+
-	 fd/VIlY53L3MlszW9KOdt/WBYMnSvupQrZ5nsdsQKwv1XpBYMk6ucudEDxivZtMCO62jr
-	 WjDh/WPZSEqHxK+uykK6rTDXFxKG8jexPM3Yc4YnyWUEtV2xh6Q0veyjT5UoiV9ONtw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=VnKp2xL0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795945300;
+	b=MO14EMXpHh+F4jZ/kID4rEolnKp01c5jz8SfPVnWNpUnS3xKieZlADvqj62EXt1LRSPM
+	 iDpEOKqLgi57ekpdrGFTqzy2y/MhUUWcrq3czG0B/roCgYY1xQ2qBxLesVnpYuHrwUfsV
+	 m1u13x871QxeYd41GDAzqikkmzl3NYro7j3cTCyqlXb8m42WU48vZU4iqktdtXR9aFuqI
+	 Lweb+gKvpnj3kxuUEz+44mqeCylxUnAtSPIw5Qv4sIKKorsvXOWpzdcblDTSs6e6HR5jo
+	 q+2mgAPfJN1rquQcMqrdXnXKdvbeIHMEw8bOm9zmf9m/iXmAlUSgi/s2TJwcXPU0jvg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795945300;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=cG6LJVatfNOd4PX7RWnwjHUX5ETG8sr0Jccz864y30g=;
+	b=bKU2lm6eyvLS79n/yCMX6nrutdwE3V/v6Epn4jsKyrQGHcKCUlATiBKSIxbaLskqoUS2
+	 biwdZ/ztLtv9mWxntabSIQEGa9wc8Uvip+FSBFfl5EJY48TCmrVVi+Fj4snjkMQfrJGV2
+	 dUbuwkKxpxVkfoyuOoaabbPWVCfR2L7S8Szm7Ez7QBXmHoyogIM1K/A70dqPLIVNbth74
+	 9z5j/AM9hbJCf8m2Je0Cs9WEhZ9Qrp/BebJ3tpF7aU5kWnQwAj3xA6mO7Vbz8dX7uscM4
+	 MFQyKeAWHCWex4reAmzVhTAAtblQTbzmk7FqkDp2gz7ySLVbXv+Z6vT7PGt1HDg6sFw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dnN4jGSh;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C17606A31C;
-	Fri, 27 Nov 2026 23:22:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7C17606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34158606A31C
+	for <linux-mmc@vger.kernel.org>; Sun, 29 Nov 2026 09:41:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34158606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=VnKp2xL0
-ARC-Seal: i=1; a=rsa-sha256; t=1795821711; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Po/7cxETW0P+0BYgx5FsM/w+XgFXuoKm5rrrcemFG/9h2/TqqfzfbHFEEQgs5HIzCqOKgrzx6Tyk9D/1xj+xGrySwcUwl0uGEo9UGZxXl1yYYwLdQ/9xP340F8ErFNdDvzi6KZCkcikberz/oQPVs5+pi84Im3ysFGfn3zJlj4g=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1795821711; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=4Jj7arnuaVZ1PVynNzLYmGCV2upmIWevRcqZdV9tnzc=; 
-	b=gZ4TSlynipkGnxVaqBDA8iHVFuk9zQClQWeNxQ7qUETU9e4gS4o8APpVNiBG7bOBPcrTXknfNlIOEHP98/xA4idEwRdZXPld+3czAhK/Ul84ZCijHgJOAWxPCa0uhxKtP8zCWojDUQv5BA8RYmPC8AVRfscojt5snNX+4M7qN5k=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=VnKp2xL0JcyufbPgc0WQ6uGE+jKzLX+p+s6R6Xr47eeXX+3Jc7FKSkdiA5nIsoHiHzb7oTikJ2eW7ZPUjMAHa49BdmBOaWjlZj4x8zP9ua7aAW4jjhAerespBpa44TWUeD5ly2iGuh7H+xSVnqFh1pbgN5K4RvaKgsiuA7Cf9r0=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=4Jj7arnuaVZ1PVynNzLYmGCV2upmIWevRcqZdV9tnzc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1795821708823875.3406304013236;
-	Fri, 27 Nov 2026 15:21:48 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id 233FF180918; Sat, 28 Nov 2026 00:21:44 +0100 (CET)
-Date: Sat, 28 Nov 2026 00:21:44 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Shawn Lin <shawn.lin@linux.dev>
-Cc: Shawn Lin <shawn.lin@rock-chips.com>, Ulf Hansson <ulfh@kernel.org>, 
-	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/4] mmc: dw_mmc: add central watchdog and convert CTO
- onto it
-Message-ID: <awoP1p0lw0bFglKX@venus>
-References: <1787817486-137277-1-git-send-email-shawn.lin@rock-chips.com>
- <1787817486-137277-2-git-send-email-shawn.lin@rock-chips.com>
- <awRdY6Xw5scc5V7-@venus>
- <5b7318ff-b41e-45f6-8127-d42eab0dcb67@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dnN4jGSh
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so7398193f8f.0
+        for <linux-mmc@vger.kernel.org>; Sun, 29 Nov 2026 01:41:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795945298; x=1796550098; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cG6LJVatfNOd4PX7RWnwjHUX5ETG8sr0Jccz864y30g=;
+        b=dnN4jGShJ6+h7rx5U9ofJf4wEC3EYn/F7x+q/SobrknwkKa1EJUWCQx70iaC/JYq1g
+         0Yw50pS67QSVmf9xn5Ze1Do9m98gWIZjmF28vSRObDhJn+O5Y1iCN8bEc7t72f0FCFk7
+         627muAFz+IKqN5yuB2vtPMPRHNt+IY/HOFgQ8aGGX2hDqy60rn0dia3Q0Cg105hk8BnW
+         YzjNH6mFpcJWriA/PnS1kviuEkkyme7LpctSict2BPKlx4NAxERB2uaIxpsbJhNUzrDh
+         f5wcSgN9OPzso9A1ocfhbhvV9w0jfd5uHotYbs9p6FdU2JoCR0an1LVShmLg+dYBZPHW
+         Rnfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795945298; x=1796550098;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cG6LJVatfNOd4PX7RWnwjHUX5ETG8sr0Jccz864y30g=;
+        b=SLxmq6/noqdSn7MoH/qI2BGhUvzmDaBoifgQfEWodeR1Y0SA+XEU37Y+nWv/bwBGDa
+         TeNbjLBRwJtbjzjIjwEGDLK/gL4XG/g6i/Q/QfbTS/6HnPxEk2yEv4C2ChhoG4iKMRx/
+         Fpy0nwf3gTT1MKZMgwI1tymq2Wo5oa7RA3cNyr9SkoT3clWGhU0ApFFL8OkWRHaOm5ci
+         E9ugUPFMjs4Lczq9VDImV8jxJvoNkgd04EKobJ0Hxh0DG/3A7FIVE4uo6/6arOEXGyLM
+         lVmT9n3ls3i14Veqpn9dmi9dr6s0yRyclh0jrdmPdqngc6AnuXEmCWdLwQosYgoliMiM
+         Sy3A==
+X-Forwarded-Encrypted: i=1; AL+hErFQ6lX6xGJBN/5dcJGBpZrIQZ6w7g/moh5e7OitoMSr0T4HOsbj13xRWKCUcONJ2zi14c5r8iF5aEw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8qLeE9mp3k/TpwvBywy8pkRqzs9jP6J3MD2/vNd6ALat2gu4+E
+	5Pwk7eVPyKUShF2mRHweOcT76xG799IHIZyL8H3hWqTXGJRLvhidaPk=
+X-Gm-Gg: AZFdTZdUdNLL3SmSaKW6XqiiCz6CMAk84cQOvWYkg+FbctvFfb/NW5tcKvRlMd3LmJL
+	cME2QBfaBqMPiYRlhYYcY3bvCU6QZHt5ZZ2iaAX/Nt6VrVQWCfBQwtCCxRleKR6DPStXCquGimA
+	ocms25+la9BaBJHo8P6XN1naLJzQU1g+oRCDPK1HBjSppm2Wqlt4fA3zlJZ3Y7GhnYkmKFQC5S2
+	hf2Irnhz96myW3z+DAyMsrBuwe9Za9i5xxEVBws68QIxv9p/WnvIn3nqfqUqx0KTh9UWZazfyXh
+	wBiIvFJ2vHDw/zQuOJWEAPdjgJN7aQyzfknkW9QKS72mde5pNejE2KCZpYW274mTzZN4Zr3ku0f
+	4anv00WOpJXFrlxBVDLddov7uB+9jZWnYS6OqExMW5EttzISMJeNCvp1rRv+5d0rqiu95npFLaN
+	R75OLfa5keXKvpbb3frvmvWZZeKc1YkFu746FgMroxTwO6hAtCRnUd2v8r48VLYCFb3uYqCFjYt
+	68Nnq2edlF8iZGzfLhaJ9nt4phtwu+DtMA5cBxj969/ayadVOG1wquuCoQgh/hJ2yrDUCV/9Azq
+	xYnYDLmTXDL4XuBGqSbciFgPbQI+nfHnaw3FFbXOK1bYmwXowD5mHtM1zl/FS3m7cuBFU7+q6Cm
+	aHkjH
+X-Received: by 2002:a05:6000:481c:b0:4a5:ebcc:2260 with SMTP id ffacd0b85a97d-4abb2dda518mr57786137f8f.29.1795945298519;
+        Sun, 29 Nov 2026 01:41:38 -0800 (PST)
+Received: from smtpclient.apple ([151.35.243.10])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b1ed8b6a05sm35658944f8f.43.2026.11.29.01.41.36
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 29 Nov 2026 01:41:38 -0800 (PST)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -71,89 +90,51 @@ List-Subscribe: <mailto:linux-mmc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="7u53mmt7egemklqt"
-Content-Disposition: inline
-In-Reply-To: <5b7318ff-b41e-45f6-8127-d42eab0dcb67@linux.dev>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/295.810.79
-X-ZohoMailClient: External
-
-
---7u53mmt7egemklqt
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
 Subject: Re: [PATCH 1/4] mmc: dw_mmc: add central watchdog and convert CTO
  onto it
-MIME-Version: 1.0
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+In-Reply-To: <5b7318ff-b41e-45f6-8127-d42eab0dcb67@linux.dev>
+Date: Sun, 29 Nov 2026 10:41:25 +0100
+Cc: Shawn Lin <shawn.lin@rock-chips.com>,
+ Ulf Hansson <ulfh@kernel.org>,
+ Jaehoon Chung <jh80.chung@samsung.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ linux-mmc@vger.kernel.org,
+ linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+Message-Id: <80B31457-E1F0-4FED-B0A6-AF331889D274@gmail.com>
+References: <1787817486-137277-1-git-send-email-shawn.lin@rock-chips.com>
+ <1787817486-137277-2-git-send-email-shawn.lin@rock-chips.com>
+ <awRdY6Xw5scc5V7-@venus> <5b7318ff-b41e-45f6-8127-d42eab0dcb67@linux.dev>
+To: Shawn Lin <shawn.lin@linux.dev>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-Hi,
+Hi Shawn,
 
-On Tue, Nov 24, 2026 at 08:46:54AM +0800, Shawn Lin wrote:
-> Hi Sebastian
->=20
-> =E5=9C=A8 2026/11/23 =E6=98=9F=E6=9C=9F=E4=B8=80 23:57, Sebastian Reichel=
- =E5=86=99=E9=81=93:
-> > Hello Shawn,
-> >=20
-> > On Thu, Aug 27, 2026 at 03:58:03PM +0800, Shawn Lin wrote:
-> > > +	if (host->wd_events =3D=3D DW_MCI_WD_DATA_EVENTS) {
-> > > +		dev_warn(host->dev,
-> > > +			 "Data timeout, state %d\n", host->state);
-> >=20
-> > This new warning is now printed during boot on RK3588 and RK3576
-> > (the other message from here are printed at info level):
-> >=20
-> > Sige 5 (RK3576):
-> > [   17.801623] mmc_host mmc2: Bus speed =3D 198000000Hz (req 200000000H=
-z, actual 198000000HZ div =3D 0)
-> > [   17.820103] dwmmc_rockchip 2a320000.mmc: Data timeout, state 3
-> > [   17.853679] dwmmc_rockchip 2a320000.mmc: Data timeout, state 3
-> > [   17.854003] dwmmc_rockchip 2a320000.mmc: Successfully tuned phase to=
- 228
-> >=20
-> > Rock 5B (RK3588):
-> > [    3.956249] mmc_host mmc1: Bus speed =3D 198000000Hz (req 200000000H=
-z, actual 198000000HZ div =3D 0)
-> > [    4.049033] dwmmc_rockchip fe2c0000.mmc: Data timeout, state 3
-> > [    4.086338] dwmmc_rockchip fe2c0000.mmc: Data timeout, state 3
-> > [    4.093284] dwmmc_rockchip fe2c0000.mmc: Successfully tuned phase to=
- 102
-> >=20
->=20
-> This's a normal case on Rockchip platform that no interrupt happens
-> during tuning. Because the driver is seeking valid sample phases,
-> however, some phases could make the controller hung. So watchdog fires
-> here. Keeping it as dev_warn() only adds noise to every boot.
-> Alternatively we could downgrade the message to dev_dbg().
+Same warning here on a ROCK 5B+ (RK3588, fe2c0000.mmc, SDR104 at
+198 MHz), once or twice per boot, with plain v7.4-rc4 too.
 
-It sounds sensible to downgrade the warning, if timeouts are considered
-normal behavior.
+The rest is from a tree with Collabora's rockchip-devel and local
+patches on top; dw_mmc.c there is the mainline file.
 
-Greetings,
+I had a trace on one of these, in case the detail is useful. In the
+one boot I traced, the CRC error comes 10 ms after the command, the
+watchdog is re-armed and fires 15 ms later with MINTSTS empty, and
+data-over shows up a few microseconds after the driver stops the DMA.
+So it looks held back until the teardown, not lost.
 
--- Sebastian
+As a local experiment I sent CMD19 through PIO instead of IDMAC, tuning
+only. In two boots data-over arrived for all 284 tuning commands,
+including the four that failed, and the watchdog never fired. PIO
+changes the order of events too, so I would not read a cause into it.
 
---7u53mmt7egemklqt
-Content-Type: application/pgp-signature; name="signature.asc"
+I can test a patch if you send one.
 
------BEGIN PGP SIGNATURE-----
+LLM agents (OpenAI Codex and Hermes) wrote the trace code and ran the
+boots on my board, and Claude helped write this mail. I checked the
+numbers against the logs.
 
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsKEIAACgkQ2O7X88g7
-+ppt5g//fR67MbqXIq/UpdXSpTeUhTsLwSLg+z2kRufoOIjyDB/c1aWlruAfh4An
-RwEYv/v1g6S+MkTpQKK7mpTEYMqtNM7p0YqDdV1gX/vLQx2Ef+E/Evnmk05pODxf
-nG0d+6GxI59GEmJYjfqptLbgxwtghgu7gD94WZsdWjL1PAOSs4f9nkKocpZoSfjC
-m3OeTzlyhLzs6elCJf/gYRy+Je6J7lei22fTcyXtgm+VACtoM1eLbg6RQ/JS/nnl
-Yo+qgZgL5pqx3S8uvB/J/Xtai490uikWb2wS7hwiL1W56tKjz1ZBijDhZbq9q1eR
-mZA2JPEuSGfo8whueYVMnPXIDk6taMN4v3XJAcKawezr09swErSi2rxNdpL+27VT
-ioblJYUtdgmW96ZQSXVDOukPpddViEM0flI0LQ5vqHan3m0f64oQ3dvP00u6uM5B
-W/6Q/nGQi694R/RvhydePVlPZ0cQ4ISs5Nha1Zk170ngSVhe5ddly/tmClewktxA
-/hQUQWSXjViAIcLsvX9julqiBo2bTQhirJ/tT1ccxMzD7byUsWOKY6Ikr9frynoL
-VG3vbSV+Melhe7zRFCGygfxR9KTp9WJ2j6lNVVUV7qqS8juQxYHOYZq9IyK1BEGc
-iBpE09hAihsYdBCX3oz616caRZC97MAmtnmdxE9FkSymQ6m9gL4=
-=DYfD
------END PGP SIGNATURE-----
-
---7u53mmt7egemklqt--
+Francesco
