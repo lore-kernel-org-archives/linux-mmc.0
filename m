@@ -1,54 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795999404;
-	b=I0eDpiwuGqqngRRUhEWORGyfh2K+0ucMN8Nz4wRDZ32yvC4ujwIK8REg3usZLXtNXj7e
-	 LOGgyx8INztyTeqfidvM8F3r5Sztkc82KANSyN0aVFtlD2V0WWTbc3yzPCqwnLdBGna+B
-	 01ZQttSbc3BwdhrI2BwyBKdYgG2ngrD3eynUdrXeSQjiud72B71ZfbwGNIu04wezUgj1n
-	 HV02zmK8yBkSvg6GIvl8oKgjdpavmkUTfoPZ1n6QBxZ2hdgCShwJOHJD1nDR75tXiXJ9f
-	 CHV5nRjTziu5O/cMR85ogJ2GSGTj21gNFxQ7R6L0kZQW7LrJI7YcQIgKX8+WN9e7zQw==
+	t=1796001399;
+	b=RhlOV7YX2E62POhJmJCEDA7mxaF2UGJCQ1Q1V0w9rMkqOc57oe6td6UMeNITlYbE228X
+	 6kSXriSP8m815dnK2A/SabYwFf/hxwCufpjdmSJZpDi7dC3Hc4qEvwjCp1qeVtCt1UfnX
+	 HJWFfPizOiHS44/yycAK8p4Srrrpa+UzUELtdLIV+by2KfgCXD1GOFe2VHe45Bi0NZVRg
+	 oT3lr8wRphAt1+pJ8bVdL9J7yTbzBbss/g4oId3ZBXglfpnw8oEBeZu0tB4q8uv2nUB72
+	 w32v9GFK5buBLOe4OuCyJSSCP2axK48znlI6C7aiUSsd1513PLS/l7exInzn8Jx/g4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795999404;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001399;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AcMoryYGvEVyjFMCGb7YQdY6GGLPYVu5PnNVavKGtcE=;
-	b=u32MaKnySQyBjJIykslk2068bdDorM/3CP2CdJaJvqN62z9rrQL9s8Kj5ftFvWeE1oos
-	 sKEorQItmp7cZ0036mjim2pLS6K7UCORQV6LveoRg1KWB5kXp6ODcL64Phn9ooUzf9qW1
-	 Dloa6Bkrh6JJ/72k5FdVDfQWs2GnK7ntOL6C17B4vIohki38caCO7SafXFCkNpWByw+wm
-	 c6ebPJApyv46U4aSUidJud6VHdYGmwau7c6m/U+dO2cKV1EAdri6A4GhNkGyluKcPihf0
-	 zGVAAFwrHhgE9AhO+Ofa5kJJCxevZUxbhDMptjLkhepFhzYVfMQwN4ZjEQnQCZuiu4w==
+	bh=zpMG3sw0wJNAVD4d6jL9dHKHZAw9BFTV6kg5p7NUItI=;
+	b=At4QRItHZvy3ZO7LfL9t3vTfnWUFEvT97REm+kgNELEcdTXf0HMc17yDZwpIGel/b+HM
+	 sEqFSKKAngYRA2eOzTCxgbGOt8VJuu8FQXEz1d9ox4usqEM318C6KgLiGfRsA6NA1sEhF
+	 dlixpxXOidquBAytYjDmDK6URp+swycVbHrvsFec1E5gJSP7JGsuyXf2kycz1LVCMOKqv
+	 K5Tbtr8UpuwLSjgbIAYdncAL2jLJ6obfnbH4bcO1ZLCpHg74rDb/exxV0yhcFBrxoQ0T8
+	 tINck0DASK4zLvUL1FTpWRSEnyb4TIWvjxnrQ2JGexrGemLAfKexyeUl45OSb00Ka2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="LZ/mHU2S";
-	arc=none smtp.remote-ip=91.218.175.78
-Received: from mta0.migadu.com (out-78.mta0.migadu.com [91.218.175.78])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=LhUje1fQ;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A69606A31C
-	for <linux-mmc@vger.kernel.org>; Mon, 30 Nov 2026 00:43:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07A69606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90918606A32C;
+	Mon, 30 Nov 2026 01:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90918606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LZ/mHU2S
-X-Envelope-To: linux-mmc@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hOVuh+qkizzRy+rRaI/b90rElEWu6+c5TvsCoUaxxWM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795999399; v=1; x=1796604199;
- b=LZ/mHU2SEztvS6gd3+cnzTpZpELG4eL4SjvdNHWxRo1HfshEU5veJlcGODoFcFAq1IEe4xT+
- UeTK52RC2j+2YiR/H66lv55A6zHFvmdTT/raF7N1Tp81NozZnPXFjAZwK6WusyCYGip0JozE4LR
- fEvl6obOCkmaLqaLzXzlLsH0=
-X-Envelope-To: linux-mmc@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0e8d0ca8adc11d5e;
-	Mon, 30 Nov 2026 00:43:19 +0000
-X-Mizu-Trace-ID: 0e8d0ca8adc11d5e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <bf549398-4d4b-4944-8cb5-8f62c9939c85@linux.dev>
-Date: Mon, 30 Nov 2026 08:43:03 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=LhUje1fQ
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jd5hQ0kY3z1XM5kD;
+	Mon, 30 Nov 2026 01:16:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:mime-version:x-mailer:message-id:date
+	:date:subject:subject:from:from:received:received; s=mr01; t=
+	1796001394; x=1798593395; bh=zpMG3sw0wJNAVD4d6jL9dHKHZAw9BFTV6kg
+	5p7NUItI=; b=LhUje1fQN3hXYf+5RkJmh4A7JxWe11QyjaBCoJYLwqZSlBXvxTm
+	KhttyEjL4p5QAbRaR5GDMkRxGgT5Wp0gRWSeAZs81FCkxVtbRbnJsuhFmc5a2Dj4
+	t6MlVtEzlyMM4duPgnpIoja2V3UzrRu2k0wZpPa4NCQKfvy2XQ3xn/6sz2ZRCoGq
+	kyzS0bSQRkycQcZf9YBOZ7tGRJ4vncFRGkhWBre3JH8FUzOpHW/VwG+e+oFkosth
+	Hv9vmlG6K2zAsgoYb6Xxc2pEXjkHg3BdE0Tnb7jNz/tvBT6Ov3MEd0NJLOrdenDz
+	oXU5PUt5xEW5l/NQUKyI6fnZUkPWlf8J2Yw==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id 3vNGISb7ISHq; Mon, 30 Nov 2026 01:16:34 +0000 (UTC)
+Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jd5hL0kbmz1XM4Tn;
+	Mon, 30 Nov 2026 01:16:34 +0000 (UTC)
+From: Bart Van Assche <bvanassche@acm.org>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: linux-mmc@vger.kernel.org,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	=?UTF-8?q?Christian=20L=C3=B6hle?= <CLoehle@hyperstone.com>,
+	linux-kernel@vger.kernel.org,
+	Bart Van Assche <bvanassche@acm.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] mmc: block: Wait for idle before switching partitions
+Date: Sun, 29 Nov 2026 17:16:26 -0800
+Message-ID: <85c8400d176c270b7d1be7e94610436bf551c97e.1796001386.git.bvanassche@acm.org>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -58,57 +78,98 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@linux.dev, Shawn Lin <shawn.lin@rock-chips.com>,
- Ulf Hansson <ulfh@kernel.org>, Jaehoon Chung <jh80.chung@samsung.com>,
- Marek Szyprowski <m.szyprowski@samsung.com>, linux-mmc@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-Subject: Re: [PATCH 1/4] mmc: dw_mmc: add central watchdog and convert CTO
- onto it
-To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-References: <1787817486-137277-1-git-send-email-shawn.lin@rock-chips.com>
- <1787817486-137277-2-git-send-email-shawn.lin@rock-chips.com>
- <awRdY6Xw5scc5V7-@venus> <5b7318ff-b41e-45f6-8127-d42eab0dcb67@linux.dev>
- <80B31457-E1F0-4FED-B0A6-AF331889D274@gmail.com>
-From: Shawn Lin <shawn.lin@linux.dev>
-In-Reply-To: <80B31457-E1F0-4FED-B0A6-AF331889D274@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
 
-Hi Francesco,
+mmc_blk_mq_issue_rq() calls mmc_blk_part_switch() before it waits for
+the previous request. That is safe as long as part_curr matches the
+partition of the request queue since no command is sent in that case.
 
-在 2026/11/29 星期日 17:41, Francesco Saverio Pavone 写道:
-> Hi Shawn,
-> 
-> Same warning here on a ROCK 5B+ (RK3588, fe2c0000.mmc, SDR104 at
-> 198 MHz), once or twice per boot, with plain v7.4-rc4 too.
-> 
-> The rest is from a tree with Collabora's rockchip-devel and local
-> patches on top; dw_mmc.c there is the mainline file.
-> 
-> I had a trace on one of these, in case the detail is useful. In the
-> one boot I traced, the CRC error comes 10 ms after the command, the
-> watchdog is re-armed and fires 15 ms later with MINTSTS empty, and
-> data-over shows up a few microseconds after the driver stops the DMA.
-> So it looks held back until the teardown, not lost.
-> 
-> As a local experiment I sent CMD19 through PIO instead of IDMAC, tuning
-> only. In two boots data-over arrived for all 284 tuning commands,
-> including the four that failed, and the watchdog never fired. PIO
-> changes the order of events too, so I would not read a cause into it.
-> 
-> I can test a patch if you send one.
-> 
+Since commit 406e14808ee6 ("mmc: block: Remove error check of hw_reset
+on reset") mmc_blk_reset() sets part_curr to MMC_BLK_PART_INVALID if
+resetting the card failed. From then on every request submitted to the
+same queue sends CMD6 from mmc_blk_part_switch() while the previous
+request may still be in flight or while the mmc_complete work is still
+running error recovery for it. Two contexts then use the host at the
+same time, sdhci_send_command() overwrites host->cmd, the completion of
+the overwritten command is lost and its submitter sleeps forever in
+mmc_wait_for_req_done(). This has been observed with kernel v5.15.167:
 
-The CRC error case may come from the abort command which didn't
-disarm the watchdog. Could you help test the patch below:
+  WARNING: drivers/mmc/host/sdhci.c:1612 sdhci_send_command+0x7b0/0xf0c
+  Workqueue: kblockd blk_mq_run_work_fn
+   sdhci_send_command
+   sdhci_send_command_retry
+   sdhci_request
+   mmc_start_request
+   mmc_wait_for_req
+   mmc_wait_for_cmd
+   __mmc_switch
+   mmc_switch
+   mmc_blk_mq_issue_rq
+   mmc_mq_queue_rq
+  [ ... ]
+  INFO: task kworker/0:2H:8115 blocked for more than 122 seconds.
+  Workqueue: mmc_complete mmc_blk_mq_complete_work
+   wait_for_completion
+   mmc_wait_for_req_done
+   mmc_wait_for_cmd
+   mmc_blk_fix_state
+   mmc_blk_mq_rw_recovery
+   mmc_blk_mq_poll_completion
+   mmc_blk_mq_complete_work
+  Kernel panic - not syncing: hung_task: blocked tasks
 
-https://lore.kernel.org/linux-mmc/20261123191703.179283-12-lee@kernel.org/
+mmc_blk_reset() also modifies part_curr if resetting the card succeeded:
+it sets part_curr to the main partition before switching back to the
+partition of the request queue. Hence the same race can happen briefly
+for request queues of other partitions, e.g. boot partitions. That
+variant has existed since commit 81196976ed94 ("mmc: block: Add blk-mq
+support").
 
-> LLM agents (OpenAI Codex and Hermes) wrote the trace code and ran the
-> boots on my board, and Claude helped write this mail. I checked the
-> numbers against the logs.
-> 
-> Francesco
+Fix this by waiting until the previous request has been completed,
+including its error recovery, before switching partitions. Only do this
+if a partition switch is required such that the hot path is unaffected.
 
+Note: part_curr is read without holding a lock. If error recovery
+modifies part_curr after the new check and before mmc_blk_part_switch()
+reads it again, CMD6 is still sent while error recovery is in progress.
+Leave that narrow window open since closing it requires waiting
+unconditionally, which would slow down the hot path.
+
+Fixes: 406e14808ee6 ("mmc: block: Remove error check of hw_reset on reset=
+")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bart Van Assche <bvanassche@acm.org>
+---
+ drivers/mmc/core/block.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/drivers/mmc/core/block.c b/drivers/mmc/core/block.c
+index a02bb2fee874..726815a7b527 100644
+--- a/drivers/mmc/core/block.c
++++ b/drivers/mmc/core/block.c
+@@ -2353,8 +2353,24 @@ enum mmc_issued mmc_blk_mq_issue_rq(struct mmc_que=
+ue *mq, struct request *req)
+ 	struct mmc_blk_data *md =3D mq->blkdata;
+ 	struct mmc_card *card =3D md->queue.card;
+ 	struct mmc_host *host =3D card->host;
++	struct mmc_blk_data *main_md =3D dev_get_drvdata(&card->dev);
+ 	int ret;
+=20
++	/*
++	 * mmc_blk_reset() sets part_curr to MMC_BLK_PART_INVALID if resetting
++	 * the card failed and to the main partition if resetting the card
++	 * succeeded. In both cases part_curr may differ from the partition of
++	 * this queue and the partition switch below sends CMD6 to the card.
++	 * Wait until the previous request has completed and its error recovery
++	 * has finished before doing so, since the host can only process one
++	 * request at a time.
++	 */
++	if (unlikely(main_md->part_curr !=3D md->part_type)) {
++		ret =3D mmc_blk_wait_for_idle(mq, host);
++		if (ret)
++			return MMC_REQ_BUSY;
++	}
++
+ 	ret =3D mmc_blk_part_switch(card, md->part_type);
+ 	if (ret)
+ 		return MMC_REQ_FAILED_TO_START;
