@@ -1,62 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.7.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059887;
-	b=lq8+Q+AphN1OVR84EYYkKZIlXGnQ0jpnDuPea/o4E1MwunUSYgWvcfq/pKuyAv19s+B3
-	 ql3SikDuPDfJXoceMvKUNhPTgwepVcF1x62oCRsVTbI9wOVzjUxEW3UDAxfdCuu2LRq3r
-	 BExUqcQnVgXfCR1iiQl/fX1GsKiplbSGMP/4iv6BtAYpPRYe/e1wkR3TJ9OEaWPA8fJaA
-	 ZNjx2XcX/NVp3Bm51LqOVh6DuRb1bFCJdwZL94DkBwPVyYL8GU3SmV1z04IC1FZLS66Bw
-	 Sozq1J6A7FhlGmfUZpfUYhFsn0YAKTmWxwFgLnGbbkpfkWb0sOtTSsDQwM9s2i8lnCg==
+	t=1796060784;
+	b=CwlXdlbxq/Vxe/tmjqi9TdImpaF9BKfYtxx7KkilmEnG4KX5FPYmWMTGHW6/B0GtooiK
+	 835CqsaORKOcCXMMp7FFCaDLOgsS7yDhBR6ipPWFYII6hFui8DSb+wiWEerjoo47KKXzW
+	 r+5vNq6WdLpW+ky0Y5IFbEbcZQDh/hH54vAdf/8BZa6ViV93eE+EIeEm5E9ONvQ+gr1/O
+	 CYbkIh1sOpVXzk+OTkrm1Lp+AtxVtU0zHxWsVIOky4KYZr4q6zi/ipTtaSyw+Qlalui08
+	 wycmJ5MrZCxE6OwaFJXLQNzLe3iLqUD8FBfUUxYnDRR/EMfFWyIQ44ENyBD32VoesEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059887;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-Id:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
-	bh=M+BnakbgY5rzoPTWu5hDQT7QyV/s7WnaU7P8D/PlAyc=;
-	b=iQpNqGWOJ7GA0UcnXNP6pod5atCoMYtNJDSnZw2+A05+8PpBlUAXlAjSbdIUM+1sIpF6
-	 VrlQBaA6f6dC/hTL3I/6VrtKkBKXP81U5cF2JdFGLJUOjoZOe2sHLidnrIVNvq1ca2BMi
-	 37rXOAtqhq8BwOrvAOs5uFdQgWSsqs9iq7FTR0V2e6CWWkM961bX2CncrZI5lYTGDU6gN
-	 vaiVHz5eYPjCMFs3N7kOuyW/rKzktFEvhN5I7SBv53RK/rskhuTa2D8HPMNBtV1wEKTCL
-	 LQIi0k0+qJB9OU59rorN0SHPtNUjHEbfXrUJ/H1jEAOxC/Sa4qY4EwGiVZr541JnBIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060784;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=0QbUq0tBCq7UcyocA51D7sWhlC709WwF5cLICjiXAG0=;
+	b=pmlTuzMDJNOs/ft43z+zMfhUR0iLKthC56PloGmkd6wb4pKu4vb2mT8z0M9MiE7vaDHN
+	 Sy6IWzWMKPoPTQg93MmoMwhyxmosLCVGS92v39EUO8NarmAtGOC75wY6zLAy3GX0dZIFS
+	 VqtdHTzMo3FWYHIzcHoDo7l2voJII9TGfTaTbEaHJzRaWso2VAceD4Qez9puuv8Tm3b23
+	 Z7A/ijYNRmNxjo0f4AGVHhYeo1cfGQOhvsQXAls3OnaQ8zsZLbaZopV9iD0rThVg8J1lI
+	 YoGmK9eXCnxROmITz9XxTwP11jJAW8JS1bDCOJc1dtS+V1V3xHDTGkCvhR9N3/NSh6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=michael.haener@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=fZ66gBGY;
-	arc=none smtp.remote-ip=185.136.64.225
-Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=merkens.bayern;
+	spf=pass smtp.mailfrom=aws.merkens.bayern;
+	dkim=pass header.d=merkens.bayern header.i=@merkens.bayern header.a=rsa-sha256 header.s=sxd6qu4rkiso4oclbuiwl7g3o642yive header.b=4cFSAgSm;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=yw2gMbsw;
+	dkim=fail reason="signature verification failed" header.d=merkens.bayern header.i=@merkens.bayern header.a=rsa-sha256 header.s=dkim header.b=TGMbPyse;
+	arc=none smtp.remote-ip=54.240.7.20
+Received: from a7-20.smtp-out.eu-west-1.amazonses.com (a7-20.smtp-out.eu-west-1.amazonses.com [54.240.7.20])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A657606A685
-	for <linux-mmc@vger.kernel.org>; Mon, 30 Nov 2026 17:31:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A657606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C6AE606A32C;
+	Mon, 30 Nov 2026 17:46:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C6AE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=merkens.bayern
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aws.merkens.bayern
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=michael.haener@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=fZ66gBGY
-Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 20261130173118f728ceefd700020766
-        for <linux-mmc@vger.kernel.org>;
-        Mon, 30 Nov 2026 18:31:18 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=michael.haener@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=M+BnakbgY5rzoPTWu5hDQT7QyV/s7WnaU7P8D/PlAyc=;
- b=fZ66gBGYYKW4+VK/NOjUbNRC3bB1yAjddw8GjRWx3FjeLw0VaoY3Ureou4F3I0rDCe2nA7
- 42Z/btMhd3EU9Hv9opYuQmXrx7/A7fB9QdVGajgmE5GjxFUyUM1IIP4F6eW4xzfxlFoSnBX4
- QgjrWiHm79YivERsva3OGy5M13GIyFsz9wbj7boxiDSItwzwZ60a8LHqCVcfqjwS6NPVTXVl
- yJtcgh7+sY2HBwGSrJgk7Z/8MyYALekpsy6BPvySc4jeD/oRG7j/it7u94PWLkJ5aWKkApmI
- kRO7B0SJmBiulhTZQD4pZxVY6UhXeKiA1B3ddUONGkgfrNFmgYaQOcSA==;
-From: Michael Haener <michael.haener@siemens.com>
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Michael Haener <michael.haener@siemens.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	linux-mmc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Avri Altman <avri.altman@sandisk.com>,
-	Luke Wang <ziniu.wang_1@nxp.com>
-Subject: Re: [PATCH 0/2] mmc: speed up secure erase on ISSI IS22TF128G eMMC
-Date: Mon, 30 Nov 2026 18:30:39 +0100
-Message-Id: <20261130173039.129024-1-michael.haener@siemens.com>
-In-Reply-To: <CAPx+jO_KCQutNC7wj5a4ZKtqmA6BKTYhzD3_s1p7a8Q=aVKPWg@mail.gmail.com>
-References: <20261111120759.100830-1-michael.haener@siemens.com> <CAPx+jO_KCQutNC7wj5a4ZKtqmA6BKTYhzD3_s1p7a8Q=aVKPWg@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=merkens.bayern header.i=@merkens.bayern header.a=rsa-sha256 header.s=sxd6qu4rkiso4oclbuiwl7g3o642yive header.b=4cFSAgSm;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=yw2gMbsw;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=merkens.bayern header.i=@merkens.bayern header.a=rsa-sha256 header.s=dkim header.b=TGMbPyse
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=sxd6qu4rkiso4oclbuiwl7g3o642yive; d=merkens.bayern; t=1796060780;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=kbMUvsFTS4UY7oONLeTr9OX8Wl0LkxnU+QT8qS6yqrA=;
+	b=4cFSAgSmk4iImudNQZTdXdUTvaGQWQprB6mONrdlN34lAF/gkfMlbdejHvqJBA6l
+	UwM/IGd2+qNVqXQwGpvcuPAi5bin0T8Ho3iXBOrgPGW0N9yPOmwuFwnV2xueOXO2qEy
+	n5qB27omVAwkMvJL9gxSjoYsJEgW+QpzI1YsHpdZcWk3jHAC+F46h9G/9jeEubs29LH
+	l0Zq1Z2bFGpEHeO2kCGIqdsBROc1qkRaU+QOjRMZEgVNjDN8qYqxY9apvC3X4GmtabF
+	JYRmvQ1LSkeyg8YijXIFAkQDhulrp0z8EFhkQREsxO205aWwFVuaDsOydBXN+cNBImw
+	8OCY2awNVw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1796060780;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:Feedback-ID;
+	bh=kbMUvsFTS4UY7oONLeTr9OX8Wl0LkxnU+QT8qS6yqrA=;
+	b=yw2gMbswPNT8ZJn+L5943sQhO+UlGGySy1npUu8JLSi3kC/+CtxHoN04denwzN8Q
+	xm/FuSTd6T5OZIOd2KzjYk9kna8QuRJfRXVJz+NXfikmkMRdSlm0ZmgM5sV8gUlXIMK
+	ljNAFThEamdk4ZfEKb1KMkEiU1yegI29CbE/4to0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=merkens.bayern;
+	s=dkim; t=1796060779; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=0QbUq0tBCq7UcyocA51D7sWhlC709WwF5cLICjiXAG0=;
+	b=TGMbPyser/jd4IadpDoYWljgsspV8vkMkBsmayqYCTj8ChqQkjXjD8i5dtc1f1/9NO8meN
+	LYG4eN23zI2KJ1NbKbeOZyVpK8tI0yTLGhD5nVNM5UmeTEPRAg348pbb0BLDQ3CoUw1opE
+	3hJ7oqFUWivVH/Y8ilFfgzUbGuqxe8SL7S3p9TkM/eUc7Jn2bBXxo943566UarJCaZrbEV
+	aKAJEZsZyjqii4Wc7rnmyyONbVbQI/QYCwl3MeDCwrrTo7Qd1ddHuPgzWgJtLlYR38ErUZ
+	jkUqY49Qi2AyAkOhkRCgaWjfVa2DqmAevwWxuvQ02W7mf1+dStYUK8JHxrdfuw==
+From: Tobias Merkens <tobias@merkens.bayern>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	devicetree@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-mmc@vger.kernel.org, 
+	Tobias Merkens <tobias@merkens.bayern>
+Subject: [PATCH 1/1] arm64: dts: rockchip: Wait after SD card power-off on NanoPi R2S
+Date: Mon, 30 Nov 2026 17:46:20 +0000
+Message-ID: <010201a22d909746-21eeb94f-7a0a-408b-8c55-24572d7a64ea-000000@eu-west-1.amazonses.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261130174550.2304-1-tobias@merkens.bayern>
+References: <20261130174550.2304-1-tobias@merkens.bayern>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -67,22 +87,49 @@ List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-664519:519-21489:flowmailer
+X-Last-TLS-Session-Version: TLSv1.3
+Feedback-ID: ::1.eu-west-1.raSfLfvWg7+BIo8LfVzs8x0+/uPH57bm7LXSV8KYx0U=:AmazonSES
+X-SES-Outgoing: 2026.11.30-54.240.7.20
 
-On Mon, Nov 30, 2026 at 5:15 PM Ulf Hansson <ulf.hansson@oss.qualcomm.com> wrote:
-> Even if we don't have a card at this point that needs patch2, I think
-> it's better to tag them both for stable.
->
-> Otherwise we would need to keep track of this, when there is another
-> quirk added for another card in the future.
+On a NanoPi R2S with a UHS-I SD card in SDR104 mode, the board hangs
+after a reboot until the power is removed. After the reboot only the SYS
+LED lights up, and the board does not answer on the network.
 
-Makes sense, thanks for adding the tag.
+The cause is not confirmed, but the likely explanation is that the card
+is still in 1.8V signalling when the SoC is reset. The boot ROM and
+U-Boot then cannot read the card, because they communicate with it at
+3.3V.
 
-> The above said, both patches applied for fixes and by adding a stable
-> for patch2, thanks!
+Commit 3c6f98b6e64e ("mmc: core: Add power-off-delay-us support") makes
+the delay after switching off the card supply configurable, and its
+default is 1 ms. Set the delay to 10 ms so that the card has time to
+discharge before the SoC is reset. This keeps the UHS modes of the card
+enabled.
 
-Thanks for applying!
+On one board with one card, every reboot hangs with the default delay,
+but every tested reboot succeeds with a delay of 1.5 ms or longer. The
+10 ms is about seven times the shortest setting that worked.
 
-Kind regards
-Michael
+The devicetree change and this changelog were written with an AI
+assistant (Claude, claude-sonnet-5-5). The submitter reviewed both.
+
+Signed-off-by: Tobias Merkens <tobias@merkens.bayern>
+---
+ arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi b/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
+index 308e526..cc53a3f 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
+@@ -27,3 +27,7 @@
+ 		};
+ 	};
+ };
++
++&sdmmc {
++	power-off-delay-us = <10000>;
++};
+-- 
+2.50.1.windows.1
+
