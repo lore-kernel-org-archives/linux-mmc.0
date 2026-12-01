@@ -1,48 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113334;
-	b=crqHJdaBc2dBA7MMYICwjbJ/Og568r62ryGCDHxq78DcqF5xuC1tXNndG7XX6MlNgE2F
-	 HvQE7BLYUo3Qp+2hebW/zgXJJajwm55wdlZHXh/o2RTxSIvSNwZYI4raXPidzqExyyEz3
-	 E/in56d/BgmOui4MRvNX3ijXrWUag3UMYUY21dK0osHiyMImAWvYpq9jWefDTWPEgWD51
-	 yTH1kXbHqkFZUW2+69ejvnv9So3ToykJUsPWQBapNuNp58BjwCti5gNxSrmLldh6CNNNJ
-	 Gtt0ZCvkiI90BCAuAtCcNNsXlEcw8r4QZ7fmw30Jpe2E2TJvAGCTHDBlB8/jsfYqRaA==
+	t=1796114381;
+	b=3heXXI7ve6vhcw+cqJUcN+Ve9HDKupYamK/Rg2SdHm/xmfOe57BQCmemA7uNPEQ/M48S
+	 Fbu3LxK0ma/bdu2y9W5Ywk0IBvn+n2ao/az2hnNtphgtpOcHsrwIrluofzJfP4iL05q95
+	 Ys9GKBwlLLRIauX3KAykLWL62f6aM9kawITOfKe7SejlN0zjUBnQpZfAyyyZp6xy546YG
+	 3tNFRy7G/jH/Q3vptl5NipSUIrUTaKPElBTzLS46HDuFD4dU3zPbpAfhVhg99aaiJMBnu
+	 2S8Sw1Qpc9zNH1e/ChvZGqO9pIFGRptyOnDDzUlM95xbJDL3wWZE6YfJ8+1qT0wmCdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113334;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=dVSUHXJ72uNbhq/hTUULBmezkqjH+VWMpUHzh+BtPLU=;
-	b=ClGY4LDbzQD/k1hl66Zv4M6iSlMBZyDRQgcOYNMZqwdKdO/zoerB7TJRYyebJZGW0m71
-	 o6we6kMX0wT5UYCwy0zLkzYlwFq3iHXFJkZ5p1/YDCJYjPVqSRMXUIX9Gl159vd4KGHwi
-	 yWa6GzqbSbM89OdyeGv8VFCsLW5bdf3elCRhZw4QoltncXo6/7Kqr5QZzQFy8p7Ko8Y8h
-	 6YSsRTCT8wErLK1XmABLSSaURueU1J7JPMwt9rZ2bApJxZTStQ3hzvMryzXkPbaJu3m8L
-	 VosGa3D1YOUmTWBUVn57+FVM2FYJoofe/PXNhk30Oc5ZYmmd71/uQQOX1BbrI8EUI/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114381;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ISv8xxaW9KAS7zURj0QGqYJvLGAoW7S6eVUHZYPUgnU=;
+	b=irw/ke8r94i4C+lLLltJUpG9kJp+BlUAS2bDejGDkpDTRhfc6R7LI/FjhW4WvqmtVUMr
+	 zHYNgZqRxY8wFQJnzcWMdhp2M51284UXfeyTmuj8eejjBU5MsGO0jBGN71FDmjLxTgYYF
+	 vLwQWIpcZfN2j8y3xMFX4XD7OGHfIe+UguiGYqBG4XORHx3LH98ng2Vbm+EEjrbeCZa2l
+	 d4rB1j1YNN7rj98yM+BqfSzquVq0gUVpvnZKIFGhFwF3I3IUDI2J75N7FmR4hE5BLnR2u
+	 CerZTZrrpD16wGioESRUNJ3KcBiGKYSpC1Db4gpim1kFi6v73OtHwLYoLt09ZfL8RZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nG+iZAZr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=aheymans.xyz;
+	spf=pass smtp.mailfrom=aheymans.xyz;
+	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RlBb8RW0;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35CC4606A329;
-	Tue,  1 Dec 2026 08:22:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8E4606A32F
+	for <linux-mmc@vger.kernel.org>; Tue,  1 Dec 2026 08:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D8E4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=aheymans.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aheymans.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nG+iZAZr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F8381F00923;
-	Tue,  1 Dec 2026 08:22:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796113333;
-	bh=dVSUHXJ72uNbhq/hTUULBmezkqjH+VWMpUHzh+BtPLU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=nG+iZAZrX+kmf7sWgi/UxcNLUUBBNEBJd0+8K5ON6R5ZIHP4Scws1TJRh9exWvrXR
-	 z1+/HivMg0HWLnCysmqwa7gyXP1sPRRsEem8tpvlIIOXUsgOlGJvYRzntyKZvHwP5M
-	 wi4/6w8RPyRypUjNDo/2ydfJ4xzPY63OJsV+mRWoksBLlDpqXajOLPZl7OYe3wCxUM
-	 zPRBLytv0oNeI5GQVp8qirSh2vhR0tpyGwkV3tZBkV4URgqpDD0OjHS/IBoWh5Zofv
-	 xfQR4bEh6OlVoZUIF8MPb8kXKas/sq9h/+gqK4/CqwR1u9qOxZCW1dY787gXNjdbeP
-	 429QEKeYS1qJA==
-From: Yixun Lan <dlan@kernel.org>
-Date: Tue, 01 Dec 2026 08:20:59 +0000
-Subject: [PATCH v2 7/8] mmc: sdhci-of-k1: Improve RX tuning window
+	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RlBb8RW0
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48dee593f18so10925200f8f.3
+        for <linux-mmc@vger.kernel.org>; Tue, 01 Dec 2026 00:39:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796114380; x=1796719180; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ISv8xxaW9KAS7zURj0QGqYJvLGAoW7S6eVUHZYPUgnU=;
+        b=RlBb8RW0TKa2XRP2fMTfHeuAlWEkhhU4ZA7G/k+/2BITXzPuivE2/6NQFuSSIFM05A
+         mIUuZi4Q8c8llCF+XM5e4s0XaX4dUDl/VmnW9LDlMQdiZZjlUZb9GgfTL8Hqv+ER2zwo
+         SYu+eY4omcNVlCEGjtQHW+Y2JdDuORKFDWhB0BfawgQCmxTB8Ra53s4/VqHzoeV2fIyv
+         Bl+JqbqoQAE7jbj/tQUbeOmOjccXFO5LSEC2fPqq2m6zvnKEV8Ipv2OSlpzD9AW6jxXk
+         UGdBDirV20cX3Yf9LMfDYRZZU6pgHiyvV7Ga25KDs1tjSmKonnEkJ8K6Z3eP6g2BBYgD
+         sh8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796114380; x=1796719180;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ISv8xxaW9KAS7zURj0QGqYJvLGAoW7S6eVUHZYPUgnU=;
+        b=aA553gjbbQCd1ILbwskT1zcH8BARFOJdqjh/zPg30UzGRROqISz46JV9fA9cnhTrQA
+         BB9C8TxcrbIpVsq+8LE42LYfe9qIMHSkfA+mJEK0rqu+u7XRCYrhC2PamhVHGJSuGsHp
+         XAcTy+IpLgQILM4X9QIxYCm+qZyDNOS7GqUixIVyqzMD0n0M3NgeRuxKYuoESp6ZC98p
+         7UZrsYP2Mf0ArA5YgGEZoP4ykiBLBuC0LwFpt5fQF3ehkbgSml/brK0wxgjcECsNIMF4
+         9c3wGuB1HOk+PgmoWZpmVpp2P+UMFWtAhRhq95VeifW8ghKSRzns3jzLZLAVejubHIYi
+         RWsw==
+X-Forwarded-Encrypted: i=1; AL+hErEwQLLhPD1ia8K2P1ERB+sicxa/z0tJaapwvRSG/HfX/fXmT4u+LtNEDczKYXqxg63/Jy130CCA/kA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Fa5rvaLZRjkxbgC9+ya3M8xxKuLWwlnatPSpiTYMYkQV7RQEp
+	vsEmlPKlTDa2I7nwsv0x7tXcoqXm9NGxQUDKX0oF5UXoLQ81Bzh/dzR6yTLd2pAzBbI+wcXluXf
+	QLWarvow=
+X-Gm-Gg: AZFdTZfwQSuDHDnWTNQ5M+j5C9J9gFiKTBuzUqNwMeUi7wv/gMxl1O3mHamUKyOs2Tu
+	3NTeiFiqe7dPi/5Fz4sd+IaaYFhsyWcP1j7UXX9rA943jBLA/C1liS6haZrIQOU6om6dLcPhUaw
+	SUJkw6d5lYWytXALg1pbCzqI3V0fs0vXjocks563RXMAHEfEVnLepcchONA5+w0vm/oZF2qb3cf
+	EGAKRMDabH+yj6/y0gRo0DVcBMNr2LSasX2k/tCau7OAJuaG6jcJl9d1EN2k9h4Rf3DcvfKXDYf
+	iaPguCyRGFg6eUWO5VM/+APkFoBHqH+ZpLQwF1t7Zv1ijOExPhkIKYRUCsZtbY8oMCUzbQV4NxP
+	4EWi+abQUb/3kDF/6o7Dujq3F93gUDi+mjV/xRYpkob89SSzPUgv1IrSnOEN/Z/05KlS6KCyXwl
+	c76aQ49JWUCsncA4W8/1Mqk+2XUsICQxnKGyRT6OGim/w8CGYiud8Aarx3tlU4SwMbEVWDzxz4g
+	r6cL2pnyjk9cp6lKKrQLyHD42MOwcMpCuSSe+Wsm7aUr8DkohT4Lgs5p290bi2riB036pOA3pSm
+	rd1LhUC4qY1RghPiuDrOa0RaRIgR289kv59SrvX06fs3KxYaCpf/Kdf/InKQGrTKVWSNuJjtABL
+	wgi4Xhy96hToALCJy1fRjPnFnTQXdvg2oIhTZpy/35+uFixFq06v1+D9JEh/9h8Ab5sgqXYig8U
+	p8Que5HDHhwEUAF1HULas4brmnw+QdqszTBN1twonGlA5SCZOROYPNgU1soRRClZBykg==
+X-Received: by 2002:adf:e744:0:b0:4aa:2afc:e63c with SMTP id ffacd0b85a97d-4abb400a6bbmr57240015f8f.38.1796114379553;
+        Tue, 01 Dec 2026 00:39:39 -0800 (PST)
+Received: from localhost (2a02-1810-b422-d400-ad38-4172-429b-dcc3.ip6.access.telenet.be. [2a02:1810:b422:d400:ad38:4172:429b:dcc3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm70181883f8f.2.2026.12.01.00.39.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 00:39:39 -0800 (PST)
+From: Arthur Heymans <arthur@aheymans.xyz>
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: linux-wireless@vger.kernel.org,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>,
+	linux-mmc@vger.kernel.org,
+	Solomon Peachy <pizza@shaftnet.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH wireless-next 09/10] wifi: cw1200: add XR819 SDIO support
+Date: Tue, 01 Dec 2026 09:39:05 +0100
+Message-ID: <20261201083905.2-reply-ulf@aheymans.xyz>
+In-Reply-To: <CAPx+jO9JCOSEMpzz6KXzoSB2AHSNVZytw=ZmrPdVEWw2KUkjag@mail.gmail.com>
+References: <20261119175002.458988-1-arthur@aheymans.xyz>
+	<20261119175002.458988-10-arthur@aheymans.xyz>
+	<CAPx+jO9JCOSEMpzz6KXzoSB2AHSNVZytw=ZmrPdVEWw2KUkjag@mail.gmail.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -52,79 +110,25 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-07-k3-sdhci-fix-v2-7-539d59063418@kernel.org>
-References: <20261201-07-k3-sdhci-fix-v2-0-539d59063418@kernel.org>
-In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-539d59063418@kernel.org>
-To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: Long Wan <long.wan@linux.spacemit.com>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Hung-Chun Tseng <alan.tseng.cs@gmail.com>, 
- Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- Trevor Gamblin <tgamblin@baylibre.com>, Vincent Legoll <legoll@online.fr>, 
- linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
- Yixun Lan <dlan@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1387; i=dlan@kernel.org;
- h=from:subject:message-id; bh=3QDqBh/UTQLA7j0zY2v3QCF51icbzwngmT4rDj3CkjM=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDoOIpp9HTncDGRwhu96RqEqbd9l33nSxZ1743
- 3pcUrG9YcmJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6DiBsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
- maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+0C6xAAkVoY6BrWi0uZZBkz7FijsbTVLESOsTZkXecod9VGw94C+5mI43/IK
- 1vfX0qYttIqbBOX+2jrK/QufiVypEJM1wwESdMmo0ISKy7EMm8E/CRBgj+nepdk0RwKiuR0AkgL
- 0ke2jFKuwxw7VOzCJE3rp4xuyKzzpw/J2vXXy8WskG7KodT6u/NraIoj/+2Z9MF551GJECcVQgu
- WnYmMurIIDgMHuZioN68WNWAZFdRkDZz+egblSR2M0/kCPkbNzjjUfK+2V+Ysynu9w66qh18JXm
- NF58J76daCA+DvoGDy7fN4/gFt72oaUTuE9acI8RQtX62TVaiHr0IVMAU6FWwXVvzTk7C6xJEyF
- 1pDK4VOUKuO8Hg+mKITaqxn3HeXwm8EA1sDYNg1qXU78+ZFFrbuSZYvwvsmsZUp/TG8exkWy8GS
- /5u5gSByAl5cKU8QxJ1eqyxjs8/Niw2TwzNpgY74nnfGbLUpaZ7caFDNAAZxt9LlwesRl9eNP/W
- cYPbMcaP9D4nF3oHxqzWkAoXo3SYp6/ThcMqsJakAQmdlsO+sDV0Tj7uLMF9K03bL0ms4o2mSSa
- iGbc4PmpgvJWOVHuhAfQ4rIPct80CB2kk+7PYp+4UC9AaqY+LmAnQ7g3Z15jzF8mDa7CFUEFlAu
- xFmhaQD+ENmh4FZ/blkuc1Y3uEB1hg=
-X-Developer-Key: i=dlan@kernel.org; a=openpgp;
- fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Long Wan <long.wan@linux.spacemit.com>
+On Mon, Nov 30, 2026 at 04:50:25PM +0100, Ulf Hansson wrote:
+> Please fix the global_plat_data first, in a separate patch preceding
+> $subject patch.
+> [...]
+> > -       sdio_enable_func(func);
+> > +       status = sdio_enable_func(func);
+>
+> This deserves a separate patch preceding $subject patch.
+> [...]
+> Other than the minor things above this looks good to me!
 
-Raise the minimum delay codes of RX tuning window from 3 to 50, to more
-accurately retrieve a valid configuration.
+Hi Ulf,
 
-A window of 3 codes wide leaves no sampling margin, which will result
-tuning tests reporting success on a configuration that drifts out of the
-window under thermal or power variation.
+Thanks for the review! I've split both the per-device platform data copy
+and the sdio_enable_func() / IRQ subscription error handling into
+separate preceding patches for v2.
 
-Fixes: e9cb83c10071 ("mmc: sdhci-of-k1: add comprehensive SDR tuning support")
-Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
-Signed-off-by: Yixun Lan <dlan@kernel.org>
----
- drivers/mmc/host/sdhci-of-k1.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-index 3e62c6e708ca..e573d739f350 100644
---- a/drivers/mmc/host/sdhci-of-k1.c
-+++ b/drivers/mmc/host/sdhci-of-k1.c
-@@ -87,6 +87,7 @@
- #define SPACEMIT_RX_DLINE_REG		0
- #define SPACEMIT_RX_TUNE_DELAY_MIN	0x0
- #define SPACEMIT_RX_TUNE_DELAY_MAX	0xFF
-+#define SPACEMIT_RX_TUNE_WINDOW_LIMIT	50
- 
- #define SPACEMIT_TX_TUNING_DLINE_REG	0x00
- #define SPACEMIT_TX_TUNING_DELAYCODE	127
-@@ -320,7 +321,7 @@ static int spacemit_sdhci_execute_tuning(struct sdhci_host *host, u32 opcode)
- 		max_pass_start = current_start;
- 	}
- 
--	if (max_pass_len < 3) {
-+	if (max_pass_len < SPACEMIT_RX_TUNE_WINDOW_LIMIT) {
- 		dev_err(mmc_dev(host->mmc), "Tuning failed: no stable window found\n");
- 		return -EIO;
- 	}
-
--- 
-2.56.0
-
+Best regards,
+Arthur
