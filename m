@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128303;
-	b=zY0LTkk8RDefOD4kAjARfP95dqaFH/nHz+vEYuPyHO2N9box8dsChlFlp2Kyc3bMH5y3
-	 US3m8Trd0InOlDnQL7Tp7snkghC5/Y3tqrIwQ66LvfwcVHt8u4A/HowIVpPHHjslPfr7L
-	 ULuYMVyQ0BkwvUeyVWlaQ8zvBJOnQbZX7ZRIIIP3ByzVK8GsKFrBdNnzY1y69J2CUlfti
-	 l0PI4PK+SEJhAaICKecxgvDUr4VYdf9nXlp29ZSD5+hs7xusKAg1xtSc+Bmo7IX7iKlvc
-	 zK919osYatzwDq3pJ/r0oZxu3GexvQbCS/YgkTQ0iperD4cSv3Qem7Wsit7ZDtOxP8g==
+	t=1796128308;
+	b=eavFGl8R7W2pOWHNahhEPbXSecMcxOkXRnld2qCX/lfp4Cks62Hk2oQhNwxyyQAowUWi
+	 N21WyS0C4duGwUMRo2YWkfclgF578aBIW+FFhUKTfw4t0nnymEHCy9RQUTJf2d91EaY+3
+	 9H3XQNwSrscUC6z2pZp5/paTmeiZBA/STwEztloZ1uxQStfF/yN1BKIB1Kjikf1mjf5T9
+	 x/OZcktozgLa19ohnIxAThLriqCnNlZT6fP0nnGAiyMAUQmRC8igJlqkaRk8/tjXc7lt7
+	 gkTBi3USNY+ZwgCirCMxO9JDyaa6aq5I9lTFRiiTRnlSbd/eLC8YTldTvvUc+U3rGew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128308;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IkMq+AFvU0vVAaX09iZ+CvyDtf2nMtSbJcLgqILr3co=;
-	b=rpNViqx0JIQYSmtCSFcAm96gULymY7xXikWia8EBokjkF4znnmLypDat10hNs9bfjCOF
-	 EThGCAJuM7q0EWRcdM1wqUuMOCwipGJWEyb+bj1/ynPym/CY3J45k0DDCxCXwj19b6tJV
-	 rsa5zY1CQDPf6mR6BnDm8R7d/FA3nSG+nzQWywacRrbqx78fkJ723CbBHtZs2A3V646Q2
-	 YUk7+ArgejbLXklWW2FUqy96bZxUU7xiFjuhNE78ywnbhyLYKHH3TP3oiJB1mO7nJ3vkT
-	 Lem97EnOUzcFbplk86pMrmjrBA2sbcrGzzd9XQUvzUbu6pQGCgNh6Juvs0jXun95tlQ==
+	bh=gn0mOi1hJ2BBNyUhg6taxG60B0Csz6vzkqF3FGsVl5g=;
+	b=sWG1FesSRbzRwiWA5EF5u2v0OR4Qz0EopZX/bZoSN537tS/XVrvJKuxPdHrataeCIWFY
+	 IakK0KHusJ+KgYmp1GkSZXD+s5TAzGHkIwlUzZH5PDWRAqmLg6dZX925cu4azaUhzaoq7
+	 QJ35lZGCYa2V+bqHGVGbrVSttGDFpzyzRYhwPVuRJ2hv+d1bbgbH/tcGDpHTOh2sM2YzW
+	 sMxUB0xX3aNkuiKXRz9U5rO4xHemKZoi898G1JWLiptQXy0cbwCa6VK/XDPjXHw9FVON6
+	 QLYEOn6kJfnI0TcoJ0t/TVLC7elnKyVBR6VniDu2B9neUSqopsyASpg3rxZYM6LkROA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7iIdOxr;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eLrYpAti;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 103CB606A31A
-	for <linux-mmc@vger.kernel.org>; Tue,  1 Dec 2026 12:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 103CB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B59B2606A31A
+	for <linux-mmc@vger.kernel.org>; Tue,  1 Dec 2026 12:31:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B59B2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7iIdOxr
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f046b0adc0so67759395ad.1
-        for <linux-mmc@vger.kernel.org>; Tue, 01 Dec 2026 04:31:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eLrYpAti
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f04b676219so63022795ad.0
+        for <linux-mmc@vger.kernel.org>; Tue, 01 Dec 2026 04:31:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796128302; x=1796733102; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796128307; x=1796733107; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IkMq+AFvU0vVAaX09iZ+CvyDtf2nMtSbJcLgqILr3co=;
-        b=W7iIdOxrGWAirknnJ4LXnkAeeY+8RFw+e/bSKn3CeZBnPkUPC5NSRaAcSCBUFwJfJh
-         0l9BK3jg9r3ZMDIV9vfY0Yb7oTiMBCPin6Qurt/ticFPHg+odiB0IEtT6KvRXxqBFYZF
-         NH21u+cIwrO7li8a8BpjIiW4Ds5EzMzJ+87cLvzhJRtHSDqHAELQW9Rrep3fySdMxgWW
-         cDYFGxEaniT1aOFRLbJBgGewSY0fc7YoEAT3foFgTCkCYw+N2+icSBKV6ON8v52uw0mN
-         ZavrVWn2+qqtykMR4h/rrHhkdmBkwx5Jkho1spbVfpIS8J/t5ukEY08qvqvxAViBNP1b
-         pcjg==
+        bh=gn0mOi1hJ2BBNyUhg6taxG60B0Csz6vzkqF3FGsVl5g=;
+        b=eLrYpAtibZnB3CzaYTW0K8UaLy5bot3EiRTgt2KOjndnsbX7DeCiH/oxB3WWeNdtf1
+         JLWIJNJBtOl7Xvm2QZfTUK+JwlZ4oN8Tv8TVPYrICxUEvQhrVwFoAHSSab2/ulANnDFQ
+         RDIsv6PJILVWp8Ml1mzorimchAvUEOxEKjjAdGqFtTSLHLgRsuCP9Bj94IaZsdFe3ihv
+         FL6YFlXus12D/Qcvketnq+aCBenBGi2knAFoMF6M19Z3+osucOX3rD7l6FtgrkP0sLJl
+         jaEJXYWut6YYrPeNI/Vw2zOq9Fq1W2T54TkdVIRAtq8w9pRVGXy8pZYZxXsxKLavWbiq
+         XVEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796128302; x=1796733102;
+        d=1e100.net; s=20260707; t=1796128307; x=1796733107;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IkMq+AFvU0vVAaX09iZ+CvyDtf2nMtSbJcLgqILr3co=;
-        b=ARTCe6Xnh+WU4SF+KK7h5mYA6boPioCQx7DwyHrchYtVHhy0N8J1Z9HgygcMCwFQ8q
-         XbdRadMVv7fVPdiVKechVczkM2E1SSXSdxKfNzIz4IrVEZY/RgWgCtM8VcKtxu2HrANl
-         cDCfRL48U3/1QCIRAPzsiwFf5RpixYzLAVNUA1/mW4ylA5G17zbYj76LfoQBHVFeNFpT
-         acn2ISVMoQoGAuKXovu74vxNhSaeVeUi9yGgXooGgpV1OuDwGvgI8n1TlPYMIFUs061E
-         U52r35MiySs43u1KgiHyrRMSfjdwESovofkMUFi6e6WjUm67ZgYJHKjGlDo6ilDpiWI+
-         kqAQ==
-X-Forwarded-Encrypted: i=1; AL+hErG1MwYb3myKjBHzB46TPNZKw3d+Z2R5dg5FnxCR96+0rpQU52D/tYmQ3jHMqZl9kGbAlRt62PxEuwk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9CK3COHVW4wVSz1pRVnigJWjZUYxqmWvx40SmB8IhhCzfimTSs
-	vSNTvhnf7Q55YyPcUkHl+RlSobUoqlt1iGjJ0GgFCPMbH6RIsUgr2JkT
-X-Gm-Gg: AZFdTZeOd7IPeAvGT6KcbUkCqaaYrW5RMuikAfBG1WJAUcPMeLGJr0a8ODtUQkT1c/o
-	txsYLP8D823i0lfF7zXjuZ38XveAdslo/nPL7Nl7sJT2Y4ma/aKgumrbiw5NCr10bTcqotwRISk
-	Wn/7TwGzLlllXNgh1/qezkvDbDAz1CjWOa0Fv6CHyULBXPzpBa4uyRXPVrkfA2IBCPgejGyrj5K
-	2WwzXp5cEcc7JSCdqiawzCSwMUU0kK35peO0Fn+c7BH/X0mUOigt2kuuYnQFIMCyNqepzUqpGnz
-	iOYbEEmrNr6Y2STdkdp8cKeTS8wjWjSMitEwuAR5QMlhbeXVvNKF1lwXjgrDD9SIUtjFYK0hPYA
-	eLq5vS7lt5Ic7+mqtridqJLhYpVHFdjavMsPqSUvuw8MuxG0BJEWkUb0HExhpoGIod+kPZwNAIH
-	OWwCqh2Ub5hSPsD1ZbuLe5VmppNRbaMnaD3SFbTBFgobdcxxFpxCeQPJd7pWSvPy+bjfnWpxZvG
-	Djcq1kEfAqFiwYWrBBiPveILGt6qbELVRNmnsqrCQcpCsw3hgLWDwCREpLeKxhBfvjDeY21sC1F
-	WY7MeQGzSImemYr+rg4sGEyiXDv44k4rsQXdvgfPXCJcSja6vLM=
-X-Received: by 2002:a17:903:1a68:b0:2ed:205e:eac6 with SMTP id d9443c01a7336-2f03f16993emr357038065ad.39.1796128302187;
-        Tue, 01 Dec 2026 04:31:42 -0800 (PST)
+        bh=gn0mOi1hJ2BBNyUhg6taxG60B0Csz6vzkqF3FGsVl5g=;
+        b=LP2dtW/d8EsY6oIt6ZQB+sxbE2v4bOXAM4meNfg3vKF8YS6yCD/NnEaA8gtBfuGgWo
+         fk68fBenjO+RzEqyma2+gNvtTQXI4g93PawZwLULMsLRWjD51wN0xsX10aTAHTGMxkD7
+         0us9Pe8e4hvMhMC+yN9OnJYrDBOKanlO7NJH9pdpjLRlmqE2JUkSMh7QozYt0+l/p6ED
+         Z6GA0TsU4hDPsTOURZ1qyOONMkHGqbEPPOJuHduh5CmboZV+ovDIheonJdbZPs//mXPy
+         9AD7/3J3A8seP+3i6lkxG2sXceeKZ8iqpc0KxapR4TsVk/eGEZ2beFU7pPtqBnPeE98x
+         sUYA==
+X-Forwarded-Encrypted: i=1; AL+hErGV1nsCwbaWgxWEdhz5Yg9WEL6bdTOOaW6bRlS/yyDCHyzLJdyCa0BB51uKQmBceFD+l2lTt0GbzIY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9M9H6rtnm65Aji/6WjPC7RKjnbhokrp8MQLDGeDisssFhZTT0r
+	eK45apfsto+2pbJsLknwf+po71D5Flr2JT8mZmcjnlFMYlTVjTkp/iRs
+X-Gm-Gg: AZFdTZf0BtodDEGtEt4OituIQj38l6PZWaD++arbyTIGRYXx54egcK0NyedUGCLzuS9
+	ueT7VoaBsG8d6SAv2k1GJujr58UZsLq3dMFqXfOcKiSxNIbI9a32Pk/oQaY6kHai3lsz3HiDiZ9
+	LMGak16s8WX3WtXPERXbowkqsQKhD7h6jUfycw22y6GbFUiL7eyxbt79XZhnwXO0R1ieVKIipAT
+	E8UrwNOK6vzIVyQCYMCu+Fk+ZEeMjJFaGMN8b3BTAYGw48ouhHR6kf1I27YEVdjbi1e0wQ1Y2p3
+	qfq+wscVgpU9SAS0UAuhGHAVgBavSsRh1x9gJzKGihaDaMeygF4psUCVRvVjiEjWaE5/wndUbqx
+	eJKq+YyFHmjxJA+jdvn/lcJO+p4SUltX8C5qDHngzW+g7AFNRViaZEVC5TSoKMkCMYQwp06lEls
+	R2EeWo+CRTdlFCHDGW2JlRDbrIZ7sEJsIfS0rGDF6wonXnoDtn7521XHZQpGDB20syiatchjS4o
+	2+hOHgmEreKNcgtBJ/EGmnkWy8pVb7iG9md6wsRcH/cO/2+f6yMkqut4VaP0REBcnZU1U4gf0K5
+	SsZ8aJwVRacNjBCTDMejhEqSBU6gKyk51ahTNIbqPPJUr75hg6w=
+X-Received: by 2002:a17:902:e80b:b0:2eb:1dd7:3aa4 with SMTP id d9443c01a7336-2f03f181759mr406064065ad.34.1796128306828;
+        Tue, 01 Dec 2026 04:31:46 -0800 (PST)
 Received: from WIN-EMAETCAKUL0 ([101.94.236.74])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f099a4d875sm141489255ad.37.2026.12.01.04.31.39
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f099a4d875sm141489255ad.37.2026.12.01.04.31.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 04:31:41 -0800 (PST)
+        Tue, 01 Dec 2026 04:31:46 -0800 (PST)
 From: ZHENPENG YUAN <yuanzhenpeng210@gmail.com>
 To: Ulf Hansson <ulfh@kernel.org>,
 	linux-mmc@vger.kernel.org
@@ -89,9 +89,9 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-amlogic@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] mmc: meson-mx-sdhc: complete failed DMA requests with zero bytes
-Date: Tue,  1 Dec 2026 20:31:29 +0800
-Message-ID: <20261201123130.814-2-yuanzhenpeng210@gmail.com>
+Subject: [PATCH v2 2/2] mmc: meson-mx-sdhc: bounce multi-segment DMA requests
+Date: Tue,  1 Dec 2026 20:31:30 +0800
+Message-ID: <20261201123130.814-3-yuanzhenpeng210@gmail.com>
 X-Mailer: git-send-email 2.54.0.windows.1
 In-Reply-To: <20261201123130.814-1-yuanzhenpeng210@gmail.com>
 References: <20261201123130.814-1-yuanzhenpeng210@gmail.com>
@@ -106,191 +106,209 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The interrupt handler records FIFO and response errors in cmd->error,
-while it records data CRC errors and timeouts in data->error. The
-threaded handler checks only the latter before it unmaps the request
-and accounts the full transfer. A command error can therefore report a
-successful transfer length, and a data error can leak the DMA mapping.
+The Meson MX SDHC controller takes one DMA address per transfer. With
+the default single-segment limit, a sequential read on a Xunlei OneCloud
+(Meson8b) typically reaches the device as a series of 4 KiB requests.
 
-Clear bytes_xfered at the start of each attempt. Wait for the controller
-to finish or reset it before unmapping every data request. Account the
-transfer only if the command and data both succeeded. Propagate a failed
-ready poll as well, since the recovery reset aborts the transfer.
+Allow up to 64 scatterlist entries when a contiguous 128 KiB buffer is
+available. Copy fragmented writes into that buffer before DMA and copy
+fragmented reads out after a successful transfer. Keep direct DMA for
+single entries, including when the optional allocation fails. Bound the
+block count so block-mode SDIO requests also fit the transfer limit.
 
-Check for an idle controller before programming the next command. Keep a
-DMA mapping error local to its request so subsequent attempts can retry.
+In the previously reported OneCloud comparison, 1 MiB sequential reads
+averaged 13.11 MiB/s with the original driver, 13.05 MiB/s with DMA
+merging enabled and 69.43 MiB/s with the 128 KiB bounce buffer. The
+platform reports a DMA merge boundary of zero, so MMC_CAP2_MERGE_CAPABLE
+alone leaves the queue limited to a single segment.
 
-Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogic Meson SDHC host")
-Link: https://lore.kernel.org/r/sashiko-outbox-192112@kernel.org
+Link: https://lore.kernel.org/r/CAEDN0nBEK5PvkV-eC11XHYG04Occgs6o9_9K67OZn+xtkh68yQ@mail.gmail.com
 Signed-off-by: ZHENPENG YUAN <yuanzhenpeng210@gmail.com>
 ---
 
 Notes (meson-v2):
     Changes since the RFC:
-    - Separate the DMA completion fix so it can be applied independently.
-    - Check command errors and idle-poll failures before reporting progress.
+    - Use the scatterlist entry count to select the DMA path.
+    - Use a managed page allocation for the buffer and keep the existing
+      single-segment limit if allocation fails.
+    - Keep the buffer at the tested 128 KiB request size. The merge-only
+      comparison is linked above.
     
-    Sashiko flagged the command-error case in the RFC. Codex assisted with
-    the implementation and changelog for this revision.
+    RFC: https://lore.kernel.org/r/20261031200925.3364-1-yuanzhenpeng210@gmail.com
+    Codex assisted with the implementation and changelog for this revision.
 
- drivers/mmc/host/meson-mx-sdhc-mmc.c | 85 ++++++++++++++++------------
- 1 file changed, 50 insertions(+), 35 deletions(-)
+ drivers/mmc/host/meson-mx-sdhc-mmc.c | 86 +++++++++++++++++++++-------
+ 1 file changed, 65 insertions(+), 21 deletions(-)
 
 diff --git a/drivers/mmc/host/meson-mx-sdhc-mmc.c b/drivers/mmc/host/meson-mx-sdhc-mmc.c
-index fb49ea71289e..1f8f8f0fbdb6 100644
+index 1f8f8f0fbdb6..c32564d20659 100644
 --- a/drivers/mmc/host/meson-mx-sdhc-mmc.c
 +++ b/drivers/mmc/host/meson-mx-sdhc-mmc.c
-@@ -100,9 +100,9 @@ static void meson_mx_sdhc_clear_fifo(struct mmc_host *mmc)
- 			 FIELD_GET(MESON_SDHC_STAT_TXFIFO_CNT, stat));
- }
+@@ -8,6 +8,7 @@
+ #include <linux/clk.h>
+ #include <linux/device.h>
+ #include <linux/dma-mapping.h>
++#include <linux/gfp.h>
+ #include <linux/interrupt.h>
+ #include <linux/iopoll.h>
+ #include <linux/module.h>
+@@ -16,6 +17,7 @@
+ #include <linux/property.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
++#include <linux/scatterlist.h>
+ #include <linux/types.h>
  
--static void meson_mx_sdhc_wait_cmd_ready(struct mmc_host *mmc)
-+static int meson_mx_sdhc_wait_cmd_ready(struct meson_mx_sdhc_host *host,
-+					struct mmc_command *cmd)
- {
--	struct meson_mx_sdhc_host *host = mmc_priv(mmc);
- 	u32 stat, esta;
- 	int ret;
+ #include <linux/mmc/host.h>
+@@ -27,6 +29,7 @@
  
-@@ -111,10 +111,11 @@ static void meson_mx_sdhc_wait_cmd_ready(struct mmc_host *mmc)
- 				       MESON_SDHC_WAIT_CMD_READY_SLEEP_US,
- 				       MESON_SDHC_WAIT_CMD_READY_TIMEOUT_US);
- 	if (ret) {
--		dev_warn(mmc_dev(mmc),
-+		dev_warn(mmc_dev(host->mmc),
- 			 "Failed to poll for CMD_BUSY while processing CMD%d\n",
--			 host->cmd->opcode);
-+			 cmd->opcode);
- 		meson_mx_sdhc_reset(host);
-+		return ret;
- 	}
+ #define MESON_SDHC_NUM_BULK_CLKS				4
+ #define MESON_SDHC_MAX_BLK_SIZE					512
++#define MESON_SDHC_MAX_SEGS					64
+ #define MESON_SDHC_NUM_TUNING_TRIES				10
  
- 	ret = regmap_read_poll_timeout(host->regmap, MESON_SDHC_ESTA, esta,
-@@ -122,11 +123,13 @@ static void meson_mx_sdhc_wait_cmd_ready(struct mmc_host *mmc)
- 				       MESON_SDHC_WAIT_CMD_READY_SLEEP_US,
- 				       MESON_SDHC_WAIT_CMD_READY_TIMEOUT_US);
- 	if (ret) {
--		dev_warn(mmc_dev(mmc),
-+		dev_warn(mmc_dev(host->mmc),
- 			 "Failed to poll for ESTA[13:11] while processing CMD%d\n",
--			 host->cmd->opcode);
-+			 cmd->opcode);
- 		meson_mx_sdhc_reset(host);
- 	}
+ #define MESON_SDHC_WAIT_CMD_READY_SLEEP_US			1
+@@ -48,6 +51,9 @@ struct meson_mx_sdhc_host {
+ 	struct mmc_command		*cmd;
+ 	int				error;
+ 
++	void				*bounce_buf;
++	dma_addr_t			dma_addr;
 +
-+	return ret;
- }
+ 	struct regmap			*regmap;
  
- static void meson_mx_sdhc_start_cmd(struct mmc_host *mmc,
-@@ -223,8 +226,6 @@ static void meson_mx_sdhc_start_cmd(struct mmc_host *mmc,
- 		regmap_write(host->regmap, MESON_SDHC_ADDR,
- 			     sg_dma_address(cmd->data->sg));
+ 	struct clk			*pclk;
+@@ -223,8 +229,7 @@ static void meson_mx_sdhc_start_cmd(struct mmc_host *mmc,
+ 			   FIELD_PREP(MESON_SDHC_CTRL_PACK_LEN, pack_len));
  
--	meson_mx_sdhc_wait_cmd_ready(mmc);
--
+ 	if (cmd->data)
+-		regmap_write(host->regmap, MESON_SDHC_ADDR,
+-			     sg_dma_address(cmd->data->sg));
++		regmap_write(host->regmap, MESON_SDHC_ADDR, host->dma_addr);
+ 
  	if (cmd->data)
  		host->platform->set_pdma(mmc);
- 
-@@ -382,12 +383,19 @@ static void meson_mx_sdhc_request(struct mmc_host *mmc, struct mmc_request *mrq)
- {
- 	struct meson_mx_sdhc_host *host = mmc_priv(mmc);
- 	struct mmc_command *cmd = mrq->cmd;
-+	int ret = host->error;
- 
--	if (!host->error)
--		host->error = meson_mx_sdhc_map_dma(mmc, mrq);
-+	if (mrq->data) {
-+		mrq->data->error = 0;
-+		mrq->data->bytes_xfered = 0;
-+	}
- 
--	if (host->error) {
--		cmd->error = host->error;
-+	if (!ret)
-+		ret = meson_mx_sdhc_wait_cmd_ready(host, cmd);
-+	if (!ret)
-+		ret = meson_mx_sdhc_map_dma(mmc, mrq);
-+	if (ret) {
-+		cmd->error = ret;
- 		mmc_request_done(mmc, mrq);
- 		return;
+@@ -361,24 +366,59 @@ static void meson_mx_sdhc_set_ios(struct mmc_host *mmc, struct mmc_ios *ios)
  	}
-@@ -572,38 +580,35 @@ static irqreturn_t meson_mx_sdhc_irq_thread(int irq, void *irq_data)
+ }
+ 
+-static int meson_mx_sdhc_map_dma(struct mmc_host *mmc, struct mmc_request *mrq)
++static int meson_mx_sdhc_map_dma(struct meson_mx_sdhc_host *host,
++				 struct mmc_data *data)
  {
- 	struct meson_mx_sdhc_host *host = irq_data;
- 	struct mmc_command *cmd;
-+	struct mmc_data *data;
- 	u32 val;
-+	int ret;
- 
- 	cmd = host->cmd;
- 	if (WARN_ON(!cmd))
- 		return IRQ_HANDLED;
- 
--	if (cmd->data && !cmd->data->error) {
--		if (!host->platform->hardware_flush_all_cmds &&
--		    cmd->data->flags & MMC_DATA_READ) {
--			meson_mx_sdhc_wait_cmd_ready(host->mmc);
+-	struct mmc_data *data = mrq->data;
+-	unsigned int dma_len;
 -
--			/*
--			 * If MESON_SDHC_PDMA_RXFIFO_MANUAL_FLUSH was
--			 * previously 0x1 then it has to be set to 0x3. If it
--			 * was 0x0 before then it has to be set to 0x2. Without
--			 * this reading SD cards sometimes transfers garbage,
--			 * which results in cards not being detected due to:
--			 *   unrecognised SCR structure version <random number>
--			 */
--			val = FIELD_PREP(MESON_SDHC_PDMA_RXFIFO_MANUAL_FLUSH,
--					 2);
--			regmap_update_bits(host->regmap, MESON_SDHC_PDMA, val,
--					   val);
--		}
--
--		dma_unmap_sg(mmc_dev(host->mmc), cmd->data->sg,
--			     cmd->data->sg_len, mmc_get_dma_dir(cmd->data));
-+	data = cmd->data;
-+	if (data && !cmd->error && !data->error &&
-+	    !host->platform->hardware_flush_all_cmds &&
-+	    data->flags & MMC_DATA_READ) {
-+		ret = meson_mx_sdhc_wait_cmd_ready(host, cmd);
-+		if (ret)
-+			goto done;
- 
--		cmd->data->bytes_xfered = cmd->data->blksz * cmd->data->blocks;
-+		/*
-+		 * If MESON_SDHC_PDMA_RXFIFO_MANUAL_FLUSH was previously 0x1
-+		 * then it has to be set to 0x3. If it was 0x0 before then it
-+		 * has to be set to 0x2. Without this reading SD cards sometimes
-+		 * transfers garbage, which results in cards not being detected.
-+		 */
-+		val = FIELD_PREP(MESON_SDHC_PDMA_RXFIFO_MANUAL_FLUSH, 2);
-+		regmap_update_bits(host->regmap, MESON_SDHC_PDMA, val, val);
- 	}
- 
--	meson_mx_sdhc_wait_cmd_ready(host->mmc);
-+	ret = meson_mx_sdhc_wait_cmd_ready(host, cmd);
-+	if (ret)
-+		goto done;
- 
- 	if (cmd->flags & MMC_RSP_136) {
- 		cmd->resp[0] = meson_mx_sdhc_read_response(host, 4);
-@@ -625,6 +630,16 @@ static irqreturn_t meson_mx_sdhc_irq_thread(int irq, void *irq_data)
- 		 */
- 		meson_mx_sdhc_clear_fifo(host->mmc);
- 
-+done:
-+	if (ret && !cmd->error)
-+		cmd->error = ret;
-+	if (data) {
-+		dma_unmap_sg(mmc_dev(host->mmc), data->sg, data->sg_len,
-+			     mmc_get_dma_dir(data));
-+		if (!cmd->error && !data->error)
-+			data->bytes_xfered = data->blksz * data->blocks;
+-	if (!data)
++	enum dma_data_direction dir = mmc_get_dma_dir(data);
++	size_t len = data->blksz * data->blocks;
++	struct device *dev = mmc_dev(host->mmc);
++
++	if (data->sg_len == 1) {
++		if (!dma_map_sg(dev, data->sg, 1, dir))
++			return -ENOMEM;
++		host->dma_addr = sg_dma_address(data->sg);
+ 		return 0;
 +	}
 +
++	if (!host->bounce_buf || len > host->mmc->max_req_size)
++		return -EINVAL;
++
++	if (dir == DMA_TO_DEVICE &&
++	    sg_copy_to_buffer(data->sg, data->sg_len, host->bounce_buf, len) != len)
++		return -EIO;
+ 
+-	dma_len = dma_map_sg(mmc_dev(mmc), data->sg, data->sg_len,
+-			     mmc_get_dma_dir(data));
+-	if (!dma_len) {
+-		dev_err(mmc_dev(mmc), "dma_map_sg failed\n");
++	host->dma_addr = dma_map_single(dev, host->bounce_buf, len, dir);
++	if (dma_mapping_error(dev, host->dma_addr))
+ 		return -ENOMEM;
+-	}
+ 
+ 	return 0;
+ }
+ 
++static void meson_mx_sdhc_finish_dma(struct meson_mx_sdhc_host *host,
++				     struct mmc_command *cmd)
++{
++	struct mmc_data *data = cmd->data;
++	enum dma_data_direction dir = mmc_get_dma_dir(data);
++	struct device *dev = mmc_dev(host->mmc);
++	size_t len = data->blksz * data->blocks;
++
++	if (data->sg_len == 1)
++		dma_unmap_sg(dev, data->sg, 1, dir);
++	else
++		dma_unmap_single(dev, host->dma_addr, len, dir);
++
++	if (cmd->error || data->error)
++		return;
++
++	if (data->sg_len > 1 && dir == DMA_FROM_DEVICE &&
++	    sg_copy_from_buffer(data->sg, data->sg_len, host->bounce_buf, len) != len) {
++		data->error = -EIO;
++		return;
++	}
++
++	data->bytes_xfered = len;
++}
++
+ static void meson_mx_sdhc_request(struct mmc_host *mmc, struct mmc_request *mrq)
+ {
+ 	struct meson_mx_sdhc_host *host = mmc_priv(mmc);
+@@ -392,8 +432,8 @@ static void meson_mx_sdhc_request(struct mmc_host *mmc, struct mmc_request *mrq)
+ 
+ 	if (!ret)
+ 		ret = meson_mx_sdhc_wait_cmd_ready(host, cmd);
+-	if (!ret)
+-		ret = meson_mx_sdhc_map_dma(mmc, mrq);
++	if (!ret && mrq->data)
++		ret = meson_mx_sdhc_map_dma(host, mrq->data);
+ 	if (ret) {
+ 		cmd->error = ret;
+ 		mmc_request_done(mmc, mrq);
+@@ -633,12 +673,8 @@ static irqreturn_t meson_mx_sdhc_irq_thread(int irq, void *irq_data)
+ done:
+ 	if (ret && !cmd->error)
+ 		cmd->error = ret;
+-	if (data) {
+-		dma_unmap_sg(mmc_dev(host->mmc), data->sg, data->sg_len,
+-			     mmc_get_dma_dir(data));
+-		if (!cmd->error && !data->error)
+-			data->bytes_xfered = data->blksz * data->blocks;
+-	}
++	if (data)
++		meson_mx_sdhc_finish_dma(host, cmd);
+ 
  	meson_mx_sdhc_request_done(host);
  
- 	return IRQ_HANDLED;
+@@ -828,8 +864,9 @@ static int meson_mx_sdhc_probe(struct platform_device *pdev)
+ 
+ 	mmc->max_req_size = SZ_128K;
+ 	mmc->max_seg_size = mmc->max_req_size;
+-	mmc->max_blk_count = FIELD_GET(MESON_SDHC_SEND_TOTAL_PACK, ~0);
+ 	mmc->max_blk_size = MESON_SDHC_MAX_BLK_SIZE;
++	/* SDIO uses max_blk_count to split block-mode CMD53 transfers. */
++	mmc->max_blk_count = mmc->max_req_size / mmc->max_blk_size;
+ 	mmc->max_busy_timeout = 30 * MSEC_PER_SEC;
+ 	mmc->f_min = clk_round_rate(host->sd_clk, 1);
+ 	mmc->f_max = clk_round_rate(host->sd_clk, ULONG_MAX);
+@@ -838,6 +875,13 @@ static int meson_mx_sdhc_probe(struct platform_device *pdev)
+ 	mmc->caps |= MMC_CAP_WAIT_WHILE_BUSY | MMC_CAP_HW_RESET;
+ 	mmc->ops = &meson_mx_sdhc_ops;
+ 
++	host->bounce_buf = (void *)devm_get_free_pages(dev, GFP_KERNEL | __GFP_NOWARN,
++						      get_order(mmc->max_req_size));
++	if (host->bounce_buf)
++		mmc->max_segs = MESON_SDHC_MAX_SEGS;
++	else
++		dev_warn(dev, "no DMA bounce buffer, using single-segment requests\n");
++
+ 	ret = mmc_of_parse(mmc);
+ 	if (ret)
+ 		goto err_disable_pclk;
 -- 
 2.54.0.windows.1
 
