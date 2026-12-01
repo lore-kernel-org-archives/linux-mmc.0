@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122546;
-	b=U5OovZrhf/GLIA4p2tVa8mI9S9+nej5DJul4EOo4ZeBSoG6B3AGEa/vrg+mBH0DiNzE7
-	 BqTZMPZLgSYcLEoZQ3+tq3AOZ2fbf+luUegQUVWFSyAeQV0CKH2p4vP44Q7bJbhJP3W3J
-	 TRsQH0aHYRFMvbnQO465kLOHdwyMh5OROFwGu4Ks8NeulCJa9601kj6SiIHNX94RvNJSL
-	 nYb1i+/ILg8bTiHyUPtk9mCBA4qq/GBEKCP/4lPOVZBVy6h0q6xAsHt6H+gZroTfHKXkQ
-	 98PxOZDyNpICfQ4rhGJNYaurF359IqUjCe/izmiqz1ALiNtTqPYrqI+oaJ48vPerj/A==
+	t=1796122543;
+	b=kHU+FUkkKP7atBYxnkfmZ3xMv6pvOGYb2POLmpuPbU/Y63qUmZtoJ/JTeJtTPLaJinaA
+	 S4HzkRRZ0do1VyHFAYSuCxqb0hqR8SnVJLTiEkZ3wiz+snopHrDvPtLBg1Fx8TIARsAgE
+	 e/ET5xWrsF7Lv8mUj3CgQPYuQfcufWJzm8AlEPWf94PQ99qiR2fmNZhc7ajwgc3naWLVD
+	 Pvxz/A9o3RyDKb4/E7hRoxefytCUP/K39N1zif1UwWIPgD+N3hqe0WnX1IvFnHnrEv6PS
+	 s0FOV0WaaaUpKciL01adTa/T8gk4sXCvFKT+44GLWV/JZrA1qK1Kp6TT9UBkrTdzMmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122543;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=RwhFYQSA/8ypKNIo/MzB78MmxdO/VX2J1qkaKKNjhC4=;
-	b=jkSoj1nFdulYVpB8zsO7g8X3QhDDYBMzPf9GybhR+pvTfAv0zwQDJgHIvn1ZbJ7jEe48
-	 0t3lTbwziu3Zv6oVlR+4Wn5G7t2rYPjGRO0vzrst2KjA1tgNcg/hVohI0MFWDGs3l0uLW
-	 gLCoN3/gIR0hxTFl+Ht4i1fzVE22dJDeifryMTfV2NxTE5s/Irw4lXD0yjklj4Omk7RwZ
-	 16DHAOSt9wyuHjuKuNtGcpLkTsPhEjQmo1w2m43+rSLMUodedDgMQPdCU5udp7ITIsceS
-	 RCixGo1qFzpgt6OHGTdRGwaXbfqE9tmA3R6QuG6NEgghsObHoxckffZ4pXyr8Ji5qTQ==
+	bh=AU+2+aAKpCKAG2TjhVg9oZckgOB7m6UMAbvmrsviRm4=;
+	b=tQYJE9F4KA7vGxQcxw7rqVPUQtN1odLF3QenWxEK7Tmkzx5e1wSOfnC4XfmU0cgG9GCx
+	 pq93WFOYsCJVC54HgzMfeMelxPf7I5+sVEG0N7NFqWOaQA77yja0NopNbvnLEaZtNTjii
+	 zd/uhEnBOeFnZyPVO80g9ZXOVN2ODfKa/EFbn0fKMJ8xGIQsM7uluEcsWAjf1kBsZE1yD
+	 wjc3sWL8pMbjhBxsM2/7+yGB73vptHUjvNOTp3+jTwUJAVanwfoh9V+jHQQCdaF9ZjJIo
+	 ns2D+dnHQaP5uqORSCI0QJ2M4BjJLA0l2aHofy4yZSi6e6PtWZqN91Gzh9G0uWMMtBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODrB1yLq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aO0CUJxt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D336B606A31A;
-	Tue,  1 Dec 2026 10:55:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODrB1yLq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733291F00919;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F399606A32F;
 	Tue,  1 Dec 2026 10:55:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aO0CUJxt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37FB51F00897;
+	Tue,  1 Dec 2026 10:55:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122546;
-	bh=RwhFYQSA/8ypKNIo/MzB78MmxdO/VX2J1qkaKKNjhC4=;
+	s=k20260515; t=1796122543;
+	bh=AU+2+aAKpCKAG2TjhVg9oZckgOB7m6UMAbvmrsviRm4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ODrB1yLqJ4ZLisNwUWyuyFan7FTtI6vlci7LkjKce1gPA56Jimw7UP0hlTK4IEQ3K
-	 JVaskjuH34mg+dqJr2Jk12SpWdOnWa0vH3KaPBGabAWcW3nwQEPYYX/UiqOkKwJM9m
-	 voeULbl08RhZ/v6DZc9cje24fwwft91yMlPGvdjhryAzrl7M4lZXq0nrDU1cm8wZJN
-	 kotqoBHB9nFkPNiw7x5OXZEhIZJ2S3jH2+XEgPdwYy5SEklW4FvQc16tSgCrTJHQrg
-	 RJG0AhE36cCWMekyWn+bsnMC4Ns6yU9QL0wc/mk4X4Nd6Sma2l6qfWGeHHlIkf/kRs
-	 lDt1kEWDGixJA==
+	b=aO0CUJxtiRIo8FmP7FZh6Amu/13c3QCqJ8VuMR70UFzmmBI2Oiwo02Tp8fHJ0OFDR
+	 vTzFJHo8OFKXmFYgxGs0n4JlIElSN7Al+Qoeizsc8ZsdDcYpxihwIwdgeyQd/Zvapj
+	 bvF7yxZ4Wdn9YPvr/xnruJhQTOJS8+vL3lpcSuG+EnfT0E+IZj122Se1/TRuGLs46S
+	 oxIDHgmtdmdNsfx3zT/6pinIffrHnEc063+v9YqwwuWa+DB+1ZzTfw7q4pTzTbnW9n
+	 +kh03pQZRl2SJY9Wx3aXz0OOkL++nXZyFbSka+/iwq0KEwVSZMjTEr8cxCRRvz5Rev
+	 FbY52fDS///sg==
 From: Yixun Lan <dlan@kernel.org>
-Date: Tue, 01 Dec 2026 10:54:44 +0000
-Subject: [PATCH RESEND v2 5/8] mmc: sdhci-of-k1: Configure PHY mode
+Date: Tue, 01 Dec 2026 10:54:43 +0000
+Subject: [PATCH RESEND v2 4/8] mmc: sdhci-of-k1: Improve power control
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-07-k3-sdhci-fix-v2-5-6645f4fe6eb1@kernel.org>
+Message-Id: <20261201-07-k3-sdhci-fix-v2-4-6645f4fe6eb1@kernel.org>
 References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
@@ -68,78 +68,51 @@ Cc: Long Wan <long.wan@linux.spacemit.com>,
  linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
  Yixun Lan <dlan@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2246; i=dlan@kernel.org;
- h=from:subject:message-id; bh=YGxyXQVCihCbqPnJAo/N7J52g2gAjL3nk9PsjnTp6QY=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeN4ZPYil1Hn69eXWyvfSmg6I21M6YvrKk4p
- R2FiAdrM9KJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6njRsUgAAAAAAEAA5t
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1065; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=bGtE5+romsUh+Sad1pDbHy6hMRGj3+ZqI7UY2fL/7Ew=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeKRy7NocFyRIbzovy0/JLZdLQArNtrreqQu
+ 5/OA134RZSJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nihsUgAAAAAAEAA5t
  YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
  maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+06sg/+IQkLiotzpze1XekBdTZqL29ye1V/LL99jFbec7C4i+iu5KgiTO65h
- 46s7UcYR4/0YRtISU86FQNDGYw5EeAQr8bdF1z6p6osJ6inaD304sIR2qvA0NyRyt8wQHajNoIj
- 1BqYsrdijbpPFobWwVDmV+Tnmx5rkaNP3RWWapebb0nF6oIQ45/yeJiiZ6/LJG4ynpoXHzZLk89
- fSjMGsPamZlan8wInFGce/Fn739/zS2An5WxCXF0oNt9kHNio5YdKIH1gUJzmemaryVnE7bojgd
- vCOMX0ZaGzUdbOxmMBiLQgB66D/JY6ZR0IInvj5r8EstQjyzhJgFRZgNWL8FQMJ5Y5QRSeCd9UT
- irPz65iRx5shOPp8blVQF+7EKXkxnORYjBC+QB4ojYdCHGsyT9bri1BW1uZyJsee8KIvS9vsPJq
- 10DAPHzhI5uOebSLnVRI16UxfqBBoFgtlohkk5NS0/JBa97MXdy9Jki8LVyyFhaFaKA2AJVAQ8i
- +mb7OE/GfnqQ1/aF+BMi6foZTb/ob2VmC0hChpm5+HaxQHrvRa6Nm9YDl9jpDfli5rEwWedMpUK
- GpT1aaVZwfFbcYcTIK7EEoPJOIJBdPhc4R0mpQ4uYMMdtYGPcMrRGc6sEU5BzqS1qbSxeeHCB9b
- +h9WeVhqJhoKV8MBh8yNGSV2xkWLbI=
+ QACgkQMarqR1lNu+11Rw//cTigX4PMzWeS9Zajl0Dzs919yE5NjAIjz6OQbZezr04atXqGjTkFR
+ 6tWjU8RmcNFGA2YGzDpnYzwaC/9HROEYx8KLuYUDbljzF1KmJytjs3hYCb+Kl2fVNsCM8odJiPy
+ PPAzalGCPo1TeXXNkCIr6PRD3D2dxaG8MIFY2AbjiUFFvc+XXElQ1ntGzJyG116WAY1YIqkM0/v
+ cWLH9q/HYObJ9424gysIo9ZF3vuDuhEXLkw2tErUonG3QecZNkvNa/EETcvnqo+EJnYqJn1rphz
+ 9ymkNzYsMXiZvW/XT4bnSTMh0Gt4C/DJ8XRoagsPi18H/Wot3hIzZJ8RRamddlnA3V4+Yp91lp6
+ tFlh45RE5y/QOqpr7Fs8CNwiCjj5W1GLU1+hozSHCmS/o5gMGOb73XpA0zAH09fRWsNIYO50sUP
+ lufiZlC3HS1RB1miZqcAeMynJPrBxUx3JbJY/O66g7E4VtPfV/WzJSzcSo63J8qWYn7t+YdllZG
+ SMK3huKalXaBcbVPG71+lSus20BO0shnMbvMcPF9QMTwT86tHw3IKqIluco8Sb6E7EomiNMR6Oh
+ W+LcVdZ7P2yDJPy5Two+YYXqt+BuC9Dt8/27eXLELnGvTjcZv+nY+HhUSGoK4MnWD/w+iiFHjLC
+ hRhh32vjxrmmKJ9R8IeTaU9IiwlL8I=
 X-Developer-Key: i=dlan@kernel.org; a=openpgp;
  fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 
 From: Long Wan <long.wan@linux.spacemit.com>
 
-Apply PHY configuration only for eMMC hosts which enable PHY function mode,
-and configure drive strength and bias. While for SD/SDIO hosts mode, bypass
-the PHY mode and select TX internal clock instead.
+The default sdhci_set_power() skips the SD bus voltage select field
+entirely when a vmmc regulator is present, leaving SD Bus Power in off
+state of the power control register. To fix this, configure the bus
+voltage explicitly.
 
-Fixes: f87b273e4b6d ("mmc: sdhci-of-k1: enable essential clock infrastructure for SD operation")
+Fixes: e5502d15b0f3 ("mmc: sdhci-of-k1: add support for SpacemiT K1 SoC")
 Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
 Signed-off-by: Yixun Lan <dlan@kernel.org>
 ---
- drivers/mmc/host/sdhci-of-k1.c | 24 ++++++++++++++----------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ drivers/mmc/host/sdhci-of-k1.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-index 5fb4692b58cd..01bc0f4bd6de 100644
+index f86f3636f5a9..5fb4692b58cd 100644
 --- a/drivers/mmc/host/sdhci-of-k1.c
 +++ b/drivers/mmc/host/sdhci-of-k1.c
-@@ -169,21 +169,25 @@ static void spacemit_sdhci_reset(struct sdhci_host *host, u8 mask)
- 	if (mask != SDHCI_RESET_ALL)
- 		return;
- 
--	spacemit_sdhci_setbits(host, SDHC_PHY_FUNC_EN | SDHC_PHY_PLL_LOCK,
--			       SPACEMIT_SDHC_PHY_CTRL_REG);
-+	if (host->mmc->caps2 & MMC_CAP2_NO_MMC) {
-+		/* SD/SDIO: bypass PHY, use TX internal clock */
-+		spacemit_sdhci_setbits(host, SDHC_TX_INT_CLK_SEL, SPACEMIT_SDHC_TX_CFG_REG);
-+
-+		spacemit_sdhci_setbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
-+				       SPACEMIT_SDHC_OP_EXT_REG);
-+	} else {
-+		/* eMMC: use PHY function mode */
-+		spacemit_sdhci_setbits(host, SDHC_PHY_FUNC_EN | SDHC_PHY_PLL_LOCK,
-+				       SPACEMIT_SDHC_PHY_CTRL_REG);
- 
--	spacemit_sdhci_clrsetbits(host, SDHC_PHY_DRIVE_SEL,
--				  SDHC_RX_BIAS_CTRL | FIELD_PREP(SDHC_PHY_DRIVE_SEL, 4),
--				  SPACEMIT_SDHC_PHY_PADCFG_REG);
-+		spacemit_sdhci_clrsetbits(host, SDHC_PHY_DRIVE_SEL,
-+					  SDHC_RX_BIAS_CTRL | FIELD_PREP(SDHC_PHY_DRIVE_SEL, 4),
-+					  SPACEMIT_SDHC_PHY_PADCFG_REG);
- 
--	if (!(host->mmc->caps2 & MMC_CAP2_NO_MMC))
- 		spacemit_sdhci_setbits(host, SDHC_MMC_CARD_MODE, SPACEMIT_SDHC_MMC_CTRL_REG);
-+	}
- 
- 	spacemit_sdhci_setbits(host, SDHC_GEN_PAD_CLK_ON, SPACEMIT_SDHC_LEGACY_CTRL_REG);
--
--	if (host->mmc->caps2 & MMC_CAP2_NO_MMC)
--		spacemit_sdhci_setbits(host, SDHC_OVRRD_CLK_OEN | SDHC_FORCE_CLK_ON,
--				       SPACEMIT_SDHC_OP_EXT_REG);
- }
- 
- static void spacemit_sdhci_set_uhs_signaling(struct sdhci_host *host, unsigned int timing)
+@@ -497,6 +497,7 @@ static const struct sdhci_ops spacemit_sdhci_ops = {
+ 	.reset			= spacemit_sdhci_reset,
+ 	.set_bus_width		= sdhci_set_bus_width,
+ 	.set_clock		= spacemit_sdhci_set_clock,
++	.set_power		= sdhci_set_power_and_bus_voltage,
+ 	.set_uhs_signaling	= spacemit_sdhci_set_uhs_signaling,
+ 	.platform_execute_tuning = spacemit_sdhci_execute_tuning,
+ };
 
 -- 
 2.56.0
