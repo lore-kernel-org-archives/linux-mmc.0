@@ -1,49 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=38.242.233.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122552;
-	b=kdEFn3MRhElE/Kt9kT/rcTUXcCtlDnIjXjfy2UVSmEqkrDH1zM4Z74npamfEY0sCKiWh
-	 eNcJefuXFtjDCl0ipsCk/FVWMdgMjUR7f5+x74+YnKUpWK6nEH3AyHknsRER5eSLSDMpt
-	 C8xeamLomqyKObHNyGamAkAYewexl8blL8OVRBNCQl2nJINyFE18H7GTMeIUY0d6yoBW1
-	 +3xYAEdgGM2WbJZmceVrGIbNppSxd6Ud2LgqhUENo1Wna+Y8xFxTMFlL+UKZirR+JqSED
-	 oWZr8/cci1hjwU0DZZ1XuVqX5Wh0aed6q5cWcd+OhNoQrXEwj11rD8Z4dIfK/czcMDQ==
+	t=1796122556;
+	b=FJaapYZgiNCMbduWEeVISjDlyt/spsTA6kcuB8WuSllObOOTbdUKE27i7BCLXDdy4S3e
+	 ZITZWy/9YMIjg6lrzmE26pV/2x9Pv85rQz9yuEwhlTJtYNfuEqvRgO3EbuOJswR37tP0X
+	 aLg47bGmANuh8ftG9zmy6D1BPL70XNFAS09AmMCeYYDuJm8e5QcLse7dvNf/8zEtbZke/
+	 LWD9Yj2yCIZrUmhAJoh/jSbhvF/Zom/qJVSa1qFT3c5jDfPsI7RrZFcBMql2/woxzhqL5
+	 /QY+d87LEvbEo2S4zTkbWnvByhvA/Bd1SSp57jJcWdD8bOzeTTqPBOEfcYKYpFG9zAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122552;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=CgPusSp6bcuOiib2JGEnxpXJAb/dvMBPPNmtjzcdoI0=;
-	b=doRGeSZTxPioDuXq5bhPQCiJ67lCFBPorx2pWcKq5SS47kArdzQoRokAtkZsnkMVg99r
-	 TTjkqqFXa1J5RphfYOkI3gNZDNn2eGetqq/MBYuBAvqBK1yPTZUfL8Ck8tCcScUsRc8ev
-	 1PmfSos9baQVMn1+N4z1MDxgWg01ei6yPpy40SnEsEfvrUB8dUwjolTUbq4nuj1YTtSp6
-	 a7uTK931FvhnVf9WUFI+8r2Ruic08XU91XKHuBsJf83Mb8zUT47K0e0dheGSmmS6sSXAP
-	 UGl8nRxTRdT7bLJdAS3rXT06GbFczIpsQbwdMsl4tKi3MFJpxXOZZQiuPOZLcomYiWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122556;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:
+	 Content-Transfer-Encoding:From:Mime-Version:Subject:Date:Message-Id:
+	 References:Cc:In-Reply-To:To:X-Mailer:X-Last-TLS-Session-Version;
+	bh=g+dTPLNHdIjlDH74AzR4OlO/JZ5Z0euXuDjtRcZBfME=;
+	b=cMhR5v3udkRx48vVHSfm+BnMnP5EVvVKcBHQiDhNFIASBnuZeapDNZVqMyhBcQizTBuN
+	 9wrTkpWovKp28pFu/jEBouUbQ2NkSloTap3kSYeairIu19uAcIT8NYqMZhMOS9sKyvnvQ
+	 odQoctvAapkv/kXLtzndRcjPgkIX4rZyFJFMsBF8cZbrxTS43JCARdl/XTIYNMZFoO54H
+	 Z4uSu5/yDEqIHeZIw6VYRjOWJH359u5p5jYZbKv/Tb4fLubvwmuTlZNe15KNCoEc8M+Me
+	 g5Us/ptHuQWHD91cm9Nl7ijAW40K7VZkBFHa98iZIToSfzycvZZY/PHbY6NeRvqq28A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4XCicNL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=merkens.bayern;
+	spf=pass smtp.mailfrom=merkens.bayern;
+	dkim=pass header.d=merkens.bayern header.i=@merkens.bayern header.a=rsa-sha256 header.s=dkim header.b="ozrs0B/Y";
+	arc=none smtp.remote-ip=38.242.233.37
+Received: from mx.kappa-family.de (mx.kappa-family.de [38.242.233.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57CAE606A681;
-	Tue,  1 Dec 2026 10:55:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B05606A683;
+	Tue,  1 Dec 2026 10:55:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B05606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=merkens.bayern
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=merkens.bayern
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4XCicNL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFBE01F00893;
-	Tue,  1 Dec 2026 10:55:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122551;
-	bh=CgPusSp6bcuOiib2JGEnxpXJAb/dvMBPPNmtjzcdoI0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=W4XCicNLLZMbZT3GMx+GGqcguQQnOewdvZP0gsr3X0AWGyFJ0cqJahgpby4a2TOSB
-	 /DGKMK1WFm4XUSlzOtA38x03LkEwJ7Hyh02+oO3nM6P5b5eIHWyWf8rTwhyZxdIZze
-	 91asAL6zR4H9ccUeRcbn01oNLu+cPkMz/CNdJ5A/mOaiSONdVbtBCc/GXIwneBbk2t
-	 g1OuAxxESCQYAwCCo4l/DGORDAQttQhp73KzNjN0GMq+niiP4T682VEMPt/nR8h3wM
-	 50dOTPoBp9Bn+xf5PcDb1e4HX3qVxyU7Tpie8q/2P1TvG7pMaHb0nOrzD3hV+Qm4eY
-	 pji8Hl8nG9K3A==
-From: Yixun Lan <dlan@kernel.org>
-Date: Tue, 01 Dec 2026 10:54:45 +0000
-Subject: [PATCH RESEND v2 6/8] mmc: sdhci-of-k1: Use finest delay
- granularity for RX tuning
+	dkim=pass (2048-bit key, unprotected) header.d=merkens.bayern header.i=@merkens.bayern header.a=rsa-sha256 header.s=dkim header.b=ozrs0B/Y
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2C9CC1894613;
+	Tue, 01 Dec 2026 11:55:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=merkens.bayern;
+	s=dkim; t=1796122544;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=g+dTPLNHdIjlDH74AzR4OlO/JZ5Z0euXuDjtRcZBfME=;
+	b=ozrs0B/Yjh9ZmV2CUop9aay9bCLllODburWoQLPG7HvYv27c/VWG7+XkH571mcl5DhCSjf
+	RpWIpkF8Sr6kB/LpaUhRRzrJZ+g8KLkkEIIeIf2yElyh7xtCW7IKqo5VjtwaxVCKfedASZ
+	cqNp0BDkk1NanSjjUj5Psjz8FcjS1pE/EQNn/f+nG7OwVZWwduLgHcjrOcxf1OGx5iLzex
+	JConk+NEHexvwK9tLSDFQlIQ0d8hqnhDMJYZeyLGwnmHRfu6Zhq8Btq24YhyiVRrvlrWDe
+	T1tD9FBawCt8EIZVVfybtKpkRhdhRQyPf98d1QVtIIqpkHbGY3jiUr5LWf1+Mg==
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Tobias Merkens <tobias@merkens.bayern>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -52,69 +56,98 @@ List-Subscribe: <mailto:linux-mmc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-07-k3-sdhci-fix-v2-6-6645f4fe6eb1@kernel.org>
-References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
-In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
-To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: Long Wan <long.wan@linux.spacemit.com>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Hung-Chun Tseng <alan.tseng.cs@gmail.com>, 
- Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- Trevor Gamblin <tgamblin@baylibre.com>, Vincent Legoll <legoll@online.fr>, 
- linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
- Yixun Lan <dlan@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=956; i=dlan@kernel.org;
- h=from:subject:message-id; bh=9SIRsP3GiG07Lhl+yM3Wnl5vHNOolK0h74aY2XDXOgQ=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeQSIlr+JFSL2DU4AZIInIrd33SCY7a42623
- xtYJx1Bcz+JAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nkBsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
- maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+1KcQ/+ICHPKNbgYr8FIHLn6xL7E1fJ1KNfxfmLQTp8YoIIb18ipuKKwqvF+
- XafcFmSP98ZFIcPf3JGwMoTLjc0MfvvwEHuCT9KiYK2rlFIQH1EXItN9ZD3pyh90rWP0YOu2ccD
- z8BiRWGWSSaDD3fu9CjnwfK/8196QiGMu8tRkPojyeAbPKxZq2AUm/XUIiVIRTbcWlx4/U7aNiP
- XicfZyV4nSV2wgy0n2xTguJiQ0YTRhzMVCMSxW2OfaobnYJYZZDrHW5jZK7g06FVw20loVRCWbN
- L4KlYeirQSQNtUGXIyF53WhBb1tdoNgtq+D1qdEg+fheeashW18UoYR/sxukF8IkOcxjI2ZoSb3
- Xv3QeUR/Fy6gDp2FJDSxKwwfjgsQUPmkrhiwlkOBJIEjjHis0Z2EL8GWoA0KSOGyltJzW8QlDb4
- nyT+9amrzxJjYRfE36WwtaZqAePSkEUbQxISNv6Yz4Xqykxj1khJzjXevbbG79OvmUSs6fCQxmr
- rbp4HUxv5r/jFCDmO0RXiI866ZnRNV8nKn590xaWTak2XufSCyQZEoo64AhKgo9sUArcqgw4a2m
- Sf8+eZV7fqdbbx/IH1VVmJJmrHnxK22/fHMp5MwSiR/E8e7jVOaPUYXc277EKVcRaYlTpqdNq3i
- A58+Bc5gr9sj3h13PyJ/QwNzZH3KI8=
-X-Developer-Key: i=dlan@kernel.org; a=openpgp;
- fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH 1/1] arm64: dts: rockchip: Wait after SD card power-off on NanoPi R2S
+Date: Tue, 1 Dec 2026 11:55:29 +0100
+Message-Id: <2998B5ED-59E8-4EA5-967A-027526B1ADCD@merkens.bayern>
+References: <y4l6ZwP_SdyhgbQK0CfbMQ@sntech.de>
+Cc: linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-mmc@vger.kernel.org
+In-Reply-To: <y4l6ZwP_SdyhgbQK0CfbMQ@sntech.de>
+To: =?utf-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>
+X-Mailer: iPhone Mail (24B156)
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Long Wan <long.wan@linux.spacemit.com>
+Hey Heiko,
 
-Initialize the RX delay line to 0 (finest step size) instead of 9.
-This improves tuning precision by allowing smaller delay increments
-when searching for the optimal sampling point.
+Thanks for the quick response.
+I have a look at my mailer and also trying to get a shorter commit Message b=
+y my self.=20
+Then i would submit a patch again but for the rk3328.dtsi=20
 
-Fixes: e9cb83c10071 ("mmc: sdhci-of-k1: add comprehensive SDR tuning support")
-Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
-Signed-off-by: Yixun Lan <dlan@kernel.org>
----
- drivers/mmc/host/sdhci-of-k1.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+sorry for the inconvenience, first time getting all thinks together.
 
-diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-index 01bc0f4bd6de..ba01434284eb 100644
---- a/drivers/mmc/host/sdhci-of-k1.c
-+++ b/drivers/mmc/host/sdhci-of-k1.c
-@@ -84,7 +84,7 @@
- #define  SDHC_RX_DLINE_GAIN             BIT(8)
- #define  SDHC_TX_DLINE_REG_MASK         GENMASK(23, 16)
- 
--#define SPACEMIT_RX_DLINE_REG		9
-+#define SPACEMIT_RX_DLINE_REG		0
- #define SPACEMIT_RX_TUNE_DELAY_MIN	0x0
- #define SPACEMIT_RX_TUNE_DELAY_MAX	0xFF
- 
+Tobias
 
--- 
-2.56.0
+
+> Am 01.12.2026 um 10:49 schrieb Heiko St=C3=BCbner <heiko@sntech.de>:
+>=20
+> =EF=BB=BFHi Tobias,
+>=20
+> Am Montag, 30. November 2026, 18:46:20 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Tobias Merkens:
+>> On a NanoPi R2S with a UHS-I SD card in SDR104 mode, the board hangs
+>> after a reboot until the power is removed. After the reboot only the SYS
+>> LED lights up, and the board does not answer on the network.
+>>=20
+>> The cause is not confirmed, but the likely explanation is that the card
+>> is still in 1.8V signalling when the SoC is reset. The boot ROM and
+>> U-Boot then cannot read the card, because they communicate with it at
+>> 3.3V.
+>>=20
+>> Commit 3c6f98b6e64e ("mmc: core: Add power-off-delay-us support") makes
+>> the delay after switching off the card supply configurable, and its
+>> default is 1 ms. Set the delay to 10 ms so that the card has time to
+>> discharge before the SoC is reset. This keeps the UHS modes of the card
+>> enabled.
+>>=20
+>> On one board with one card, every reboot hangs with the default delay,
+>> but every tested reboot succeeds with a delay of 1.5 ms or longer. The
+>> 10 ms is about seven times the shortest setting that worked.
+>>=20
+>> The devicetree change and this changelog were written with an AI
+>> assistant (Claude, claude-sonnet-5-5). The submitter reviewed both.
+>>=20
+>> Signed-off-by: Tobias Merkens <tobias@merkens.bayern>
+>=20
+> For that bit of changeset, this commit message is way too long.
+> Please try to write this yourself - way much shorter.
+>=20
+> Also your mailer mangles message-ids, breaking threading and one-patch
+> messages don't need a cover-letter.
+>=20
+>> ---
+>> arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi | 4 ++++
+>> 1 file changed, 4 insertions(+)
+>>=20
+>> diff --git a/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi b/arch/a=
+rm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
+>> index 308e526..cc53a3f 100644
+>> --- a/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
+>> +++ b/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
+>> @@ -27,3 +27,7 @@
+>>        };
+>>    };
+>> };
+>> +
+>> +&sdmmc {
+>> +    power-off-delay-us =3D <10000>;
+>> +};
+>>=20
+>=20
+> if this is needed to discharge cards to survive reboots, somehow part of
+> me things if that is more a property for the rk3328.dtsi, instead of later=
+
+> having dozens of of patches for each board, after more people actually
+> discover the issue and possible fix.
+>=20
+> Afterall most boards follow the reference design and 10ms on reboot
+> (probably) don't really matter that much.
+>=20
+>=20
+> Heiko
+>=20
+>=20
 
