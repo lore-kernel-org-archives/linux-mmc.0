@@ -1,52 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.88.81.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141206;
-	b=uswXQppEQEqSsLM8kPt2PvNeObhFXQmUBaMYZlifDfzP+jS//CJPwUg6eb6M0HqRMh1S
-	 LUMKJXn/2HxBVpeCJd7qii9ptZgupLnIJKc9ihHcke94ity/DqDGtyZZLWHfepyEAqEr6
-	 cxJLnLM/5DH8DymmuFo7SohfQyI4ODDAJwy0ftO2NFHrJeqaTFRovT9LpkJzR8IFSGn76
-	 IRiWhB7U+JUqNKq5dyjincsuZLMx+EJ3r85xcaQqbYfT394jKMuRieubznkEVZ5Q6s4Lq
-	 N9dN9kYcRv3N/8V3ciBlGHD5Rs1GdxYDfvreEVvqtPD/RtThiijkKHBACdJw/pq4N6Q==
+	t=1796141323;
+	b=n+mVDUTn+gqkZo0zLqzNj7HyhAloz+F/89qc70dPRKCaThFh5Zmt7IdTeaKyXZ4BhaoR
+	 dRVrMSFVtOzmdL4ITR2dvEBRNpfV2h2rqZpc88gKGNEc8J3lKz7KtJt95c+qvivuey/BP
+	 KGGyE3rqc3Zu1G5mqJBLvHus0tyI6Hk2RSgT2ZYykzssZfNRc+OFQhaiqHtXzMh1naiT9
+	 /QVss6RSOcq90Al+5CuE2LAccCNxca/vSER+NYRH7GQ0kYmrubOhbFpRyyMowvyf8LfNd
+	 zFegL+17jifI8lQDlsg+WSuVZzLQO2KtdexeSwmBhflrMV2MPqNxrROfdyMbXQ0Kfag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141206;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=SQIFNHp5XjgeQyJHTIGktFJP2wXec2xf39Oxhv827U4=;
-	b=BHxtEXBecbv8qSK0tZW9XfeLPFs6zVygAMsjJEqE3TK5D13Ri38DTBbtWuQlN9/GErU6
-	 Np8PMrPwqek8ewLWCtl11fbU25knx3y5qP42TZsHo2RposNWmMtaCP9pfeGSOJ2WpmBfB
-	 a/7QV9UBq8DGLMcMZHyF3HlbRBT4+sly/aIFf8F+ZOYTmNma1bPv2XG3ELDsuoX8BgzVp
-	 61t5uXWn0BqnICoB80JImnxpzF3Ix156A2U6mAfuCDzaKGBX69iBoH5l/VE2J2t4cGhZ4
-	 cBQw518kCfORXQt1u0ICcDj1Vk0sBJeRgREcDZp8/hx0E/4m5ojMkoGyYZmbc59V7JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141323;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=n8yt7Ipzh1tnpuY1lqQn9n+QdqYu49s+xPUz94BqMuo=;
+	b=sMKB/NBixM6TQTMMPudu8oT/HG2KkNdSCJC2pQPuONc53N76rMlLIRaFtyOhDkME2z2w
+	 qpJy0WszkN6uwnihzdukbnctFhgLltCyzrDSgLKra0AsFWNsFsI/K8xNibkxA2sZBnGFF
+	 vbIoOq/a/hH/WbdGXgwn4ngtll5jkjc04CIJ6WZOv3JD0XyZ9E37EpvelfC+mvIvhzt/y
+	 YGyyxtxJ5WBV+PI3ZR8hMZmuxBVR4ReeJi3VbyOXYUmt5/wFLPqpsEIv0U+OV14oTEEKg
+	 9i/rr3KpZ354zb+YcJWp6MgiOmE8L+zHisHnLwR+PdYNT+QnucyViMcgd+oZNUzvhUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=BBmgpCQU;
-	arc=none smtp.remote-ip=47.88.81.139
-Received: from mail-m81139.netease.com (mail-m81139.netease.com [47.88.81.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmNnkogj;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 073D3606A31A;
-	Tue,  1 Dec 2026 16:06:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 073D3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B4F606A32A
+	for <linux-mmc@vger.kernel.org>; Tue,  1 Dec 2026 16:08:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B4F606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=BBmgpCQU
-Received: from localhost.localdomain (unknown [61.154.14.87])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56b33fcf1;
-	Wed, 2 Dec 2026 00:06:32 +0800 (GMT+08:00)
-From: Shawn Lin <shawn.lin@rock-chips.com>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: linux-mmc <linux-mmc@vger.kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	Shawn Lin <shawn.lin@linux.dev>
-Subject: [PATCH] docs: mmc: add introduction to writing SDIO function drivers
-Date: Wed,  2 Dec 2026 00:06:19 +0800
-Message-Id: <20261201160619.3367015-1-shawn.lin@rock-chips.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmNnkogj
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386cf1041cdso12039336eec.0
+        for <linux-mmc@vger.kernel.org>; Tue, 01 Dec 2026 08:08:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796141322; x=1796746122; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n8yt7Ipzh1tnpuY1lqQn9n+QdqYu49s+xPUz94BqMuo=;
+        b=BmNnkogjYggqXw53c4MT6ugyv/M/8X4m8RVDUoeraZw6YNFWCPW4OZtSeIX6ggD2vs
+         BHU2V4kT5ISj/5XaytiH5XfTsf+CKPcvmXngZJuuSAlz8oozvj01BP/rC19XWkOR+Hnz
+         2UIPrFSbOY1ZpEB8gC3vU+DT/BWObQaub5DurIdMK3QN1fCRZ0peyk2pqcll4guD3Io4
+         DoG4lzQekoxdNNNRz7tKu/lLukPr2tbGylmIfYbCrkPMZZFnvNX/Bmbpscf0rLzxjzAp
+         pKzleEIsgOW1VrETlzJnl2NA3FDdK3YK+86Lrj44rLV1iQKG5bMZ1As1fO5rvcgCY0el
+         WzBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796141322; x=1796746122;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=n8yt7Ipzh1tnpuY1lqQn9n+QdqYu49s+xPUz94BqMuo=;
+        b=OnYkpBZjYekPOc4IR1otsXSx3Ro3sQun/Pb2Y8XHpYo6AwlUWAGrgJyZbW5R0bpg3B
+         itZrRTbAyoueJxc/3Fn6gyKfyuFY6OhEbT2Nd+Jt58N8hiWZVSXxUAtuuNXaDs1klBmj
+         FlIkMFIvwwNIBznuMWYU+enERmdmqL/+zFOLBhyYDWDY/PXfIzBE+uqTaZuE7p2ff4UW
+         xczfEVSLyKk9SeFwODTRKcEgDcNPt2YTJwHKRzQM+VnSJ5D3ZTrnFnwPdQYYgboduYm2
+         9O5Mkh7Rn7U5u3HkrDKvkQbgK8QysyCrkjlkj4CxjZsRiCyb4JVzOW3PxZ7xES29UaE2
+         E/uw==
+X-Forwarded-Encrypted: i=1; AL+hErHA6+wvadHZk4IpB3O5zXq5buQTM/bf9Fx3kf8VE72IBQYcc1fdRsuNdI0gBEfAUJR7W9yu5WrcYIs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/UTTJrDBrL0MG8kHbogv8HS17bJP0ntUw5tbF17+kHeAQr8f5x
+	NAwrVDBkL9F+9YqeUIHt+ZkkgumyFUdd2V6RwlMo+LIw4yDCKJa1zEuS
+X-Gm-Gg: AZFdTZdHoyg7kOtVU7Xbny8jbmDtUwyasjywXMKFa3Uh4+AWCzT/d0e6sTLQIJxNGar
+	PWJfLFRpPOftTIOvSny7snjSvbX8wrsaVB2Vc/A3urgoFlIoRnnoTmIm21ZV/q+TaYm6OhDQXt3
+	wjl9yYVbMnn96wJCG5okGzVOV2lw4YESfgruVh/7Q2lKbRAb0sQzRyo45d52j2WZ49mAtSo00TD
+	iaCvqA4DCH1ya3h1uWXijy2JCp919M+h3KiS5mBes636vKkimJb/tG1iaIqxg6m/TmvViy4tfRl
+	0pho7NcFKeAgE8M++lCXl5BCoTImM2aZh+XCak6XUMtIZaltH8LJAntknuwRME7EtjTsZHKedbg
+	UINwvpu4XjgRVHGZtV3UiPs+Nla934hnRZ6rCKKz4Si/TgTv5/4eCZlswZtvaDo/WIphL0pDzTl
+	zq0Is83Se5RUP0s4qQ1ofZqYc4IXr/R6E11ndCRAztIHvHlDhg/QFs06Jr1asLR8GGaGzUtXNtb
+	kqzrbLZ77AzT8EcHnw+YkGAm3de3RRG9JYIb5GD6AZo10SoHJDV7CdacDx9nS6n7/aP4WH9L5xp
+	eC6YAGQMRjrhwENUp2MztA578Mo=
+X-Received: by 2002:a05:7300:1909:b0:383:f646:9feb with SMTP id 5a478bee46e88-3856c4b8304mr54531365eec.2.1796141321670;
+        Tue, 01 Dec 2026 08:08:41 -0800 (PST)
+Received: from debian.corp.tfbnw.net ([2620:10d:c090:500::4:aaae])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm45280743eec.4.2026.12.01.08.08.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:08:41 -0800 (PST)
+From: Pablo Mazzini <pmazzini@gmail.com>
+To: Arthur Heymans <arthur@aheymans.xyz>
+Cc: Pablo Mazzini <pmazzini@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>,
+	linux-mmc@vger.kernel.org,
+	Solomon Peachy <pizza@shaftnet.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH wireless-next v2 00/12] wifi: cw1200: add XRadio XR819 support
+Date: Tue,  1 Dec 2026 16:07:13 +0000
+Message-ID: <20261201160713.20869-1-pmazzini@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201083948.2283803-1-arthur@aheymans.xyz>
+References: <20261201083948.2283803-1-arthur@aheymans.xyz>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -57,273 +107,28 @@ List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2325b94fa03a4kunmd3e6d491364e3
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHxofVh8ZTBlIHRkeHUhLHVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	JDQkpVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=BBmgpCQUpiXakvRGzs84B6Uf4nkXyAgGcVgqacHBPKS1ewyw33MEZH/PEIWaSYZWnlbpIOrWQhZmH8cxP8ep7IaDtqV7c9ziXm3X+8nion3t1Zb317MMv94d3X7WLUZjUkdbpj8WXj8Gc7iEauq7AzQgIBwv119X2wPQuFH/6mY=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=SQIFNHp5XjgeQyJHTIGktFJP2wXec2xf39Oxhv827U4=;
-	h=date:mime-version:subject:message-id:from;
 
-From: Shawn Lin <shawn.lin@linux.dev>
+On Tue, Dec 1, 2026 at 9:39 AM Arthur Heymans <arthur@aheymans.xyz> wrote:
+> The vendor firmware is not redistributable, and it speaks a dialect of
+> WSM that cw1200 does not: it reads bits 6-7 of the message ID as an
+> interface number where cw1200 puts a link ID,
 
-Add Documentation/driver-api/mmc/sdio-function-drivers.rst to describe
-the bus model, host claiming, the probe/remove sequence, register and
-data access with their buffer requirements, the interrupt model and
-power management, along with references to existing drivers for further
-reading.
+cw1200 only uses non-zero link IDs in AP mode. In station mode these
+bits are 0, which is interface 0 for the vendor firmware.
 
-Signed-off-by: Shawn Lin <shawn.lin@linux.dev>
----
+[...]
+> It is licensed MIT OR Apache-2.0 and builds the three files the driver
+> requests, xr819/boot_xr819.bin, xr819/fw_xr819.bin and
+> xr819/sdd_xr819.bin (this one is pure calibration data).
 
- Documentation/driver-api/mmc/index.rst        |   1 +
- .../driver-api/mmc/sdio-function-drivers.rst  | 212 ++++++++++++++++++
- MAINTAINERS                                   |   1 +
- 3 files changed, 214 insertions(+)
- create mode 100644 Documentation/driver-api/mmc/sdio-function-drivers.rst
+These are the names the vendor firmware already has in Armbian and
+other distributions, so on those systems the driver loads the vendor
+firmware, which then asserts on the first WSM_SWITCH_CHANNEL_REQ.
+Could the open firmware use different names?
 
-diff --git a/Documentation/driver-api/mmc/index.rst b/Documentation/driver-api/mmc/index.rst
-index 8188863e5959..d7ef4179d8a8 100644
---- a/Documentation/driver-api/mmc/index.rst
-+++ b/Documentation/driver-api/mmc/index.rst
-@@ -12,3 +12,4 @@ MMC/SD/SDIO card support
-    mmc-async-req
-    mmc-test
-    mmc-tools
-+   sdio-function-drivers
-diff --git a/Documentation/driver-api/mmc/sdio-function-drivers.rst b/Documentation/driver-api/mmc/sdio-function-drivers.rst
-new file mode 100644
-index 000000000000..0482ecc556bc
---- /dev/null
-+++ b/Documentation/driver-api/mmc/sdio-function-drivers.rst
-@@ -0,0 +1,212 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+=================================
-+SDIO function driver introduction
-+=================================
-+
-+This document describes how to write a driver for an SDIO function
-+(sometimes referred to as an SDIO client driver). It covers the driver
-+skeleton, the bus access rules and the interrupt model that the MMC core
-+expects drivers to follow.
-+
-+Bus model
-+=========
-+
-+An SDIO card carries one or more functions. Function 0 is the card
-+itself and is managed by the MMC core; the remaining functions (1-7) are
-+the actual devices. For every present function the core registers a
-+``struct sdio_func`` device on the SDIO bus, which is described by
-+``include/linux/mmc/sdio_func.h``.
-+
-+Function drivers bind to these devices with ``sdio_register_driver()``
-+using a ``struct sdio_driver``. Matching is done through the vendor and
-+device id, or through the standard interface class::
-+
-+	static const struct sdio_device_id my_ids[] = {
-+		{ SDIO_DEVICE(0x1234, 0x5678) },
-+		{ SDIO_DEVICE_CLASS(SDIO_CLASS_WLAN) },
-+		{ }
-+	};
-+	MODULE_DEVICE_TABLE(sdio, my_ids);
-+
-+Use the ``SDIO_DEVICE()`` macro for specific devices and
-+``SDIO_DEVICE_CLASS()`` for standard function classes. Device and
-+vendor ids are defined in ``include/linux/mmc/sdio_ids.h`` and new ids
-+should be added there. The ``class``, ``vendor``, ``device``,
-+``max_blksize`` and ``cur_blksize`` fields of ``struct sdio_func``
-+describe the bound function.
-+
-+Bus claiming
-+============
-+
-+All register access on an SDIO function requires exclusive access to
-+the bus. This is done with ``sdio_claim_host()`` and
-+``sdio_release_host()``, which wrap ``mmc_claim_host()`` and may sleep.
-+Every call to ``sdio_readb()``, ``sdio_writesb()``, ``sdio_enable_func()``,
-+``sdio_claim_irq()`` and friends **must** happen while the host is
-+claimed. Failure to do so triggers a ``WARN_ON(!host->claimed)`` from
-+the core at best, and corrupted transfers at worst.
-+
-+.. note::
-+
-+   Never hold the claim for long periods of time, since this prevents
-+   the core from servicing other functions on the same bus.
-+
-+Probing and removing
-+====================
-+
-+A typical ``->probe()`` claims the bus, enables the function, publishes
-+the driver data and registers the interrupt handler. The core has already
-+programmed a sensible default block size before ``->probe()`` runs.
-+``->remove()`` must undo this in reverse order, and this includes
-+releasing the interrupt (see `Interrupts`_). The following example shows
-+the expected sequence::
-+
-+	static int my_probe(struct sdio_func *func,
-+			    const struct sdio_device_id *id)
-+	{
-+		struct my_dev *dev;
-+		int ret;
-+
-+		dev = devm_kzalloc(&func->dev, sizeof(*dev), GFP_KERNEL);
-+		if (!dev)
-+			return -ENOMEM;
-+
-+		dev->func = func;
-+
-+		sdio_claim_host(func);
-+
-+		ret = sdio_enable_func(func);
-+		if (ret)
-+			goto err_release;
-+
-+		sdio_set_drvdata(func, dev);
-+
-+		ret = sdio_claim_irq(func, my_irq_handler);
-+		if (ret)
-+			goto err_disable;
-+
-+		sdio_release_host(func);
-+		return 0;
-+
-+	err_disable:
-+		sdio_disable_func(func);
-+	err_release:
-+		sdio_release_host(func);
-+		return ret;
-+	}
-+
-+	static void my_remove(struct sdio_func *func)
-+	{
-+		sdio_claim_host(func);
-+		sdio_release_irq(func);
-+		sdio_disable_func(func);
-+		sdio_release_host(func);
-+	}
-+
-+``sdio_enable_func()`` polls the function ready status for up to
-+``func->enable_timeout`` milliseconds, so it must not be called from an
-+atomic context. Likewise, ``sdio_claim_host()`` can block, so the IRQ
-+handler must not be used to claim the bus on its behalf (see below).
-+
-+A block size is only needed for multi-block transfers. Calling
-+``sdio_set_block_size()`` with 0 selects the default, the largest size
-+supported by both the card and the host, capped at 512 bytes; the core
-+does this before ``->probe()``. A driver overriding it is responsible
-+for using a value the card actually supports, as only the host limit is
-+checked.
-+
-+Register and data access
-+========================
-+
-+Two classes of access exist, and the buffer requirements differ.
-+
-+Single byte access (CMD52)
-+--------------------------
-+
-+``sdio_readb()``, ``sdio_writeb()`` and ``sdio_writeb_readb()``
-+transfer the data inside the command itself. No data phase is involved
-+and no data buffer is needed, so the value can be passed or returned
-+directly.
-+
-+The ``sdio_f0_readb()`` and ``sdio_f0_writeb()`` variants address the
-+common area (CCCR and FBR registers) instead of the function's own
-+address space. Note that ``sdio_f0_writeb()`` only accepts addresses
-+0xF0-0xFF unless the card advertises the lenient function 0 quirk.
-+
-+Word access (CMD53)
-+-------------------
-+
-+Word access is provided by ``sdio_readw()``, ``sdio_readl()``,
-+``sdio_writew()`` and ``sdio_writel()``. These are implemented as small
-+CMD53 transfers on a DMA-able scratch buffer owned by the core, so
-+drivers can use them without allocating anything.
-+
-+Bulk access (CMD53)
-+-------------------
-+
-+``sdio_memcpy_fromio()``, ``sdio_memcpy_toio()``, ``sdio_readsb()``,
-+``sdio_writesb()`` transfer a data phase. The MMC core builds a
-+scatterlist directly from the buffer supplied by the driver and the host
-+controller driver maps it for DMA. The buffer must therefore be:
-+
-+- A single, contiguous, physically mappable allocation. Use
-+  ``kmalloc()`` (or similar DMA-able memory, such as the linear part of
-+  an ``skb``).
-+- Not memory obtained from ``vmalloc()`` and, when
-+  ``CONFIG_VMAP_STACK`` is enabled, not memory on the stack either.
-+  Such buffers are not part of the kernel linear map, so
-+  ``virt_to_page()`` on them yields invalid pages. With
-+  ``CONFIG_DEBUG_SG`` enabled the kernel will BUG(); without it, DMA
-+  silently corrupts memory. With ``CONFIG_VMAP_STACK=n`` the stack is
-+  direct-mapped and the ``virt_addr_valid()`` check passes, but DMA on
-+  stack data is still not supported.
-+
-+Buffer sizes should be aligned with ``sdio_align_size()`` for optimal
-+performance. The core splits larger transfers internally, but only
-+within the one linear buffer supplied by the driver.
-+
-+Interrupts
-+==========
-+
-+An SDIO function signals interrupts with a dedicated DAT1 line. Function
-+drivers register a handler with ``sdio_claim_irq()`` and release it with
-+``sdio_release_irq()``. Both calls must be made while the bus is
-+claimed.
-+
-+The handler is always called by the core with the bus already claimed,
-+and it must not sleep. Consequently it must not call
-+``sdio_claim_host()``, ``sdio_release_host()`` or any function that
-+sleeps. If more work is needed, hand it over to a workqueue and signal
-+it from the handler.
-+
-+``->remove()`` should release the interrupt with ``sdio_release_irq()``.
-+If a driver leaves its handler registered, ``sdio_bus_remove()`` warns
-+("did not remove its interrupt handler") and force-releases it.
-+
-+Power management
-+================
-+
-+The core suspends and resumes the SDIO card as a whole. Function
-+drivers may implement ``struct dev_pm_ops`` and assign it to the
-+``drv.pm`` member of ``struct sdio_driver``. Both ``->suspend`` and
-+``->resume`` must be provided: otherwise ``mmc_sdio_pre_suspend()``
-+tears the whole card down on removable hosts so it can be re-detected,
-+and only warns on non-removable ones.
-+
-+To support wakeup from a suspended host controller, check
-+``sdio_get_host_pm_caps()`` and call ``sdio_set_host_pm_flags()`` with
-+``MMC_PM_KEEP_POWER`` or ``MMC_PM_WAKE_SDIO_IRQ`` as appropriate.
-+
-+Reference drivers
-+=================
-+
-+These existing drivers are good reading material:
-+
-+ - ``drivers/net/wireless/marvell/libertas/if_sdio.c`` - shows
-+   probe/remove, CMD53 transfers from DMA-able buffers, and interrupt
-+   handling.
-+ - ``drivers/net/wireless/ti/wl1251/sdio.c`` - shows power management.
-+ - ``drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c`` - a
-+   full featured driver with block mode transfers; the retuning helpers
-+   are used in ``.../brcmfmac/sdio.c``.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index e7652ab2061a..4faaaca812f1 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19320,6 +19320,7 @@ L:	linux-mmc@vger.kernel.org
- S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc.git
- F:	Documentation/devicetree/bindings/mmc/
-+F:	Documentation/driver-api/mmc/
- F:	drivers/mmc/
- F:	include/linux/mmc/
- F:	include/uapi/linux/mmc/
--- 
-2.25.1
+My series "[PATCH wireless-next 0/4] wifi: cw1200: add XRadio XR819
+support" from Nov 2 handles that, and runs the vendor firmware in
+station mode.
 
+Thanks,
+Pablo
