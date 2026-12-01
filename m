@@ -1,136 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796129848;
-	b=e2wbrkI3ynvSPyIPWTy72BWXcBf4Q8RGdB7DNdUj0qwt0wtklDUOCOyCUBk/40wxwGcF
-	 c1fplc0MERjbNG6zqPcWDcRQBHnXSJzHwSd4nV7YaerhkEnU+mirSXCXUd8AQOj/bTn8p
-	 T4SDcGJ6d65xfvcbIhVBQF4UkUxUSUCxlCWukQadWt6SssQ7cWyYwnHgoLe4YrdXOI+pn
-	 fwqKqr+XDr5H8M7PVcCATJFfqxWaavp3++Hx7e3ZN+xEZXTqFsvfAIq98lafJlycC/Ol3
-	 TpubHfwOR0RB8r0I3kmtL3Ywmzsq8CzvRDdPGGBT4k7JVDY8zEqevYqB76b+dE2m+1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129848;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=+GKINxyjaqiuKik6uBbJyjZScS93C9UU7q1KUbpHcdQ=;
-	b=W0/e+d2Qhrq6bXmF7UWpkDQh5gCsy32CTlwFbN5NPkHNcn3Syt0BDTCri/0Pe7vD+5bd
-	 REzcFq17oBfyLFd1fEIc2DEnAQKBF+DdtH31Z4C9z9IuoC2a6v11zmMM5K1epsN/gcItK
-	 X/vGjQlCr4c3IerIjGFA1kME2DnIKudpEuNZgNVChX73tpvLv4267J20fo+TmVozGG9Zc
-	 Q1Back+vj71/Hyc0J0K8ecyo66eXp5iqPYEwc9vYMlf73HILnVnLoilxzj6VaV5XnDLut
-	 1B2sEmHC4z7J00/ITczlL3RUGqoziquv9IRU4jhFLUhWFe9SfHrr+DN89PPqvzrwNXw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pym3QAe7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796133931;
+	b=3xx7SRRdX4yk141kRvRrCEwPQMtaHfDB1YmTSMjoI6N+2+aUtEGh2tl1mfj9xwIZNU8Y
+	 vDLqM6GI576ZkMIGNDdZQjKNYBRVmEmx9F5qG8mlgAFVedYzk6aS+c7lvKRwgaTLJAv80
+	 mYMrYIegzfGoy+rRJNeU59GViW6iio4v1IlO9u31PKcgEvJ48Qk3xaHKML8zOg08kqyTO
+	 DggnNwlFcCJ2nhxdQPqFPSg6Vth/Hd+lFh/8z2slEA57B2GI5waioWxQJLg6vOFVsLSUD
+	 USF0EcL9BgFsa+PkpYqfYybZrQ8CptiIey/T8qJYBaZgsL46OlvhMD1XC4hlt8JggxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133931;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Kih1c8dd0QYu4DurFcdn8LmdO+NoUYwWf4FQw1H9xiY=;
+	b=Ec9fwPldGv9a7qJNPAjSKFN2J7JExZ7bG//3yTWJORA2KVHP4YjNwG+Xvh7X7LppaGtq
+	 ufajq3VKMtGwH1yEwhlIfVbqWbFVtOSe/45ROBzYyEEOYnqITCcetXEhCWMH42js1Br8C
+	 trW1KSfEIxiN5mYlcYJ1tp6UG8srkku/aocJo48CzeXI5d0UBa7Op02okcAX4eDxttMsV
+	 yy5sZSUr3ScqwVry6fk9bL6bKGhiJRHVHjWSz9lWobnxm3PbTkKjFbv+dMbB52BoXSmb8
+	 OcKl8WzRdOH0MRfPNOL9YdiAEcnXOTvC65z8kzngrVyGH+cfpIIJEQI3DaAPZv9tsJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Bix/59UA";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F74U58cZ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5705606A31A
-	for <linux-mmc@vger.kernel.org>; Tue,  1 Dec 2026 12:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5705606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772C6606A32A
+	for <linux-mmc@vger.kernel.org>; Tue,  1 Dec 2026 14:05:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 772C6606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pym3QAe7
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Bix/59UA;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F74U58cZ
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D1bGP2471099
+	for <linux-mmc@vger.kernel.org>; Tue, 1 Dec 2026 14:05:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=Kih1c8dd0QYu4DurFcdn8L
+	mdO+NoUYwWf4FQw1H9xiY=; b=Bix/59UALjgGSBiyXV8wF4D/aIgaU443Mg4aIi
+	yWqEQWBjiEZGwsJb1NZ3lASgIRZ2zGlfF0B5ew+/MmkFR4PXbuz6oNKRdTfvu3sX
+	tTsCNBHIncqIj6OVXZ1L6VvChY92nQpO+8iuKhxhQQVXfRoDw6I9he7s15J9ToP/
+	jTf6bzwN9+ll6thexx605tF0V9VsyU6KyPi0CxGN1k93Hab0WMKlkY8uS09rwsBM
+	3a8op98VyOYfAfTOi1x5dvWief7d7nqIZDUezokziZmfNTq+G+OftPIlZEQw+ptL
+	KERyvljn6MyYw6I1q4nw6pUWYJj0v0yS12VNVsjL6lKt7Y/g==
+Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com [74.125.224.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ke332yc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-mmc@vger.kernel.org>; Tue, 01 Dec 2026 14:05:29 +0000 (GMT)
+Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-6798fd97f3aso19659941d50.1
+        for <linux-mmc@vger.kernel.org>; Tue, 01 Dec 2026 06:05:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796129846; x=1827665846;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=+GKINxyjaqiuKik6uBbJyjZScS93C9UU7q1KUbpHcdQ=;
-  b=Pym3QAe7EQmIKYBji2e4k7HwfXNooiThaeKJnQur+vHMLmxmvkwCmPMK
-   DSv49nOQ+2iIyjlmMsYSBtax/v0Ko8GN0lGc9lVNB2bLvX24qO4iHuJuk
-   EYIza06reEVi/m7Ypzfv2fYwXiz9Zkj4aoQ3KnyXdvA9B6RzAzPxtRHxM
-   zabtaALyX4v5iYnWe46vwmlF/GQz2l0rTDc8AGgmi/bl4wutbPoOwLyej
-   Xbd7Ywm/MKmX7oR0tDoDq7cMViBHvA8UXaZY0Kg6sNSNoKKgRiCtT9Yry
-   eEb+Q4cdM5WUuOeX9C578j2a65xvomGVb4s6teb+cwNVSx9YrUFIHWAOr
-   w==;
-X-CSE-ConnectionGUID: dRuZ7I5FSWKZNU82/rBaqg==
-X-CSE-MsgGUID: QUn4MesMTOiOdIZH1Ci3Dw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5007760"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="5007760"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 04:57:25 -0800
-X-CSE-ConnectionGUID: 3GQLmt2hST6bbYxoy/tUOQ==
-X-CSE-MsgGUID: SxfR12ytS4CSPgU6SvS1sg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13078895"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 04:57:26 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 04:57:25 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 04:57:25 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.4) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 04:57:25 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tGo5A04cJ/+OLGYzX2DnGIgAyx/QAzuLhi15edS41BnYsFcWeP0rDu9r0XYslUMamKzeTzL++nq7TKJEeotAPEMDeU1UPtzh3KCYnfzoPw8vJ5KV3gfPFNlWy8Rg8GouEub759YRR3jb88jer9VzifIjmxTd+Vgj3RbmocMqJ79BzZxogCeqoNBzvWkOQTOi3LeTCVrNsvG1hC0bUNmLltGF+3hB0/4k0NfMOqyBHMoclsMwcmOZ3zlU4GXyaa3wCd/bcM3bfuquxjb512M+LPKxFAVdiiyf66MUPk7G0YE2S2MmH616kzrZA7IPwrTybIBvruA65jNX3EldGELgVQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+GKINxyjaqiuKik6uBbJyjZScS93C9UU7q1KUbpHcdQ=;
- b=g6SI7d2ZWwjqjFKB2Ee0N/HddW6xuxBNNKdtg6vvWXUPiINRD3KE2guq7d7b02QuLXMo72+pUEPgNHwjasdpOchiGLd/7/OGv9BaewyXG8EMj1BoACaUNv3AqBfFQwPWgOudMMBjjdkZGBnlsnyal5KOa3wIfYCTZAwtPL2cClFxHKdo+0iTw64K5yWS3CyrEkQXo3q5OA7L4bCyMe2BvZkn1+RJr50kTbDHEF4nIpTsHtBZwnOK2LoRBS5pAtKwHCu6LX76Knj4I+9d6rGytlvhE+PKs3VGIsOgBigdzcDdVVIVeBVKkUzmF0Xivv4dsTFcHmsTe8CyMbbHjTxO3A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
- by SA1PR11MB6686.namprd11.prod.outlook.com (2603:10b6:806:259::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 12:57:20 +0000
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 12:57:18 +0000
-Message-ID: <10875053-ab8a-4fbd-aa31-1b2c3d59e5f1@intel.com>
-Date: Tue, 1 Dec 2026 14:57:12 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mmc: sdhci-of-dwcmshc: Prevent illegal clock reduction in
- HS200/HS400 mode
-To: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>, Shawn Lin
-	<shawn.lin@rock-chips.com>, Ulf Hansson <ulf.hansson@linaro.org>
-CC: <linux-rockchip@lists.infradead.org>, <linux-mmc@vger.kernel.org>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>, Yifeng Zhao
-	<yifeng.zhao@rock-chips.com>
-References: <1766387485-205480-1-git-send-email-shawn.lin@rock-chips.com>
- <717bb590-4069-4564-ab9f-03afd42da5d6@cherry.de>
-Content-Language: en-US
-From: Adrian Hunter <adrian.hunter@intel.com>
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
- 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
- Domiciled in Helsinki
-In-Reply-To: <717bb590-4069-4564-ab9f-03afd42da5d6@cherry.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: DUZPR01CA0191.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4b6::20) To IA1PR11MB7198.namprd11.prod.outlook.com
- (2603:10b6:208:419::15)
+        d=oss.qualcomm.com; s=google; t=1796133929; x=1796738729; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Kih1c8dd0QYu4DurFcdn8LmdO+NoUYwWf4FQw1H9xiY=;
+        b=F74U58cZLtN/VbMgf30LQpBfNEtMIj6bMnWjaJ5L1BxVzABHlUUpK8TZRXTAgDhhzK
+         zN0IYgadblSU7KhUFno5Frp7ktK7s5/bFDyZ6PY1nG9bxT294BItK81nhS+9/dHxz90v
+         WdrvZ/3Ol8mkSt2LL9XdyDYD1/8iMP8mpuJjAQGP5rDT78vJYardqiRDFH9DKnPWyVcS
+         p3G9xA6fnKhlHxe25i4qGQR0FZmIDqibhfyzo6fNHSwPJdJm714TWg98Gap1vaCqPqqc
+         TekbZBP3D6uXo0NWXj66Ir69Jhahhubr1hNnq1kwBCLDCNWA5xrj1n8TxeELx5pUbb/o
+         aiig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796133929; x=1796738729;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Kih1c8dd0QYu4DurFcdn8LmdO+NoUYwWf4FQw1H9xiY=;
+        b=gC1IdhFhOMfws5uLVhaKYN9w4C5MKJWl740ITpYvLwsJio4xswWTfQDsjE5hJfuvZI
+         FgXJuUoWbr4gW7HxHD2Tt6B2OuxqOoEsBCh1uX/m75i+GAgtIPOndaDfG1xEX4EH5hTc
+         hfcQpmyOdyo261eLdI5XS99Ym1IIIexLZZjZjsB31Fgl3+kDCNctUWOJP60XTmfi/74z
+         fGZ3QPstUJGEPUgS7EW5Mx7pYpnRGFI33/FnqC2MvpNJhCcTIz3R90j5x+ye3dX7lWyw
+         vQPc4y7vsqvGYlDJttglzXsBO2Z/AR94WRZpEdGzX01jnXrE6rpwy7rzUdE5f86D0Eo4
+         334Q==
+X-Gm-Message-State: APuU4Z8dSOlwrUxnNPlNhbqLbk5SqbXP6e45NtQvtXkxGJbPMI19gZxl
+	xYd/jSsIF9Qcw0HAhsVC2e4n22UJFKRQXHiBTat6tpgpefwjoXJGWKxDSDpMirD62OuQWw2PCUJ
+	XGSecBJNQ2D5CRWZmMaJrRJbAtqrP2M+vUVYWc8fsGb23L7LxPmmcCfKIJALjMJE=
+X-Gm-Gg: AZFdTZfextI8sinNLOuV9E1cUz6RpXnhDufq3fQiJQC5+OtDyqv0YsFmSpjyuLteygS
+	ZEvmNwDs88DUZt4g9z7lZt9jIjOfRZED9oawJ1N1dj0kNsgJxCo7rmDobyT2TSpRo2DE132PWKL
+	+CdsbInlUgCskc8Bhnm6UPrFXex9LeMuy34aDi3gSShggo7KAtInEmGOnjVZdb1epgIsNLbKJvU
+	D4rOWiTx9IES+ulB7J7Y+hJJ2+B8Vs5UI4KLEGcjHuTAVUVgQ89Y7PAMp6jh13w3+UqAXTe97rs
+	+wwXwpt076cPY9BXq7AG89l7a5z51P5nFfbNbbLRcK7bX378t7bgISnmTav62yrXaSFTDB8KO+p
+	YhABWaZi/TkXLc67e8U+uYvbCAjV4XEgNYuBg7TYXCLepfNXs9iZbCKaFORFSGmyPPROBrKkqs7
+	3BX8m1jyaDAqJQWtfO9zxW69ZFMyO0BGOy2/bpBd4rvOe/IEoQdswns55HJKEwX+lQRnXXa+9AM
+	0Yd2DvyzLy9Jr9BFXV+8MbP63Al
+X-Received: by 2002:a05:690e:1388:b0:679:887f:a2af with SMTP id 956f58d0204a3-67df44fab05mr15846368d50.126.1796133928256;
+        Tue, 01 Dec 2026 06:05:28 -0800 (PST)
+X-Received: by 2002:a05:690e:1388:b0:679:887f:a2af with SMTP id 956f58d0204a3-67df44fab05mr15846271d50.126.1796133927502;
+        Tue, 01 Dec 2026 06:05:27 -0800 (PST)
+Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:2022:3328:5af7:2b49])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba6a0d65fsm538404065e9.3.2026.12.01.06.05.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 06:05:26 -0800 (PST)
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Subject: [PATCH v14 0/2] Support for block device NVMEM providers
+Date: Tue, 01 Dec 2026 15:05:23 +0100
+Message-Id: <20261201-block-as-nvmem-v14-0-3a07f4ff246c@oss.qualcomm.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -140,101 +114,235 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|SA1PR11MB6686:EE_
-X-MS-Office365-Filtering-Correlation-Id: d4c7d03b-23e0-4e48-3fd0-08df4faaa19d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|10067099003|5023799004|11063799006|56012099006|261021121427099003|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|4143699003|22082099003|18002099003|6133799003;
-X-Microsoft-Antispam-Message-Info: bjS2uzTDzBPZlijlTfDyoUl9/TN8XMz0ASLAv/vYdCCWRQBsssLN5iOMpV+c1wSMb8z1VQSQWkzvU2uSbzz6QNypRLMxZovKk1XfkvdNSrQ/eVyFpcCFxba/b8SLsGLXA+c+uF0tcmVC5rmWmKLx12/Clo4wMhY2rwp4J8KYDtfvADKtmz/WQnDCop+ljUVrXxKDNc0/OoknSbeYCZB1l9FpZ5m8egWILjiiCesuCgzgiYjnY9ueaSF97xfFPslbLhfAcktam5x9MgJ7DGBCMsnek4K8O9wEGR+Tyms3QaaZSL9OvDoc07jsYbJYr5UK9NUBYHayJL2KAOh4D+CJ/erYOx6sDj74Qn+DfNQxUs4/oowlwL6HG+ebraikqa8wUuTVVQ9Z/VcOp1An8PRMFUGtrV28lW3Uwn9LIdKhY4QsrYEiRqIG91Pf6YvTtZR7YL5qvk0fi+VMThv48r+L/ik7sQVpW7+kSoJesg0ayECk2VfPLcjgF3T7jEG2W8P7fRfXR4wZNrCVQdiFjGDZrjPmKj7Zgw9bE3ZcAboThS8SOURPFvbVZzOVdzXexP21E0ci9DMp2l6QmcE3/qbtemGkTDuvFhnA0Clll+uUfoh59uRQHitz3SexsVG46Bzb7F7pANW/xDWfyoNhZyLL9tjq0tJmiFHhUjA0Hw2MzwE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(10067099003)(5023799004)(11063799006)(56012099006)(261021121427099003)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(4143699003)(22082099003)(18002099003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?UGE1TWg0SjNmVWxjWCt1dkpvbzE2YTRpQXV6Yzk3bnR2L0FIOW8vMHo5MWNw?=
- =?utf-8?B?RVg1b1BsS3FGdmFDSkNRMnViTExNbWtJM05GYVBUdklvZVZ4cjZIUVFqemli?=
- =?utf-8?B?Z2s1cjlqUld5OThUQUtMa2YrUFFqejRQSDgzMGZhQTJ6UURONkp3ODE0S1ZF?=
- =?utf-8?B?RGVpVmYyc0tUSTlNV1lrNjRXeS9UQ24rS1pIcm5veC90bVZVV0pWVVpJZ2Vt?=
- =?utf-8?B?QlBPbmdSQWExRUpDZlU0REJaaW80eGJuTHVtVTJBcmVvVi83blk3dWUrVFdn?=
- =?utf-8?B?K3JxTHNwNFFBdW44Rnh1VldDaEZVUkNveEcrYjV4RDg0RDVyeTBCSGdjRnor?=
- =?utf-8?B?RTRuQ2RzSkx2TUhzeUtOTVZkbGhpZ3d2aG1MMEM3MGtyQU9rY3hHbHdxVCth?=
- =?utf-8?B?eVRacHlMZk9kbEhmc09NbTBHUmxkOTQvNEpmdmxMa0pqQjNVb1ArTHBOSkZy?=
- =?utf-8?B?R2YzSzdWTzNQN3N5VEgwdGFuTnNNQ2dTR0g3bElBSXFqQTVXRm5oVDNlUE5K?=
- =?utf-8?B?dStadGg3ajRpbWMrOFZ0bDBsajREOFNsaHpyTjg1VlJ1SzVLQTZJbURsaGtE?=
- =?utf-8?B?REVVMU1ROXp3SGh6M2FtVzM4Z1FyalFRM2JqWE5meGl3bjBGa01lMERvcndI?=
- =?utf-8?B?ekh3OEVaOVlZTHRFSkJsODU4NGlPSUtpZjJpZFhVejJhcFArMml3VUxJWlpS?=
- =?utf-8?B?RENYSWsxNkRmcFRtaVhlK1VPWTJMS25QUEt5TlFJZ1cyM1ZLS1lTalJLcHZV?=
- =?utf-8?B?TnRaeEdXRVh3NER0RThKcUJXamRzUFIzV2xEKzQ2ZDFrK2dKLzZrMFNZTW4z?=
- =?utf-8?B?OWt4VnNvWjYzUEtueDljNW0yK1pVTkt6UWdTSkNJY1c4ZUdMakZHZU1LOEhT?=
- =?utf-8?B?RzZBV21IczZ2d3hiVGlpR2ZhMFZNeWErSFE3Vkl4R3Q3WXhGQlUzaVJmcDkw?=
- =?utf-8?B?NGRPcmlPalpWU2RDUnNWd0xVN3NZV1JwUnJIVENOVjBVVVlNaENMQ0w0UDRL?=
- =?utf-8?B?aWtNNzlVdDdhT3hQUDRHbk9qdnlZMWJIU1ZuZnhxTkNybDFuOGtBQWt1eWV1?=
- =?utf-8?B?b2d0SjJlL2xxVkFGbmp3M2xRd0NidE5NU0VzY1BoVTcxN2trQkE5cmlTK09M?=
- =?utf-8?B?Q09CNkZuL2h2WjJObzI1VE9iMU5EYk96UDlwWU9yOU5wWVVZZGhmUTQ1Ryts?=
- =?utf-8?B?UDNLTUFyZXVBQkkvZVlDbDJNb0xiZEp2NTlzUTloTTRLdGw1bHlRSWQrdkJr?=
- =?utf-8?B?Yy9sT095S3htdkxzbjh5cG93OXh5RzhOeEFuUmNrRFFWQitDWXdWWnU5QzhP?=
- =?utf-8?B?VVE1K3pDdGJpdHpwWHFwUkI0Ri9Id1h1ZEcwMXVyOGNzbnJON0JCbHh1L25n?=
- =?utf-8?B?YlErY0FjRUxtWVExZisrRzdJbXJYS3hZVm9RWWFjdStxRXBhQ2tFRFNhZ3Zo?=
- =?utf-8?B?b3d5RUhPUzIyUjErSU5KUUduL2NibXFvOXlpWm9KZWl4LzEzdDJibVZmQlFm?=
- =?utf-8?B?RVZHMkdmdkg5VUwwWWpHZUNSUEszS3BWMEl3OTJYbVlZMzdLY0FxS2J5d2FN?=
- =?utf-8?B?bEhUZFRpajVLTG9OOEIvUktMYS8zNjRIRG9LcGZ2TTZoUm1JOVlVTjRJZTU4?=
- =?utf-8?B?aU82VkJkWEtoVWVGVVRSN1lqNUtISG5ERHZPeGZBeTB2c1BaSmNpMllSemk1?=
- =?utf-8?B?K25BeDhiUVg5d2FwSXlZd0t2Q1ZsKzRRT3Z4VGkxVHZNMVVwUk1vdFA4Szc1?=
- =?utf-8?B?OHRmT2tJcVlZMEFXYXpWdHhjNUxaTHk4QUs0QnlwZ1dlc2lVbjNkTGt0NzlR?=
- =?utf-8?B?VEhiWGFPM0ZscHZxbEVtYkcxdFV5dm1hTGFOeTdWZ3dYeUQ0QUVsYlZwVG92?=
- =?utf-8?B?SW8wWXR5ZUl1ejRrM1ErdHZGZmZJNU55MWVPeXdBaWVzNjB0bUJZYUYyaXdv?=
- =?utf-8?B?VHAvZ0U3ZDN1cVdiaUswdGVxNllyWEp1QmlkZzBsS2RWcWpaZDFPRmViaGd4?=
- =?utf-8?B?Qkxhci9xR1VqWDBZakR4OFQ0eTdqTGs2V0k1MWpUNkFjRk9UNlp3MUZ3ZkxS?=
- =?utf-8?B?QUZ2T2djZ3IzTG90R0dHVXdYNWRyZHJVQTZ2aEJ3dVZzWXFJS0dxL3lXRWN0?=
- =?utf-8?B?WkFoMVhWTS9Sa0szdnd2alcvZE5rMnkyYjdSUlBmZ2xKR0pyWWoyVEZHQ1Vp?=
- =?utf-8?B?SVkyWTA4R1hsLzdkRDZ5NWlYNGc0ZGNVa2s0ZjQvWlVSeXRJWXVNM2VMbVlX?=
- =?utf-8?B?TmY0ZmZkVktBY3pTdDdnNGZtQjJHZ0R1ckRVaVRMVElBWTNpLy9lSWZFUUpX?=
- =?utf-8?B?REdnbndHeWthUVpJN1Rua1RFbktURUxsVG9nSUxNeFp0ZlZ6SmlkNlRkMDZN?=
- =?utf-8?Q?6WQRRrPnVpmdp2wc=3D?=
-X-Exchange-RoutingPolicyChecked: PBfAvgI6rxwufXSAgkRETvuxtX/pdX1K1l69emEkP8dj5EJL3rAD5al2FVdA/h9zTCHZygv1ZTd7XVyebEY7RUCoP46p48OkUwqVcquxGqNCKlCqsGJhMhaCnv916WAgm8vaiaQA1DnwdSrnuLBz/yxHuJt+mFmJ8rEv4f1a8TG8Tc7jnOoO7a7YovVb24DamtUSYIPVsZtAdzUh+Afd5tTO4WfuUX2gk4GoJHBV5jGFkjDRmUcIgvjz3zaosDKC3BBJxYg3w8elKiLng23/7ob6AaZoVfOLvmrDoQiyHnee/NHWtD+gB9W5DSUsoXET/f9X5zaMKuuMTawxOD23pg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: d4c7d03b-23e0-4e48-3fd0-08df4faaa19d
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 12:57:18.7103
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jlc0EFzpRgpwJG5BNhs6Aq1g3k+6ZqVzxGueKj7kU7Z52Sg18pSp/aWIjZtDWk6D1ZoNBIvoOY8CjGi9bPLC1Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB6686
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIACPUDmsC/33STU7DMBAF4KtUWZNqZvzPinsgFk48phFtAw1Eo
+ Kp3Z9JNIhmzsWRL/mw/v2sz8WXgqXncXZsLz8M0jGeZoH7YNf0hnl+5HZIsNARkQZNvu+PYv7V
+ xas/ziU+t7hR49l2KITay6f3Cefi+i88vMj8M0+d4+bkfMOOyWqVmbKG1MZFiZzBAfBqnaf/xF
+ Y/9eDrtZWgWcaZVMeAKhUTpMjpOyaDSXFHUqlgo76JE8WQ9ZgMxKlNR9FYJhaJF0cYhse2Ielt
+ RzEZBKhQjSjAMEnXOOUBFsRuFyrtYUTKQZJL6pG2qKG5VHGChOFFUZk9gOEP0FcVvFVUofnmRj
+ 6yoy70OtZ8OG0VBoYTlRY6CMh5d6nJFQVgZD7asHSyNYRN8R9FIeDVnrS8CmtJZ+pu9FLd3Ont
+ XSxjXAiNC+d24NDjrSFHqB/84auNQGTIuHQ42Z5YSB6XoD+d2u/0CD0RlJwQEAAA=
+X-Change-ID: 20260428-block-as-nvmem-4b308e8bda9a
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Jeff Johnson <jjohnson@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+        Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
+        Rocky Liao <quic_rjliao@quicinc.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>,
+        Srinivas Kandagatla <srini@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+        Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Christian Marangi <ansuelsmth@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-block@vger.kernel.org, linux-wireless@vger.kernel.org,
+        ath10k@lists.infradead.org, linux-bluetooth@vger.kernel.org,
+        netdev@vger.kernel.org, daniel@makrotopia.org,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Christoph Hellwig <hch@lst.de>
+X-Mailer: b4 0.14.2
+X-Proofpoint-ORIG-GUID: 8oyuteuXjDda--igykjOfhHI-srkizZM
+X-Proofpoint-GUID: 8oyuteuXjDda--igykjOfhHI-srkizZM
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NSBTYWx0ZWRfX1BS9dUT/xosR
+ +pPjIE10haxt4sJOfrwLgrSNP9SjO+GXrFaunwsqyWSBw8zYrxH9CEyLX27sy2udhk2I6IeOTyB
+ DfDZpM0sjjs1QR/XxbDDXl465fG4Ww2JfKkiRHOleBSXjVas5UBs92V7z3hlJ8C1/WkGnKMKdrm
+ ykj6wSiXVtj1xBcE8HOotmbeRVmsgrViEF4cP8Dblxvv+mO7PUkzYGUvAjzB8xixFDnVd1kVP9c
+ dDQTE2GxsxXNCNejQskhPMcvxdRVjvBEas16OOvCkAIy7YJIZWpScRxV9IGrqfSNcv6OUheJMId
+ 2lI97lRPXe2CAZe2ms6/9ADlMdwurNb7xmacHcHa0nbQWA2md/hX4yVddfDf849qd7TMVKeUYC5
+ o2dl+G43pa3pA0ghN2hdX32PIZymXKvYwg6ovU/MCl3XK9tIEIASLuIrcRfkcTCrVDqdcNI/Aub
+ YWqD1Ekty795VSb8OLQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NSBTYWx0ZWRfX0h+uGopWqwVp
+ PV5DBg/ygphtkJlEOKAu28F83SphO5aiu8MSddGallAQnb9pfYtT5z11zPcpvt+AqlpUBb5xVo0
+ 2rSv3HxKCsqBDEYloZ/PiFCl3J0lfz4=
+X-Authority-Analysis: v=2.4 cv=H8BOUOYi c=1 sm=1 tr=0 ts=6b0ed429 cx=c_pps
+ a=S/uc88zpIJVNbziUnJ6G4Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
+ a=VT4XjZGOAAAA:8 a=EUspDBNiAAAA:8 a=apf0VGGLHbyTFu-UK7oA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=nd2WpGr1bMy9NW-iytEl:22 a=6CpsfURP9XNmmWg3j1mJ:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 priorityscore=1501
+ bulkscore=0 adultscore=0 impostorscore=0 clxscore=1015 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010055
 
-On 18/11/2026 18:28, Jakob Unterwurzacher wrote:
-> On 12/22/25 08:11, Shawn Lin wrote:
->> When operating in HS200 or HS400 timing modes, reducing the clock frequency
->> below 52MHz will lead to link broken as the Rockchip DWC MSHC controller
->> requires maintaining a minimum clock of 52MHz in these modes.
-> [...]
->>         if (clock <= 52000000) {
->> +        if (host->mmc->ios.timing == MMC_TIMING_MMC_HS200 ||
->> +            host->mmc->ios.timing == MMC_TIMING_MMC_HS400) {
->> +            dev_err(mmc_dev(host->mmc),
->> +                "Can't reduce the clock below 52MHz in HS200/HS400 mode");
->> +            return;
->> +        }
-> 
-> Hi,
-> 
-> Booting v7.4-rc3 on RK3588-Tiger, this error message triggers three times (I have locally added "clk=" to the message for debugging):
-> 
->> root@tiger-debian-debos:~# dmesg | grep "reduce the clock"
->> [    0.585607] sdhci-dwcmshc fe2e0000.mmc: Can't reduce the clock below 52MHz in HS200/HS400 mode (clk=733137)
->> [    0.585625] sdhci-dwcmshc fe2e0000.mmc: Can't reduce the clock below 52MHz in HS200/HS400 mode (clk=52000000)
->> [    0.585636] sdhci-dwcmshc fe2e0000.mmc: Can't reduce the clock below 52MHz in HS200/HS400 mode (clk=52000000)
-> 
-> Should the error message trigger only below 52000000,
-> that is, "<" instead of "<="?
+On embedded devices, it is common for factory provisioning to store
+device-specific information, such as Ethernet or WiFi MAC addresses,
+in a dedicated area of an eMMC partition. This avoids the need for
+and additional EEPROM/OTP and leverages the persistence of eMMC.
 
-Looks like it
+One example is the Arduino UNO-Q, where the WiFi MAC address and the
+Bluetooth Device address are stored in the eMMC Boot1 partition.
 
-> 
-> This would get rid of two of the three messages.
+Until now, accessing this information required a custom bootloader
+to read the data and inject it into the Device Tree before handing
+control over to the kernel. This approach is fragile and leads to
+device-specific workarounds.
 
-If the message occurs during normal operation, then
-perhaps change dev_err() to dev_dbg()
+Rather than adding a new NVMEM provider specifically to the eMMC
+subsystem, the new support operates at the block layer, allowing any
+block device to behave like other non-volatile memories such as EEPROM
+or OTP.
 
-You could send a patch and see if anyone objects.
+This series builds on earlier work by Daniel Golle that enables block
+devices to act as NVMEM providers:
+https://lore.kernel.org/all/6061aa4201030b9bb2f8d03ef32a564fdb786ed1.1709667858.git.daniel@makrotopia.org/
+
+Note that this is currently limited to MMC-backed block devices, as
+only the MMC core associates a firmware node with the block device
+(add_disk_fwnode). This can be easily extended in the future to
+support additional block drivers.
+
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+---
+Changes in v14:
+- block/blk-nvmem: read through the block device page cache instead of
+  opening the device, so that a read never takes disk->open_mutex. This
+  also drops the per-read BLK_OPEN_EXCL open, whose only purpose was to
+  keep other exclusive openers away (moved to bdev_open). 
+- block/blk-nvmem: with that out of the way, register and unregister the
+  NVMEM device synchronously again. The v13 ordered workqueue is gone,
+  and so is the window in which the NVMEM device outlived the block
+  device it is a child of (sashiko)
+- block/bdev: refuse exclusive openers of a block device that provides
+  NVMEM cells, which is what the per-read exclusive open was really
+  meant to achieve. Plain openers are unaffected (Christoph)
+- Link to v13: https://lore.kernel.org/r/20261123-block-as-nvmem-v13-0-96ffe1f59332@oss.qualcomm.com
+
+Changes in v13:
+- block/blk-nvmem: defer the NVMEM registration and removal to an ordered
+  workqueue, fixing the self-deadlock on disk->open_mutex when a layout
+  driver reads the device from nvmem_register(), and the ABBA deadlock
+  between disk->open_mutex and nvmem->srcu in nvmem_unregister() (sashiko)
+- block/blk-nvmem: use bdev_fput() to yield the exclusive claim
+  synchronously instead of deferring it through fput() (sashiko)
+- block/blk-nvmem: sample the block device size when queuing the
+  registration, so that the validated value is the one handed to the
+  NVMEM core
+- Link to v12: https://lore.kernel.org/r/20261102-block-as-nvmem-v12-0-f4a2a681087d@oss.qualcomm.com
+
+Changes in v12:
+- Simplify the series and remove consumer changes (BT/Net) that will be
+  submitted separately.
+- Link to v11: https://lore.kernel.org/r/20261015-block-as-nvmem-v11-0-f890ac74f87d@oss.qualcomm.com
+
+Changes in v11:
+- Rebase on linux-next + resend
+- Link to v10: https://lore.kernel.org/r/20260806-block-as-nvmem-v10-0-be598b2a5606@oss.qualcomm.com
+
+Changes in v10:
+- block/blk-nvmem: simplify read error handling (Christoph)
+- block/blk-nvmem: verify dev_t wasn't reassigned before reading (sashiko)
+- block/blk-nvmem: drop __free() cleanup for explicit of_node_put() (Christoph)
+- block/blk-nvmem: init static nvmem_config fields at declaration (Christoph)
+- block/partitions/of: fix fwnode ref leak on skip/abort/error paths (sashiko)
+- Link to v9: https://lore.kernel.org/r/20260730-block-as-nvmem-v9-0-f72935817dbf@oss.qualcomm.com
+
+Changes in v9:
+- Add nvmem support for partition blocks, not only disk (Christoph)
+- Prevent concurrent exclusive access to the block device on read (Christoph)
+- Add comment about nvmem being a side channel for block device access (Christoph)
+- Link to v8: https://lore.kernel.org/r/20260703-block-as-nvmem-v8-0-98ae32bfc49a@oss.qualcomm.com
+
+Changes in v8:
+- block: Fix bdev->bd_nvmem on registering failure (sashiko)
+- net: of_net: of_get_nvmem_eui48() now also rejects all-ones cells (sashiko)
+- Bluetooth: mgmt: account for HCI_QUIRK_USE_BDADDR_NVMEM in
+  is_configured() and get_missing_options() (sashiko)
+- Reword blk-nvmem KCONFIG help text to satisfy checkpatch
+- Link to v7: https://lore.kernel.org/r/20260701-block-as-nvmem-v7-0-3fe8205ef0a8@oss.qualcomm.com
+
+Changes in v7:
+- Rework bindings/dts so that the eMMC boot partition can be a nvmem fixed-layout
+  and not a child of fixed-partition. (Rob)
+- Add Support for fixed-layout as the nvmem device node itself
+- Remove "block: partitions: of: Skip child nodes without reg property"
+  This is no more required in this series and will be submitted separately (Rob)
+- Add missing linux/cleanup.h and linux/device.h includes (Bartosz)
+- simplify nvmem_register() error path using dev_err_probe() (Bartosz)
+- nvmem_device forward declaration to blk_types.h (Bartosz)
+- Add hci_dev_get_bd_addr_from_nvmem() kernel-doc for return value (Piotr)
+- Link to v6: https://lore.kernel.org/r/20260629-block-as-nvmem-v6-0-f02513dcd46d@oss.qualcomm.com
+
+Changes in v6:
+- blk_nvmem_add() returns int, error properly propagated (Bartosz)
+- Redundant if (bdev->bd_nvmem) guard removed in blk_nvmem_del() (Bartosz)
+- Size guard changed from UINT_MAX → INT_MAX to avoid signed overflow in config.size (sashiko)
+- BLK_OPEN_RESTRICT_WRITES removed from blk_nvmem_reg_read() (sashiko)
+- Link to v5: https://lore.kernel.org/r/20260612-block-as-nvmem-v5-0-95e0b30fff90@oss.qualcomm.com
+
+Changes in v5:
+- Fixed ath10k binding issue + extended commit message (Krzysztof)
+- Moved blk-nvmem handling to block core instead of a class_interface
+  This allows correct/robust integration with block device life cycle (Bartosz).
+- block: partitions: of: Skip child nodes without reg property (sashiko)
+- Link to v4: https://lore.kernel.org/r/20260609-block-as-nvmem-v4-0-45712e6b22c6@oss.qualcomm.com
+
+Changes in v4:
+- Fix squash issue (dts commit incorrectly squashed) (Konrad)
+- Use devres for nvmem resources (Bartosz)
+- use __free() destructor helper when possible (Bartosz)
+- Fix value return checking for bdev_file_open_by_dev
+- Link to v3: https://lore.kernel.org/r/20260608-block-as-nvmem-v3-0-82681f50aa35@oss.qualcomm.com
+
+Changes in v3:
+- Fixed missing 'fixed-partitions' compatible in partition (Rob)
+- Fixed clashing nvmem cells, document calibration along mac (Sashiko)
+- Remove workaround to handle dangling nvmem references after
+  unregistering, this is a generic nvmem framework issue handled
+  in Bartosz's series:
+   https://lore.kernel.org/all/20260429-nvmem-unbind-v3-0-2a694f95395b@oss.qualcomm.com/
+- Validate mac (is_valid_ether_addr) before copying to output buffer
+- Link to v2: https://lore.kernel.org/r/20260507-block-as-nvmem-v2-0-bf17edd5134e@oss.qualcomm.com
+
+Changes in v2:
+- Fix example nvmem-layout cells to use compatible = "mac-base"
+- Squash WiFi MAC and Bluetooth BD address consumer patches into the nvmem layout patch
+- Fix possible use-after-free in blk-nvmem: bnv (nvmem priv) linked to nvmem lifetime
+- Simplify nvmem-cell-names from items: - const: to plain const:
+- Factor out common NVMEM EUI-48 retrieval logic
+- Reorder changes
+- Link to v1: https://lore.kernel.org/r/20260428-block-as-nvmem-v1-0-6ad23e75190a@oss.qualcomm.com
+
+---
+Loic Poulain (2):
+      block: partitions: of: Attach partition fwnode to the block device
+      block: implement NVMEM provider
+
+ MAINTAINERS               |   1 +
+ block/Kconfig             |  11 +++++
+ block/Makefile            |   1 +
+ block/bdev.c              |   7 +++
+ block/blk-nvmem.c         | 121 ++++++++++++++++++++++++++++++++++++++++++++++
+ block/blk.h               |  18 +++++++
+ block/genhd.c             |   4 ++
+ block/partitions/check.h  |   1 +
+ block/partitions/core.c   |  25 ++++++++--
+ block/partitions/of.c     |   3 ++
+ include/linux/blk_types.h |   4 ++
+ 11 files changed, 193 insertions(+), 3 deletions(-)
+---
+base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+change-id: 20260428-block-as-nvmem-4b308e8bda9a
+
+Best regards,
+-- 
+Loic Poulain <loic.poulain@oss.qualcomm.com>
 
