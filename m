@@ -1,96 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796115240;
-	b=4Ks8A/t9rdcfKoB+lR2liKZz9eQ/j9ZEImjfaTZkKQWgZsoSK6wpD9HSGu0Vh0PWdP7A
-	 cljTxG4EIjDnIOlsav3Xo04sh4JZdQ27enqHlLGKlBrtsr9TCI8GMTJmbSsmWh2EYb4ic
-	 byuLlFQ7FiPQcpKfNhyWtG7XC7i57vPGCL6ZWzGOEYB/sEGNciXdaZblUoJNAmTvl59L9
-	 vUhIgKp1/SFf2WToUziUf5f4f3BwSY2+ZA01bDVaj7CCXqZu7mgG6xXkHHksktAMZI2v+
-	 QudPKgY5r0sESESHPvObuOXiF+p4bAyMG8kACW4yc5FtgpXYNxpAJGUo9ZxqBy4BNBg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115240;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=wS+BC7wjU0FRrbAS3QLrxn+c+KjxiWE0LZT7lYQLjTc=;
-	b=aOOxXTzsyQszFhRap8TWYRTT32BkLll9k2bvI7AeFgvP977zlyR1bJ1e3CCADu956Tdd
-	 UyDpbnRyRcPxg1/be6/eTfYmewARknMZRPsm2Pm7yZ2Hp5WtYxamnQSGZWIuXFtbbgbIb
-	 ihy3YJxGw5koy2XuuNgyw7o2OiWTTVEdMgwyFBXWyzdmax276rofqX1G5VEBOSVTXIE8M
-	 qGxzycETppX7wCaYRm9ZIxn+5KlwaVDADNcjF5oM8tyA/iJ9uzSMAxkN1weKvz/V74VUl
-	 iQdc1P9vO/RyMUrDx+rylgtPHlrCtpvPIuOTac1rCapTdVz38oyEvCpQTrqUPZHjEXQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=0x0f.com;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=wNKidoCB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796118583;
+	b=tkStE0aqahj+lBlnoQ7oNy6H8ChaFRM/4Oj22ANY/L3lBTTogT1EZR8dunvnLQv+ogQa
+	 DqHBRIlCnoRu851Jy9xZ6qas3qoGHmsGQAbkyalZgiJSqIeQ4IZotWNf0V0ejjUNq6dgs
+	 FAn9G6YVv7VT5peFUkNqr52OvzpHQqyHIGZvp9h4oXcFtTHhvCukZjKJk8qL4NgBaYFu1
+	 0Hc+cyRoCbXmcYepa0timovHUSpKDnsFLD73T4NBAVKrsbJc4oL8siVO39929WsPVOUqD
+	 HS5nGHa7PBhOGIpAKaGiFAlyGuoTVvFD+7AroKfG6VoPC64NIen2FeHZMrfM6VQiqyQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118583;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=ry9FMVKInZ5jUquUUryKAZe4JAALmRbwnVLQ6cz/Z04=;
+	b=ho3NOjglMnQTjghtDDSlihCZK0VhB+oQQMT+h1LHyeC4vhpOodtMZtj4PkPCzc5bLi6I
+	 4+XXv8hKV+qjYzyZ2TrHGdJPJ6yoSru+D2yUSifcfEDrq8iym2thl7mVcQQslPhM8zYop
+	 VrIGp+emUfRbSSqJFAvAWIjvpgVEm9Wym30/CSpl52dPqVdNcLmSUxcup/TKhXBdIp6jy
+	 Ek7ZhD1HNzPezLGCyroKVFSUTEzpbyZio/LGgZ4+qAlciQSPCMiPCMuAcVwveCiMPl1h/
+	 GBhbjhrYV/hx7wkIybUvZJJhKJyJTwE74RGf4Mmgy3crpYgMOAE8JDogRS2suleiKFQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=FIgNSHfn;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E5C606A327
-	for <linux-mmc@vger.kernel.org>; Tue,  1 Dec 2026 08:53:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90E5C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70A40606A32A;
+	Tue,  1 Dec 2026 09:49:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70A40606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=wNKidoCB
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5786e099cso11524432c88.0
-        for <linux-mmc@vger.kernel.org>; Tue, 01 Dec 2026 00:53:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796115238; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZaImokl6SZrVXm0qjIZ/LG9b0h0JgLUGGDS4Ga/rJDD+xGmhWXakEUjrwiUYERjvIL
-         ph70XOcbj6TB7nLb4NP2ixcMPvoJy+8V/6bqQ9D+S0qbOeZDkmAW2jZ5UHqI8AFRlZYH
-         ePU0A0bvgph7oXzXL1BQfz4Pu6pkcN/1Gh87jXAQRnTNg5QGOxvQf+iN0mz1oJs58Fjw
-         xYB4iaHi705orY5R8rXRXez6fttkceY4W5oGq5zfSyDf9qf5ZMCu2f7yak0A7YL/A9Xg
-         PsEuXR3JTZlsP3WeN7K44aQnMlJsg8lwtBL0cSVO9gGvtBuPWzrDEVPtD2Ofkghay0V0
-         VWlQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=wS+BC7wjU0FRrbAS3QLrxn+c+KjxiWE0LZT7lYQLjTc=;
-        fh=Ih8DNzKnF4Mb7PLAmsQ4PgN8uDwlSOIx2SIEHAqWwGY=;
-        b=X5UqE1IsIx+uv9hUBzLnYuaWGTwEb6+JxVAg3qNTyVKblfAod9UbMbA6kWU+GhiiI9
-         VHg6ie9+rcPSS1+SSEn+Lo0MKJzaf01ce+13LpIstHFXbM1j2rVM05JgVMz2ZVPmWevb
-         +6Se9+LDFP9zwwXATjOOQzm1HHbs/Fhba0Ftro+K/22eqtm003IZATLy+N8mzYYyRAlU
-         oBDTEl+7tMKxnr9JCMFZdxwuorm7KnanxnkqjAap4iGc3El6vnf6SotMaGDeZz98QJQB
-         tOEp3Dysdul/YxIlCy/p83kbKTVloUFXdcnyxBE4c0R9UiU7PvQ+qvEw5Y0enayhncMd
-         BtHw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=0x0f.com; s=google; t=1796115238; x=1796720038; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wS+BC7wjU0FRrbAS3QLrxn+c+KjxiWE0LZT7lYQLjTc=;
-        b=wNKidoCB3T1m44m24yxUtRQerrMgLO1Ziy9HjxZ2BNIe1vDu2WxtWZk+6c14mIENhW
-         lti+L1OIbfpql0GVJV2IAB6zVCfxFPf/GakjAp2y5Yys2FX6hPbdFSAstW/MikMHZhv/
-         fodEdXsnjALGMEWIDLXN3qBcKZ0qYCQS4DtRg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796115238; x=1796720038;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wS+BC7wjU0FRrbAS3QLrxn+c+KjxiWE0LZT7lYQLjTc=;
-        b=Rqcpacc8kCU+qPiTqQ49XRAvUxqBX4GFUqUUim2GduKHsvf+sja22tXO+y3iXhn/L+
-         JYuz6Z6If8JyVcZCcqT+ldZruB3EGeSMC0fskRBx5jg0xeXFCT32u/dreMgvqy9evRlK
-         63YpTUldiiYFdFS9Z8cjSugm/hXAjIFcfEW+lV9or2nKsKFWAnXm3qzpBC5Q+5kS1dyz
-         kAywJ+C2WyjXUf6ZdQxGGtSbnFjU5xUg2Phk/Hi7o1IlWmVkY2YC+lZsqFpyGKh72SbV
-         0u06lTU4OortTDkiE11P5vVysLSZcPtaiE0rCCSH9zRS4awX667Y4/Q2iRyD6F5oxo16
-         wgdA==
-X-Forwarded-Encrypted: i=1; AL+hErFx/K+CM00ZGmIWv8fzVxLj0WAgrrTW+4oyYKYgZrQx0epTpZQZJfNnpf7zksfvyStGYyV/deaiCkk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9VRHdj4nBnkqJlYk5vBj9o3jUT9A1jjtKfwJ4zlf0eUXrTy3bW
-	aIr0LFxEq6oRC6lDS7NzT4wG8up3OF5GebEDvv79gOD+8ucd+it1/Q3ZxKLx8NTCnqRbf/dnjLA
-	g3p3HKDPhGFivJUUvNG2L0rM1MWxRhgkhmczJJ4ix77kXhT/XNmPNRHo=
-X-Gm-Gg: AZFdTZcndL10PO5B8jJXgr4OqUj5+t+zDKHz2zA+zqtXSTk6eKDiwyiu6mCbJdsSdVH
-	phYDYCNF6OJOg5VwVYHkSvDFyTT6sPrumDODgz1+EWuvVd2I1T+K/OZDOk5UIFuVEzFxo61MVj4
-	xl5ktXxJPnBfC9QYHOuGx4odFcD6hKFCJ5dt8rJMo2A6UodflRi5KO2pcoRhmjmuaay59bmOWRt
-	Ngqb4vmJSAZCXQspGyy2hKt9fzTDFpmHpCUSdO7wsfwv+bnTp3VB0MNypnyPm0QC+7ec41CG4BN
-	Nf85HAjkNDFxEGekiuufUX/XyyY8+mtrqctsYmemZy1X6YJMfN9Wf9KwDcrl5Gqom5wsaAb5VeI
-	iNCfAezx4JKGncbdnxSaWqHaEvRfOLjz5cC/YSCTqVLJvErwyFJO00onN7RBUwl0w9TfPqQ==
-X-Received: by 2002:a05:701b:2514:b0:16a:c6f2:60c2 with SMTP id
- a92af1059eb24-1b55689fcb2mr34337828c88.12.1796115238463; Tue, 01 Dec 2026
- 00:53:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=FIgNSHfn
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=ry9FMVKInZ5jUquUUryKAZe4JAALmRbwnVLQ6cz/Z04=; b=FIgNSHfnBq4HO8AFPdKVp9suDo
+	1lJinyabMnTbbXPI53M6KZv9mOc+MCwxv/4EfgDEeAdD14pr50b++EIo2M4xV0EGQDbly4TuDWXIP
+	KQesS4utYolILcHur25KCZjBbK1G8XCqsqNmoPrjCKchGyr7OAkRI8O4g1pgWXDWef1syEQUmlqjP
+	knCrtW302LoCKu6Wx3rxvGB5+Fk/Z5CsCM9xfEPIx9WgPHW5TTs/QZVsJ4HR+NYTxuz59KOZBCBNf
+	uYRlnNOPPZ03vEJHYakQJv/gGOMIZ2Dacw3vUYIfWaM2gt3x7QMLVCtnapG1cYlLOXNKUVy6zBplq
+	NdGieFog==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Tobias Merkens <tobias@merkens.bayern>
+Cc: linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ linux-mmc@vger.kernel.org, Tobias Merkens <tobias@merkens.bayern>
+Subject:
+ Re: [PATCH 1/1] arm64: dts: rockchip: Wait after SD card power-off on NanoPi
+ R2S
+Date: Tue, 01 Dec 2026 10:49:34 +0100
+Message-ID: <y4l6ZwP_SdyhgbQK0CfbMQ@sntech.de>
+In-Reply-To:
+ <010201a22d909746-21eeb94f-7a0a-408b-8c55-24572d7a64ea-000000@eu-west-1.amazonses.com>
+References:
+ <20261130174550.2304-1-tobias@merkens.bayern>
+ <010201a22d909746-21eeb94f-7a0a-408b-8c55-24572d7a64ea-000000@eu-west-1.amazonses.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -100,35 +67,71 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119175002.458988-1-arthur@aheymans.xyz>
-In-Reply-To: <20261119175002.458988-1-arthur@aheymans.xyz>
-From: Daniel Palmer <daniel@0x0f.com>
-Date: Tue, 1 Dec 2026 17:53:46 +0900
-X-Gm-Features: Aa3M54qj9WuLOCmFFsIdh5Tei_yrCt5TfCHVbPec57e-lZmtnz3natJFGA79rvI
-Message-ID: <CAFr9PXnVmLcbj3LS0L5aOOMZ=JQT24Vg6ik1_nuUyjpW9uih7g@mail.gmail.com>
-Subject: Re: [PATCH wireless-next 00/10] wifi: cw1200: add XRadio XR819 support
-To: Arthur Heymans <arthur@aheymans.xyz>
-Cc: linux-wireless@vger.kernel.org, Johannes Berg <johannes@sipsolutions.net>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	devicetree@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org, 
-	Solomon Peachy <pizza@shaftnet.org>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-Hi Arthur,
+Hi Tobias,
 
-On Fri, 20 Nov 2026 at 02:50, Arthur Heymans <arthur@aheymans.xyz> wrote:
->
-> The XRadio XR819 is a 2.4 GHz 802.11b/g/n SDIO chip found on Allwinner
-> boards such as the Orange Pi Zero. XRadio likely bought the IP from
-> ST-Ericsson: the XR819's host interface is based on the WSM interface
-> of the CW1x60, and it reports the CW1x60 hardware revision. This series
-> therefore adds it to cw1200 rather than adding a new driver.
+Am Montag, 30. November 2026, 18:46:20 Mitteleurop=C3=A4ische Normalzeit sc=
+hrieb Tobias Merkens:
+> On a NanoPi R2S with a UHS-I SD card in SDR104 mode, the board hangs
+> after a reboot until the power is removed. After the reboot only the SYS
+> LED lights up, and the board does not answer on the network.
+>=20
+> The cause is not confirmed, but the likely explanation is that the card
+> is still in 1.8V signalling when the SoC is reset. The boot ROM and
+> U-Boot then cannot read the card, because they communicate with it at
+> 3.3V.
+>=20
+> Commit 3c6f98b6e64e ("mmc: core: Add power-off-delay-us support") makes
+> the delay after switching off the card supply configurable, and its
+> default is 1 ms. Set the delay to 10 ms so that the card has time to
+> discharge before the SoC is reset. This keeps the UHS modes of the card
+> enabled.
+>=20
+> On one board with one card, every reboot hangs with the default delay,
+> but every tested reboot succeeds with a delay of 1.5 ms or longer. The
+> 10 ms is about seven times the shortest setting that worked.
+>=20
+> The devicetree change and this changelog were written with an AI
+> assistant (Claude, claude-sonnet-5-5). The submitter reviewed both.
+>=20
+> Signed-off-by: Tobias Merkens <tobias@merkens.bayern>
 
-Glad someone finally did this. Is it good+complete enough that I can
-archive the out-of-tree driver I've been looking after for way too
-long?
-https://github.com/fifteenhex/xradio
+=46or that bit of changeset, this commit message is way too long.
+Please try to write this yourself - way much shorter.
 
-Thanks,
+Also your mailer mangles message-ids, breaking threading and one-patch
+messages don't need a cover-letter.
 
-Daniel
+> ---
+>  arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi | 4 ++++
+>  1 file changed, 4 insertions(+)
+>=20
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi b/arch/a=
+rm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
+> index 308e526..cc53a3f 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
+> +++ b/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
+> @@ -27,3 +27,7 @@
+>  		};
+>  	};
+>  };
+> +
+> +&sdmmc {
+> +	power-off-delay-us =3D <10000>;
+> +};
+>=20
+
+if this is needed to discharge cards to survive reboots, somehow part of
+me things if that is more a property for the rk3328.dtsi, instead of later
+having dozens of of patches for each board, after more people actually
+discover the issue and possible fix.
+
+Afterall most boards follow the reference design and 10ms on reboot
+(probably) don't really matter that much.
+
+
+Heiko
+
+
