@@ -1,61 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149263;
-	b=4bJRH1LnBLxSMrjKkG/vVxE5uYqrVpIwYNiyOhcB7bMvCN7hlwJgSa0lfdYNzjR0vpHd
-	 5tLQCII4uHIc/6D1m4UIgA0x0HNp+EUgQqmzIfY54vjyGJAfv3bhNhfpXAtz3dRSznAFF
-	 Z/CaDplWvuDyixnzIB7H1kDdeY5mixbXONB6eQtqZDqH6rwatDZZ3gg5aru4BTL5uJ2lI
-	 NzUPqkiSsOpd84W/tg8vGFR3VtxXma+8HxIMi23REKt3S5ayEPXLbyhlzfk4EWxisxnKq
-	 m+erkhJA43ZmVYHqVFj/McIA2IwQR2om7DSUCu23+tBTHsPWHTowCGaIX0gSWG/c/CA==
+	t=1796149920;
+	b=KybVGsnXyHpk89c60vG892OclZoQ2Z0Tj7t4njMrG+1puV2lE7fNeTiXPHKGyo5mhcbR
+	 3sYqovyME5t3HY4pAhN+5NZzRaexI3wokpVr7nczfmvJfz1BTfpaKj/Op6m25K64JicjU
+	 uTrUHRINvHHxMYiZUNTcnikgxNtwm3vMJwe+7imIWJY3m4zQjOomQ4iFvW/aCcVdiQEmf
+	 zX9NklSgU7J9yie0fMDMpsnudTaNAu2+DFWceEtOupHASGFK8TImlgno4GaFioO5ITcjn
+	 xvhvRe8LnynU0fqWAEWbDE6asUnu/sLqQf55Xs2aS7IIs2JFBro4GoG4EJqaFETSIPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149263;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=A70weegJOumBGVagUjWDYfd3+iQPxYskF9fqe3VB0lM=;
-	b=5RFw2fnYGE/JADkZjdyC6Lhz2170Zur+hBOMQaKnWHAN9mrOIgGwmbt0hg9c/4HnFvPa
-	 nvY8B5UE9jyI3yqgYD2QtuJaa48X5HV2LXgfnn68a7tdgi7pblxll5Buxz2CB5xrOHEte
-	 VBYqsgrTUdPz1aRKi7f/SwyEpzImkVGEvpJPGdtEgnudup+v8KPz3o3oN73AogEyKnmQo
-	 mMIzjIlxeGD6ZL/NO5wz3yk6o5pGx+qzxU/1aalhGwJ4+2z6286meqLDtISI2IAK+c659
-	 aJQXGGCaj0hVjnqlDbl7tNg17wxfKrOCEVZ1yIwXUnHaNJdJboxxXoO782A1ynNEfcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149920;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=75lFa/4fMKCWBZ6s5hE9e5wEBd3CUcQoCASonfGXRSs=;
+	b=LxJ1OvJAUeWjf6Ix7QB8yvk2AAKSbcpHFMS+Ii3wcae/2jl5JMAzCWh06RukOMZv2OSG
+	 AOJvuaHbzfieyi1lluBgflL/02bKdidVSRGNHmuO4H9L16EqGKBXCv7fs2SUSzLeKr38y
+	 fq6kM5yvla9gzFpT8aYNF/Kpu6542Ran+xwq5S3i+jdQHAwIQ4vgbQ7wqOji0JGOSXE06
+	 Mt+QKVOAj0GeRK1d2eXLtx639EMR2C6erM5qT5lAMHL4SxU+0prQyvOD3dEUAPOUPxpAL
+	 RTVCUtio3nOshn7Cf9EGdX3I2rjMVl4uMmoulXqN3GoyN35snHO6qLNIWMEwNyO/HMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3MrSN4d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GylihoyE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E72606A31A;
-	Tue,  1 Dec 2026 18:21:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B51606A31A;
+	Tue,  1 Dec 2026 18:32:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3MrSN4d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96D5F1F00893;
-	Tue,  1 Dec 2026 18:21:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GylihoyE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A861F00893;
+	Tue,  1 Dec 2026 18:31:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796149262;
-	bh=A70weegJOumBGVagUjWDYfd3+iQPxYskF9fqe3VB0lM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=B3MrSN4dnQaQ2gMa9sgLlor5DARW6e31RZB/Mjwykl//PVbXLpjUSgaZqy4COwReS
-	 pr/u7UGxSMobmXeuN3f8ptBm/awnxm3e8UEBrfaI+Y4vX+svoK4ms0w/VVJTu4CE1l
-	 ImBuj1AMxPPmn9RQdUvfVqduG9xBzwU3w4NOZpkGEYI5kFDOgtMNCgNpZcVdN5UgdS
-	 Zpam8eVo7oZO82/uNvo/TfNhP3Byq6brUV39lUNELnPV1xuWA7Q+GmYibTNMrI92OY
-	 jcMBLvOzF4D7pNlS36aFUWdwZApHC+Tvsk9Xz1iEnL7tQ1ki7+1hd3mbTIVEFo+lnD
-	 v/Ecvo9YqUSjA==
-Date: Tue, 1 Dec 2026 18:20:57 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Arthur Heymans <arthur@aheymans.xyz>
-Cc: linux-wireless@vger.kernel.org,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org,
-	Solomon Peachy <pizza@shaftnet.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless-next 07/10] dt-bindings: net: wireless: add
- XRadio XR819
-Message-ID: <20261201-stoop-dilation-9eb0563bdd6c@spud>
-References: <20261119175002.458988-1-arthur@aheymans.xyz>
- <20261119175002.458988-8-arthur@aheymans.xyz>
- <20261119-cyclic-shoplift-fde1709c7180@spud>
- <20261201083900.1-reply-conor@aheymans.xyz>
+	s=k20260515; t=1796149919;
+	bh=75lFa/4fMKCWBZ6s5hE9e5wEBd3CUcQoCASonfGXRSs=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=GylihoyEQodI8ndS0y9SHTS9T+XKWQpdI0SzTqqmB0grRmFJpxl89v4QGeQhbcesz
+	 5wnFfxg9Ya6Yoc61YnjwK4Qpl1BmNuxKrGGAiYQTCIwGTeBNG9thCzskMdroTsNnRf
+	 P8lRD2POQMOiZbS9anpd3GIawJjUC7zBAndGUsT9HTm/e9gMByOWptrn85RuqInOo5
+	 BFDzoquadQfY8AG2T0MSxAkMzwTFu7e1lpEDv4bxzxuzvZX5hyKyNHUGkYksEwFART
+	 dtgsCb/8EoJJtjrFrdc/oDQFnh9Obn34rBPZ7sH3A/8o6B7jcHF4MDbSocS9aDUuVN
+	 4NLG9NlSZrJMQ==
+From: Thomas Gleixner <tglx@kernel.org>
+To: yogo.0917.sabu@gmail.com, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Radu Rendec <radu@rendec.net>, Daniel
+ Lezcano <daniel.lezcano@kernel.org>, Dmitry Torokhov
+ <dmitry.torokhov@gmail.com>, Ulf Hansson <ulfh@kernel.org>, Adrian Hunter
+ <adrian.hunter@intel.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Russell
+ King <linux@armlinux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Alexandre
+ Belloni <alexandre.belloni@bootlin.com>, Linus Walleij
+ <linusw@kernel.org>, Drew Fustini <fustini@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev
+Subject: Re: [PATCH RFC v2 04/13] irqchip: add SiRF AT550 interrupt
+ controller driver
+In-Reply-To: <20261121-at550-rfc-v1-v2-4-b0309d0789b2@gmail.com>
+References: <20261121-at550-rfc-v1-v2-0-b0309d0789b2@gmail.com>
+ <20261121-at550-rfc-v1-v2-4-b0309d0789b2@gmail.com>
+Date: Tue, 01 Dec 2026 19:31:56 +0100
+Message-ID: <877bhsq2cj.ffs@fw13>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -65,48 +69,17 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="dmr+4aXTWkp2QTTv"
-Content-Disposition: inline
-In-Reply-To: <20261201083900.1-reply-conor@aheymans.xyz>
+Content-Type: text/plain
 
---dmr+4aXTWkp2QTTv
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Sat, Nov 21 2026 at 21:43, Yuugo Yoneda via wrote:
+> From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+>
+> Add an irqchip driver for the SiRF AT550 interrupt controller using
+> IRQCHIP_DECLARE and a linear IRQ domain.
+>
+> Validate the chip ID register before touching mask/level registers, mask
+> both 32-source banks during setup, route sources to IRQ while leaving
+> DSP mask registers untouched, set IRQ_LEVEL on mapped descriptors, and
+> bound the dispatch loop.
 
-On Tue, Dec 01, 2026 at 09:39:00AM +0100, Arthur Heymans wrote:
-> On Thu, Nov 19, 2026 at 06:01:25PM +0000, Conor Dooley wrote:
-> > Is this not missing several clocks and supplies?
-> > Datasheet I found online had multiple of both.
->=20
-> Hi Conor,
->=20
-> On the Orange Pi Zero I tested on, power and reset are already on the
-> parent mmc1 node (vmmc-supply and mmc-pwrseq-simple in
-> sun8i-h2-plus-orangepi-zero.dts) so the card can enumerate over SDIO,
-> the 24 MHz reference is an onboard crystal, and LPCLK uses the internal
-> RC oscillator.
->=20
-> I wasn't sure how SDIO bindings usually handle this =E2=80=94 is it enoug=
-h to
-> mention the parent MMC/pwrseq setup in the description (like
-> silabs,wfx.yaml does), or
-
-> should the chip's supplies and clocks still be
-> described as optional properties on the child node?
-
-I think that's probably a good idea.
-
---dmr+4aXTWkp2QTTv
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaw8QCQAKCRB4tDGHoIJi
-0hvzAP93BwotQe2c6+tFSovUwhrhG2VcsT++Rcrpn4BsVHWvogD9E300knZCurdZ
-MTbsqMeQmnNBdDIGdrxv+9cI5jzypQo=
-=a1cF
------END PGP SIGNATURE-----
-
---dmr+4aXTWkp2QTTv--
+Most of my comments on v1 still apply.
