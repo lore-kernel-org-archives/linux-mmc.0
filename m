@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122531;
-	b=X6mplzPvARQ/PZH8Z1wV3tOmFI2LPTE5pb58CrF+UjNLfYdxBl1ZlcA0vl2mDVW/XRC8
-	 L+RiDAD0jR66B5J17G3yHLuCJvkxHsx99IiAmdaZWlRzvIglbgH20X0VP4C55yI1ubnDX
-	 E7b0ZdPNnymKVtPFDj66dK+d2d7j2R539xGp44hQILdSI8IeE0pUj6G8H3JEqgNqPnbIY
-	 Q1SqkkVr7qSpU6HVuolcCtc/SXhjAEq34E37EJaJ/DjFE79B3k88SnRmU8GScfrSOG24o
-	 Jbv+R0af5vaMY9m7alZ/U3rfh8XpV7j0Wm+z4sBaNrzKFZ/chd0LGmnsBZxTg4J/9ow==
+	t=1796122538;
+	b=OOi2CxAXHaZXkfGZNoLlXl7v4wX7tbDp5luOZU607hyXmgm0+rpYdRgnTe2AZGhA0rv+
+	 teOXVlqJaKpn+S1C5Est6gCigMc/Op7buvQyBgKnlQqhVJwlDn3wh5NWQGA7qquvWx4CK
+	 /dRMbmD88TAj5unvYCBa2i5W/Qu4iJswNs5pq23gexPSi6RFBg1wuQl0neae/esghM7xZ
+	 YCG2UmKUvMbKPRdIRHG17La9X4nuEGwD7T6X147i8+BiNF3u4z13zMKx3b1UQyagdcubo
+	 kzzZhkYHvZyxs4RDU3O6zM80v1mDWYq8z7tvLnvu6Xj1y/YT1U7nAayB+J/0C4pSkbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122538;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ySJ2ZDNUlrm0bCES1ieeniilfk7hHgDijKO3VuFpxxY=;
-	b=aMyJJcMfTJHnL+m4sRGGzDYwG7zBrajlj7nQxCjss79ywfEkkDp1/2Yn3bA7lexbH/3i
-	 ytCRWrZTFSeRXmn8mtTfMvkTB6yuxh3k7NVbFDSrGdrjInkK29Xxg9b54DhW5h6RrIcVs
-	 Em8GDD8VWfzU3o0CvQaRan20VvBCsetFiOqd7l65HKsDEYoWSY4a3oa7PXUU7d6k73vFL
-	 buP35czKYnDjUqoVL0LFCrf5KEer191+5QtqEfpZd+N7G3iZFoN7yLJW7pnyibATgA0ng
-	 dqg+m6UFRpURRsibmOV/Wh97Rcd6yJ2eh/e+BtQfkdPckc2RVA4HVsZZ0HzjY4/TRAg==
+	bh=FmDsnmbnFrIC7notCCQoZIgdYIOQ6VlXib7+K9zMaDM=;
+	b=g89UXT3kT9UbmRZrW8z/q50tchABZOi+Jziu4dq5pC7dr2L08xNypUFrBg8T08kRPYA2
+	 oRvws4nKag5KqkdsvDfPSDRCDoGc2b54KW1nNTjaNfx7/RMOFLkiu/v3vSHkWgu9j7+KP
+	 QRXnwG6TpT25J37Ttn+XYK4QUG200nJAB4bKJeTnY1giXaS4yLQZRToQnnAD+RSf+Oocp
+	 lFkLC0hWWvcP1TD1kUabJvr0sqOvW1cigrgGlawG0KC19BZ80v/BbXr7WShl/LiGiqRl1
+	 DLw2WP9Y2XGB8LQ/NNVUhn7AXhFjGjWFFyTMl9HTctAso6ES3ZVYVzork41u/PhflXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrPyBKI1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNDOP9n8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A14A606A31A;
-	Tue,  1 Dec 2026 10:55:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C8C606A320;
+	Tue,  1 Dec 2026 10:55:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrPyBKI1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5173A1F000C1;
-	Tue,  1 Dec 2026 10:55:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNDOP9n8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 612831F00893;
+	Tue,  1 Dec 2026 10:55:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122531;
-	bh=ySJ2ZDNUlrm0bCES1ieeniilfk7hHgDijKO3VuFpxxY=;
+	s=k20260515; t=1796122538;
+	bh=FmDsnmbnFrIC7notCCQoZIgdYIOQ6VlXib7+K9zMaDM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=jrPyBKI1epfYXa9pQyuJy4ehLanc0WK1m2EmIz9d3snEhQ13ccmKXsG2nlaDDS2ti
-	 OzDj56UEfUV3AUqXUQXBeF6+t6F69oDDNUB5inJZWfH6Rs5CGEAKR0PhLcP6o/+zqs
-	 YjmsyH74xfBMftaUT4RCZj+dG7k9ez32N+7nGWJsIUs/issKv3vkfeYSsPsjJGFmbF
-	 WUlCzykpOg7jIFjZf/WHRhKmaF+mSLzgqy53d6u7AlYY8Zj1rIapw4o26c5eiZ/fk7
-	 1oOh2ZtfmcuFYkd5SE1C3B5h49Gma/VQ06CMQoIPbj9iiGoq6tE5yO+rejwwPp7YxV
-	 kRvE8CNBIesww==
+	b=JNDOP9n8DXQc9NSilsC5589521Cpr2dPVYnVrYBup+okTZq+/Cx8B8JBI6mly1YFf
+	 2gq0diXsnVxBZtHeYRC82u/FXuY4ZnQmCINIEK+/unJdl2mFp7GIXmKy08jO6ER0tU
+	 +Z/mUnM54wvMlbvyF/KGzZnoR/qNjHXEnDfZWbgcs74lzP06GGWzIPPLyiwt935VWL
+	 PuplElhkXLN9KNrI0m5HRc5nmjDnGEsvyIoHYOiZw47/3SojKqaWJB9a23XGDJHeN/
+	 KbJUq900N737cedQXzY47SZnXQ/PMMFMr2IY50Nh9k7XC4dDYeDfd210ezy+MqQXj6
+	 +ZkdnSiFI5dRA==
 From: Yixun Lan <dlan@kernel.org>
-Date: Tue, 01 Dec 2026 10:54:40 +0000
-Subject: [PATCH RESEND v2 1/8] mmc: sdhci-of-k1: No pinctrl state switching
+Date: Tue, 01 Dec 2026 10:54:42 +0000
+Subject: [PATCH RESEND v2 3/8] mmc: sdhci-of-k1: Drop duplicated voltage
+ settings
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-07-k3-sdhci-fix-v2-1-6645f4fe6eb1@kernel.org>
+Message-Id: <20261201-07-k3-sdhci-fix-v2-3-6645f4fe6eb1@kernel.org>
 References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
@@ -68,55 +69,48 @@ Cc: Long Wan <long.wan@linux.spacemit.com>,
  linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
  Yixun Lan <dlan@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1064; i=dlan@kernel.org;
- h=from:subject:message-id; bh=8mXC4NMP+roK5u+bHb4MqPKuyHjzTykrkfNsZkr0hVU=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeAABD6cjkATHQvoc5Qkn9BMWLUrgyGMCo55
- 5Uegyj48NiJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6ngBsUgAAAAAAEAA5t
+X-Developer-Signature: v=1; a=openpgp-sha256; l=984; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=3puq5OFtO5HI5QZQ4nL+3Hx/CZvdFgwkQP7kD6RHS3E=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqeHTUqbGWU7+NW6qP7ngFvJIe5wM5FazgOO4
+ QI3kZdLpmuJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nhxsUgAAAAAAEAA5t
  YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
  maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+1aghAAnedsF7B305b+Lp1Cr5KNyyF4GvA8W/Hmw10LxJ4TguDp0ZEVK1iCI
- kHJ0+DiwRWKgPYSwQfOWimIIAqUctqmnikwHO3+O2Vku6eVzKiI/JOroGKxhXDfoIGqASab+Qsn
- +kyeW+Ev9HOrunuJolmXFVF7Zs5JJVWQrdJmoxnMb9Wpm0QuJnNg2m9lHkxMYWT+NXI4hEwTFEI
- IjVUTSNf12J08N3n/pBohwLvaITk3f8z4Ub/YMNSwk0AwgTeVTc0gQR9ejYS7DcmWE41ayfeGXf
- bKngoZAaE7M9/St5u8Tz2Bibly6BXbcUoFkiwQDgRlHycVgy9WUQnoFQZ9S2NWiNyJpOlUmzBLk
- UWJJB0TyvOdMgDfanJQkjeSBdn23f+mzQzzCjUYluE1y6OhwjqD25GE4XpBc69mmZ+F+an8kmKk
- q+UxurpVRbQ0nTN32FzQOtBGbhJ2eJnebeilSReSwVf+MNbQy9mZsv5VvAJ7eUnTG5n090n5tvt
- Rc1lgQ1oUuwOFTVA8E8lpSJcfaR+L8oM6aRLeI6tjjxncQb4SGE92GE5lehu0N16Q6LOSkyKOQ/
- GCY/xbKKulrFidu/5gBkHofbmuj8aX7TimQfDPvH2p6VhQzhIIDkN5EAT95Xhvs+xPkpRNit9jG
- qYzorKW8AVpC4fZklVYXQY5D+vymNA=
+ QACgkQMarqR1lNu+3+NQ//YZeBlEQlOe+yQp5Ue03nche4JC8iDLMQXCdJnTYsHLq3YUVBHZDXR
+ xOJrzeMJxjMcqXqRKDe9g5oEWr0VsC2KL4418kiI8BRLBq4HMOcrHcAzdB328lk7VEc+/lxSxVF
+ ygt2p3zZvisS8H0kKAd/OV4Rg1iEZyUx0swp7nD4flBobd+sSq4yrhfoWHoiDQ5fHZKWg/1NWsq
+ kCd845Jk+pT9QDzOlWQ99+0OWfFxFOSNtvxs2yhhEjUayd4K8nQ7Or89ZCNJtW9QJIJOhEVA3Kt
+ usxddmXvoBOggioJuDRciFGXDaRnwQgFTdnEmzpEYCCPbooNgx/GaX4oIiJVLdt/kYyng5zYaC/
+ soVSQpxg7Hw1E+CW3lWJe8IMJRJyNKZR8lwqTnXb/G73KEI64iNN5PRPe0fLZ+mx7jRIs2f/omx
+ wA0NwHeHMk/+16FCWVnjKzHkMyFuzJPZdbNELx4wKlHjOT/pEo+IZ2Fcao5TW3V2wPST9XJefYB
+ EGR6XVG9biF1NhFGBpL/FV7mEILa06Lgp75G13MN97zmtj9QExTHgDcokMJ1LI+UOmB58i23iRa
+ Xw33yf4hrT0k2eiAizR77pD6h2t+pVmb/i5L15et/X2LlcLwwf+X12KDySG7GPa+epnfWMYeaXY
+ 56rSDiXuXHb3wmDniCgJLJN6UVGY4Y=
 X-Developer-Key: i=dlan@kernel.org; a=openpgp;
  fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 
-From: Long Wan <long.wan@linux.spacemit.com>
+No need to set 1.8V Signal for non-SDIO hosts, it will duplicate
+what sdhci_start_signal_voltage_switch() already handled there.
 
-No need to switch pinctrl state if the SDHCI controller only support 1.8v
-IO voltage which DT will only provide a "default" pinctrl state, otherwise
-function pinctrl_select_state() will trigger a NULL pointer error.
-
-Fixes: 00a97fc57c09 ("mmc: sdhci-of-k1: add regulator and pinctrl voltage switching support")
-Signed-off-by: Long Wan <long.wan@linux.spacemit.com>
+Fixes: e5502d15b0f3 ("mmc: sdhci-of-k1: add support for SpacemiT K1 SoC")
 Signed-off-by: Yixun Lan <dlan@kernel.org>
 ---
- drivers/mmc/host/sdhci-of-k1.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/mmc/host/sdhci-of-k1.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/drivers/mmc/host/sdhci-of-k1.c b/drivers/mmc/host/sdhci-of-k1.c
-index 37b0911e7cf2..9596d79fa97f 100644
+index 68b9958f8683..f86f3636f5a9 100644
 --- a/drivers/mmc/host/sdhci-of-k1.c
 +++ b/drivers/mmc/host/sdhci-of-k1.c
-@@ -407,8 +407,12 @@ static int spacemit_sdhci_start_signal_voltage_switch(struct mmc_host *mmc,
- 	if (ret)
- 		return ret;
+@@ -195,9 +195,6 @@ static void spacemit_sdhci_set_uhs_signaling(struct sdhci_host *host, unsigned i
+ 		spacemit_sdhci_setbits(host, SDHC_MMC_HS400, SPACEMIT_SDHC_MMC_CTRL_REG);
  
-+	/* No pinctrl */
- 	if (!sdhst->pinctrl)
- 		return 0;
-+	/* No "uhs" state */
-+	if (!sdhst->pinctrl_uhs)
-+		return 0;
+ 	sdhci_set_uhs_signaling(host, timing);
+-
+-	if (!(host->mmc->caps2 & MMC_CAP2_NO_SDIO))
+-		spacemit_sdhci_setbits(host, SDHCI_CTRL_VDD_180, SDHCI_HOST_CONTROL2);
+ }
  
- 	/* Select appropriate pinctrl state based on signal voltage */
- 	switch (ios->signal_voltage) {
+ static void spacemit_sdhci_set_clock(struct sdhci_host *host, unsigned int clock)
 
 -- 
 2.56.0
