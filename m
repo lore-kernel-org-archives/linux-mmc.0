@@ -1,82 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.199.235.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148685;
-	b=uHsT5ivB2/recmH61FuoLzuDl8LoxZgezl2JbO2laY7e/YL8ZZB6Mu3FD/poNv/tAEhT
-	 2u9bPSZ3YErkapR9PIn7MGr6U71YoWDaYaGw2AnbPjRqHCr49HukDGu8qj3sm3kqbGfor
-	 cu0ovI7/JTrchRHtdrbQjYpAVCtVIUdSw5ciqNSBONCA9RDouyLp1lKP8dE6vWjBtx6ZV
-	 YNrlhYREStz+KNTv/5xJqGABTnUqinEpp8lIrPkW91e+OGJu4ubOFTy/T+z9CEd/jHush
-	 Hs32wHEgXjVmX5l9N2hrgVz+tA3gpavQ8R+dpDm+oZOyWYty+NqxNc9fpzdStrcRkPw==
+	t=1796149263;
+	b=4bJRH1LnBLxSMrjKkG/vVxE5uYqrVpIwYNiyOhcB7bMvCN7hlwJgSa0lfdYNzjR0vpHd
+	 5tLQCII4uHIc/6D1m4UIgA0x0HNp+EUgQqmzIfY54vjyGJAfv3bhNhfpXAtz3dRSznAFF
+	 Z/CaDplWvuDyixnzIB7H1kDdeY5mixbXONB6eQtqZDqH6rwatDZZ3gg5aru4BTL5uJ2lI
+	 NzUPqkiSsOpd84W/tg8vGFR3VtxXma+8HxIMi23REKt3S5ayEPXLbyhlzfk4EWxisxnKq
+	 m+erkhJA43ZmVYHqVFj/McIA2IwQR2om7DSUCu23+tBTHsPWHTowCGaIX0gSWG/c/CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148685;
-	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:
-	 X-Virus-Scanned:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VOgBdeYGvFd2x02PXAylmydMXQ78dguMxEwbCxyVEOE=;
-	b=0yYa7dzQNT7hgumeuoZK9hLqE1+MmQn6EfxqlsXTlntWYEq4/eV0RxTuVe7uiRWvUkYU
-	 tftuzKcFf4psFJmj3loVzsaQmCkPjiSR8c9IyAxK7+UOxMkDTVYzx/BXB6AK3Dy+I396B
-	 YLotQAA6IAy5GltZ8NE4C1hzcknGMewMEfAnDi30+1WI/xwvpzgtxC3apOhjZHH4pFw4S
-	 P1gWsxWYwdXWof//kJRpyHCyjpwvXhkEhU1HaebtpkWpY4NzzDrzCDPmt85FpaKMo02u4
-	 9uvfgyVoJ5E7foe5sPvJWWx+7wl4JewMcPq93fpb8INnnkq9nKLrnBB7R9hix+jw1yQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149263;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=A70weegJOumBGVagUjWDYfd3+iQPxYskF9fqe3VB0lM=;
+	b=5RFw2fnYGE/JADkZjdyC6Lhz2170Zur+hBOMQaKnWHAN9mrOIgGwmbt0hg9c/4HnFvPa
+	 nvY8B5UE9jyI3yqgYD2QtuJaa48X5HV2LXgfnn68a7tdgi7pblxll5Buxz2CB5xrOHEte
+	 VBYqsgrTUdPz1aRKi7f/SwyEpzImkVGEvpJPGdtEgnudup+v8KPz3o3oN73AogEyKnmQo
+	 mMIzjIlxeGD6ZL/NO5wz3yk6o5pGx+qzxU/1aalhGwJ4+2z6286meqLDtISI2IAK+c659
+	 aJQXGGCaj0hVjnqlDbl7tNg17wxfKrOCEVZ1yIwXUnHaNJdJboxxXoO782A1ynNEfcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cirad.fr;
-	spf=pass smtp.mailfrom=cirad.fr;
-	dkim=pass header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=pt0gDB5Y;
-	arc=none smtp.remote-ip=194.199.235.221
-Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3MrSN4d;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49648606A331;
-	Tue,  1 Dec 2026 18:11:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49648606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cirad.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cirad.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E72606A31A;
+	Tue,  1 Dec 2026 18:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=pt0gDB5Y
-Received: from retz.cirad.fr (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTPS id F14F020D1759;
-	Tue,  1 Dec 2026 19:11:23 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTP id D2F0F20D1749;
-	Tue,  1 Dec 2026 19:11:23 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr D2F0F20D1749
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
-	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796148683;
-	bh=VOgBdeYGvFd2x02PXAylmydMXQ78dguMxEwbCxyVEOE=;
-	h=From:To:Date:Message-ID:MIME-Version;
-	b=pt0gDB5YGvLM35Y4jiuosr3CGZ3Mv20RcjBuzwXINQb/7DLSmtz804Wr2Btw9jvQ7
-	 RNOOSSHrO101U4gLFN7Hornh+v/XbaZBICykfKLfkyZEsJhXcQPYFWSBTd6zs4OoVq
-	 kfDZauR14gUqcJCUV0EuLJHDv98yJYPa3Vi+DQOP1WmEs4K7JGRYEChtoO6AsaOUcv
-	 Ix/MmyN8vTKKZuiqCMczEPPP+EF4PIwu7g/zPyxc5CGMnon6o+0gTBH1BOLE6ciMex
-	 ccl44xJEpUNxXBDP2Rjh6nms8BH/yAR/sHtoGit5ZdgjXNnJ3+P5zsDP9ek42rPuZ8
-	 TFpKnTQwgZ3+g==
-X-Virus-Scanned: amavis at retz.cirad.fr
-Received: from retz.cirad.fr ([127.0.0.1])
- by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
- id tiW2L91zdQnh; Tue,  1 Dec 2026 19:11:23 +0100 (CET)
-Received: from localhost.localdomain (78-196-243-100.subs.proxad.net [78.196.243.100])
-	by retz.cirad.fr (Postfix) with ESMTPSA id 13CEF20D17E0;
-	Tue,  1 Dec 2026 19:11:23 +0100 (CET)
-From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
-To: Yixun Lan <dlan@kernel.org>
-Cc: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Long Wan <long.wan@linux.spacemit.com>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Iker Pedrosa <ikerpedrosam@gmail.com>,
-	Anand Moon <linux.amoon@gmail.com>,
-	linux-mmc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev
-Subject: Re: [PATCH RESEND v2 0/8] mmc: spacemit: Improve clock and tuning logic
-Date: Tue,  1 Dec 2026 19:10:47 +0100
-Message-ID: <20261201181104.1436476-5-frederic.mahe@cirad.fr>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
-References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3MrSN4d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96D5F1F00893;
+	Tue,  1 Dec 2026 18:21:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796149262;
+	bh=A70weegJOumBGVagUjWDYfd3+iQPxYskF9fqe3VB0lM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=B3MrSN4dnQaQ2gMa9sgLlor5DARW6e31RZB/Mjwykl//PVbXLpjUSgaZqy4COwReS
+	 pr/u7UGxSMobmXeuN3f8ptBm/awnxm3e8UEBrfaI+Y4vX+svoK4ms0w/VVJTu4CE1l
+	 ImBuj1AMxPPmn9RQdUvfVqduG9xBzwU3w4NOZpkGEYI5kFDOgtMNCgNpZcVdN5UgdS
+	 Zpam8eVo7oZO82/uNvo/TfNhP3Byq6brUV39lUNELnPV1xuWA7Q+GmYibTNMrI92OY
+	 jcMBLvOzF4D7pNlS36aFUWdwZApHC+Tvsk9Xz1iEnL7tQ1ki7+1hd3mbTIVEFo+lnD
+	 v/Ecvo9YqUSjA==
+Date: Tue, 1 Dec 2026 18:20:57 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Arthur Heymans <arthur@aheymans.xyz>
+Cc: linux-wireless@vger.kernel.org,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org,
+	Solomon Peachy <pizza@shaftnet.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH wireless-next 07/10] dt-bindings: net: wireless: add
+ XRadio XR819
+Message-ID: <20261201-stoop-dilation-9eb0563bdd6c@spud>
+References: <20261119175002.458988-1-arthur@aheymans.xyz>
+ <20261119175002.458988-8-arthur@aheymans.xyz>
+ <20261119-cyclic-shoplift-fde1709c7180@spud>
+ <20261201083900.1-reply-conor@aheymans.xyz>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -86,19 +65,48 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="dmr+4aXTWkp2QTTv"
+Content-Disposition: inline
+In-Reply-To: <20261201083900.1-reply-conor@aheymans.xyz>
+
+--dmr+4aXTWkp2QTTv
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Hi Yixun,
+On Tue, Dec 01, 2026 at 09:39:00AM +0100, Arthur Heymans wrote:
+> On Thu, Nov 19, 2026 at 06:01:25PM +0000, Conor Dooley wrote:
+> > Is this not missing several clocks and supplies?
+> > Datasheet I found online had multiple of both.
+>=20
+> Hi Conor,
+>=20
+> On the Orange Pi Zero I tested on, power and reset are already on the
+> parent mmc1 node (vmmc-supply and mmc-pwrseq-simple in
+> sun8i-h2-plus-orangepi-zero.dts) so the card can enumerate over SDIO,
+> the 24 MHz reference is an onboard crystal, and LPCLK uses the internal
+> RC oscillator.
+>=20
+> I wasn't sure how SDIO bindings usually handle this =E2=80=94 is it enoug=
+h to
+> mention the parent MMC/pwrseq setup in the description (like
+> silabs,wfx.yaml does), or
 
-Tested v2 (on top of the tx delay v2 series) on a Banana Pi BPI-F3,
-v7.4-rc5: no regression. The eMMC runs in HS400 enhanced strobe (1 GiB
-direct read at 200 MB/s, 8.7k IOPS 4k random), the SD card in high
-speed at 15.6 MB/s, and 5 unbind/bind cycles of the SD controller are
-clean. The tuning paths are not exercised on this board (HS400ES needs
-no tuning, and the SD card stays at 3.3 V). W=3D1 build is clean.
-Testing done with the help of Claude (AI assistant).
+> should the chip's supplies and clocks still be
+> described as optional properties on the child node?
 
-Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI-F3
+I think that's probably a good idea.
 
-Fr=C3=A9d=C3=A9ric
+--dmr+4aXTWkp2QTTv
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaw8QCQAKCRB4tDGHoIJi
+0hvzAP93BwotQe2c6+tFSovUwhrhG2VcsT++Rcrpn4BsVHWvogD9E300knZCurdZ
+MTbsqMeQmnNBdDIGdrxv+9cI5jzypQo=
+=a1cF
+-----END PGP SIGNATURE-----
+
+--dmr+4aXTWkp2QTTv--
