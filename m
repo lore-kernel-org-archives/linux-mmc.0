@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128299;
-	b=YMDirt5yiMrwkyhzH2DFIe15FgcQcWvZvAVUfsA112iScQWl8r/+5l0moe+UY5seMFQT
-	 1U+8HVwxWdB5JR64pRjRsvW6IudMyPk4bqXVpP3NL6NLj/r5Ls4vt3/3lnBBfGPd6f6no
-	 jwckEtWqsc4wR3Ajoasdjo+tBbPlRlHDkNBt60wqZhypbf4PG8R0qQJ4Tl58lPai2lQiP
-	 lhh16GMUfbe9zg26pgOmBygenjoXJpL7hLqBApFGlRmoT0fn2FnJ1agSJ1orpkySiWiDA
-	 VHtIPFbfVhSRntURmov9U6C6tGXITi4K3RnC0ZXHkzFZ9QoacisbeK2Ka1lYObSXriQ==
+	t=1796128303;
+	b=zY0LTkk8RDefOD4kAjARfP95dqaFH/nHz+vEYuPyHO2N9box8dsChlFlp2Kyc3bMH5y3
+	 US3m8Trd0InOlDnQL7Tp7snkghC5/Y3tqrIwQ66LvfwcVHt8u4A/HowIVpPHHjslPfr7L
+	 ULuYMVyQ0BkwvUeyVWlaQ8zvBJOnQbZX7ZRIIIP3ByzVK8GsKFrBdNnzY1y69J2CUlfti
+	 l0PI4PK+SEJhAaICKecxgvDUr4VYdf9nXlp29ZSD5+hs7xusKAg1xtSc+Bmo7IX7iKlvc
+	 zK919osYatzwDq3pJ/r0oZxu3GexvQbCS/YgkTQ0iperD4cSv3Qem7Wsit7ZDtOxP8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128303;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=odhQ9LMVIfcy+XMIoxx7lHLsjYYPpvyvjNE1KV2YQZI=;
-	b=R7YIKBMYssL9b+kJDYpP3OafubfZRd3bsmcjMVmz61Zu+O0nYqM08NOGRfSL0rkrbzuT
-	 4GwKncmWKItHKjxYIh9FwnQ6DpSvP8Sb2QHZC9HE05r3aA5tT4Ebx3zFF+YWvJ/RWXCxM
-	 TewJmSLMrv5TflcIIb2cMNF2kH5ztbSF5D1+NTLZ6T9aqTIi/DBBdcUawOJB2xWV5iep/
-	 w/PENyhbTVKS/Wd5fR0rLg+MhA8SUXvkmQdp/4PPrz15olt2fY9x5h3kicKW6ixz0FdKr
-	 gsPpIsndbD43CZKsRrZ6yeDbadT/bF/nuvzfNddUPOruKIenQ/CBENnsg75cVNQoiAw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IkMq+AFvU0vVAaX09iZ+CvyDtf2nMtSbJcLgqILr3co=;
+	b=rpNViqx0JIQYSmtCSFcAm96gULymY7xXikWia8EBokjkF4znnmLypDat10hNs9bfjCOF
+	 EThGCAJuM7q0EWRcdM1wqUuMOCwipGJWEyb+bj1/ynPym/CY3J45k0DDCxCXwj19b6tJV
+	 rsa5zY1CQDPf6mR6BnDm8R7d/FA3nSG+nzQWywacRrbqx78fkJ723CbBHtZs2A3V646Q2
+	 YUk7+ArgejbLXklWW2FUqy96bZxUU7xiFjuhNE78ywnbhyLYKHH3TP3oiJB1mO7nJ3vkT
+	 Lem97EnOUzcFbplk86pMrmjrBA2sbcrGzzd9XQUvzUbu6pQGCgNh6Juvs0jXun95tlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aEGOGyTw;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7iIdOxr;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14124606A330
-	for <linux-mmc@vger.kernel.org>; Tue,  1 Dec 2026 12:31:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14124606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 103CB606A31A
+	for <linux-mmc@vger.kernel.org>; Tue,  1 Dec 2026 12:31:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 103CB606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aEGOGyTw
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0458cc9easo90675515ad.3
-        for <linux-mmc@vger.kernel.org>; Tue, 01 Dec 2026 04:31:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7iIdOxr
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f046b0adc0so67759395ad.1
+        for <linux-mmc@vger.kernel.org>; Tue, 01 Dec 2026 04:31:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796128297; x=1796733097; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=odhQ9LMVIfcy+XMIoxx7lHLsjYYPpvyvjNE1KV2YQZI=;
-        b=aEGOGyTwJVHUQTnAWlqSLUWTkHqs0idGS62N0W0+KQlevBjn7kCLpk8JeYb9Fmdckc
-         JvDZXFHpItmkW6AABJXT+MidWMuFfNVXUr4/7YBM40mtdSUDxZaFnbb/Owqw/MJBz88A
-         Oh3Z+5rYujvAqVyowKGrSVd9P/NnyA1X5mfJ+O+rAYmshvQLCwj+UFHT1rXWON5WB0nq
-         C/YVW73uZDMmveLsbrCnuwFW2vvwgXjwJqFVxLmLE+Xl+JSJ3tXsyNk/zsooAnvTrgoA
-         jQJ8MqKi4QCcTUnDmH/4Tx8sp7wS82/TpAxMp0vOruyZWD9RsfyrbEtQjvn4q0hB/IGY
-         Jk5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796128297; x=1796733097;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796128302; x=1796733102; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=odhQ9LMVIfcy+XMIoxx7lHLsjYYPpvyvjNE1KV2YQZI=;
-        b=WLL/YAPF1YtnXcnAvQABnJKryzMIprVhLhy5y0t5tfwhePsnYGwvMK0CQ1ASzyaK2S
-         TF41vQe+Lm2nxkNlVA/HJSIjHSmkJCZJ2wjtJTfcknwEI9EeMY8q2bFEC5JdC+pstqng
-         9SLYZMnrXtgM813bmrwAhd702mfXMnEBcUsTKoEGZfw36i6ZXOaO9XkoMq+Hoal3EJeq
-         0If3tvpXZwdma9+kezSloA5h2b5JV2S7JbSpXBgWDyFivMVeGdbg7xy4HOL0jD+aEFxc
-         IgdB+jefiRECb73FLqs4gzW1sdOqVdsT5z0q3JbgjFDc2KqVYxwBlDxdzhLB2DLI7eR4
-         yf1g==
-X-Forwarded-Encrypted: i=1; AL+hErFgIt7c+xIHfjhNJP0puO1zZ9JRAvmG8iUgoTMVM+Rb+EKp20WlwiCZ9KI8CEMVWsMsXVjlgVXnr4g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Yiksq7e0Mh1426lBhkNwgC8q76FNhHs4/HZczlGc5dJIPdLlr
-	mUW2MctyptaIvNr8/TVa4qayF5RksZL5ONSh1PK6fKml6duds5zKNXno
-X-Gm-Gg: AZFdTZcWSlni/HQ1nvUBv0iaZy4SS+bv02zwAH9O59ijP/Vg2+mtzRbnocqYVyOol2L
-	UYHabDFz2O89rgkt8s6mGhNPBcEbhzYiF06arkjqvNjpYQZTdIh5iedxqhfc/+hbdQ57Ly7UGXc
-	1xiIN8SpM5A+mMhtG170iyHrkiqvc6KNRBJvWhO/mJLFXLNNCMyRnZOq6wCpnR1LKUvjF+wLPPK
-	RVQ2wybcDa4erQe/AraldusVzN9n+o+agtaC2lTgYv/q79GUFMsEfdo1EfbwHMl6C40B6ht+nnn
-	71+wXW2Qxmv/2kS0FqkLjdda+3bfPt9B0ySm83G1h/ASf4cboOozemPHHx+YDko4018xIk+sjU8
-	b5XrCiGwN1WR7lbz2j32ke+iHOT3fGjZ56S/VGuQJV8Lo8XhAHQDRtPi2OITvC+ki7ovsbJWeIY
-	43gEzLUGHdSyBSNSC/UbRfgY9XwsUMR9RMK9qhd99XrV1vgaoFBNGa+4FCHD0cBy+ziEA2KXe45
-	D12W/n60hOXFr6ZGUHAX1YfcTDd0NcWMjmkSUHLzbtmUCreAFaif5N6d6Hv/Pc7eweqlen+NWa1
-	pupDTGAXnZWj1dwTrZQsDYN/I6Hii89WXJtT5qbzaT20IAmQAkoiQDjR1U5u+uEaGYYB3FWP
-X-Received: by 2002:a17:903:19cb:b0:2ed:2c40:6273 with SMTP id d9443c01a7336-2f03f1c08c5mr383945065ad.40.1796128297057;
-        Tue, 01 Dec 2026 04:31:37 -0800 (PST)
+        bh=IkMq+AFvU0vVAaX09iZ+CvyDtf2nMtSbJcLgqILr3co=;
+        b=W7iIdOxrGWAirknnJ4LXnkAeeY+8RFw+e/bSKn3CeZBnPkUPC5NSRaAcSCBUFwJfJh
+         0l9BK3jg9r3ZMDIV9vfY0Yb7oTiMBCPin6Qurt/ticFPHg+odiB0IEtT6KvRXxqBFYZF
+         NH21u+cIwrO7li8a8BpjIiW4Ds5EzMzJ+87cLvzhJRtHSDqHAELQW9Rrep3fySdMxgWW
+         cDYFGxEaniT1aOFRLbJBgGewSY0fc7YoEAT3foFgTCkCYw+N2+icSBKV6ON8v52uw0mN
+         ZavrVWn2+qqtykMR4h/rrHhkdmBkwx5Jkho1spbVfpIS8J/t5ukEY08qvqvxAViBNP1b
+         pcjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796128302; x=1796733102;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IkMq+AFvU0vVAaX09iZ+CvyDtf2nMtSbJcLgqILr3co=;
+        b=ARTCe6Xnh+WU4SF+KK7h5mYA6boPioCQx7DwyHrchYtVHhy0N8J1Z9HgygcMCwFQ8q
+         XbdRadMVv7fVPdiVKechVczkM2E1SSXSdxKfNzIz4IrVEZY/RgWgCtM8VcKtxu2HrANl
+         cDCfRL48U3/1QCIRAPzsiwFf5RpixYzLAVNUA1/mW4ylA5G17zbYj76LfoQBHVFeNFpT
+         acn2ISVMoQoGAuKXovu74vxNhSaeVeUi9yGgXooGgpV1OuDwGvgI8n1TlPYMIFUs061E
+         U52r35MiySs43u1KgiHyrRMSfjdwESovofkMUFi6e6WjUm67ZgYJHKjGlDo6ilDpiWI+
+         kqAQ==
+X-Forwarded-Encrypted: i=1; AL+hErG1MwYb3myKjBHzB46TPNZKw3d+Z2R5dg5FnxCR96+0rpQU52D/tYmQ3jHMqZl9kGbAlRt62PxEuwk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9CK3COHVW4wVSz1pRVnigJWjZUYxqmWvx40SmB8IhhCzfimTSs
+	vSNTvhnf7Q55YyPcUkHl+RlSobUoqlt1iGjJ0GgFCPMbH6RIsUgr2JkT
+X-Gm-Gg: AZFdTZeOd7IPeAvGT6KcbUkCqaaYrW5RMuikAfBG1WJAUcPMeLGJr0a8ODtUQkT1c/o
+	txsYLP8D823i0lfF7zXjuZ38XveAdslo/nPL7Nl7sJT2Y4ma/aKgumrbiw5NCr10bTcqotwRISk
+	Wn/7TwGzLlllXNgh1/qezkvDbDAz1CjWOa0Fv6CHyULBXPzpBa4uyRXPVrkfA2IBCPgejGyrj5K
+	2WwzXp5cEcc7JSCdqiawzCSwMUU0kK35peO0Fn+c7BH/X0mUOigt2kuuYnQFIMCyNqepzUqpGnz
+	iOYbEEmrNr6Y2STdkdp8cKeTS8wjWjSMitEwuAR5QMlhbeXVvNKF1lwXjgrDD9SIUtjFYK0hPYA
+	eLq5vS7lt5Ic7+mqtridqJLhYpVHFdjavMsPqSUvuw8MuxG0BJEWkUb0HExhpoGIod+kPZwNAIH
+	OWwCqh2Ub5hSPsD1ZbuLe5VmppNRbaMnaD3SFbTBFgobdcxxFpxCeQPJd7pWSvPy+bjfnWpxZvG
+	Djcq1kEfAqFiwYWrBBiPveILGt6qbELVRNmnsqrCQcpCsw3hgLWDwCREpLeKxhBfvjDeY21sC1F
+	WY7MeQGzSImemYr+rg4sGEyiXDv44k4rsQXdvgfPXCJcSja6vLM=
+X-Received: by 2002:a17:903:1a68:b0:2ed:205e:eac6 with SMTP id d9443c01a7336-2f03f16993emr357038065ad.39.1796128302187;
+        Tue, 01 Dec 2026 04:31:42 -0800 (PST)
 Received: from WIN-EMAETCAKUL0 ([101.94.236.74])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f099a4d875sm141489255ad.37.2026.12.01.04.31.34
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f099a4d875sm141489255ad.37.2026.12.01.04.31.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 04:31:36 -0800 (PST)
+        Tue, 01 Dec 2026 04:31:41 -0800 (PST)
 From: ZHENPENG YUAN <yuanzhenpeng210@gmail.com>
 To: Ulf Hansson <ulfh@kernel.org>,
 	linux-mmc@vger.kernel.org
@@ -88,10 +89,12 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-amlogic@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] mmc: meson-mx-sdhc: fix DMA error handling and add bounce buffer
-Date: Tue,  1 Dec 2026 20:31:28 +0800
-Message-ID: <20261201123130.814-1-yuanzhenpeng210@gmail.com>
+Subject: [PATCH v2 1/2] mmc: meson-mx-sdhc: complete failed DMA requests with zero bytes
+Date: Tue,  1 Dec 2026 20:31:29 +0800
+Message-ID: <20261201123130.814-2-yuanzhenpeng210@gmail.com>
 X-Mailer: git-send-email 2.54.0.windows.1
+In-Reply-To: <20261201123130.814-1-yuanzhenpeng210@gmail.com>
+References: <20261201123130.814-1-yuanzhenpeng210@gmail.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -103,68 +106,191 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Ulf, Martin, and all,
+The interrupt handler records FIFO and response errors in cmd->error,
+while it records data CRC errors and timeouts in data->error. The
+threaded handler checks only the latter before it unmaps the request
+and accounts the full transfer. A command error can therefore report a
+successful transfer length, and a data error can leak the DMA mapping.
 
-First, please accept my apologies for the long delay in following up on
-this thread -- some personal matters kept me from getting back to this
-sooner.
+Clear bytes_xfered at the start of each attempt. Wait for the controller
+to finish or reset it before unmapping every data request. Account the
+transfer only if the command and data both succeeded. Propagate a failed
+ready poll as well, since the recovery reset aborts the transfer.
 
-This v2 series follows up on the RFC discussion [1] and addresses all
-the issues raised there, including Ulf's request to see an updated patch
-[2] and the critical bug flagged during RFC review [3]:
+Check for an idle controller before programming the next command. Keep a
+DMA mapping error local to its request so subsequent attempts can retry.
 
-1. Fix DMA completion, error reporting, and retry handling (Patch 1/2)
+Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogic Meson SDHC host")
+Link: https://lore.kernel.org/r/sashiko-outbox-192112@kernel.org
+Signed-off-by: ZHENPENG YUAN <yuanzhenpeng210@gmail.com>
+---
 
-   During RFC review, Sashiko flagged [3] that
-   meson_mx_sdhc_irq_thread() only checked !data->error without checking
-   !cmd->error before accounting bytes_xfered (and, in the RFC, copying
-   from the bounce buffer). That same bug exists in the upstream driver
-   since its introduction: a command error can report a full transfer
-   length, and a data error can skip dma_unmap_sg().
+Notes (meson-v2):
+    Changes since the RFC:
+    - Separate the DMA completion fix so it can be applied independently.
+    - Check command errors and idle-poll failures before reporting progress.
+    
+    Sashiko flagged the command-error case in the RFC. Codex assisted with
+    the implementation and changelog for this revision.
 
-   Patch 1/2 separates this into a standalone fix ahead of the bounce
-   buffer change so it can be applied and backported independently. It
-   clears bytes_xfered on each attempt, checks controller readiness
-   before programming a command and propagates poll failures, unmaps DMA
-   for every data request, accounts bytes_xfered only when both cmd and
-   data succeed, and keeps DMA mapping errors local to the request.
+ drivers/mmc/host/meson-mx-sdhc-mmc.c | 85 ++++++++++++++++------------
+ 1 file changed, 50 insertions(+), 35 deletions(-)
 
-2. Add 128 KiB multi-segment DMA bounce buffer (Patch 2/2)
-
-   In response to Martin's question in [1], the comparison reported in
-   [4] confirmed that MMC_CAP2_MERGE_CAPABLE alone does not help on
-   Meson8b (Xunlei OneCloud): dma_get_merge_boundary() returns 0,
-   host->can_dma_map_merge remains 0, and max_segments stays at 1
-   (13.05 MiB/s vs 13.11 MiB/s baseline, compared to 69.43 MiB/s with
-   the 128 KiB bounce buffer for 1 MiB sequential reads).
-
-   Patch 2/2 updates the bounce buffer implementation since the RFC:
-   - Selects direct DMA vs bounce buffering based on data->sg_len == 1.
-   - Allocates the 128 KiB bounce buffer via devm_get_free_pages() and
-     falls back to single-segment requests if allocation fails.
-   - Keeps the tested 128 KiB transfer size and bounds
-     mmc->max_blk_count so block-mode SDIO requests fit as well.
-
-Disclosure and testing status:
-- Codex assisted with refactoring the v2 patches and changelogs.
-- The OneCloud throughput numbers were measured on the earlier RFC
-  bounce-buffer prototype. This rebased v2 series against mmc/next
-  (7aa13b7bc3a4) has not yet been compiled or tested on hardware.
-
-[1] https://lore.kernel.org/linux-mmc/CAFBinCBo0C=KABcg5ueDTRSJhF9vmWnPwYHbaMGTOYppOsabwA@mail.gmail.com/T/#t
-[2] https://lore.kernel.org/r/CAPx+jO_oAnJFY9hodP6gxPCD2ch0=+0MNXkKoJXz=3OzeAq+iQ@mail.gmail.com
-[3] https://lore.kernel.org/r/sashiko-outbox-192112@kernel.org
-[4] https://lore.kernel.org/r/CAEDN0nBEK5PvkV-eC11XHYG04Occgs6o9_9K67OZn+xtkh68yQ@mail.gmail.com
-
-ZHENPENG YUAN (2):
-  mmc: meson-mx-sdhc: complete failed DMA requests with zero bytes
-  mmc: meson-mx-sdhc: bounce multi-segment DMA requests
-
- drivers/mmc/host/meson-mx-sdhc-mmc.c | 155 ++++++++++++++++++---------
- 1 file changed, 107 insertions(+), 48 deletions(-)
-
-
-base-commit: 7aa13b7bc3a4d1efc0cbe3d24233db2c033cbf01
+diff --git a/drivers/mmc/host/meson-mx-sdhc-mmc.c b/drivers/mmc/host/meson-mx-sdhc-mmc.c
+index fb49ea71289e..1f8f8f0fbdb6 100644
+--- a/drivers/mmc/host/meson-mx-sdhc-mmc.c
++++ b/drivers/mmc/host/meson-mx-sdhc-mmc.c
+@@ -100,9 +100,9 @@ static void meson_mx_sdhc_clear_fifo(struct mmc_host *mmc)
+ 			 FIELD_GET(MESON_SDHC_STAT_TXFIFO_CNT, stat));
+ }
+ 
+-static void meson_mx_sdhc_wait_cmd_ready(struct mmc_host *mmc)
++static int meson_mx_sdhc_wait_cmd_ready(struct meson_mx_sdhc_host *host,
++					struct mmc_command *cmd)
+ {
+-	struct meson_mx_sdhc_host *host = mmc_priv(mmc);
+ 	u32 stat, esta;
+ 	int ret;
+ 
+@@ -111,10 +111,11 @@ static void meson_mx_sdhc_wait_cmd_ready(struct mmc_host *mmc)
+ 				       MESON_SDHC_WAIT_CMD_READY_SLEEP_US,
+ 				       MESON_SDHC_WAIT_CMD_READY_TIMEOUT_US);
+ 	if (ret) {
+-		dev_warn(mmc_dev(mmc),
++		dev_warn(mmc_dev(host->mmc),
+ 			 "Failed to poll for CMD_BUSY while processing CMD%d\n",
+-			 host->cmd->opcode);
++			 cmd->opcode);
+ 		meson_mx_sdhc_reset(host);
++		return ret;
+ 	}
+ 
+ 	ret = regmap_read_poll_timeout(host->regmap, MESON_SDHC_ESTA, esta,
+@@ -122,11 +123,13 @@ static void meson_mx_sdhc_wait_cmd_ready(struct mmc_host *mmc)
+ 				       MESON_SDHC_WAIT_CMD_READY_SLEEP_US,
+ 				       MESON_SDHC_WAIT_CMD_READY_TIMEOUT_US);
+ 	if (ret) {
+-		dev_warn(mmc_dev(mmc),
++		dev_warn(mmc_dev(host->mmc),
+ 			 "Failed to poll for ESTA[13:11] while processing CMD%d\n",
+-			 host->cmd->opcode);
++			 cmd->opcode);
+ 		meson_mx_sdhc_reset(host);
+ 	}
++
++	return ret;
+ }
+ 
+ static void meson_mx_sdhc_start_cmd(struct mmc_host *mmc,
+@@ -223,8 +226,6 @@ static void meson_mx_sdhc_start_cmd(struct mmc_host *mmc,
+ 		regmap_write(host->regmap, MESON_SDHC_ADDR,
+ 			     sg_dma_address(cmd->data->sg));
+ 
+-	meson_mx_sdhc_wait_cmd_ready(mmc);
+-
+ 	if (cmd->data)
+ 		host->platform->set_pdma(mmc);
+ 
+@@ -382,12 +383,19 @@ static void meson_mx_sdhc_request(struct mmc_host *mmc, struct mmc_request *mrq)
+ {
+ 	struct meson_mx_sdhc_host *host = mmc_priv(mmc);
+ 	struct mmc_command *cmd = mrq->cmd;
++	int ret = host->error;
+ 
+-	if (!host->error)
+-		host->error = meson_mx_sdhc_map_dma(mmc, mrq);
++	if (mrq->data) {
++		mrq->data->error = 0;
++		mrq->data->bytes_xfered = 0;
++	}
+ 
+-	if (host->error) {
+-		cmd->error = host->error;
++	if (!ret)
++		ret = meson_mx_sdhc_wait_cmd_ready(host, cmd);
++	if (!ret)
++		ret = meson_mx_sdhc_map_dma(mmc, mrq);
++	if (ret) {
++		cmd->error = ret;
+ 		mmc_request_done(mmc, mrq);
+ 		return;
+ 	}
+@@ -572,38 +580,35 @@ static irqreturn_t meson_mx_sdhc_irq_thread(int irq, void *irq_data)
+ {
+ 	struct meson_mx_sdhc_host *host = irq_data;
+ 	struct mmc_command *cmd;
++	struct mmc_data *data;
+ 	u32 val;
++	int ret;
+ 
+ 	cmd = host->cmd;
+ 	if (WARN_ON(!cmd))
+ 		return IRQ_HANDLED;
+ 
+-	if (cmd->data && !cmd->data->error) {
+-		if (!host->platform->hardware_flush_all_cmds &&
+-		    cmd->data->flags & MMC_DATA_READ) {
+-			meson_mx_sdhc_wait_cmd_ready(host->mmc);
+-
+-			/*
+-			 * If MESON_SDHC_PDMA_RXFIFO_MANUAL_FLUSH was
+-			 * previously 0x1 then it has to be set to 0x3. If it
+-			 * was 0x0 before then it has to be set to 0x2. Without
+-			 * this reading SD cards sometimes transfers garbage,
+-			 * which results in cards not being detected due to:
+-			 *   unrecognised SCR structure version <random number>
+-			 */
+-			val = FIELD_PREP(MESON_SDHC_PDMA_RXFIFO_MANUAL_FLUSH,
+-					 2);
+-			regmap_update_bits(host->regmap, MESON_SDHC_PDMA, val,
+-					   val);
+-		}
+-
+-		dma_unmap_sg(mmc_dev(host->mmc), cmd->data->sg,
+-			     cmd->data->sg_len, mmc_get_dma_dir(cmd->data));
++	data = cmd->data;
++	if (data && !cmd->error && !data->error &&
++	    !host->platform->hardware_flush_all_cmds &&
++	    data->flags & MMC_DATA_READ) {
++		ret = meson_mx_sdhc_wait_cmd_ready(host, cmd);
++		if (ret)
++			goto done;
+ 
+-		cmd->data->bytes_xfered = cmd->data->blksz * cmd->data->blocks;
++		/*
++		 * If MESON_SDHC_PDMA_RXFIFO_MANUAL_FLUSH was previously 0x1
++		 * then it has to be set to 0x3. If it was 0x0 before then it
++		 * has to be set to 0x2. Without this reading SD cards sometimes
++		 * transfers garbage, which results in cards not being detected.
++		 */
++		val = FIELD_PREP(MESON_SDHC_PDMA_RXFIFO_MANUAL_FLUSH, 2);
++		regmap_update_bits(host->regmap, MESON_SDHC_PDMA, val, val);
+ 	}
+ 
+-	meson_mx_sdhc_wait_cmd_ready(host->mmc);
++	ret = meson_mx_sdhc_wait_cmd_ready(host, cmd);
++	if (ret)
++		goto done;
+ 
+ 	if (cmd->flags & MMC_RSP_136) {
+ 		cmd->resp[0] = meson_mx_sdhc_read_response(host, 4);
+@@ -625,6 +630,16 @@ static irqreturn_t meson_mx_sdhc_irq_thread(int irq, void *irq_data)
+ 		 */
+ 		meson_mx_sdhc_clear_fifo(host->mmc);
+ 
++done:
++	if (ret && !cmd->error)
++		cmd->error = ret;
++	if (data) {
++		dma_unmap_sg(mmc_dev(host->mmc), data->sg, data->sg_len,
++			     mmc_get_dma_dir(data));
++		if (!cmd->error && !data->error)
++			data->bytes_xfered = data->blksz * data->blocks;
++	}
++
+ 	meson_mx_sdhc_request_done(host);
+ 
+ 	return IRQ_HANDLED;
 -- 
 2.54.0.windows.1
 
