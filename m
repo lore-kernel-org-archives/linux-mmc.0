@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796106995;
-	b=xLJQC/Na8O4300sic+6BSMDlXKlbVQmiBXEV/Qa71k4kEMH3u2ElJP00918r5L00pNlA
-	 RaIIJjkRBzJm7srjYsNKX8qccHWbsHGT4Q7N02Hj1dU6fayIsTpzMcFqWTobiGkkoLrkh
-	 0bC8YT8rubiOqH4wAg6Yz08R5HXAicX93mdvgWzuufadbkrtF2UqBBQIPJVMlLtI1Jcl5
-	 4HpXfWlcAVbG2krQ6kgK0u3RKyGiiiQv672vdiTxriQkEgGp4vG7QC8sFKPO1A213FyR7
-	 YTBsxtn+LeHpodX2Rp7IBJLY3xw5tSl49l2m7CDchASS+7CeKkV1O484hJj68TbGjJA==
+	t=1796107003;
+	b=bNpDJIrab7KiWICUHgDnt408blltmd2qjUKEpp1yED3e/VOw9c/SQ9F7mHQYCfvQMHNY
+	 8B/M6h8J+ZH80nGjGxtng0QWFm6Tx0bcdTpOTjWomqRKUYB9NtyqzxPAStb6MHwcMPRFE
+	 qydJzmXbITvNZrA/uzMFbuVxIBX8ay/9jdvyexGn31YjowTtG7E7K28MH0oPrJdldfmrA
+	 2VMMoA+W7Tn2FRgoqVAQC5QcPlnELBUUdtQ70PArBQkEZDgAnwlfH5yHFtvvgSI6PjsXG
+	 vKllY95zLEPWMJCg5iZ++qgBkdbQEvjdG5uHNewbuVkdTWdQw02fRvA2ZDfQuaaevCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106995;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mQnPiBNIOywt6OBaKRFUzPeXc+/nfxbgwM9wj/KhgdA=;
-	b=JTeCCnxATTuppSC9qaA22LZS/Z6PcIuDLiHmzonRN4z23iu/DHm06ZWghA40v5u3+O9p
-	 9qdT/WiQke2DGiqIPoq7gzk4U+319k0bSAIzktvrUZ/Dbmqku7XkwSMyyEigBEhoJVMz4
-	 pMfke5nlBOniYiKHGgvf/FHi/ufrHsmlSfwK4YJtt4lelYp9lwXNLVQqnDpWd9KBvDRr8
-	 YWV5dGZBJnhp2XFCAZtMu4CR5qK3c15wrr7auViJIebH3Z8x8Ov84fsnha71cnft1XfC7
-	 l3krvnk37gIDDdC0EnDb6yd4MRVnXbcUi6KhClxzzUauUsMftO7jb7vfCWl77DJuvIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107003;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rc8oAecfuJFULgd091HW7NzW1K4ZLuT3Q9nPrnsubNQ=;
+	b=kcJ7b6dg/d/BhGyKEIaxLu35xSPwblVE8DpMyJWTbCLA+HAQLQzG6qqA9M/LysjP08Ls
+	 wAZMdshXlEVjxm2pzK7yegqSqBZY8RORUaHla7sNyzZ5ov458cTEa2lVja4gLWUHzig4h
+	 ykdvgw3pQ6EQV9YTqVAz9qFQHdyhqaZgetrt1jTaHnkRnaIK2SuiWFmPz08vfubXK8s0S
+	 g7gyNmjBsfztedrQinNVcNd1MMs00riJ9LwI0MbLcO3Tofjwwpbb5RKpY+Y0j8C3HlYEz
+	 0985AhQptF9Sx5H+XEaHXc2jSr0Ik1IYIJvH/zPe6/+a/08CYfK55nZ+kK0ufq+ld5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtBb9xfk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lR6AAFFX;
+	arc=none smtp.remote-ip=95.215.58.1
+Received: from mta1.migadu.com (out-1.mta1.migadu.com [95.215.58.1])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A78A1606A31A;
-	Tue,  1 Dec 2026 06:36:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ECB0606A331
+	for <linux-mmc@vger.kernel.org>; Tue,  1 Dec 2026 06:36:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ECB0606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtBb9xfk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98CA31F00893;
-	Tue,  1 Dec 2026 06:36:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796106995;
-	bh=mQnPiBNIOywt6OBaKRFUzPeXc+/nfxbgwM9wj/KhgdA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JtBb9xfkKRjPPKE6iV7AVEV7okfVbwCESA1e0bFv6f1zAsbW1rBw9LHpATjfm7Br4
-	 jw454LjbQyPnDNXW5uxuILH/1u0UshtrSTjt1hwxVLt940b+ih7+03hhsNE7CD7ZEn
-	 ZRcXImtcbOThXdh1xhcf2XZGJRVoyXdoxyXME4YdYal0kKz++rReXldcBW20bAziY7
-	 42PhfWEl6vxo6YERBYZy77X1foir4uxRvhbfgma+Oujz2NgnAt5nE8wCkN5BmBXg0B
-	 IB/o692XySGXAmBVYnztwWnPmcemhdIY5UwjaLMb4hzLA3hLhhALBX/aNUFpqS/FPJ
-	 urBeP6dCoEa0w==
-Date: Tue, 1 Dec 2026 06:36:32 +0000
-From: Yixun Lan <dlan@kernel.org>
-To: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Long Wan <long.wan@linux.spacemit.com>,
-	linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev
-Subject: Re: [PATCH 0/7] mmc: spacemit: improve clock and tuning logic
-Message-ID: <20261201063632-GKF27669@kernel.org>
-References: <20260902-07-k3-sdhci-fix-v1-0-b15c5d0f64fd@kernel.org>
- <3973e934-df9f-457e-bba5-7dea5f782931@intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lR6AAFFX
+X-Envelope-To: linux-mmc@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=iAf8Ai11IrOWw7zWLWqUXFNsd5+d/emIJIW0oTGCEks=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796107001; v=1; x=1796711801;
+ b=lR6AAFFXuqciiIG9c5Ag89eWI9BHQQJpAg+PZuvgDva8G7ZmFCGrqRD0be/sIDOD8J4SoIkO
+ +Raf27c2nNo/gfKfGzY5a5C4aBAv351kbxTfatgJx0KxFDI5DTvmg3DwXpUV/gsSw8ylhetlQhD
+ c4+vUyf71cyU0LvOlKhqGuss=
+X-Envelope-To: linux-mmc@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 79c230d438c6746b;
+	Tue, 01 Dec 2026 06:36:41 +0000
+X-Mizu-Trace-ID: 79c230d438c6746b
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <dcbf502a-6e2d-4ce3-83b2-67bc87e9a65f@linux.dev>
+Date: Tue, 1 Dec 2026 14:36:33 +0800
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -58,28 +58,50 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <3973e934-df9f-457e-bba5-7dea5f782931@intel.com>
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@linux.dev, Ulf Hansson <ulfh@kernel.org>,
+ linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] Add SDIO userspace passthrough support
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+References: <1789975099-157594-1-git-send-email-shawn.lin@rock-chips.com>
+ <CAPx+jO8UC-6be9-24eXgWdrFnm047niARcNR2CaOjm0jP_CEHQ@mail.gmail.com>
+From: Shawn Lin <shawn.lin@linux.dev>
+In-Reply-To: <CAPx+jO8UC-6be9-24eXgWdrFnm047niARcNR2CaOjm0jP_CEHQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi Adrian,
-
-On 11:40 Wed 09 Sep     , Adrian Hunter wrote:
-> On 02/09/2026 11:04, Yixun Lan wrote:
-> > This series includes some bug fixes and improvement to
-> > SpacemiT SDHCI driver, which relate to pinctrl, PHY,
-> > clock, tuning logic. Most of them are quite independent,
-> > but put them together here for people to easy review.
+在 2026/11/26 星期四 23:50, Ulf Hansson 写道:
+> On Mon, Sep 21, 2026 at 9:18 AM Shawn Lin <shawn.lin@rock-chips.com> wrote:
+>>
+>>
+>> SDIO cards are normally driven by function drivers (brcmfmac,
+>> mwifiex, rtw88_8723bs, ...), but bring-up, debugging and factory
+>> test frequently need to poke the SDIO register space directly:
+>> CCCR/FBR in function 0, or vendor registers before any function
+>> driver is bound, and some deployments, notably lightweight IoT
+>> boards, want to handle the SDIO function entirely from userspace.
+>> Today the only way is to write a tiny kernel driver per device.
 > 
-> Please cc the authors and testers of the fixed commits.
-Ok
-
-> Also have a look at Sashiko comments:
+> My sincere apologies for the huge delay in reviewing this.
 > 
-> 	https://sashiko.dev/#/patchset/20260902-07-k3-sdhci-fix-v1-0-b15c5d0f64fd%40kernel.org
-As I've not seen any reply from sashiko to the mailing list or even myself, but
-only got above URL link, so I will just send out an new v2 with fixes, then address
-issues if there still complaints.
+> I am simply not convinced that it's a good idea to allow SDIO function
+> drivers to be implemented in user space. My concern doesn't only cover
+> various new use cases this would introduce, but also about bringing
+> another ABI to the MMC/SD/SDIO subsystem. And to me, it looks like for
+> no good reason.
+> 
+> However, in regards to debugging, bringup and similar, yes, we may
+> have some pieces missing. To address these problems, I would rather
+> suggest that we look for in-kernel solutions and if it turns out that
+> we need some new SDIO helpers, I am certainly open to discuss them.
+> 
 
--- 
-Yixun Lan (dlan)
+No worries at all, and thanks for taking the time to look at this.
+I understand your concern, let me go through the series again and see if
+any of the debugging /bringup helpers can be extracted as small in-
+kernel improvements.
+
+BTW, I'd also appreciate it if you could take a look at patch 3.
+I think it stands on its own and could be separated from the rest of
+the series. If you'd rather I resend it as a standalone patch, just
+let me know.
