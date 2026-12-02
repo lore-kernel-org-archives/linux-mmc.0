@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234739;
-	b=1lQPsVP98s0Bsc3y5SLaK+QxqkZNvUq0wJh/gUXZlK6jUXyLVvj34Rc/M/lsV7epdqq/
-	 M9x+cJD4+TqKr6ENA9f1/0fYnERI8RCc9qissyQ+qWWkTxiZTRjbEL8AJhLRIqNiyoUAc
-	 O+OaLnNfeeeu/FyJSQ2PuELTNp5Sfsfk8O+gOEbdyuEBUp/P9Gm0iX5AiaHIvvx++gt4R
-	 lWlrQKfaMuc2fK6sBZcCERcc5CfvJptVqwrY0YwfT4Tcpw6g/skdb8biWx3uqBi0oI6y2
-	 yP/Po1TfYhcop6wNpsllyoqTcq8+Y3DDWKPNn1WHDKmrjhPim9OHZVwI6hKwhC8E69w==
+	t=1796234810;
+	b=C6iaQKUpFiDywgyVOJSw303HH0wstCUWXJ5zVwzXour38rO0rGYME6XZShsbvywjk7pC
+	 rjsmHaiXIMn9UR8RNBAlKbYVTMc6ImNBLZcqmyPJq/A8OrMFl27vFdmLGGeJdXG2quIt9
+	 ZJZcX058x3A30CAK3kazKHssopkDacuxRjuPZFbYH2kL1UZHuxRqLhCYHJPIBLO6h9QHr
+	 pl+4g+gxiRBNxbT3C6AV5jQLnOohF85Wc+onL3z+GSTx3aJ7dGmhlfAGUSmM+2APFrpPm
+	 lusCjCu3K4AY+CnNDoG4Udx/NIumKKGG/M0v5wEyw2lGPtBJtuFD4r4wPuHskptdMew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234739;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=hQIzNTKRUQ2wdBB0qoNCZlnPm9lxWGhEDsRDQ90jkuk=;
-	b=39I2EHCupA9HxI/a74DCxvqjhciZTyab27XMU05eCWFAIxjQaWeDNuegQI8jYnX+zWbo
-	 THEJ9axCkAdb5pcTm+LWcCmuVBErCRczLShJmYtvSknQspx4NcS0NH5KVeS0wpeScJ8Kt
-	 CZXhjouBwTUZ+cE7X6ymY/oGw1mEK104erA+Urpf8/tF4AYZP4Rl4sctLzBNLdF79YZSM
-	 LoIJEkujLBiQCXagYxOtoNz3w14rrTeQgiZqa0lL9dOlcDJxBEjM17MuzDq11COPsx3B7
-	 g427JM3/IKT91cJnXyG335FZl7Nug4gJBY+LlA2Q4AIbPUnAlUdJXUZsG/uMpt8baXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234810;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yHrhZbqZJM8R8TbJYWI+YDAqFmuxFBj5Vw3RfMD8oyw=;
+	b=n2bDY846vdPYNAu7R+6dSm9kMBQ3A5WIS3U40pKekVQXMvt6aiEjWsN6C71hJ0i7ZglX
+	 k2ixfe7AgahvciWgdyK1oxacn+rHQZ/bvvaM/3T1fwpzOOwvemMZcEqc+gZb/c5qN8z+B
+	 RDcjp9YXhi6xX9Lq3kPpxSUdOdiRvunRDQeLQXDGSR/J2sC/fcIQErDjM2uslgCIJsCWN
+	 ecOhKfMGHa9QZArk2QcYT14YeDcPR31qQvMUMtDPvtSXyso9e7CSZ8CfymZ1m7V1D76no
+	 wLQWlAXnEMyt2l1hxAdFyFhTxVYRS9XZyU1o14w6N/0fvDuUVCmoU52IVVMNv3nx+JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1pv5zSb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kM3f/QkZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE017606A6A5;
-	Wed,  2 Dec 2026 18:05:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C400606A68A;
+	Wed,  2 Dec 2026 18:06:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1pv5zSb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 005441F00896;
-	Wed,  2 Dec 2026 18:05:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kM3f/QkZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FDAB1F00899;
+	Wed,  2 Dec 2026 18:06:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796234739;
-	bh=hQIzNTKRUQ2wdBB0qoNCZlnPm9lxWGhEDsRDQ90jkuk=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=h1pv5zSbR8XiXxRUZkWJrnQBGOxGH+EDLEg0cdI2uX/yiNFiXl9WXZJDdKdWzRqUs
-	 DYndXssYGPRuP0S299Zd6ROvCkjk1bxKh0wUmAayh3z63J/ogZXp/Db3viewUXJHda
-	 e0R3lhEtEQor4IH58eiSmWVMnscWTxIoDNfIV5rZG1OKjY5gi9TTRY/NFTnr0vMGJe
-	 4tBwZXfYQU9GQFy8cT5Mvb23E21rGlFBnSor6ioqrbmPUiBqA+3/nnx4lm2VNjotMq
-	 p0K2EOu1rTZPfCH+la5jEH5aViRjOrEVaG9NatZmxfWhCBB8dJaa+kUVNa20GoXWHe
-	 FioXlbG7wqc6Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB9A93808236;
-	Wed,  2 Dec 2026 18:05:38 +0000 (UTC)
-Subject: Re: [GIT PULL] MMC/MEMSTICK fixes for v7.4-rc6
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261202133332.143246-1-ulf.hansson@oss.qualcomm.com>
-References: <20261202133332.143246-1-ulf.hansson@oss.qualcomm.com>
-X-PR-Tracked-List-Id: <linux-mmc.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261202133332.143246-1-ulf.hansson@oss.qualcomm.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc.git tags/mmc-v7.4-rc1-2
-X-PR-Tracked-Commit-Id: 428260df6b8740cfbcbd83c6279109c996366d08
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 0df89587a56e0f0392a9d5380334fb87ec4f2690
-Message-Id: <179623473755.2105562.3059292441221564658.pr-tracker-bot@kernel.org>
-Date: Wed, 02 Dec 2026 18:05:37 +0000
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Linus <torvalds@linux-foundation.org>, linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+	s=k20260515; t=1796234809;
+	bh=yHrhZbqZJM8R8TbJYWI+YDAqFmuxFBj5Vw3RfMD8oyw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kM3f/QkZMsNMt5gkHBE1QZiltY5EfmeP+dtGyJbEDv5fooTwNj+uuyoeHKwDC5lm5
+	 YUOc0WP2GIQSfG+u0sHoS72aIBvMqCX5K5q4G/llv4SCoWp872IlyotK1W05RPwwH7
+	 iydzA9C5GmXpsgMVlDg4Gv74mbUWRR/aiIlUhxoKJtMq1rZ0AGSANHlqdxB5hFsGst
+	 gsU/BVJ+sBdnIOghzhKYKUworw0OspJyyztx3qd6Mf+sNVUMjIwytzTegRrreUFqvd
+	 5NR+LyVOKeJ0CfbvKJKtY8KAOF2wcUHMKc2+hBtaCJxsn0YXom/2pxAW/z8eFQTaOR
+	 6F3LL+AMKvdTA==
+Date: Wed, 2 Dec 2026 18:06:45 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Arthur Heymans <arthur@aheymans.xyz>
+Cc: linux-wireless@vger.kernel.org,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org,
+	Solomon Peachy <pizza@shaftnet.org>,
+	Pablo Mazzini <pmazzini@gmail.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH wireless-next v3 07/12] dt-bindings: net: wireless: add
+ XRadio XR819
+Message-ID: <20261202-deafening-channel-52fcdd72cb7b@spud>
+References: <20261202103431.3727508-1-arthur@aheymans.xyz>
+ <20261202103431.3727508-8-arthur@aheymans.xyz>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -67,16 +63,28 @@ List-Subscribe: <mailto:linux-mmc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="POFxXQ/eH9ayg6e+"
+Content-Disposition: inline
+In-Reply-To: <20261202103431.3727508-8-arthur@aheymans.xyz>
 
-The pull request you sent on Wed,  2 Dec 2026 14:33:31 +0100:
+--POFxXQ/eH9ayg6e+
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc.git tags/mmc-v7.4-rc1-2
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/0df89587a56e0f0392a9d5380334fb87ec4f2690
+--POFxXQ/eH9ayg6e+
+Content-Type: application/pgp-signature; name=signature.asc
 
-Thank you!
+-----BEGIN PGP SIGNATURE-----
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxBeNQAKCRB4tDGHoIJi
+0kizAQCQVVhKCaQ04onyfErfBazWhmQERgg0iRNCKa7jCw/cYwEAmIXverrTGGXa
+nZJkNi3bkgvhyaKzzQ3U8Rer6znjfQE=
+=x1Yp
+-----END PGP SIGNATURE-----
+
+--POFxXQ/eH9ayg6e+--
