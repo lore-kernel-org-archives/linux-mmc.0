@@ -1,88 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229694;
-	b=MSLAJ0iqShRMxYlNW2fayjrQz6dAjKXZHUawOGOAV3QnwB/oMFl9PEPOt0dsHCrZJ5VL
-	 //yIthd4SuOKLYAPl7LE14jIOFBZv7w5wX52we1zMKLSgo6nnb9fQ784QspbSJYE0Nq/8
-	 VN59Sc2MotXzZCVY8fLimnhVn6qv86iOtw/vNkWU6Qlds4uXlGEv5TIU2VRlh27yv+It/
-	 9s0W4tt0Su8/Ond0yYkAo16f80xWHXTUHr21evayP5CV1FCFD2ALlfQ456AdnSPtry/lE
-	 wNxQgSi6Kf2hm8SpNxbxf8TBdvYropeNIfJH+sjF1fAxaohlJzyXLr+niTv5fhGW1Ng==
+	t=1796234739;
+	b=1lQPsVP98s0Bsc3y5SLaK+QxqkZNvUq0wJh/gUXZlK6jUXyLVvj34Rc/M/lsV7epdqq/
+	 M9x+cJD4+TqKr6ENA9f1/0fYnERI8RCc9qissyQ+qWWkTxiZTRjbEL8AJhLRIqNiyoUAc
+	 O+OaLnNfeeeu/FyJSQ2PuELTNp5Sfsfk8O+gOEbdyuEBUp/P9Gm0iX5AiaHIvvx++gt4R
+	 lWlrQKfaMuc2fK6sBZcCERcc5CfvJptVqwrY0YwfT4Tcpw6g/skdb8biWx3uqBi0oI6y2
+	 yP/Po1TfYhcop6wNpsllyoqTcq8+Y3DDWKPNn1WHDKmrjhPim9OHZVwI6hKwhC8E69w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229694;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
-	b=SiEomqDN6sYroltXButT6E8pyMMe9yGQvJaOB1gOdMNHhIT2+okAiPPdrOqxtSNL44qj
-	 hypN/Qpf3J2QG+ldQna0itoVWO0mtY+XfdixWtopSXYf3nUUVAYzsP+yBkCOUTY9kHeEJ
-	 tATXAlW9rPwBAd4MN2Tb++EBVgtnYOpzTTBApuLpg9p8VSqsksQWrjOXI2ygHb25KsQwH
-	 OZcsaEFAQiI5VPvFCYE/4FIbCqHegrD6kvtBrtY2847QFNkMIb1doUR8r6iZVCn2050EY
-	 6m1HOYplrgRq8fJOQ3LujWlx9+Iju+rNM0txeZduWD/TSDpTmcjVyyQdEzTasmzymsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234739;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=hQIzNTKRUQ2wdBB0qoNCZlnPm9lxWGhEDsRDQ90jkuk=;
+	b=39I2EHCupA9HxI/a74DCxvqjhciZTyab27XMU05eCWFAIxjQaWeDNuegQI8jYnX+zWbo
+	 THEJ9axCkAdb5pcTm+LWcCmuVBErCRczLShJmYtvSknQspx4NcS0NH5KVeS0wpeScJ8Kt
+	 CZXhjouBwTUZ+cE7X6ymY/oGw1mEK104erA+Urpf8/tF4AYZP4Rl4sctLzBNLdF79YZSM
+	 LoIJEkujLBiQCXagYxOtoNz3w14rrTeQgiZqa0lL9dOlcDJxBEjM17MuzDq11COPsx3B7
+	 g427JM3/IKT91cJnXyG335FZl7Nug4gJBY+LlA2Q4AIbPUnAlUdJXUZsG/uMpt8baXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1pv5zSb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7995606A31A;
-	Wed,  2 Dec 2026 16:41:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE017606A6A5;
+	Wed,  2 Dec 2026 18:05:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40AB1F00893;
-	Wed,  2 Dec 2026 16:41:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1pv5zSb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 005441F00896;
+	Wed,  2 Dec 2026 18:05:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796229693;
-	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XFqbr4xVj2pg5nPG6onTFHYGwL3fB1Z7s8JFVoG6kxHQW9pnjlH2HPvd2dOl1dweq
-	 1joMgAXzsjSmsudHBmFV/mQ8UKCenlypcY7MnM5wuXMmDlj3Yk5O55hFjnwG9zKV6E
-	 euUwpPPs9EU4gWDc4PoNFXdKxpkatQnuQtskpqSdntdym+RhUA1XdJ4AzMK6h9BhsB
-	 gKYR1b7/D5JusNDR9Q1w6axVTuBBLNOzWkQ7C09Y+jxwiOfMEvBoccH02JYAqih+cu
-	 90B3q5I0olxf90VC54nMnJf9GvADthk1V7lkvqJ34ZbhrQceGsbpcYcoaJwRfJk7FD
-	 bOG/9dI7BcyPw==
-Date: Wed, 2 Dec 2026 10:41:30 -0600
-From: Rob Herring <robh@kernel.org>
-To: 1579567540@qq.com, Linus Walleij <linusw@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Elaine Zhang <zhangqing@rock-chips.com>, Lee Jones <lee@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Jisheng Zhang <jszhang@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	David Wu <david.wu@rock-chips.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Jaehoon Chung <jh80.chung@samsung.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev, linux-gpio@vger.kernel.org,
-	netdev@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, linux-serial@vger.kernel.org,
-	linux-mmc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
-	linux-phy@lists.infradead.org, linux-usb@vger.kernel.org
-Subject: Re: [PATCH 08/27] pinctrl: rockchip: Add RK3572 support
-Message-ID: <20261202164130.GA3326332-robh@kernel.org>
-References: <20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com>
- <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
+	s=k20260515; t=1796234739;
+	bh=hQIzNTKRUQ2wdBB0qoNCZlnPm9lxWGhEDsRDQ90jkuk=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=h1pv5zSbR8XiXxRUZkWJrnQBGOxGH+EDLEg0cdI2uX/yiNFiXl9WXZJDdKdWzRqUs
+	 DYndXssYGPRuP0S299Zd6ROvCkjk1bxKh0wUmAayh3z63J/ogZXp/Db3viewUXJHda
+	 e0R3lhEtEQor4IH58eiSmWVMnscWTxIoDNfIV5rZG1OKjY5gi9TTRY/NFTnr0vMGJe
+	 4tBwZXfYQU9GQFy8cT5Mvb23E21rGlFBnSor6ioqrbmPUiBqA+3/nnx4lm2VNjotMq
+	 p0K2EOu1rTZPfCH+la5jEH5aViRjOrEVaG9NatZmxfWhCBB8dJaa+kUVNa20GoXWHe
+	 FioXlbG7wqc6Q==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB9A93808236;
+	Wed,  2 Dec 2026 18:05:38 +0000 (UTC)
+Subject: Re: [GIT PULL] MMC/MEMSTICK fixes for v7.4-rc6
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261202133332.143246-1-ulf.hansson@oss.qualcomm.com>
+References: <20261202133332.143246-1-ulf.hansson@oss.qualcomm.com>
+X-PR-Tracked-List-Id: <linux-mmc.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261202133332.143246-1-ulf.hansson@oss.qualcomm.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc.git tags/mmc-v7.4-rc1-2
+X-PR-Tracked-Commit-Id: 428260df6b8740cfbcbd83c6279109c996366d08
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 0df89587a56e0f0392a9d5380334fb87ec4f2690
+Message-Id: <179623473755.2105562.3059292441221564658.pr-tracker-bot@kernel.org>
+Date: Wed, 02 Dec 2026 18:05:37 +0000
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Linus <torvalds@linux-foundation.org>, linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, Ulf Hansson <ulf.hansson@oss.qualcomm.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -91,31 +67,16 @@ List-Subscribe: <mailto:linux-mmc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
 
-On Thu, Oct 22, 2026 at 12:11:05AM +0800, Cunhao Lu via B4 Relay wrote:
-> From: Cunhao Lu <1579567540@qq.com>
-> 
-> Support RK3572 pinmux, bias, drive-strength, and Schmitt controls.
-> Enable input buffers during mux changes for the RGMII receive clocks.
-> 
-> Signed-off-by: Cunhao Lu <1579567540@qq.com>
-> ---
->  drivers/pinctrl/pinctrl-rockchip.c | 230 ++++++++++++++++++++++++++++++++++++-
->  drivers/pinctrl/pinctrl-rockchip.h |   1 +
->  2 files changed, 230 insertions(+), 1 deletion(-)
+The pull request you sent on Wed,  2 Dec 2026 14:33:31 +0100:
 
+> git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc.git tags/mmc-v7.4-rc1-2
 
-> @@ -4296,6 +4503,7 @@ static const struct pinconf_ops rockchip_pinconf_ops = {
->  
->  static const struct of_device_id rockchip_bank_match[] = {
->  	{ .compatible = "rockchip,gpio-bank" },
-> +	{ .compatible = "rockchip,rk3572-gpio-bank" },
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/0df89587a56e0f0392a9d5380334fb87ec4f2690
 
-This now warns as undocumented in linux-next because the GPIO binding 
-change has not been picked up.
+Thank you!
 
-Rob
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
