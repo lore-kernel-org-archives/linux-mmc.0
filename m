@@ -1,137 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.38
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796197864;
-	b=sTrRchkMCXoo7cNcJ/Zpndc740rHPOlfFem8Crhm/5pDIDTXAcg0My1xVmkXKdqNrcB6
-	 9Hf8y1TpsrTP/PKcH6Q7XRkXKn8Rr5oRGK4Zjyve2ph7wfXhgIPXU1oJXujjm/7xDwtPY
-	 5uGaBh6NVm1SLA7OFZXkuQ89vR44WALCgsplW2bBsbS2F3BiLURlVmrlMYh3brDLD4m4j
-	 FcEtFaZ89JaIOF2jUuJ26CJ0R01ks02tbnXTyyOaVFBQHUgNyKybJ7Kw+kzP1rjia4dgk
-	 P65jgiY3+ZIAg02/s8ZKbEI6zCjTMEw5N8vEhQI1Qv3CRwGvmWMHpopxlMrC3pjm3hQ==
+	t=1796199160;
+	b=kR1fIYaLr1/L13SzDXd+uUKfm2FqUdrppY9YuyzdA8f0qxbrikYe+mld8/u92zbsMsgE
+	 tWUZM467y7EH7KqyaD1c5MTawUBczl4KgWnh11y5dxdGnj+t8Wsd9VQgkkmESyqRywmtP
+	 j2hX3tBO7ErnP5UjGjSesDIx5jHQQ2QKXIBjHgAXauWNto3nTA1ZeRoo9uDTmEeFi8N8G
+	 7C88gtlihtvRzGMJeuQPgNI0k+2Ta/WsMgKNzSIFm5WI7qGnzeO4sprLJBRb1iZv3Yv/b
+	 aAWd64lvFL9KsiCVIa9Rh9B6OfEEEra3EdX7s2nyyzBLcuPU/kEEHn7BDr9Ht+QrZxg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197864;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
-	 References:Content-Language:From:Organization:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199160;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=EpAi8j7xk0EnCUuI9LtlPTYjDm4qPjuNV6KqA4bKy1s=;
-	b=elOgo5sRReQNMza33KoDNXKfeb5MJBSUSIbaL5PghB7pcckAGeNtRT1AhpUPwpgvK3nh
-	 afc/dvMiF6oYkC3lMZ95d6S8bGKKrxlH36PWOT7EXQZdatj7/jWLIRajLLV5B69ZWVsoU
-	 g867xYxNcsGcQglgQgN6NpYJDCJL982lrkkgm7Euj4lP5C/IcK03AfAGm9nyn41oq2L5L
-	 SstlpKnoEBRWblsRGXNTE3RdaQcL8npOB/mBfb1cH31i2WdUyA+UITGgqJ8N/U34Mn5c0
-	 yhszx6DFXou3ZEj+lHsALAo3j0FGbQ4OKxVtXbMGnTCbii3x+pw3ZRGZ4QZEbam634A==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=KBqANYBt+ySipWmPUPwAblFoCG9MGqXOiUdQT9ka4Hk=;
+	b=lFCrieCZ6Pxb7p6yHhvAoU6nKAEqk83s+6EJddLu0POror/lg1l9rgy23vokqnUJgXGG
+	 bGg+vaYa+V7FrvF8n0KIyTTFQZ/TxGXGZ3ZAegvAnDuW6f7e0MSEwYcC+LO8sFDnfHqXW
+	 OHnKlb+OZnnPFEh1NDJNvjFpllFrqrIFbEk3IgWccDdPPLSVbpQvU9xJXLivwlit1Tc4y
+	 Ia4its66Mu84GL2X4j192LcpkQ3Dkr7/cz1vgvZlgUWO23+yFLZMX+RqzL52Aym/29K4Q
+	 whhoCzUijV+GikSjwkU1xDKqKp5bYCuD6PvlDqw+FUq0oaPKPbZpB5MhuniIw68ZjTQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GWsXVhPO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=altera.com;
+	spf=pass smtp.mailfrom=altera.com;
+	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=LblTj5Qj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.38
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012038.outbound.protection.outlook.com [52.101.43.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 788BA606A31A;
-	Wed,  2 Dec 2026 07:51:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 788BA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE29606A31A;
+	Wed,  2 Dec 2026 08:12:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEE29606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GWsXVhPO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796197863; x=1827733863;
-  h=message-id:date:subject:to:references:from:in-reply-to:
-   content-transfer-encoding:mime-version;
-  bh=EpAi8j7xk0EnCUuI9LtlPTYjDm4qPjuNV6KqA4bKy1s=;
-  b=GWsXVhPOgFUw0Bt+JGKX6lut6J3IaMQ724DEwaGCEy+XDQDcJnuBB/tz
-   ERHcG6VgzowaHvGvwnVOIgFhRWqFhBDAV17S1pJ4K0O5FXpDr/kk8w2zf
-   qSsoR0i33MhpeEPzIX4trvlVmzLTakS4xrgwEaFkAabg1XMPiCgNx0fzd
-   njsDK+SMgeFQ1LzQxpQkfbhXPd96sQ/Db2YGY+Icez571f4i1n0kmNqHK
-   quGz5xAgAKHs9d53m5OX1C1rTjLG5VDz/Ql0RijKC7SjeJwqRpoFl9oFh
-   MtNjBmDnPbiFzftC72se+Z5InQ2jkAJ18K4wgM66ArSglOp/uXwMit1sb
-   A==;
-X-CSE-ConnectionGUID: 0iNs+mbvQy+h6MzpnlUPtQ==
-X-CSE-MsgGUID: jF+r28IxQN+5OPsn58laDQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5209918"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5209918"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 23:51:03 -0800
-X-CSE-ConnectionGUID: WrVc1meoSI2i0me8evs9lg==
-X-CSE-MsgGUID: 7I2w5q1MRsOcWJt+pq4nMw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13831066"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 23:50:56 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 23:50:52 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 23:50:52 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.60) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 23:50:49 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=LblTj5Qj
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ESXEDCNoKmxCnmpqvmjwaGWn68WuKy7i7zPn30w75ttz7DSnzhvbKCbecAc3gGN5jHWOnsBqKEHpf6F8g06SfOvayZk67NWV1maWJRn5McuSGr84QsLK2mXu/G5KyqjQ312HTMWum+cWKOu9PugjAmNSNZz4MY2Kk13wRRR+MSRvLX4EOha9wCT3h7DAnU4Q1sBXdLTJ7tgHGPecYtBAT2PTWIYlhtDgXEnRsLpKeD97pIsnnuwiBVjc3F0VoguKVwD6TYpVjYTwyYdlQeEeqCajkTY7j1m1vVh1gNGRmahhZe3FUUJZaMeysisfnJvsWw3W3yW8Zos5eotJw4STpg==
+ b=ulZY4MSC0Ees1unlv9ra80CbpKiiagOKq0ScJ3u2IuCUIDqs37fCM3yqalaVhY6O6WdqYR5NgnP3tWXlLPjmBoXNAhuZWr92yJ4D3mzkx7UjUixwhkrpaS7acUmBZXFCk1ZdKv6wmK9qvtyKPoNY8IikuhLxZ14ZZbTyOqLt5Xq+kMTJ4uwS0S9W+56B7Mj7d8DfTCgPLGzrZWlbhxWyN3+oe1krDSYVjVbYgF8rsgM0u4s8IwoaVfiMnS3f3BXLz7qfNmdwBGfi1fkBu9j+BnRzuBT0sx6SwSIo97QwphrsTa7tuim3gdXwWDKWOqqlu2B8+vYqwY8R1oep27DHgA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EpAi8j7xk0EnCUuI9LtlPTYjDm4qPjuNV6KqA4bKy1s=;
- b=YcLj97yqBM2VEWqiy6E3jq1WgKm5QtcpAt/y0RSln+/OduV1oHoq9SzMRCLHSjdzyeS3AO/486yS65YWZ+33xfxRaSIcitfAIlPBkBhrz33lpZHtK+KuRNmuTYdP+0UvY/Fr5et6HGTPbOwBNfSsNE8rVfJba+EgumccNWfW0AnKmAzIsNixzo3oqkX9vH1A654EjkEp+e8cf2SNdVpDUUl2ccm/AcGHNUy4/gmNCiDBBcr/7QKkUIwOrCQ2rdEl+mTkoEUJeQAuHa1QwexsdYALup6UH8KyAPCwBWNipdVlL4Q4shq60Qw0NoBdydrsNIprkt4YOUCj3UbNji1lcw==
+ bh=KBqANYBt+ySipWmPUPwAblFoCG9MGqXOiUdQT9ka4Hk=;
+ b=XiqNB69gGragnMFI8wHOw3cKmBYNoz3rBYmE7SZ5lnpFbwGERXkUDz3blHuBmhaGapYAcJYs3RwW0z6OLx824NWAeZbAvbmbX75VDZ1/K4HtDTfLcfEf15kE9KGLS7Xi46kXuJA4AHsQPX6BQjgxlEqWP1rdEkQvx9ZW38ZnzksPeUJtmECq/WiKJtkVRE6w7UqNU8NUxldbSad6U/e0PdG+vgBUwP7spEWmtIC2sT+DKM5OJZ9fk3zBuSSrJuOOgA0o20tUOSw0xTsrvCENFn12WhCWcFfRMxECv3A0OlJ/ppn7Wqo/oO7B1YqrjX8tSw98WuTju2/CfeKcGgMGUg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
+ smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
+ dkim=pass header.d=altera.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KBqANYBt+ySipWmPUPwAblFoCG9MGqXOiUdQT9ka4Hk=;
+ b=LblTj5Qj6a784daKfGdpj20DXUkeMqSQQ9U/r9T3tvAqN9DSZABbiyGZuC12JjpNZaA4oTS4CtfD4Vvqw5zEvrYrNhoOPDaQrDoqx/VIUyqDbdKI3DcH3SnHKg9rF7sq1Tht8vn65tPbq+2oEmbgARWmJc4R7dBM2lTMo3d6bgjaCXOmEe5A9JdvABqNTab0WI2mJWsWxjww+0uk1iq74aRoB5el/W5vsI2tdpwPvSX7DRLVRlBQo1TSddN+hK/vXAPtzZsBHZE1eJe4JklqkZq3Cix3oD2ndEOHsej6gMdiuZOlRuJvs/d0VSB4p4TgZgIkdgJeI/v0VE+pyEWbCg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS0PR11MB7215.namprd11.prod.outlook.com (2603:10b6:8:13a::13)
- by CH3PR11MB021866.namprd11.prod.outlook.com (2603:10b6:610:365::5) with
+ header.d=none;dmarc=none action=none header.from=altera.com;
+Received: from DM4PR03MB6208.namprd03.prod.outlook.com (2603:10b6:5:39c::19)
+ by DS0PR03MB8295.namprd03.prod.outlook.com (2603:10b6:8:28e::13) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 07:50:43 +0000
-Received: from DS0PR11MB7215.namprd11.prod.outlook.com
- ([fe80::cba:8493:6cff:5cf7]) by DS0PR11MB7215.namprd11.prod.outlook.com
- ([fe80::cba:8493:6cff:5cf7%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 07:50:42 +0000
-Message-ID: <cdf7f33f-9383-47d6-8482-cb415572a889@intel.com>
-Date: Wed, 2 Dec 2026 09:50:31 +0200
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
+ 2026 08:12:38 +0000
+Received: from DM4PR03MB6208.namprd03.prod.outlook.com
+ ([fe80::2216:93ef:67b:9e04]) by DM4PR03MB6208.namprd03.prod.outlook.com
+ ([fe80::2216:93ef:67b:9e04%3]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 08:12:38 +0000
+Message-ID: <984535fe-7076-4972-8e4a-f8e54386a7cb@altera.com>
+Date: Wed, 2 Dec 2026 13:42:28 +0530
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v4 3/3] mmc: sdhci-cadence6: tune SD6HC DDR50/DDR52 read
  path
-To: <tze.yee.ng@altera.com>, Tanmay Kathpalia <tanmay.kathpalia@altera.com>,
-	<linux-mmc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, <devicetree@vger.kernel.org>, Ulf Hansson
-	<ulfh@kernel.org>
+To: "NG, TZE YEE" <tze.yee.ng@altera.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, linux-mmc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ Ulf Hansson <ulfh@kernel.org>
 References: <20261119-sd_cadence_ddr50_v3-v4-0-95a94a0aaaf3@altera.com>
  <20261119-sd_cadence_ddr50_v3-v4-3-95a94a0aaaf3@altera.com>
+ <0163d3d3-432b-478b-90bc-22d6c3f03656@altera.com>
+ <60757981-b7fd-4c61-862a-d224047a33d1@altera.com>
 Content-Language: en-US
-From: Adrian Hunter <adrian.hunter@intel.com>
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
- 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
- Domiciled in Helsinki
-In-Reply-To: <20261119-sd_cadence_ddr50_v3-v4-3-95a94a0aaaf3@altera.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DB7PR05CA0089.eurprd05.prod.outlook.com
- (2603:10a6:10:36::25) To DS0PR11MB7215.namprd11.prod.outlook.com
- (2603:10b6:8:13a::13)
+From: "Kathpalia, Tanmay" <tanmay.kathpalia@altera.com>
+In-Reply-To: <60757981-b7fd-4c61-862a-d224047a33d1@altera.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: PN2PR01CA0230.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:c01:eb::15) To DM4PR03MB6208.namprd03.prod.outlook.com
+ (2603:10b6:5:39c::19)
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -142,260 +106,165 @@ List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR11MB7215:EE_|CH3PR11MB021866:EE_
-X-MS-Office365-Filtering-Correlation-Id: 09f2e7ad-72cf-4002-57eb-08df5048f731
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-TrafficTypeDiagnostic: DM4PR03MB6208:EE_|DS0PR03MB8295:EE_
+X-MS-Office365-Filtering-Correlation-Id: 01974d12-9bf4-480d-050e-08df504c0733
+X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|56012099006|10067099003|261021123027099003|261026140227099003|261026121527099003|261028144727099003|261022075727099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|22082099003|18002099003|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: IX3Q0nKViM7dNw/Rr9YEKtLJeH+d8iSW8IrtCY1r7KkoA+F4Drx9mnp42m+GXCefAltKy13EWiiWjiaoUBeOYGFGnxxLGiTEa890Tb2KAEMchH1q+o07O1+sUF9XS7mDKs90Mob43Y/cZphTIClVXeee6IDKCxnpkHPNpuf/ntYbMigTiLjgRNQT8s441X7iqGZoX6kZ3tZuFhx1QwBHifUIpGnOSNAISt8mxoHXDKXijQkbEoLYUHPKSWSQzQALHuGOJHwWKVspXfv9XwvX+opXTFvv1gjthcoav8QqyMxsJS8xMqceQrn5tyx5l/+toOGYgqUP8HSM0aC9fBrJcAD0F9/iVxqaZSd0cNV9julUAAIOI9rB/TtwAeeE1S8Z2Ukv6AxYI+7xOAMYJgwb6fpuNUsxkGIbH9uMb89tGngCf+gw3uMQRQQEguac2Q1AWuiCB5Pd890ZyTd8l1HWAEw2e3QPmI6eyqi6+oM3wXR3QiJLfOPqcAvKXFluiSk22k6YtDlEQTG9GO2LqK3VBXZG/cxJ90+o8nqj64OrZW2wE+U3ANyFpR1XM3f8KrubxulFRz8vIZEpU3vR2bsfICeyeZsgs96CSDh8kzzbx0blI2HkXEkQScBOh8WpVTJ9qAfjKF4s/q68+bxuM2UXfc4aAWiNHR4EqneCCfiUIP4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR11MB7215.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(56012099006)(10067099003)(261021123027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|11063799006|4143699003|22082099003|18002099003|3023799007|921020|55112099003|56012099006|261028144727099003|261026121527099003|261021123027099003|10067099003|261026140227099003|261022075727099003|261021121427099003|261102123227099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	ENkTiM7HFBenVWptXYcTbZhNDUe+AvKb5+H3hfMAY5aGNeQFndCeerJL8kE71/1aVTDalPNqQ2oDAfg+c56yQHWUDvEvBi+MOvDl4yL0wF7UmIi6A0fNgUsrcDfXPs76uZN//PN4RF8h7t8bxEGifqBRjVB2fLa+i+792pma7Yc3JQlHNYlF9Lo3lEFUmqDKdm6NoPYjHZ6F4V79HmSNSA/L44RUgew+4ISEokDjYO8dxrZtm9fe8UhIMvE2ZV5a3bCR9mIPQlSHNI9rS9zOUcydfSbCFI6SXnQ+HfomsksZBe5vcGGS1S9bdWSD7AmijyrS+GlT+c6I06bRLqT+7vckBUL5A8hrB8KENXTBd+bKM/Pxi7yQMp7mXpgXyVfk0RY1JReDgW+NBx+7tqx+mGwpRKmzI96b31yM+Ax2EcXog7+MZft0uOUlzgxCoGnem0gwKm6sMhVQmRJsnRidmgwdLpDrGt2hIUcxMMjE1r/8CydbUusMNUZ+peOixNwLCq3tC79qe7pOjSxihs76n8qz97kD1V0dIVAyh8sspRtIfyRvEI9oBPLsiM3IuJlAPNnWQYbRw5lXCVcRietYiAiE5y3IWG3dEYQA1YFqlHb2E+JoqqWwR7fJx8GVG4oOR5UK3RVVDsMukarL1fE7b1rhkwijB8dN7pqFtmIfaVbdKIut4OA0jVDjqhEZKfrkB1bSn6JUtSxqdjOtLLX47w==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR03MB6208.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(22082099003)(18002099003)(3023799007)(921020)(55112099003)(56012099006)(261028144727099003)(261026121527099003)(261021123027099003)(10067099003)(261026140227099003)(261022075727099003)(261021121427099003)(261102123227099003)(261022105027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RFM5SVJsNUtwR0dpQ1AwYllHOUl1Wk5UdEpaUHg5RFA0dEhzRVFCeUpYYXA2?=
- =?utf-8?B?eFNrbFBjNlpTTGtCSWE4KzZxcW9YUm9zaFJBcVNMSGRZNDM5UU1kRUgzanQ1?=
- =?utf-8?B?UGkwK0NROTg1ZzlIcU9yMzN1Uzg0Zkp2SjlJWEZXUkNnSTFJbnFYNU53S04v?=
- =?utf-8?B?bkZ1cnd6QkFQSjZxMTcxUDJ4cmpLcGxIbHFNVXJaY1pGZ3cyZzRaNDB0eFQ4?=
- =?utf-8?B?ZGpYMS9YMVRJNVZwaG84QTk1MHF3bGgxRzVFMzk1T3dVOFVmdGV1UStrbkRa?=
- =?utf-8?B?OEprdG9CaHlXZWt4a0E0M0czdnR4MXg5K2pjYlVYZ1k0YmQrZFk5MDJGWTJ5?=
- =?utf-8?B?Q3hhZGZPVGdReWxURXdWR0lFUGQ5SDlkNXdwbkFNekVBV05zYTI1T25SWnho?=
- =?utf-8?B?R00vQWhCUDVBbkI3dmdsSlZUTms3dHJmMVNaQWNKWWI3Rnd0ZWl4djNKR0tB?=
- =?utf-8?B?ZmF5a25oSjhvQ1JDRitvV1crdWJVekJMdTNDRmhoVjNJTC8wRnRvWmpVMHdR?=
- =?utf-8?B?ZUxwRy9kbHBMRmN4RmxOS0FHVzBVYzl6eWl6OUpNSkRXQTlPTnFFSk1XTDR4?=
- =?utf-8?B?cmpmek1sV2QrRDRHTXRRRnRWenkzai9wQ1lHWWptQWJpNDN5OEt1UGRFWllB?=
- =?utf-8?B?UHd6TkV2T1AvaFpsek9tWFZrb1VZREdqa3Z5NzQ4dmdOVXp6dkRJTC9OL0lT?=
- =?utf-8?B?aFFpZXp3QkJLRnNnNy9TUWh6Rk0rM2NYa3FuZ0FrMkc2YkZ4eCtpZW51NU9z?=
- =?utf-8?B?THdPODRsbmdDWTByZXpMQlNHSnJSdEYzRFA4YjczcE9mTzhNWURUNU1RZ3J1?=
- =?utf-8?B?UHVCTEpOZmFyb3B1OFROZ0pyTlU1NlBHVjFPb2N3TDVNM1N3MWpEUnJwTUR4?=
- =?utf-8?B?MFV2ZmtiSVRoR2FTZXk0eGhsK1B6bktISFFqZTdmeHk2ZldMM2Q3NWZGODk4?=
- =?utf-8?B?Q1llYlUvYXorZ3JtZXo2RUJNem1ESmY0UVNIbDcrQldVbEFEa1NxYW5UM0VT?=
- =?utf-8?B?UXhwWndlcUt4bityakY1ZzFGMnFKWTBhbk52eFNQVVZmYmc0MWltbEdRekta?=
- =?utf-8?B?RlBMZDREMkpnR1hQcG5lZnJBUkpxMkZ3SlBvemRobWZxMTZrcnJqTGlQUXJD?=
- =?utf-8?B?T0hqZUh5UWM3SFdsdm5MQ2VvdytEaWVnMWFNV2YxNTBxQjRNcWorS3BnL2N1?=
- =?utf-8?B?bjVKVjg1RDM3MFphZlFFS2RWRTNNYjVGV2NFUHdrUWJtOS9pNFdhWWZDNSt2?=
- =?utf-8?B?akJnMVNnR1k4UUZwR2ZoNENxU2paa0JQLytNbVNmcDlYbENFN3FDcE9hdmpV?=
- =?utf-8?B?UXlmVG1HbHVxK2kyb2VmbHpuQXYxQVhTd01seEY3ZEJCV0U2V2RQK01OTXA3?=
- =?utf-8?B?WWY3cVJyOGVsdDZpTHpYM3MvZ3ViaVU5SVQ5RHkxT2JQSmhLUy95NkRsTUhH?=
- =?utf-8?B?czAvb3krVnI0WEZCU2p1RHhTM1NyT0JUZWtVdFQ5eCtDUkdRWjE5VzNUbGpG?=
- =?utf-8?B?Mk9zTkdLVm10SitxQjJmMkVraGRwT1R3ckEzZHlkaGN1ZCtQUEJwQ2RVRUth?=
- =?utf-8?B?UVB4RWs5ZVE0OTFaSDBWZWVkbmw2d2szOUlDUWloWG1PU2tqM3UvYUxkL1Fj?=
- =?utf-8?B?V1dxR3YzMEM3anArYzB1ejRvcHExNlNtcjJaeWJuVUpXM0w1OXlDRzZ5Z0wx?=
- =?utf-8?B?RCszUTU2T3dQZjhkTyt3QTJRNjF5ZFk1YlptM2NkZ3dENHVqcDRud245blQ3?=
- =?utf-8?B?Rk9kbjFYbUhKYTZCQjNjR296N2YxQUJVc0ZpRmtmK09xQkhGOVhYMjd3NGMx?=
- =?utf-8?B?Lzk1dXNFVHVkaDd3aHZnd2dZRmhNM1pGM3ZUZ0pkbWpxN1pGTHRlZktHMnl6?=
- =?utf-8?B?L2NJdjlQNWFjL2F2VFQySTMzN0hkUEcxbVJnSTFZQitaaFErVEUzWjRMeSsv?=
- =?utf-8?B?RXllcXFoZzUwVTRva2lURko5eTZ6VHQ5SFhrUmNrYVR6eUpqOFcvdmhPOWZ6?=
- =?utf-8?B?RmIrUGJCcDZFRXo1WEoyZFd4cExmL3lySVhtSlU0UDZKc2ZKUHlncEdpZDh5?=
- =?utf-8?B?OGNhdXBrcjJURGZXN0lrOVNTbGJFTHVWd1dKSGluTXB1cGEvSytSZlBoRVFt?=
- =?utf-8?B?cVhaNW93bmJkb2NPcDB2NTZkU3l3RVdWdGdmT0FsU2htaHBsZVBxMVVZckNT?=
- =?utf-8?B?K3NseEpuWGFFeVJqZDhUblQwaUJIYS9yRzkwazlJTnlYSENoN0poMHNEVU40?=
- =?utf-8?B?d0duQ09ndUNWKzVkM3d0aHlmNVVTUDNOeUhHdEcycXVoa1FLT0w3elpLRi8y?=
- =?utf-8?B?RWcvV3ZIUVo5ZHkxRnY2eEswbFE2dEpTTzdYZkpFNktLRnoyQWxZbE1LbG1H?=
- =?utf-8?Q?YCiw7u+yNR/o46qQ=3D?=
-X-Exchange-RoutingPolicyChecked: ijDiNlQ6YNh13JIEb0tHgSNUDR5dzWXdK64lq7DTJblMPPaV1xkkkY3MUgsCHRv84aBcH21tw6Sjxf66P6ZlIgfB7iq/uP1n1Y8uEi1gUTCJvSVbvA0Qw3vveBSFPhzyZoFbcEmcCkZS+6jAf3Qjsy0XWVXHqSofRX7aVxXFcP7wOAbAQ3tfYwtP8ncSf7aVKWFu2fe9xvd8dEOuf2UY3lZlLAXrUVxsqOAQ5MVdmIPlZTdID3Ul+JqQsGwW7ZQlhFHG37PpmPFiJlAKaPScE5+G7LuIJk4wVsLeKrQQb2QzEmltEFHUjM9NW8wTVMf5g/MSoOL74S2Z9LeIuvtypg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 09f2e7ad-72cf-4002-57eb-08df5048f731
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB7215.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ckF5SFBtU2pLMmpMcGIvZk1GN2ZRclRWTlBNb0oxeE1TZ1NkV1RqSEN2TmpN?=
+ =?utf-8?B?dHFSQ01FRGhHNk9EMEQ1dnNCODhDN3ZRYzh6SWptU3JuSG1Icm1jMExRVHdS?=
+ =?utf-8?B?UFI4dTV0T055NnBKV1lFQ2hBOW82cEVMcW9zZ0dVZ3c3T2N4MnhFeEJhRFBE?=
+ =?utf-8?B?THFXa3BxK09XUFNVNmV4U1RTdnhCTDByNDhxRjljUTZ2Q2pQMzYxZTUzdCtY?=
+ =?utf-8?B?TjF1RGhyUGdlY0ZxSGRCOWxvV1BtRjljYVgzb3ltazJMdkRMa0ZsQ20yaStN?=
+ =?utf-8?B?OVBDcW10SGhXc2hmVVpBaVYweEp1RG0ySEVUak8xeFJmTVNlOGJkcWsxNVV3?=
+ =?utf-8?B?aUN5TWJVM2M3UnB1N2hhKzdPN1VFNHJyQWI0cmlIcm5CMlI2eFhZcHBMeXdq?=
+ =?utf-8?B?ckViQ2NieFhabVZaWUZKZXpQRTl6ajc1dHUzME5ld2VhNjlkSm1td1A1aUFO?=
+ =?utf-8?B?MURVeFlGcDdLREJpUG9UZmdQU0dkeE5rT0Zra0pXSU45RTNIakw2RzNrTVVu?=
+ =?utf-8?B?TkJ6WUl0VTdIeCtjdWE1b0xaN21KTnJaZk5KZHcxck5zNk1IZTc1RTFxMnE2?=
+ =?utf-8?B?cnZ1ZUVwdHJNZm5kcDNtODRJYjNCYlVzdVBRUW1ORzJ0NGR3ZkNsbzRpWVIr?=
+ =?utf-8?B?WmNkallUcTlIVUl3NWEzZWJoS1BmVzhRMHI2SVcxNkxMZk9CMWk2S3BHWDUv?=
+ =?utf-8?B?eG9oaFBEcmpBdlRiMWR4eUNWNlV0NG5qVlA2cTFrUHduVWo3WU9vQ2NjMmE2?=
+ =?utf-8?B?aVAwcnIzdyt4OGM1ekNkb25FcGQ0aVp3N2R5TUY1MFlqakRxc2lTVHJValg3?=
+ =?utf-8?B?Q1p1WDFrcXpoVWg1MS9nWHZlMnprZXl5YlFSRFhGU0tRV21ONHpDTFpNOUkx?=
+ =?utf-8?B?aE0vZzU4amxVdUlVSkFqMXVnNldqMlZqeWRMS0Z5TlhGZUZFSW9Kb3VFRHJm?=
+ =?utf-8?B?Wm42bWVBaXRja3VnaDJTKzNsUGNydnRqWmh1ZXJMMGVzYTIzMitMaEZQWnQ5?=
+ =?utf-8?B?OEo2QlFtL1l2dkJFM2FZR25Tdm9sZnpSM042VXNCSkpoQmpWMnk0dnZXMk5s?=
+ =?utf-8?B?enpTaXgxUklaWjE5TWxGcisxd203bXQ3ZTczUGo4RTgzS3NZVXM4STBicEVS?=
+ =?utf-8?B?R0VCQllpQVpwL29FUFpUc3B5T1JVS0N5TDQyZzJ6VHVUM3Y4NlJBTUFOWTRp?=
+ =?utf-8?B?QkpEeU0rNHpNWkcyT2ZrYkFZei92R2hKN1hiT0FBa2twU0RDaFdmNy82QkVZ?=
+ =?utf-8?B?cmdqdzJrZ0xyaHEvUGNaZjJHRmkyYkVmZGxCRUR3UGMvc0xuZHhxQVFvbU0y?=
+ =?utf-8?B?R1ZER01zcFUvNWw3ZzQ1WjhqaUpXU2pGRmtScHY2cGNQSU85Y0laU05NNTdq?=
+ =?utf-8?B?Njl5b2FzNEU3UUJ0UFVxUGVxM2lDZ3dIZHRpR0djVnpZTnFray9QN3ZIcUUz?=
+ =?utf-8?B?SkFHY1ZIQWVsV3FTOGZlN2dYbE56WEdoeDA4UWVzQVBSZ3JwamVmcVlXOC83?=
+ =?utf-8?B?VGU0d3dhZHd2L1NpRTRpaE0rZGlhMGpCOVNOQ3MzekdEVTVkYlMxYXllOCtR?=
+ =?utf-8?B?MU84cjlBeHRkVVkyM2xGMWR5YlR6STJlNTlQTnphSGFTUjFRNTFEME84N2ps?=
+ =?utf-8?B?WXk4VTV0MkRzS0w2dDNuaHN4OGpYYmYvemNnUis2QklxODg5UW5BUGpnc2lC?=
+ =?utf-8?B?elU1dHBkdDdtQzJML05sQ2Vkd2p4N0NDd0dVeEN2NFR0b0Y2eDg3NjdQTXEw?=
+ =?utf-8?B?Rzlha0NPL1VldnNoNlM2cnlnalRKOGZHbGZTWjcwZHhaQXZBUTJDQVkvVHVl?=
+ =?utf-8?B?MldyaC9KMk1BTGtPSFpIdVp4Z2lEU2pkZWtaZ0NsRkRVdXZkTEIwV1B0NjNI?=
+ =?utf-8?B?WTBBeWZPN05xQit6SVlhdUp1V0lvMlhUZW9tRVFQTllaYzRuVHExblROWFcz?=
+ =?utf-8?B?VXFLNXZtekFZOFFtcDRzMzczQnZoN0tzTkNnb3hoM3duVU80NHpBQnZzQlhj?=
+ =?utf-8?B?bW80RGNpMUdmbTliZmJ1ZGNFN3dnUm9jT2NpUVBJa1c0ejAxMHNZNW9FVk1D?=
+ =?utf-8?B?NnV1TFRkSUlmUi96ajd1SlNZMDFWdi9BdDVmNVh3MGQ5NUtkSThmNVZtR1Z2?=
+ =?utf-8?B?RFRvTi8xNm9wUTFLayswY1IyUVlKTElUa0xDV1M2aU1qbmw3b3ZtbmFoSmdK?=
+ =?utf-8?B?bXhVSExQcFpTTzJSd0RVY29hZE5SQ2xSNjVZRHZxNFl6c1hTbjNIQmhwZDZY?=
+ =?utf-8?B?cDZPMUFTalBRNUJlWmVZOVV1SWpRQ1dwcU9zempYajJYUWkrTEpINU5sSkpS?=
+ =?utf-8?B?TFBOVTJkWEt2Qjgybk9CUFhuZDkxM0FOb3NEN1pYVEsvSjZFL1c4YUc4ZUc1?=
+ =?utf-8?Q?zJiwaH0d9z9zzPCo=3D?=
+X-OriginatorOrg: altera.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 01974d12-9bf4-480d-050e-08df504c0733
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR03MB6208.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 07:50:42.7460
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:12:38.1153
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: But8BZsjUvf2x0LcDz9ZNRgmCi88z/W3wFg7y3BGk5ZYrYSb2SjTXdKkogxbI1xmVpcQU6iF90MYHxY6fUSkUA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB021866
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: AGjf++TUq5nz+0Zm2QdNnAi/AuQVKdDTsj4RaKd6fs34eyNdD3wb04tYJ8cy8tg8qpdT947oph/WBRvZWHzUBDxHbFDBLHLr85BpHsXeEVg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR03MB8295
 
-On 19/11/2026 11:45, tze.yee.ng@altera.com wrote:
-> From: Tze Yee Ng <tze.yee.ng@altera.com>
-> 
-> DDR50 and DDR52 have no CMD19 tuning, so the SD6HC extended-read path
-> relies on static PHY settings. Two things are needed to make it work.
-> 
-> First, PHONY_DQS_TIMING (phy_ctrl_reg[9:4]) was left at 0 in every mode.
-> In extended-read mode the RE# (rebar) pulse is held high for half an
-> SDCLK period, so its width in clk_phy (sdmclk) cycles is the SDCLK/sdmclk
-> divider / 2, and the field must hold that width minus 1 (0 otherwise).
-> Leaving it at 0 in extended-read DDR duplicates one DDR edge and corrupts
-> reads. Derive the width from the clock divider so it tracks the
-> integration rather than a hard-coded value: e.g. 1 at divide-by-4,
-> confirmed on DDR50 hardware where 1 captures both beats and 0 corrupts
-> reads. The field only takes effect when the fabricated phony DQS is
-> selected, so the computed value is written in every extended-read mode
-> and clamped to the 6-bit field. This timing model follows the Cadence
-> SD6HC PHY documentation.
-> 
-> Second, the remaining read-path knobs need board/SoC characterisation, so
-> read them from device tree at PHY probe and apply them in the
-> extended-read DDR modes (DDR50 and DDR52):
-> 
->   - cdns,ddr-read-dqs-delay: read-DQS delay as a count of DLL delay
->     elements (each cdns,delay-element-ps wide), written to the 8-bit PHY
->     field (0-255);
->   - cdns,ddr-no-lpbk-dqs: fall back from the recommended loopback DQS to
->     the fabricated phony DQS.
-> 
-> Signed-off-by: Tze Yee Ng <tze.yee.ng@altera.com>
 
-One cosmetic note below.  Nevertheless:
+On 25-11-2026 13:18, NG, TZE YEE wrote:
+>
+>
+> On 23/11/2026 3:06 am, Kathpalia, Tanmay wrote:
+>>
+>> On 19-11-2026 15:15, tze.yee.ng@altera.com wrote:
+>>> From: Tze Yee Ng <tze.yee.ng@altera.com>
+>>>
+>>> DDR50 and DDR52 have no CMD19 tuning, so the SD6HC extended-read path
+>>> relies on static PHY settings. Two things are needed to make it work.
+>>>
+>>> First, PHONY_DQS_TIMING (phy_ctrl_reg[9:4]) was left at 0 in every 
+>>> mode.
+>>> In extended-read mode the RE# (rebar) pulse is held high for half an
+>>> SDCLK period, so its width in clk_phy (sdmclk) cycles is the 
+>>> SDCLK/sdmclk
+>>> divider / 2, and the field must hold that width minus 1 (0 otherwise).
+>>> Leaving it at 0 in extended-read DDR duplicates one DDR edge and 
+>>> corrupts
+>>> reads. Derive the width from the clock divider so it tracks the
+>>> integration rather than a hard-coded value: e.g. 1 at divide-by-4,
+>>> confirmed on DDR50 hardware where 1 captures both beats and 0 corrupts
+>>> reads. The field only takes effect when the fabricated phony DQS is
+>>> selected, so the computed value is written in every extended-read mode
+>>> and clamped to the 6-bit field. This timing model follows the Cadence
+>>> SD6HC PHY documentation.
+>>>
+>>> Second, the remaining read-path knobs need board/SoC 
+>>> characterisation, so
+>>> read them from device tree at PHY probe and apply them in the
+>>> extended-read DDR modes (DDR50 and DDR52):
+>>>
+>>>    - cdns,ddr-read-dqs-delay: read-DQS delay as a count of DLL delay
+>>>      elements (each cdns,delay-element-ps wide), written to the 
+>>> 8-bit PHY
+>>>      field (0-255);
+>>>    - cdns,ddr-no-lpbk-dqs: fall back from the recommended loopback 
+>>> DQS to
+>>>      the fabricated phony DQS.
+>>>
+>>> Signed-off-by: Tze Yee Ng <tze.yee.ng@altera.com>
+>>> ---
+>>> Changes in v4:
+>>> - Merged v3 2/4 (PHONY_DQS_TIMING) and v3 4/4 (read DDR tuning from
+>>>    device tree)
+>>> - Derive the PHONY_DQS_TIMING rebar pulse width from the
+>>>    SDCLK/sdmclk divider (t_sdclk / (2 * t_sdmclk) - 1, clamped to 
+>>> the 6-bit
+>>>    field) instead of the hard-coded 2 clk_phy cycles, and apply it 
+>>> in every
+>>>    extended-read mode instead of only DDR50/DDR52.
+>>> - Dropped the cdns,ddr-phony-dqs-timing override.
+>>
+>> In v1 you mentioned that the modular SoM needs ddr-phony-dqs-timing
+>> at 0. With the override gone the driver writes 1 there at 50 MHz.
+>> Does DDR still work on the SoM with v4?
+>>
+>>
+>
+> Hi Tanmay,
+>
+> Yes, DDR50 still works on the modular SoM in v4. Dropping the
+> cdns,ddr-phony-dqs-timing override leaves phony_dqs_timing at the
+> derived 1 on the SoM (same as the other Agilex5 variants). At the
+> soldered-board read delay (96) that does hang the SoM on the first read,
+> but the SoM's phony read eye sits at a much lower read_dqs_delay, so it
+> only needs a smaller cdns,ddr-read-dqs-delay. Sweeping it on the SoM
+> (phony, phony_dqs_timing=1):
+>
+>     read_dqs_delay   result
+>     0                pass
+>     12               pass
+>     24               pass
+>     36               pass, 2 data-CRC (marginal)
+>     48               data-CRC errors
+>     96               hang (first read)
+>
+> So now the modular DTS uses cdns,ddr-read-dqs-delay = <24>. In v1 I 
+> centred the SoM by shifting the phony strobe (phony_dqs_timing=0) at 
+> delay 96 (follows other Agilex5 variants); v4 reaches a valid capture 
+> point on the SoM with the read_dqs_delay knob alone, so the extra 
+> phony_dqs_timing override was no longer needed.
+>
+>
 
-Acked-by: Adrian Hunter <adrian.hunter@intel.com>
+Thanks for confirming DDR50 works on the modular SoM with v4.
 
-> ---
-> Changes in v4:
-> - Merged v3 2/4 (PHONY_DQS_TIMING) and v3 4/4 (read DDR tuning from
->   device tree)
-> - Derive the PHONY_DQS_TIMING rebar pulse width from the
->   SDCLK/sdmclk divider (t_sdclk / (2 * t_sdmclk) - 1, clamped to the 6-bit
->   field) instead of the hard-coded 2 clk_phy cycles, and apply it in every
->   extended-read mode instead of only DDR50/DDR52. 
-> - Dropped the cdns,ddr-phony-dqs-timing override. 
-> - Stored ddr_read_dqs_delay as u8.
-> - Dropped Adrian's Acked-by from v3 2/4 since the patch was merged and
->   substantially reworked
-> 
-> Changes in v3:
-> - Read cdns,ddr-read-dqs-delay directly as the delay-element count and
->   write it to the 8-bit PHY field; dropped the ps->element conversion
->   (divide by cdns,delay-element-ps) and the FIELD_MAX() clamp.
->   (Krzysztof Kozlowski)
-> - Hoisted the repeated DDR-mode test to a local bool. (Adrian Hunter)
-> - Removed the probe-time dev_warn() that validated the firmware value.
->   (Adrian Hunter)
-> - Unwrapped the of_property_read_u32() call to 100 columns.
->   (Adrian Hunter)
-> 
-> Changes in v2:
-> - Updated patch title to "mmc: sdhci-cadence6:" since it touches only the
->   v6 PHY.
-> - Renamed the properties to cdns,ddr-*.
-> - Read cdns,ddr-read-dqs-delay-ps in ps and convert it to delay elements
->   (dividing by cdns,delay-element-ps), clamping that quotient to the 8-bit
->   PHY field. (Krzysztof Kozlowski)
-> - Read cdns,ddr-no-lpbk-dqs via of_property_read_bool().
->   (Krzysztof Kozlowski)
-> - Dropped the v1 per-property range checks and redundant FIELD_MAX() write
->   masks. (Adrian Hunter)
-> - Apply the overrides in both DDR50 and DDR52.
-> ---
->  drivers/mmc/host/sdhci-cadence-phy-v6.c | 52 ++++++++++++++++++++++++++++++++-
->  1 file changed, 51 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/mmc/host/sdhci-cadence-phy-v6.c b/drivers/mmc/host/sdhci-cadence-phy-v6.c
-> index 22d56bb46d75..f3a878e86f9b 100644
-> --- a/drivers/mmc/host/sdhci-cadence-phy-v6.c
-> +++ b/drivers/mmc/host/sdhci-cadence-phy-v6.c
-> @@ -126,6 +126,10 @@ struct sdhci_cdns6_phy {
->  	/* Active delay element (ps); doubled when one SDMCLK requires > 256 steps */
->  	u32 delay_element;
->  
-> +	/* DDR read-path overrides (SoC-specific) */
-> +	u8 ddr_read_dqs_delay;
-> +	bool ddr_no_lpbk_dqs;
-> +
->  	/* PHY_DLL_SLAVE_CTRL register fields */
->  	u8 cp_read_dqs_cmd_delay;	/* bits [31:24] */
->  	u8 cp_clk_wrdqs_delay;		/* bits [23:16] */
-> @@ -142,6 +146,10 @@ struct sdhci_cdns6_phy {
->  	/* PHY_DQS_TIMING register fields */
->  	bool cp_use_phony_dqs;		/* bit [20] */
->  	bool cp_use_phony_dqs_cmd;	/* bit [19] */
-> +	bool cp_use_lpbk_dqs;		/* bit [21] */
-> +
-> +	/* PHY_CTRL register fields */
-> +	u8 cp_phony_dqs_timing;		/* bits [9:4] */
->  
->  	/* HRS07 register - IO delay Information */
->  	u8 sdhc_rw_compensate;		/* bits [20:16] */
-> @@ -505,6 +513,7 @@ static void sdhci_cdns6_phy_calc_dat_in(struct sdhci_cdns6_phy *phy)
->  {
->  	u32 hcsdclkadj = 0;
->  	bool strobe_dat = (phy->mode == MMC_TIMING_MMC_HS400);
-> +	bool ddr = (phy->mode == MMC_TIMING_UHS_DDR50 || phy->mode == MMC_TIMING_MMC_DDR52);
->  
->  	if (strobe_dat) {
->  		phy->cp_use_phony_dqs = false;
-> @@ -517,6 +526,33 @@ static void sdhci_cdns6_phy_calc_dat_in(struct sdhci_cdns6_phy *phy)
->  	if (phy->mode == MMC_TIMING_MMC_HS200)
->  		phy->cp_read_dqs_delay = phy->hs200_tune_val;
->  
-> +	if (ddr && phy->ddr_read_dqs_delay)
-> +		phy->cp_read_dqs_delay = phy->ddr_read_dqs_delay;
-> +
-> +	phy->cp_use_lpbk_dqs = true;
-> +
-> +	/*
-> +	 * In extended-read mode the RE# (rebar) pulse is held high for half an
-> +	 * SDCLK period, so its width in clk_phy (sdmclk) cycles equals half the
-> +	 * SDCLK/sdmclk divider. PHONY_DQS_TIMING holds that width minus one.
-> +	 */
-> +	if (phy->sdhc_extended_rd_mode) {
-> +		u32 rebar_cycles = phy->t_sdclk / (2 * phy->t_sdmclk);
-> +
-> +		phy->cp_phony_dqs_timing = rebar_cycles ?
-> +			min_t(u32, rebar_cycles - 1,
-> +			      FIELD_MAX(SDHCI_CDNS6_PHY_CTRL_PHONY_DQS_TIMING)) : 0;
-> +	} else {
-> +		phy->cp_phony_dqs_timing = 0;
-> +	}
-> +
-> +	/*
-> +	 * Loopback DQS is the recommended read-capture path; allow boards that
-> +	 * need the fabricated phony DQS instead to opt out in the DDR modes.
-> +	 */
-> +	if (ddr && phy->ddr_no_lpbk_dqs)
-> +		phy->cp_use_lpbk_dqs = false;
-> +
->  	if (strobe_dat) {
->  		/* dqs loopback input via IO cell */
->  		hcsdclkadj += phy->iocell_input_delay;
-> @@ -680,10 +716,11 @@ int sdhci_cdns6_phy_init(struct sdhci_cdns_priv *priv)
->  	sdhci_cdns6_dll_reset(priv, true);
->  
->  	reg = sdhci_cdns6_read_phy_reg(priv, SDHCI_CDNS6_PHY_DQS_TIMING_REG);
-> +	reg &= ~SDHCI_CDNS6_PHY_DQS_TIMING_USE_LPBK_DQS;
->  	reg &= ~SDHCI_CDNS6_PHY_DQS_TIMING_USE_PHONY_DQS;
->  	reg &= ~SDHCI_CDNS6_PHY_DQS_TIMING_USE_PHONY_DQS_CMD;
->  	reg |= SDHCI_CDNS6_PHY_DQS_TIMING_USE_EXT_LPBK_DQS;
-> -	reg |= SDHCI_CDNS6_PHY_DQS_TIMING_USE_LPBK_DQS;
-> +	reg |= FIELD_PREP(SDHCI_CDNS6_PHY_DQS_TIMING_USE_LPBK_DQS, phy->cp_use_lpbk_dqs);
->  	reg |= FIELD_PREP(SDHCI_CDNS6_PHY_DQS_TIMING_USE_PHONY_DQS, phy->cp_use_phony_dqs);
->  	reg |= FIELD_PREP(SDHCI_CDNS6_PHY_DQS_TIMING_USE_PHONY_DQS_CMD, phy->cp_use_phony_dqs_cmd);
->  	sdhci_cdns6_write_phy_reg(priv, SDHCI_CDNS6_PHY_DQS_TIMING_REG, reg);
-> @@ -715,6 +752,8 @@ int sdhci_cdns6_phy_init(struct sdhci_cdns_priv *priv)
->  
->  	reg = sdhci_cdns6_read_phy_reg(priv, SDHCI_CDNS6_PHY_CTRL_REG);
->  	reg &= ~SDHCI_CDNS6_PHY_CTRL_PHONY_DQS_TIMING;
-> +	reg |= FIELD_PREP(SDHCI_CDNS6_PHY_CTRL_PHONY_DQS_TIMING,
-> +			  phy->cp_phony_dqs_timing);
+ >     bool cp_use_phony_dqs;        /* bit [20] */
+ >     bool cp_use_phony_dqs_cmd;    /* bit [19] */
+ > +    bool cp_use_lpbk_dqs;        /* bit [21] */
 
-Unecessary line wrap
+One nit: Please put bit 21 above bit 20 so the new field
+follows the sequence.
 
->  	sdhci_cdns6_write_phy_reg(priv, SDHCI_CDNS6_PHY_CTRL_REG, reg);
->  
->  	/*
-> @@ -863,6 +902,7 @@ int sdhci_cdns6_phy_probe(struct platform_device *pdev, struct sdhci_cdns_priv *
->  	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
->  	struct sdhci_cdns6_phy *phy;
->  	unsigned long val;
-> +	u32 read_dqs_delay;
->  	int ret;
->  
->  	phy = devm_kzalloc(dev, sizeof(*phy), GFP_KERNEL);
-> @@ -901,6 +941,16 @@ int sdhci_cdns6_phy_probe(struct platform_device *pdev, struct sdhci_cdns_priv *
->  
->  	phy->delay_element_org = phy->delay_element;
->  
-> +	/*
-> +	 * Optional read-path tuning for the extended-read DDR modes (SD DDR50,
-> +	 * eMMC DDR52).
-> +	 */
-> +	phy->ddr_read_dqs_delay = 0;
-> +	if (!of_property_read_u32(dev->of_node, "cdns,ddr-read-dqs-delay", &read_dqs_delay))
-> +		phy->ddr_read_dqs_delay = read_dqs_delay;
-> +
-> +	phy->ddr_no_lpbk_dqs = of_property_read_bool(dev->of_node, "cdns,ddr-no-lpbk-dqs");
-> +
->  	priv->phy = phy;
->  
->  	return 0;
-> 
+Reviewed-by: Tanmay Kathpalia <tanmay.kathpalia@altera.com>
 
