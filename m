@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796238806;
-	b=t0FdaYBVn8vjrm2JO4hWnwZZIrnqiGKw/MIkOW85mnQnLs5sILZHQS+i+Y8wLAmOoM3+
-	 9+qzbuBNgvcxFMemVumW7hTRIjou/DvrxE4pyevln9522YJ0bPojF8K/fLrNgzMZKYITd
-	 04f+e2vJfzmU+FQlw7H9DdTnilCZef7rdPqosD/3cxbaRFEl8OqtRC6ZQxAh6JBYxpVj0
-	 twV6veHGv3M5h4uyiOcxWa10qOsiZL490tf+MnIFRONxelJqiG1nvq5g8/BJ2vMDgTvCx
-	 Wgg0Ux1c0gCydcjXg0B99+h/v/e2+q9p6mkw5JoolXGY3mGAj/ocYdPYJh+z16d3iPQ==
+	t=1796238808;
+	b=NsccpafxlYyU/RmK6g5A0rwqMgoPEQwYvmLKAu9pi6R3iFmhl7jgI+r9xYV9XVxNQ+h8
+	 Psgx9uTPRYYQnfb1v5bd3Tj/fLPzRXO0i+IFB/9yutbTDSpb9Ex11q6jNlzjsJ+V7zuOn
+	 62bSQ5vBXO958OUjnSpASEEthzW5eF1aqcbMVtMvf1GFosEdvCLSUqcSb2EvmL8cjpTLE
+	 e7L/vBZal0QU9Z5LuCRF58FlIlVxGyzRL1m+iUqs9/cpb2IlnV1fv4eH//hbZCvqCGib+
+	 fN2j1k8eMQ980sxLO5TBXyhozuBb+OiGfAk2/LLEbyfziL2dKILG6+fTrTt1Zi92ALQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238806;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=PZVDitPLXVvep7oAn3KFpIx/th8KivwJRX2Qm8juT7g=;
-	b=nMJX2r8FneCyWi5zqxi+uEhaERmTbdxb7dhYKaX3ejdGAPqKdrr4/413f9fXZVwOI6sq
-	 DhgvsAyB1KnL5mYDaPRW7Og3IMcwPpAJ0A1zovzZHSgPkwNq0CLV9nfCx/SjqvC0CfSsS
-	 MmmtW8XKjmJP24Ycn9sy7gdXUUZevr6dFogIN14f3M9doFz/2xGx3D/ZRbkPOr2QHfgRT
-	 rjpnVXnvk1wM+GgjCuVVmiomJ5W5BeXx+e/wsyhYv7q8SqrjGZ7nG/YYe4g57l6yLX38i
-	 tLGrP+UOR7qXYPj2t1XGPjSq16Sp5pSqX+peneU/tZrlkb65WOAYwdWF/O70U323LBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238808;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FaqpwcrzHXivTyKqI6sJkdr6nNZgVGkKT1vqdw5fSRg=;
+	b=101+YOeNH84XLlcOmTtZKz+eWoN8as4gyBb4Dwg1SDdGWKEh2+EqYqkTXHRgCKhkFmG4
+	 KX/IUI2mg45z/czUrrqdukfI+nF5Y2Udar3Xt4yQjYjq2yZh+BycLlJGjd7azUjRreoxs
+	 pvk3idsLfT/x01/mN5mnMbVmgjj0BShTHfBknNuD8K6pRFx/KDYhPfuZK2kKjK511yRpa
+	 NqwJWihrcjWFsuNK9MrjWJiWyJURaaVPx6ySFKXAVXQdliaSIWNi5sOnEGHhXPnKpO2tB
+	 u8929EZ5Gp/VdVA/LUhZk3PerLUfYf3OLSqZN/EYDH5ancZPGVWiNUIO0Pu2vKpNsJg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cw8Mxxjf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wkc6c7OB;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1DF606A322;
-	Wed,  2 Dec 2026 19:13:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21624606A32D;
+	Wed,  2 Dec 2026 19:13:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cw8Mxxjf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wkc6c7OB
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796238805;
-	b=cesNVZ05fFZ8P8GCJimSP3JgAZstAPoD26AymsKh2wmTyuacaOMGgBz6yrHlTaT2aQgr
-	 O/218O7P5h92KaxcXymuHnb9UJo0VO8Uh3NxCKKb+1lCs8n/4hGQAaiK34GgC3jwC7lz6
-	 FOq34ej8BoymdTGpXySOClEEDMzyuTqCRepMMjRgtujREFAoSkJmtpqoUQ+lnsJQjBqgO
-	 NFJvVeJw2HUtOepSwqjGoJIaqvbaQOzACpFblGU9HwCBKGuDmwIFfFjk6+D7GTzQFKtAV
-	 PAAwIWF3kwHm67A/bJ83MQA7VLW+LOapxUDrVEojPbtzFeyDWhcz+d/kumtg12xW+SQ==
+	t=1796238807;
+	b=Bt2Arl7/ugxX5D9sqZ3RGJZCNY+Q1jPp9XvsxLKqH7cwhH6rYYiegoTpWSZi8QFdf6w6
+	 ip/zHNgOSrt4VTo7wB1x/LxrwWOHwdkCVsZMirvxIjv3IYVeHL8AwOvrE7Zvn+xpdMTlN
+	 EW0J4D9bWbgffecTurwsEdV+Q3HISYPVMISBH8KSTnoUuph7Qs5UV5ecp7c9QWLLJAvEw
+	 pJzxf699TY+7rHrlqit+mf7dRUIVaCwvvzyQtUtaAWEOOdtrYfSezY5JFQSOqAW2TbKRV
+	 bMrjJVUXyfwupQJ3g3s0geJkJmMWwp3aGULp4tr2UW6Dbj4JsEec6Ld0SdCXnHa3/qA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796238805;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=PZVDitPLXVvep7oAn3KFpIx/th8KivwJRX2Qm8juT7g=;
-	b=whZGVAzrFAzh2AZ3LZeWoxRE7X8nuuTA9tjRzJqqUvTzI9z3rmQsPda0LhoT3hnIuU4V
-	 Itnh6n2VxxfHt25gIolAo973cB5DT/RhjRodfyz86OcUxmpZYnNf6HEOlQsciKwBg5SDZ
-	 /AMtDLgVoUkoRMW3tYVSeI3BzZIhdDckm4OoCFHWinm4PR5An5mz8XbMuciGBh9OfRCpR
-	 2orIRYVqhsn46lx86Th69olDiDqmeHI+aAUeHZcYrDHriYXQPuBK//LTC31EvhoEd/Jqv
-	 STE1R09INFXal7uScBcLMVcfG2H8A1XY/cJswXiOMBSI58MkNpKjYc9YatvaoXKoDXg==
+	c=relaxed/relaxed; t=1796238807;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FaqpwcrzHXivTyKqI6sJkdr6nNZgVGkKT1vqdw5fSRg=;
+	b=yOaBwl1Pb6h576ziLBDwGaUK7MlGhiyPu3NhHKwLocp5ulmukje1Qst5CEb0bpkwGLS9
+	 uG6mC4a0R+myQvH4wZalFGH5crQiWs9EH+63G75a9KTM+TdZoPRW1txGl/W3IBVsXCO9H
+	 /n5Wj+WhIEV7apF/ybBaI3evAgA2aDsdEuiJDYq0cCEj7bhGEZyUagFWCZTIueuOe/BMr
+	 Ow0Sf5XorBC95QjvoSIpPum5rEQnIZpd7+mfXRyxYDHeoqklDMQKQQatSCsMxDqrVZNJk
+	 mtzHT/Mvo0M6hkO3iMepGdl8wAwXSDcUVZxtHw+/QM9VXBr9WuTuq3ZPlFCLjdSPTYA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 391EC1F00896;
+	by smtp.kernel.org (Postfix) with ESMTPS id 390041F000C1;
 	Wed,  2 Dec 2026 19:13:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796238805;
-	bh=PZVDitPLXVvep7oAn3KFpIx/th8KivwJRX2Qm8juT7g=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=cw8MxxjfomJgyQJqrYA49gSoaQzNdhvuJakLl/JOLYDw0WR3A6JQRlSq9KeapC4v7
-	 qFNqWmTAffUc7SN/KyAvUhyeWZHUkZfDKrWxMStVzOMsrhVy02vv0g8umUCYWX6goi
-	 4en3nGQfX0Csnct2JB9rvLlUvPZWKajSgyblp0deQqcFMMeJgH+69EC/A/sgqVfmj6
-	 OOeyWHfAm/ZnaDyydBdFn+7CfJXwJ8Qck5qHzJYuqU2gJr1yxco4/Q3n1dDJd6ZG9Q
-	 H8zSzwnQJp2KPO7E3ApE9rkvsvlVCAcQg9ipp38AbH7AnIc8mN7VAkzx08XPHqq85t
-	 cq9l1LSfDOfLQ==
+	s=k20260515; t=1796238807;
+	bh=FaqpwcrzHXivTyKqI6sJkdr6nNZgVGkKT1vqdw5fSRg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Wkc6c7OBFpTT97PhqZp4PvTi7TkFirurW9LUh4UHzDq7rq8MxOtx4ES4yZEc6FAkt
+	 9qoXIaSMa5glxj8mkPBUT/792cL1wcDPm9hniT4SbMcUsjzMqBC8uYmCPXhbj6Xa0c
+	 ugLHW/rZk78uDuB9BUn1qsDxBZVYmVMrARoZqpH74WDI/XqCkZhnD/W9LoiLWWK4Jc
+	 rQRe/1HcSt3ODkzHCL7MqwJfI+jlyBOSAVt2EHPjIdDA2DuUIXY5IiHN+3vzOYHfod
+	 oVOdfisJxrF/TuYv3ixw9I2AmimRB3DLGq3MHbWI+vLC6pvQFNF4PAuxqid3aQJt3l
+	 tJvXLLUk1JkCg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 86C934F5FC;
+	by lkml.kernel.org (Postfix) with ESMTP id B5A654F5F6;
 	Wed,  2 Dec 2026 19:13:21 +0000 (UTC)
 From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
-Subject: [PATCH 0/2] mmc: mtk-sd: Add support for MSDC on MT6797 SoC
-Date: Wed, 02 Dec 2026 19:13:06 +0000
-Message-Id: <20261202-mt6797-msdc-support-v1-0-1e78263a95c2@protonmail.ch>
+Date: Wed, 02 Dec 2026 19:13:07 +0000
+Subject: [PATCH 1/2] dt-bindings: mmc: mtk-sd: Add MT6797 compatible
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -84,11 +83,9 @@ List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrB0wQTT2KsVFk4w6ghoysQji3
- Rvr5sG3eP8JQpFJ4FWcEOnLwtuaocoC3PRZR0L22aAr3ag8uKSm7VpcxDuUPYQtJqyMsZ2tnTJ
- eQ36GSAMf/+q7fyy7ncmlOwXX9QO2DkeldwAAAA==
-X-Change-ID: 20261202-mt6797-msdc-support-088b9b4c18d2
+Message-Id: <20261202-mt6797-msdc-support-v1-1-1e78263a95c2@protonmail.ch>
+References: <20261202-mt6797-msdc-support-v1-0-1e78263a95c2@protonmail.ch>
+In-Reply-To: <20261202-mt6797-msdc-support-v1-0-1e78263a95c2@protonmail.ch>
 To: Chaotian Jing <chaotian.jing@mediatek.com>, 
  Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -100,42 +97,50 @@ Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-mediatek@lists.infradead.org, Ben Grisdale <bengris32@protonmail.ch>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796238801; l=882;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796238801; l=1049;
  i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
- bh=uwprcOfqX+oCHQmHQPXP0cZtAicrFIXg5MXFQ4dOSGE=;
- b=quqY1H2lqpIh/Mkp9TGtYvck/zvGMHeYLPDCUA998GNjYijq8Lr2DuwgAcWosGxJEuh4kmTUt
- X2yZ/KnNwH1DMEi7r66zlTbMckBDNiE26o3X+iXXqs8ruO3Cm9im4E3
+ bh=osRt5MXHfbxeioozgNqs3o9Ne4QtnVw9+wtYB5bzJgo=;
+ b=zbt9eHQaL9VEYtXM/YCMHbZWEdWWFW14/TB5sXs1+VyDP8f42eCyQvVikizKodKlINu24utb7
+ 2fQYkM0DDAIASruKdk/TWt/uPzaJO74Zpl9/GlPr6ZG+7HVmBOyOi0H
 X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
  pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
 X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
  auth_id=1233
 X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
 Reply-To: bengris32@protonmail.ch
+Content-Transfer-Encoding: 7bit
 
-This patch series introduces required device tree compatible string
-and platform data to support MSDC on the MT6797 SoC.
+From: Ben Grisdale <bengris32@protonmail.ch>
 
-The associated device tree updates (adding MSDC nodes) will be submitted
-in a later series that includes many fixups for the existing MT6797 device
-tree.
-
-This series has been tested on a 96boards Helio X20 development board.
+Add a new compatible string for MSDC on the MT6797 SoC.
 
 Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 ---
-Ben Grisdale (2):
-      dt-bindings: mmc: mtk-sd: Add MT6797 compatible
-      mmc: mtk-sd: Add support for MT6797
+ Documentation/devicetree/bindings/mmc/mtk-sd.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
- Documentation/devicetree/bindings/mmc/mtk-sd.yaml |  2 ++
- drivers/mmc/host/mtk-sd.c                         | 14 ++++++++++++++
- 2 files changed, 16 insertions(+)
----
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
-change-id: 20261202-mt6797-msdc-support-088b9b4c18d2
+diff --git a/Documentation/devicetree/bindings/mmc/mtk-sd.yaml b/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
+index 704d59360bcb..f2687a1f4812 100644
+--- a/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
++++ b/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
+@@ -19,6 +19,7 @@ properties:
+           - mediatek,mt2712-mmc
+           - mediatek,mt6779-mmc
+           - mediatek,mt6795-mmc
++          - mediatek,mt6797-mmc
+           - mediatek,mt7620-mmc
+           - mediatek,mt7622-mmc
+           - mediatek,mt7986-mmc
+@@ -187,6 +188,7 @@ allOf:
+             - mediatek,mt2701-mmc
+             - mediatek,mt6779-mmc
+             - mediatek,mt6795-mmc
++            - mediatek,mt6797-mmc
+             - mediatek,mt7620-mmc
+             - mediatek,mt7622-mmc
+             - mediatek,mt7623-mmc
 
-Best regards,
---  
-Ben Grisdale <bengris32@protonmail.ch>
+-- 
+2.56.0
 
 
