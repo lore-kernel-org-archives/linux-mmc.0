@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796207661;
-	b=M4nvNyS3WgmNt18QMbhAJnhVsf4IiBqOsk7UvawW5Gs5rDtE/6d231CzJGfvVdxb0oGe
-	 +rGn9lqInCS+KxLNzk/CyALBWekit+MsHBysb6FNP+Gl4cJ3GmEsp8UK8lVGeqBAh7MXi
-	 2em5uoa/VfYRjLGSmUfzi1TmziImdwccNbSi8wF7n8RkiMncFQcsFfOlPRHQYEmduBLpa
-	 g7R9JFBTzMVQjXFtf1Jz+DTQcNXiMGoUlaSTcGB5880pvAmqZDLhULWG/sn4Vt4FeBGEi
-	 0vRnC469Hgbnx+i7MOyTX1Dn8ygfEq3HDE9QnI/cRnQAQEny7QSeLSeDqHWoKYllrpg==
+	b=EIZAzPU0DtSR2GIC7oePPglRVNrxVUBl78cQxp45c7M0OjWVSrmkubnkqhlj1l+K/T/2
+	 1zu1E/1+hBRlnfHGiQaUZTx3KJh7w3uPgecbI3pFvTkVu0BbWewQrJ5zy0c0flH+YAxCX
+	 s1il4FXriH2Z2R7CRsp/O7JKJqSGrgqR+3xbivasOmF9ernjYNpnZFr7Yw5wSS5Hj41iS
+	 PoCXdXsz9vjqNUe9YCdz6JlnjFsq4x7nS9fv6rxzu4UV6Rai3O8Hwwm/WyDp2M+Wq8lFc
+	 SeUE48XhPrqIMmPMBzjF2uLAZNOVFyzHh9O+FEabr9XYnG4gh8Ots0/DBlr42KCDhAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796207661;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EGXbTkZQ4EXXJvGRiRekSejYYkwW+xyjTUP1UJt0szU=;
-	b=TWsSOAvXZVc2dPwNRArSHj/+JsoIafK0yrYXo1C2kfMVIKrTmpa/MlnRMCS7LRMTNoXX
-	 tjIFh7iGiij5SAfPwED1iaRqDrYsaO5tAqWVpHLn6il/jjRRhosuEZDnHDK38h9eFLzZU
-	 /Zx33XsTuqy6VhfSQZN7v8pJ9y8kVyMJJf2Pz1DqX2T4ndwGioK7h0DxP9494oVUzjBv3
-	 PiGrsVlWnwpij/aGAYM5v7+RweU0RqNtf8zLnUd4TAp8RUbBVbh/9cy0Qtp/4CEisAMAf
-	 V0LF3xSCeaULdKkHvjqa8jhKJmuWKk6KKCAiXcWpkYO26N9VL4NPF0NOs70QEysh18g==
+	bh=V+1zRS5JZRkqfEZBSG6xC7kI6eerHdl0RvAKyXX8M40=;
+	b=OMKH9ZaPfKPUclz5ShtEd6lx5EAGYFyzJ+DS4k9ovugL2m2PuHyeh+qj/73T3QKVWa3Q
+	 m+vVGTjhPVRYw72QtDYjmxjpLuqdL2jJ9pQlyiw4SyxArHIu+UN/VeIge8OV2AWjhiTDx
+	 6TJp8IxVF5eYwImSFuU/pKEJ0HA9RFVYILOXOSP7jeS4ZKoLwJ4MbPS+OsUN+axDCVyTM
+	 7Zn1EDXDmItCPG7CKIlYfqSHT4bxqPJNtIymK3dx3wiUoOTYfJ+0S5ngJSQ4DE/IjvBD5
+	 Qk47q3lAZvNaphROd4+gMOYMbNUdZy4r9XUd2ESgmvLTip0ZVW1tUXTyHKk3GvVRJxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aheymans.xyz;
 	spf=pass smtp.mailfrom=aheymans.xyz;
-	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lJAAuUfj;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pvKyLYwB;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35FEA606A327
-	for <linux-mmc@vger.kernel.org>; Wed,  2 Dec 2026 10:34:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35FEA606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7611B606A32F
+	for <linux-mmc@vger.kernel.org>; Wed,  2 Dec 2026 10:34:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7611B606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=aheymans.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aheymans.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lJAAuUfj
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so9056522f8f.3
-        for <linux-mmc@vger.kernel.org>; Wed, 02 Dec 2026 02:34:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pvKyLYwB
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so11808862f8f.0
+        for <linux-mmc@vger.kernel.org>; Wed, 02 Dec 2026 02:34:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796207659; x=1796812459; darn=vger.kernel.org;
+        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796207660; x=1796812460; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=EGXbTkZQ4EXXJvGRiRekSejYYkwW+xyjTUP1UJt0szU=;
-        b=lJAAuUfj8gLH8YA30yD9/KVoSRzUCE/lDOeaTp1adp7LUZb0QLMBU8eS692r+h0jXz
-         avreXoWE5xqKWss3WADQn+Qymm6ABoyr9yhjQQrrzrnUcmpp+0VwrgT8vLyzUN3tQ1Qn
-         InKWVJ0u5dpW5BxigLZn9H68+noFDXEYxX+w+uEaZgU8PoRfjVr7tioSV8suK4k0ZdTl
-         pKc4pfMgulsLJu/2nOqvr5sDqTdAqNGM/ARVGyv47wYIW3PNWn8TC087vKg9I02BB5HV
-         bfT+ZPgozMkHWIFrWXZvFFm1elMccp64VoqssQlR245x7GzgUIXKoYNUw/nEWN0F4OnO
-         fXBg==
+        bh=V+1zRS5JZRkqfEZBSG6xC7kI6eerHdl0RvAKyXX8M40=;
+        b=pvKyLYwBB0UKqjFElkvqFShLCYRuT77tTpN8N+gzNwWBeXt/MnFqeknrf7gKYqO+5V
+         8KE1aNwSScI9l3BJ9fAbsBjQZBk0oWkUjCSTAENCFmk5d5LZxi1/gqZGxZZoVPr6Y1Bb
+         OR/G/5cGC69UzC8GQL9GxBVXcw/7h04HjnPqPqPt9gkKR7vy82u/qmSzkbnbRrIbcs6Q
+         OsxmNlDJ+mtH1EfNQwbzsL1WE4VF1zp0kcQuULdQJHtZrktfwFpMY6kiSk3RY0iF3e0S
+         qMh7HT9tYetZ9+P/BfSVmX3TTDOWK1n73rwyAebU9Cg+3TiGsLFN5YKwEpAgtZFLOyzD
+         ERqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207659; x=1796812459;
+        d=1e100.net; s=20260707; t=1796207660; x=1796812460;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EGXbTkZQ4EXXJvGRiRekSejYYkwW+xyjTUP1UJt0szU=;
-        b=oFcy2bWKMA3F2Yov32P26+KrygB+IRu3pWUSNAD38gX3nvTi7utml7+RmmgJ1lmMVE
-         JaBLc60ltHSZ1RtWuhSZsGsw/nsW8XWwTJj/8rt8+8GbNVXolfBawEjxTt6fXfT2F7pS
-         ds3u/yjpP46ZEazIoSMMzYe6JhY21KO1FLfkR5kdWM3CgBsN22httqgNwwgpG/fIerIo
-         LfJpco8JUfUiVWGaVCocadkK51ZtehVZw7HINYNlyivcHtSxHRHbtjgiNsvDFPa74Djv
-         XEX3lEJJS5LjkZaBSy+XstKN0jEGe5G0h0t9DyQsl5vM8orwmbUNOPiMxc3powFB/gbk
-         IpZg==
-X-Forwarded-Encrypted: i=1; AL+hErFOyqIzBf7Fw+Gve6GZACtqacpyGjDlCda+oZwi8RmA9FHtBBKUKaQvNN8sLRLCU8c04znn+7YCYFg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+MKEPyxcQXYk+mqUnnyDmx8Iahk5GUO1BXZ2gXe4ab0d9AZ9wr
-	Zkh8PlcQEYqwTuetNnpQ0S2xAS1In0+2yWGpeHyorPyFYferG82Cj2dtkBpnZIInVLU=
-X-Gm-Gg: AZFdTZebDDkrE2bICQOWbPMhoujb5grHFGt5N0P9FOzZEMry2yiPfKsvEOa2VTjQd1Y
-	PWsGoDztlsqc1Mtu4jB+xY4gSiKZ6g7j49nKSkwp5sPh/O8eS0egQdEAHQO7LPqm0LR/9YgQyct
-	0ZRWJkQX1pIG4m1HePmLhmm3dmAAOI5FsiNrxi+4w/TQW2GN3NzlYBHorqqSxoYDCCc4MqcYAdH
-	74m4DSBMKEzVvgh6bw4S7llO8JyMvdgQgWLj2mLlIuVNjg6qqXIPBgB51Jk4QKnqsHIZOMJOtYb
-	TvlWTBiG7cYFSAK4t5Aer32peC19knfhHivWS6mmtUTgJPoRkeD/yC5kg3StlptKHYBjDdDoLiG
-	M+9nshnRIUgUWRqTJ/PlryWg9DeATP54dZkItOniHihI+JMzTIMz8uVILzjkV7BwZ07LYBcTytl
-	hLtR4PRi+jdD2dRU27JkO1ISdbIPM26yPQN38IHVtCvoOc0J3OI7HnjJpVqm9e0Gx75WCwAWd/P
-	XjsufC/vY3UCdX10RxGwCTHkFiSX5V7WFABHDUaqfny6ISy2o6hySG1/PwcKRLP2PuNJXNHPajy
-	e2qr4RGAck6m87GWqvVcFUo42i98GFW4p0hgm5WXwiOt8jMuYRms/Hk2nV2UysnrNn0GfgVYbZy
-	FmdihDPoOJuBEH7rl+c7xixjFFJPLzA4y2qlH4Uedil2TCWiV/fAJc6WT3Rwm0WrICBnFU17cJo
-	bRrtnCw8qJwOJqBx+dxU+ggsPdZ/vJedZeVhmAK29JWd0rCQrb/gSI/xamxMGJRs2zgQ==
-X-Received: by 2002:a05:6000:2dc7:b0:4a5:bb9f:9c3c with SMTP id ffacd0b85a97d-4abb4c7ac0dmr88885398f8f.53.1796207658881;
-        Wed, 02 Dec 2026 02:34:18 -0800 (PST)
+        bh=V+1zRS5JZRkqfEZBSG6xC7kI6eerHdl0RvAKyXX8M40=;
+        b=E+M3wsA3+J8/PRreKdV+vVScy6BWbYQb4WamVUF5Rh1CBqFGqPqc57Q//G16iLoyyA
+         vj+CryfEqaWfSRNlGTI9Ckwt/wL5DQkRA83Hr6y7N8b4MxbT91i0xOv0ZAxmHKSjUal0
+         pVpVBAMieQyuVf5HitT3C+FqBWQJ7fzAWU93L9DA7jZIN4Co2XqYgr+tSgeTVcb/FR3u
+         BajaAxlwTYvtphneWY1g3O/8zIyHx7MVPQ0Qdzklb1ZhwVqKYumlf/7f8ngQoy5ybKER
+         PWL0L9XwzSfHofJfxb0Gel4ri7hnfk7axtMUyW/DLy/S9GBC+MC+4C99CLKOjegIvvm9
+         I50g==
+X-Forwarded-Encrypted: i=1; AL+hErHvJl9i05F0xOzSAIlXnGb4oT9wX7pL4T54FgCIODrvj3a8jmdLWANCWrsjdjtNPjh8tQLOu8U2xhQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/GwLTFzRSoh3V/Yhl/r4jnCgDOmna+HeWy66+ZGDvc544lGhEk
+	XybUEYH8N6o1LFxk30s1Qmv3xDZ91aEgCtMWlDQGn01+rA4QVGeGZI14gBTvoGCb9wc=
+X-Gm-Gg: AZFdTZfhk+I+dOdpgw2vK3+w+0LuN6rf11xw1mIr6MdDo8LGnqJUISipHQVc/Fv61kz
+	w2PUK/H0q4+P7QMMouOMAhbYRxnH5Wsf3f/5EErrz/QPPIHEFNhoK1kiVE5gEwy0YuF967cshie
+	sz51su29kahdDK2lmLIyp5hN0NasyaA8jmydtnZw+NJ1obuvQ8rvFCwVcOWW86RziUag2OzuceV
+	vRIEN4mDGFKNaZ3FIjiUhwkmgkzsAVfIx2UnpuDcXbTcWQ62grtpVwZbLVZrMvPuqJo+ntREyUo
+	A/rotT3iQOMdkUtMII6ywjlgOM638p0mcrkD849Fgk/yVxDTXpwc/JIZOBEiEgtlKBZhsDVxE20
+	LZS8ZEgFKUoIi+1rQysBkWUNFzRqo0E3KAAFpVKOtbMhVA2rrkIhR48nTN18FP2c3UQgqoxluBc
+	VeKQ0Z5OcLiM+l8o5bZ/JoNSqMWD6PlNufuOS09fjdTm7fY+jV/QRW9WAKTssFeLk3HAva0qeRE
+	Ng48kXZcCB3aSWYw3IYUgw4McWNBFAwO52DGmpPbdL/j4XPSdZmwNorPz9tI17cjbgNN+waEAhm
+	VvYaTZYf4t+ivoNsfuMQ0be7F2HJ3HguAAF2yX88biKI8ITuHGP8Uar2TjsFpEVe+EXb/0CnqW1
+	IDizWKwuDyS7A7+XkVqtHEYoMt55MwF2HB5O6M5s7UpS/QbJW8ut6F/Y6cRUe7iR4FBXb+H8/7T
+	rF3TiiH4AcnJVQvnV7wNNGJH0DjraXIEkoRU6ZzcAYLXQflztRuVzII6i5sDP7XT/OM7bJUBDVU
+	mkBWvdFJPj7Wfc=
+X-Received: by 2002:a5d:5d0e:0:b0:48d:f831:2681 with SMTP id ffacd0b85a97d-4abb7d465a9mr88769959f8f.38.1796207659789;
+        Wed, 02 Dec 2026 02:34:19 -0800 (PST)
 Received: from localhost (2a02-1810-b422-d400-cd2f-cdf9-6b2a-3429.ip6.access.telenet.be. [2a02:1810:b422:d400:cd2f:cdf9:6b2a:3429])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61f558sm78473354f8f.58.2026.12.02.02.34.18
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3882sm75012151f8f.49.2026.12.02.02.34.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:34:18 -0800 (PST)
+        Wed, 02 Dec 2026 02:34:19 -0800 (PST)
 From: Arthur Heymans <arthur@aheymans.xyz>
-To: Conor Dooley <conor@kernel.org>
+To: Pablo Mazzini <pmazzini@gmail.com>
 Cc: linux-wireless@vger.kernel.org,
 	Johannes Berg <johannes@sipsolutions.net>,
 	Rob Herring <robh@kernel.org>,
@@ -93,15 +94,12 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-mmc@vger.kernel.org,
 	Solomon Peachy <pizza@shaftnet.org>,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless-next 07/10] dt-bindings: net: wireless: add XRadio XR819
-Date: Tue, 02 Dec 2026 11:33:30 +0100
-Message-ID: <20261202103330.1-reply-conor@aheymans.xyz>
-In-Reply-To: <20261201-stoop-dilation-9eb0563bdd6c@spud>
-References: <20261119175002.458988-1-arthur@aheymans.xyz>
-	<20261119175002.458988-8-arthur@aheymans.xyz>
-	<20261119-cyclic-shoplift-fde1709c7180@spud>
-	<20261201083900.1-reply-conor@aheymans.xyz>
-	<20261201-stoop-dilation-9eb0563bdd6c@spud>
+Subject: Re: [PATCH wireless-next v2 00/12] wifi: cw1200: add XRadio XR819 support
+Date: Tue, 02 Dec 2026 11:33:35 +0100
+Message-ID: <20261202103335.2-reply-pablo@aheymans.xyz>
+In-Reply-To: <20261201160713.20869-1-pmazzini@gmail.com>
+References: <20261201083948.2283803-1-arthur@aheymans.xyz>
+	<20261201160713.20869-1-pmazzini@gmail.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -114,14 +112,20 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 06:20:57PM +0000, Conor Dooley wrote:
-> > should the chip's supplies and clocks still be
-> > described as optional properties on the child node?
+On Tue, Dec 01, 2026 at 04:07:13PM +0000, Pablo Mazzini wrote:
+> > It is licensed MIT OR Apache-2.0 and builds the three files the driver
+> > requests, xr819/boot_xr819.bin, xr819/fw_xr819.bin and
+> > xr819/sdd_xr819.bin (this one is pure calibration data).
 >
-> I think that's probably a good idea.
+> These are the names the vendor firmware already has in Armbian and
+> other distributions, so on those systems the driver loads the vendor
+> firmware, which then asserts on the first WSM_SWITCH_CHANNEL_REQ.
+> Could the open firmware use different names?
 
-Thanks Conor, I'll add the optional clocks and supplies to the binding
-in v3.
+Good point — avoiding a collision with existing vendor firmware files on
+Armbian and other distributions makes sense. I'll rename the open
+firmware files to xr819/boot_xr819_open.bin, xr819/fw_xr819_open.bin,
+and xr819/sdd_xr819_open.bin in v3 and in xradio-open-firmware.
 
-Regards,
+Thanks,
 Arthur
