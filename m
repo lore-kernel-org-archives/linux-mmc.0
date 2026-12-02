@@ -1,73 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225099;
-	b=RD2x+CGF/6KiikBuTAVXseYWS4j+GiAdoPbmZNBGJso9JlHIB9j25sd8ic0DKZ28S8bX
-	 BAsyMTxHoVME90p0t6t7uHss6eHKAbpFbYZxnRlsivQxjZeRawidbjCe++hKKvJXzaARq
-	 Kg9b+tk2N0LzeNKQlrCdFEwMUgJqygoM8aF+8dV+V5rNM9y9u3sCOwWJRipMSuwahSZsw
-	 AtELhUDrUowBFaO0QBcltYPpJcxZkxNKpqaEJRZqxqi8VXO+JpnQd34YzaRtbxIToHnD/
-	 QNbSnfOdfsaQjUyXqrfcvG6RGVN37meum7H75MEf2FYIB1YsuGhXLbDvGaOsPOMYVpA==
+	t=1796229694;
+	b=MSLAJ0iqShRMxYlNW2fayjrQz6dAjKXZHUawOGOAV3QnwB/oMFl9PEPOt0dsHCrZJ5VL
+	 //yIthd4SuOKLYAPl7LE14jIOFBZv7w5wX52we1zMKLSgo6nnb9fQ784QspbSJYE0Nq/8
+	 VN59Sc2MotXzZCVY8fLimnhVn6qv86iOtw/vNkWU6Qlds4uXlGEv5TIU2VRlh27yv+It/
+	 9s0W4tt0Su8/Ond0yYkAo16f80xWHXTUHr21evayP5CV1FCFD2ALlfQ456AdnSPtry/lE
+	 wNxQgSi6Kf2hm8SpNxbxf8TBdvYropeNIfJH+sjF1fAxaohlJzyXLr+niTv5fhGW1Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225099;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=o/YKopx6e8yp4XGT/9kKJxO3M8S+itWVBy46PVg3E6w=;
-	b=ZgHkR60uf3mVaod8IsuI9rpgymSIk3hm2iQuHX8/VGElWckY83uyGjY03hBvdC4MyNXc
-	 i1YWsUDS1vPRgP9KO4LaIvurlKKzVLXc/VxvfCSWQx6QQzGvaCsgM/h2n66u6cD3ZAom8
-	 irUnSNxi/3cLVNATjfMzuKEiDHd6Ro9reuDxrPBgMfra2mqEESNKvZOJV8H0Ao8owlwRt
-	 tFSGRcYDsqBJ1VhzKlqRegl1ohOZqjLoT2J4A5tWiE0qxpu08jU36ubuOsh5pR78dGRic
-	 u5kzcSk137GFF16wMuUEfj9XH9OKzG5CTfTP99134tROhFnOjrEEDiFDTLwCTsgIIwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229694;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
+	b=SiEomqDN6sYroltXButT6E8pyMMe9yGQvJaOB1gOdMNHhIT2+okAiPPdrOqxtSNL44qj
+	 hypN/Qpf3J2QG+ldQna0itoVWO0mtY+XfdixWtopSXYf3nUUVAYzsP+yBkCOUTY9kHeEJ
+	 tATXAlW9rPwBAd4MN2Tb++EBVgtnYOpzTTBApuLpg9p8VSqsksQWrjOXI2ygHb25KsQwH
+	 OZcsaEFAQiI5VPvFCYE/4FIbCqHegrD6kvtBrtY2847QFNkMIb1doUR8r6iZVCn2050EY
+	 6m1HOYplrgRq8fJOQ3LujWlx9+Iju+rNM0txeZduWD/TSDpTmcjVyyQdEzTasmzymsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi4VrBZX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55504606A323;
-	Wed,  2 Dec 2026 15:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7995606A31A;
+	Wed,  2 Dec 2026 16:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi4VrBZX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05DDA1F00896;
-	Wed,  2 Dec 2026 15:24:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40AB1F00893;
+	Wed,  2 Dec 2026 16:41:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225098;
-	bh=o/YKopx6e8yp4XGT/9kKJxO3M8S+itWVBy46PVg3E6w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xi4VrBZXz9mO7ayGIRigdzRzkk+TcRU5o5fwt9+g+VVW0G53JmxGVFcRoPtqHTjN1
-	 /QJlOjhDZxMZfpm3vJpah4cPFzlKfCi+/WqXJpJMzNiiwaHyUHc3x2/MmNd5LKKc6R
-	 NnUCZFPNzWl577Ck4nMZYSG68XMCmmnMoni+el76FYQXrLsYwREMhES4OBDhXOLAJW
-	 /jjDqrXpYlW0KQtnuOnq47C0i9CwYQKQOdJ7OtCtGq0baWMHb/Xw58epgvKGMYHG0N
-	 RZ2XkZuOgeHq3kq9uy6kJeX61J0wwDAUaVn5F8KmK/lAA1VF4bHcNttaGw0ceS3IpP
-	 PMwBkztjXkBZA==
-From: Arnd Bergmann <arnd@kernel.org>
-To: Robert Richter <rric@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	=?UTF-8?q?Micha=C5=82=20Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>,
-	Paul Cercueil <paul@crapouillou.net>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Tony Huang <tonyhuang.sunplus@gmail.com>,
-	Li-hao Kuo <lhjeff911@gmail.com>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Thorsten Blum <blum@kernel.org>,
+	s=k20260515; t=1796229693;
+	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XFqbr4xVj2pg5nPG6onTFHYGwL3fB1Z7s8JFVoG6kxHQW9pnjlH2HPvd2dOl1dweq
+	 1joMgAXzsjSmsudHBmFV/mQ8UKCenlypcY7MnM5wuXMmDlj3Yk5O55hFjnwG9zKV6E
+	 euUwpPPs9EU4gWDc4PoNFXdKxpkatQnuQtskpqSdntdym+RhUA1XdJ4AzMK6h9BhsB
+	 gKYR1b7/D5JusNDR9Q1w6axVTuBBLNOzWkQ7C09Y+jxwiOfMEvBoccH02JYAqih+cu
+	 90B3q5I0olxf90VC54nMnJf9GvADthk1V7lkvqJ34ZbhrQceGsbpcYcoaJwRfJk7FD
+	 bOG/9dI7BcyPw==
+Date: Wed, 2 Dec 2026 10:41:30 -0600
+From: Rob Herring <robh@kernel.org>
+To: 1579567540@qq.com, Linus Walleij <linusw@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Elaine Zhang <zhangqing@rock-chips.com>, Lee Jones <lee@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Jisheng Zhang <jszhang@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	David Wu <david.wu@rock-chips.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
 	Vinod Koul <vkoul@kernel.org>,
-	Olivier Louvignes <olivier@mgcrea.io>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Fan Wu <fanwu01@zju.edu.cn>,
-	Andrew Gaylard <ag@ffroot.co.za>,
-	linux-mmc@vger.kernel.org,
-	linux-mips@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH 2/2] mmc: convert sg_miter user to SG_MITER_LOCAL
-Date: Wed,  2 Dec 2026 16:23:49 +0100
-Message-ID: <20261202152437.664948-2-arnd@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202152437.664948-1-arnd@kernel.org>
-References: <20261202152437.664948-1-arnd@kernel.org>
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Jaehoon Chung <jh80.chung@samsung.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev, linux-gpio@vger.kernel.org,
+	netdev@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-i2c@vger.kernel.org, linux-serial@vger.kernel.org,
+	linux-mmc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+	linux-phy@lists.infradead.org, linux-usb@vger.kernel.org
+Subject: Re: [PATCH 08/27] pinctrl: rockchip: Add RK3572 support
+Message-ID: <20261202164130.GA3326332-robh@kernel.org>
+References: <20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com>
+ <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -77,107 +92,30 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
 
-From: Arnd Bergmann <arnd@arndb.de>
+On Thu, Oct 22, 2026 at 12:11:05AM +0800, Cunhao Lu via B4 Relay wrote:
+> From: Cunhao Lu <1579567540@qq.com>
+> 
+> Support RK3572 pinmux, bias, drive-strength, and Schmitt controls.
+> Enable input buffers during mux changes for the RGMII receive clocks.
+> 
+> Signed-off-by: Cunhao Lu <1579567540@qq.com>
+> ---
+>  drivers/pinctrl/pinctrl-rockchip.c | 230 ++++++++++++++++++++++++++++++++++++-
+>  drivers/pinctrl/pinctrl-rockchip.h |   1 +
+>  2 files changed, 230 insertions(+), 1 deletion(-)
 
-These mmc drivers all use the sg_miter infrastructure with the default
-iterator using kmap(), but they are safe to use kmap_local() instead,
-so use that to get us one step closer to removing kmap().
 
-Signed-off-by: Arnd Bergmann <arnd@arndb.de>
----
- drivers/mmc/host/cavium.c      | 3 ++-
- drivers/mmc/host/cb710-mmc.c   | 4 ++--
- drivers/mmc/host/jz4740_mmc.c  | 2 +-
- drivers/mmc/host/mxcmmc.c      | 4 ++--
- drivers/mmc/host/sunplus-mmc.c | 2 +-
- 5 files changed, 8 insertions(+), 7 deletions(-)
+> @@ -4296,6 +4503,7 @@ static const struct pinconf_ops rockchip_pinconf_ops = {
+>  
+>  static const struct of_device_id rockchip_bank_match[] = {
+>  	{ .compatible = "rockchip,gpio-bank" },
+> +	{ .compatible = "rockchip,rk3572-gpio-bank" },
 
-diff --git a/drivers/mmc/host/cavium.c b/drivers/mmc/host/cavium.c
-index 37a88f2a0c86..95a45062a674 100644
---- a/drivers/mmc/host/cavium.c
-+++ b/drivers/mmc/host/cavium.c
-@@ -719,7 +719,8 @@ static void do_write_request(struct cvm_mmc_host *host, struct mmc_request *mrq)
- 	u64 dat = 0;
- 
- 	/* Copy data to the xmit buffer before issuing the command. */
--	sg_miter_start(smi, mrq->data->sg, mrq->data->sg_len, SG_MITER_FROM_SG);
-+	sg_miter_start(smi, mrq->data->sg, mrq->data->sg_len,
-+		       SG_MITER_LOCAL | SG_MITER_FROM_SG);
- 
- 	/* Auto inc from offset zero, dbuf zero */
- 	writeq(0x10000ull, host->base + MIO_EMM_BUF_IDX(host));
-diff --git a/drivers/mmc/host/cb710-mmc.c b/drivers/mmc/host/cb710-mmc.c
-index 31daec787495..1e6d567c1edd 100644
---- a/drivers/mmc/host/cb710-mmc.c
-+++ b/drivers/mmc/host/cb710-mmc.c
-@@ -274,7 +274,7 @@ static int cb710_mmc_receive(struct cb710_slot *slot, struct mmc_data *data)
- 	if (unlikely(data->blksz & 15 && (data->blocks != 1 || data->blksz != 8)))
- 		return -EINVAL;
- 
--	sg_miter_start(&miter, data->sg, data->sg_len, SG_MITER_TO_SG);
-+	sg_miter_start(&miter, data->sg, data->sg_len, SG_MITER_LOCAL | SG_MITER_TO_SG);
- 
- 	cb710_modify_port_8(slot, CB710_MMC_CONFIG2_PORT,
- 		15, CB710_MMC_C2_READ_PIO_SIZE_MASK);
-@@ -318,7 +318,7 @@ static int cb710_mmc_send(struct cb710_slot *slot, struct mmc_data *data)
- 	if (unlikely(data->blocks > 1 && data->blksz & 15))
- 		return -EINVAL;
- 
--	sg_miter_start(&miter, data->sg, data->sg_len, SG_MITER_FROM_SG);
-+	sg_miter_start(&miter, data->sg, data->sg_len, SG_MITER_LOCAL | SG_MITER_FROM_SG);
- 
- 	cb710_modify_port_8(slot, CB710_MMC_CONFIG2_PORT,
- 		0, CB710_MMC_C2_READ_PIO_SIZE_MASK);
-diff --git a/drivers/mmc/host/jz4740_mmc.c b/drivers/mmc/host/jz4740_mmc.c
-index 49bc72f82708..b2eaefaf5c79 100644
---- a/drivers/mmc/host/jz4740_mmc.c
-+++ b/drivers/mmc/host/jz4740_mmc.c
-@@ -750,7 +750,7 @@ static void jz_mmc_prepare_data_transfer(struct jz4740_mmc_host *host)
- 	else
- 		direction = SG_MITER_FROM_SG;
- 
--	sg_miter_start(&host->miter, data->sg, data->sg_len, direction);
-+	sg_miter_start(&host->miter, data->sg, data->sg_len, SG_MITER_LOCAL | direction);
- }
- 
- 
-diff --git a/drivers/mmc/host/mxcmmc.c b/drivers/mmc/host/mxcmmc.c
-index 16d3b91fd472..4487e3a8e9cc 100644
---- a/drivers/mmc/host/mxcmmc.c
-+++ b/drivers/mmc/host/mxcmmc.c
-@@ -270,7 +270,7 @@ static void mxcmci_swap_buffers(struct mmc_data *data)
- 	u32 *buf;
- 
- 	sg_miter_start(&sgm, data->sg, data->sg_len,
--		       SG_MITER_TO_SG | SG_MITER_FROM_SG);
-+		       SG_MITER_LOCAL | SG_MITER_TO_SG | SG_MITER_FROM_SG);
- 
- 	while (sg_miter_next(&sgm)) {
- 		buf = sgm.addr;
-@@ -597,7 +597,7 @@ static int mxcmci_transfer_data(struct mxcmci_host *host)
- 
- 	host->data = data;
- 	host->datasize = 0;
--	sg_miter_start(&sgm, data->sg, data->sg_len,
-+	sg_miter_start(&sgm, data->sg, data->sg_len, SG_MITER_LOCAL |
- 		       (data->flags & MMC_DATA_READ) ? SG_MITER_TO_SG : SG_MITER_FROM_SG);
- 
- 	if (data->flags & MMC_DATA_READ) {
-diff --git a/drivers/mmc/host/sunplus-mmc.c b/drivers/mmc/host/sunplus-mmc.c
-index e947c84eef94..088e4294a53e 100644
---- a/drivers/mmc/host/sunplus-mmc.c
-+++ b/drivers/mmc/host/sunplus-mmc.c
-@@ -639,7 +639,7 @@ static void spmmc_xfer_data_pio(struct spmmc_host *host, struct mmc_data *data)
- 		flags |= SG_MITER_FROM_SG;
- 	else
- 		flags |= SG_MITER_TO_SG;
--	sg_miter_start(&sg_miter, data->sg, data->sg_len, flags);
-+	sg_miter_start(&sg_miter, data->sg, data->sg_len, SG_MITER_LOCAL | flags);
- 	while (data_left > 0) {
- 		consumed = 0;
- 		if (!sg_miter_next(&sg_miter))
--- 
-2.53.0
+This now warns as undocumented in linux-next because the GPIO binding 
+change has not been picked up.
 
+Rob
