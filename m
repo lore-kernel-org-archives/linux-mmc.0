@@ -1,23 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268175;
-	b=r6tWCwq7hTa0+M27jjugaxmn4KLXrzTnTAeRbBWW9gHG3bBe9VoRelmJU3c1FdUoZs6m
-	 uh3U6gJU4R9pGpk4xvLH8zvPkTsLiY4wXu59FFRJe6kYFsY7n+BpDWmbS80S0Fu/PtTvo
-	 l5J3NOSYy+jfQ17iedCCY5YXQ0aWTC6xoQVLJSssqqdiY3JkIZZFirDIxJUofp/sBW0N8
-	 pTL4JpenpS/mPmS5yFeObnUl6pfP2+mFrZll436WCy0YkXXajiLHHQ0HoG4VzXE9U0HCj
-	 U2Px16SzGvP7TizlksGmKq95Ts16cadGpo3xCBptAs7TcNEymJLRvUH/Fg/VMJ5S+FQ==
+	t=1796270151;
+	b=AOdogowVnOZpY8+iy1vye7HNP2y+FsEORWBr07X3FMjC1CN3QZbvyBndTF6noTcx5I+U
+	 3YVlef5pbguEE2dbT1jdhCdZKzReXIQkAtBhYOdxS2vl0K7g4iDHiS/WTsh0QjwF5F7ok
+	 F9thOne6q9v3u3mYPpy6PiKZES7BVIY/bfd3qt05P8JE6c2w0ZhNbTPQ2shvPyc4O1RqG
+	 jUHUNv92qGYCd0kQLhBFQcqHrycQoBVo8Bxuk1H6xdWavds7HHZ0lCxsmm9bYP86Hjnlu
+	 QrBPc7B12mdX+LP6fh2KQ0+6jjwJe3ztEmLRpKpURjVW6h3Foj+MMQOSynv4PgOF8GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270151;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=amakaIiFqnoTha7rAvunSmWMHrKohcHxvn4U8xc4+58=;
-	b=dsaWAGwcf1Wy20gXhS5Uo+1ODnrJs4sad4UCA1ytQx3Hqf3LJK30X3ASSfZe6Et5UyLO
-	 VdN6TsC266XV07MC8wZL/CJ3Xtaa9/46M0JN7+rfhl0SLFqj4xvtbMwQkaf1/1gpu8TtL
-	 +i1d7k2sHRndeuJI5aER+RLAkdCnkI4pbbUeWURCD1W9M1JqzDcuChJCkLO55AfHX1tTJ
-	 sd29yivJw2pvMbecsujrykIiJs0vJ0sol2CSu1JdAOOEq6HXuLsZMK2ZPQ832GTxg7Moy
-	 qtQVHxNHDUuDbOn9QozbvpJpt++JT386wRASK0q7brBaJb92YmKxDsZsWi7eYCWQ1QA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=O9ATpPrFobm3fyLixNLHXv2n7cgyWuerGxAi2CIhu14=;
+	b=LJhgFVvR7/0iL3vgEV6/lkOJb+moxPmXyZM16viQ5PfRcGpgFD0b4f8ZHlOCiv0qxVKO
+	 WKXJU5kIrD+mrqCvBQVQRMl0fyq4zQSWqP8oaYvHkk+SePlV7Uz2X9ZQK3Wk9lmZYy4qD
+	 EYUXIqcayeD/qKRgzTG4n8ctr1VQy2uKKlbsMpqBntc2aMvbhJokpKQCm2hjpb6UPIfrS
+	 gCtf+Mg/k8l5XMVMmRgFddLwjvLGnX1rlRbllhQ2CTHfnObX5quqNs6mPm7i6aLvkSP4T
+	 ojUvqIlvSu/hFs5MLMobAoVlwcP8K1TDRs3ak6IVO3hKz1KLrpUp/SeNpTGyEYCgVUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iscas.ac.cn;
 	spf=pass smtp.mailfrom=iscas.ac.cn;
@@ -26,32 +25,32 @@ Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9211606A322;
-	Thu,  3 Dec 2026 03:22:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9211606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E0F606A322;
+	Thu,  3 Dec 2026 03:55:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E0F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
 Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowAC3xpeH4BBrXnNFAg--.18009S2;
-	Thu, 03 Dec 2026 11:22:48 +0800 (CST)
+	by APP-03 (Coremail) with SMTP id rQCowAB3hJU76BBr_tpFAg--.18614S2;
+	Thu, 03 Dec 2026 11:55:40 +0800 (CST)
 From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+To: Adrian Hunter <adrian.hunter@intel.com>
 Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Chaotian Jing <chaotian.jing@mediatek.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
 	Ulf Hansson <ulfh@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Joel Stanley <joel@jms.id.au>,
 	linux-mmc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org,
+	openbmc@lists.ozlabs.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH] mmc: mtk-sd: report DMA stop timeouts as data errors
-Date: Thu,  3 Dec 2026 11:22:46 +0800
-Message-ID: <20261203032246.52670-1-pengpeng@iscas.ac.cn>
+	linux-kernel@vger.kernel.org,
+	Ryan Chen <ryan_chen@aspeedtech.com>
+Subject: Re: [PATCH] mmc: sdhci-of-aspeed: depopulate slots before disabling clock
+Date: Thu,  3 Dec 2026 11:55:38 +0800
+Message-ID: <20261203035538.67990-1-pengpeng@iscas.ac.cn>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <CAPx+jO_6jWt2YAjzHnD56_LX5mAFkxwOiUy4Ka+BRG9WX2M0PQ@mail.gmail.com>
-References: <20260625003525.22594-1-pengpeng@iscas.ac.cn> <CAPx+jO_6jWt2YAjzHnD56_LX5mAFkxwOiUy4Ka+BRG9WX2M0PQ@mail.gmail.com>
-Content-Type: text/plain; charset="utf-8"
+In-Reply-To: <076d773e-85fd-44ab-9665-2598b770b2a7@intel.com>
+References: <20260616004953.3469-1-pengpeng@iscas.ac.cn> <076d773e-85fd-44ab-9665-2598b770b2a7@intel.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -62,33 +61,33 @@ List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowAC3xpeH4BBrXnNFAg--.18009S2
+X-CM-TRANSID:rQCowAB3hJU76BBr_tpFAg--.18614S2
 X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYd7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYH7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
 	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
-	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
-	cVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
-	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4UMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v
-	4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1l42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2
-	AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC2
-	0s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMI
-	IF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI
-	42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z2
-	80aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUD-B_UUUUU=
+	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8I
+	cVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z2
+	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
+	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXwAv7VC2z280aVAFwI0_Gr0_Cr1lOx
+	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIF
+	xwACI402YVCY1x02628vn2kIc2xKxwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7
+	AKxVWUtVW8ZwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I
+	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIx
+	AIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF
+	0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87
+	Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7VUbjQ6JUUUUU==
 X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-Hi Ulf,
+Hi Adrian,
 
-> Did you verify this on HW?
+I checked the create and remove paths. The controller registers each
+slot with of_platform_device_create(), while of_platform_depopulate()
+checks OF_POPULATED_BUS on the parent before walking its children.
+The slot creation loop doesn't set that flag. So the ordering I
+proposed would not actually unregister those slots before clock-off.
 
-I don't have a hardware result for this change. I was looking at the
-DMA-stop poll in the data completion path. A timeout there doesn't by
-itself establish whether the transfer failed or which completion and
-recovery sequence the controller requires. I'll leave the patch on
-hold for the MediaTek maintainers rather than infer a data error from
-the poll alone.
+Please drop this version. The placement of the platform PM callbacks
+is a separate question; moving them wouldn't fix that mismatch.
 
 Thanks,
 Pengpeng
