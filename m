@@ -1,57 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376634;
-	b=Wh6R6lMZ+dC2ZzELQ6aBMh9tTD8VQOFscaU+zwgHDCjTO+yz5veqj8AqbiZAnO/3Rst0
-	 gYG/5WTgKkk/22ajJTpiCpycGJaf0bgdifnYQ9AfOHnfhBvGGh2iWoI04x6O+cfPrX31A
-	 usCN2RDrq59IAXQSs8g5rXgh5PggMaHsJ3jpWkxACM8bDfAJiqDr1pK0/U2TCJOvGYxxs
-	 r1FR8UWuXE4YdsAZkCjC3thAfT/LaJWPQQo3Nmixdgm9VizrzyOA/FfLr9YeFBAB8f081
-	 HIB+u2jD3he2wYbMkWedDmAi1C4avbwdWK/1CCOTq0Exgv+AzXfEbnSbFnwWcrnf0VA==
+	t=1796380979;
+	b=YqNoIiC2L2T0GMsfOXH/pjNtg6QCJ3rh2UmV3fkZgfUPTyNjTxc2MT7mtSTiPKofcF5Z
+	 kG0YSB+wH1c6Voh1mhnGpJBsOFYtBgdLPa6I+s6FBWmbpoHwGzHgUG82HrtD6SdaaU/1Y
+	 cz6PtCbuCKYM0p1V40Ikto92Ti64kW/UTO8ZNcHULe7oBfZvOW3mx7ACSkCTFFhidgYcn
+	 8yNa5DzkE/DRJ1KnIKg8qV5zewALOlAFZPoPMiZoylPVui4X505qGJKmxiGseEBxQmodx
+	 1et1jptYrpDlbboY0gKV31S2EvFF5RpFZ49dMBe9mxXAn2RQJQa1cezZM7qi+QZX47w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376634;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=rs8YLiGvdxirB/aQmJ76VbjgMKtGBm6WkCmW7+oOFw4=;
-	b=XDl/s4n/cfvbY0MgQZaJ7dbfILz3ztFyvCufWMxYQPE2SS7cQ3YdVxopnT+HzppFUZAf
-	 oWwT1uLG2U/4s547/cZ+whdgZxpr8C64tWOisuEhczbAV3FkSHrh8X529GDKsP5/xxoxW
-	 3GtVPc4nPATMmDqkuQIVUWEHk5eVJXS2UuhkLqs4bfAflbCNiEJMHzFGgM3P0q2uGQhpV
-	 Iik2Jl3tPkYMSDJcflUtwyQanQZz9X9lR1OCN3usADYiECTaLQ5k6ylON+1wTQFqYkk4Q
-	 COejVSdndzOEIZDoefo1aTR+B95skfL+FXqgOr+u0KcM+FD1CsSDt7+Sze6YodJ6ZKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380979;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=7r8ATRLIZZ6bSt96Xj+Fzj+7/1dVZil/X3WpdxG8mXA=;
+	b=aoVbnfDeHpvqsbVCxKg28OIrlt5CyWdXbu7pVoNOTew9+LCFXQW4WH8MVqa48F/YdfXQ
+	 9Ij8qvud4xBRBZ8CHpybbYY/VIpRzuOmiuGM646U3zWOTq1YdfaTyiJUx9HrjrJXJhcGl
+	 RcxERsvD9JovLcjAJdJVE247GnP33NMhXSFhLL2R5uOCF3PYnDAoW3C83CTqNZEiRG+Xg
+	 iLI9G5mGrz5z+02auwliZYVEtNe6YFyWG0nlxvaB+MxW9Db78NUH9fE9xp6rGgG2KY2Ak
+	 GJ38/CHL8MXZL5RhY+f9cCYLEV75SiUHSz4/wrKJIq/pylBWRvCzh/QmUsly+EOq7BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TgaHjlGa;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=n4BPIhob;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C37606A322;
-	Fri,  4 Dec 2026 09:30:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C37606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF178606A33B
+	for <linux-mmc@vger.kernel.org>; Fri,  4 Dec 2026 10:42:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF178606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TgaHjlGa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=rs
-	8YLiGvdxirB/aQmJ76VbjgMKtGBm6WkCmW7+oOFw4=; b=TgaHjlGaAdDNbXNYc7
-	BMUpVX9SUCtLY4s6HRd6orskadfrfvEQmpZtEH011g9v9TtBgdf6VOlLB0eZARKz
-	ihRVHNK9aAyMSqT0np+hIi/S1AbMb8Fj3zLe+1AvzgFTkvStUcDs9hSGTPEKTB5B
-	U/XoRiWa97Pzq7tfhK2AXSGeg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3H3sniBJrOZwUMg--.24872S2;
-	Fri, 04 Dec 2026 17:30:16 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Adrian Hunter <adrian.hunter@intel.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: stable@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=n4BPIhob
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 7D35A4E41883;
+	Fri,  4 Dec 2026 10:42:57 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 49022603C4;
+	Fri,  4 Dec 2026 10:42:57 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4929411EA0951;
+	Fri, 04 Dec 2026 11:42:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796380971; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=7r8ATRLIZZ6bSt96Xj+Fzj+7/1dVZil/X3WpdxG8mXA=;
+	b=n4BPIhobC1NJ1sDf6ix+jpTQwTzpZaMOKLLj4JtwHiwuzv9eP5iJJXM3A048xOY8eUgq1h
+	GkXl95kRWeM2Iwv854I67q3hOgV7Qf6GCDzigjLGrdaPha85domhXnIGPXIuW/WooU1KGK
+	DxH+3Nxh3p/Zh3wD8GyPU6IQF2AENp9lMXrfe2VSzo5ZHBWfbd4xSXmsg9nnfbHVcq9lqV
+	Er7ujZxB4xhVbDe0QL6ZaGBdl1NA6tXR4+eS8GnePkCYK6TyDbk0JQ4Mqgh3BbInMQRE3G
+	tbP/qnoWlPioqKmleuiEy7eaAk21gw7GEI0GKMESFDTNwsPE4wfj5Z67RVweog==
+From: "Richard Genoud (Synaptics)" <richard.genoud@bootlin.com>
+To: Ulf Hansson <ulfh@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jisheng Zhang <jszhang@kernel.org>
+Cc: Terry Zhou <terryzhou05@gmail.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 	linux-mmc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] mmc: sdhci-dove: handle optional clock errors from devm_clk_get_optional_enabled()
-Date: Fri,  4 Dec 2026 17:30:13 +0800
-Message-ID: <20261204093013.1769384-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	devicetree@vger.kernel.org,
+	"Richard Genoud (Synaptics)" <richard.genoud@bootlin.com>
+Subject: [PATCH] dt-bindings: mmc: snps,dwcmshc-sdhci: add snps,no-phy property
+Date: Fri,  4 Dec 2026 11:42:45 +0100
+Message-ID: <20261204104245.1188981-1-richard.genoud@bootlin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -62,61 +74,34 @@ List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H3sniBJrOZwUMg--.24872S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF4rurW8Xr18AFW3JF4xJFb_yoW8urW8pa
-	n5JrWFgryxWrWFkrZxWw18ZF1Fkr4jgFW5Wry5Gw1fZay3CrW5trZ2kFyFvF1FvrWktrnY
-	g3W7XF1kAa4Du3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jC7KsUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QiL22sSiCjPNAAA3X
+X-Last-TLS-Session-Version: TLSv1.3
 
-sdhci_dove_probe() assigns the return value of devm_clk_get_enabled()
-to pltfm_host->clk without checking IS_ERR(). If the clock is missing or
-fails to acquire, an ERR_PTR is stored in pltfm_host->clk while probe
-still returns 0.
+Some SoC integrations do not connect the Synopsys DesignWare PHY to the
+SDHCI controller. Document the snps,no-phy property to describe such
+configurations.
 
-Because sdhci_dove_driver uses sdhci_pltfm_pmops, sdhci_pltfm_resume()
-later passes pltfm_host->clk directly to clk_prepare_enable(). Unlike
-clk_disable_unprepare(), clk_prepare() and clk_enable() only guard
-against NULL and dereference clk->core on an ERR_PTR.
-
-Use devm_clk_get_optional_enabled() so an absent clock resolves to NULL
-(safely ignored by clk helpers) and return PTR_ERR() on genuine errors.
-
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
-
-Fixes: 1ab0d2d79b9a ("mmc: sdhci: enable/disable the clock in sdhci_pltfm_suspend/resume")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: Richard Genoud (Synaptics) <richard.genoud@bootlin.com>
 ---
-Changes in v2:
-- Point Fixes: to 1ab0d2d79b9a ("mmc: sdhci: enable/disable the clock in
-  sdhci_pltfm_suspend/resume") and clarify that clk_prepare_enable() in
-  sdhci_pltfm_resume() (not clk_disable_unprepare() in suspend)
-  dereferences an ERR_PTR (reported by Sashiko AI review).
-- No code changes.
+ .../devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml         | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-v1: https://lore.kernel.org/r/20261204091221.1768503-1-zihengw03@163.com
-
- drivers/mmc/host/sdhci-dove.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/mmc/host/sdhci-dove.c b/drivers/mmc/host/sdhci-dove.c
-index dbfaee4a5..76fb2b5a3 100644
---- a/drivers/mmc/host/sdhci-dove.c
-+++ b/drivers/mmc/host/sdhci-dove.c
-@@ -75,7 +75,9 @@ static int sdhci_dove_probe(struct platform_device *pdev)
- 		return PTR_ERR(host);
+diff --git a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
+index 9e663e24defd..9cbe4da6f757 100644
+--- a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
++++ b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
+@@ -87,6 +87,12 @@ properties:
+     description: Specifies the drive impedance in Ohm.
+     enum: [33, 40, 50, 66, 100]
  
- 	pltfm_host = sdhci_priv(host);
--	pltfm_host->clk = devm_clk_get_enabled(&pdev->dev, NULL);
-+	pltfm_host->clk = devm_clk_get_optional_enabled(&pdev->dev, NULL);
-+	if (IS_ERR(pltfm_host->clk))
-+		return PTR_ERR(pltfm_host->clk);
- 
- 	ret = mmc_of_parse(host->mmc);
- 	if (ret)
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
++  snps,no-phy:
++    type: boolean
++    description:
++      Indicates that the Synopsys DesignWare PHY is not connected to this
++      controller instance.
++
+   hpe,gxp-sysreg:
+     $ref: /schemas/types.yaml#/definitions/phandle-array
+     items:
 -- 
-2.43.0
+2.56.1
 
