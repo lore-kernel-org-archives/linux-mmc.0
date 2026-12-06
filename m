@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796593873;
-	b=Hco5HGq265aDXkB3Vh/qOlZF7xcv8VcxIEktNc8fGV5NfRMg4O3A+reefxuTIbRPz9wm
-	 HA6EYq2W/hXunkd42PGxpoAFJoMKS+/9lf0DdxoKeePcTYZeL3T1a5r9TM5wLwF/6ccoG
-	 xZF04+IaBZUMMme8qkoQelx9QbK9WaqUtbmkLkMDWK0SDVnpVEWQyKgsyDvOUREi1ZMOa
-	 ISBIdlagWFERHSAaSTlRtd5NGt5eSHryedU29eUwNruw53thdR/scRrDaemt0tGGIw5N/
-	 TxtQC+FMla4hj71i5toe1+v0dXJ6Vt4djf/jKagI1yQsHKg+/uxdZvBhcmWQ4iKdDZA==
+	t=1796600842;
+	b=1KrrgwIF5bMEVH/CccvFa3VOkPWp23o9108edZbn8p7h0mAeF/oEavXSrkbf2cXlexMd
+	 8c617BJz0H9oiG3MpXnsNPWiLopoFFMvd7jb+xX+nwYzEf3Z4/2QI7Y23kGjD5KcRTN90
+	 i5kS1ElPkDRf/c55xZS/TAy7/1mtvu2VlWjXOviPfGby1QBh8HVsBdBIaF3ut7M7FwagQ
+	 5C/XHy62OE3FvcNVnmQD85VczQgPBVAOGt+tFkBdONqUNPi9uhqMP5MIXg2osTxEPUowl
+	 C78a8l3xpW5xFTaOdH6gqxrcIBm+9fLQjpHNCPVWa5oolhM8QrqhclAIC2Yp2hagUag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796593873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796600842;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=iWjElC7hgL4z4rRhsBS5xXW1DFQL+ZImUZ8wrLrCIA4=;
-	b=Xa7vaWpow5tW+yWVTQvGvgWPQ8cc1eH/3r+q2tScAX2ubH27glIGuFWOSJGmn9ngCrZE
-	 OOXBXLlWfHPSlYFf7hWFw17eFg5wLoHLJ9CbiHohRh4xNvG8io5i1ysQMVKislRt0NxSx
-	 eOjNh+kNzFzMXYw64ybrGwHwlTaOYsOIj33Jd4g8e6eQRd2e46a4A7jMc2qm87z7DiyRh
-	 fd3DjTNf9v7e+drkRwuhQsi+cDU0/tuvwnOe4Y9KWGs6tt57EzErbUT1wGyE/aoVdTY7k
-	 pAq7DfVKpSoJZvYb2dak2NmnjRz5nMFQqGIYNPLIM2jsupat7okQ6uBUqDZYuwHg7WQ==
+	bh=mY8hUKdj/nYnMkWsTu0JVPgSLWog2c4brz8Wqg3OlnI=;
+	b=SJrksEerqQqdvT/uJmGWtDR+4d7311hFOvHXNNZZTe6vv7vEg0wgDudo0nagmcNMDo24
+	 wU4s+h/UinwN0LYfW2R40bpnDK5dK9X8kEQc/dhAXoUTlpWPGi61q9TicDJHi32im1OAi
+	 7onlLz0xxOXIH/54ZkOfUUVgN5eeaC8U4KMSa/P2l+R9O2y3tgP8o5XiXOdXARmTJY/Rp
+	 4HrsPfvjaV75NtiHDdprCzq9Ug1a1rS2+RwQGzkROTR3frwWMe2jZuDuHanB0kPnzwHhI
+	 vgLHy9o6asweNg+tNscQzLQs9skrPMPJeHWEVOXBu6igYW3JluSFxtTEXEEO8mgpacQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NT9dQON+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NyVwCiqE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4284606A321;
-	Sun,  6 Dec 2026 21:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4193606A31F;
+	Sun,  6 Dec 2026 23:47:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NT9dQON+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 089551F0093B;
-	Sun,  6 Dec 2026 21:51:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NyVwCiqE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33A041F0092B;
+	Sun,  6 Dec 2026 23:47:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796593873;
-	bh=iWjElC7hgL4z4rRhsBS5xXW1DFQL+ZImUZ8wrLrCIA4=;
+	s=k20260515; t=1796600841;
+	bh=mY8hUKdj/nYnMkWsTu0JVPgSLWog2c4brz8Wqg3OlnI=;
 	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=NT9dQON+K0teR8VKXCReZj2VkwyW0CiabAx559P+kHq83fKsVvbEq/gby93Iu3UcQ
-	 X58rC6neRzHWZM5Pih9H+SxGN50rYS6PMk5AqCRKEPWYPrq7mxapnywduwgCi1eamo
-	 eDypQUBqBM6mlxdkg1Qft9WDpUM0IN1otS8+DX0jrBhybswsAszmL2yPmzrzsMiQm3
-	 uYC4oOvkJJG768+iH7DY5RI8xkKHA6iWUEeejArzMNrkF+QcB5kY9Gu+uT+mH6fiPa
-	 EQ1+aoFrNDjrRmmFTs2Uq4Y2QiPLW7g+MZfBDTr52I5Cu0k83kY5CVTUHu1LRpJTTC
-	 BNh+S1344dW0Q==
-Date: Sun, 6 Dec 2026 15:51:11 -0600
+	b=NyVwCiqEKLAcQ1Q/4Xc7pkRx2em+oNf60GwLfY8BdqwVCw2XiuQ3DkOJJgobc5cnS
+	 guT+yVYmBvHEG21xXUj7AmfCYRwILPfO6YRPwFehPXaLpULgMIN9JR79TzkZt1lNpQ
+	 vR4PfIJ1ouXXX41U9+50TCW5wB65vd/X2ZohiJQ0rwfCkJF+x8g5kl6h+Ap0GEKyaI
+	 OGyko5Gbh5edO5LzVDJcMr7BYrYdWgyRhD6G0dYfmyznPQGLXFa8xXGpMuBfF2Ig3X
+	 320NH4Vpn0Pfgj1O7HdnWKP1qKiRFD3bxaYT0b9FCsscsFpP9juSvMHQuATCUhDRxy
+	 cjTVT/LzTOmMw==
+Date: Sun, 6 Dec 2026 17:47:20 -0600
 From: Bjorn Helgaas <helgaas@kernel.org>
-To: Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>
-Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	linux-kernel@vger.kernel.org,
+To: Seth Coulter <seth.coulter5@gmail.com>
+Cc: =?utf-8?B?QmVuQ2h1YW5nW+iOiuaZuumHj10=?= <Ben.Chuang@genesyslogic.com.tw>,
 	Adrian Hunter <adrian.hunter@intel.com>,
-	Alex Dubov <oakad@yahoo.com>,
-	Dominik Brodowski <linux@dominikbrodowski.net>,
-	linux1394-devel@lists.sourceforge.net, linux-mmc@vger.kernel.org,
-	Maxim Levitsky <maximlevitsky@gmail.com>,
-	Sascha Sommer <saschasommer@freenet.de>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: Re: [PATCH 00/11] PCI/CardBus: Disable properly when CARDBUS=n & fix
- some issues along the way
-Message-ID: <20261206215111.GA1259962@bhelgaas>
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	Ulf Hansson <ulf.hansson@linaro.org>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>
+Subject: Re: mmc: sdhci-pci-gli: GL9755 fails after resume on ROG Flow Z13
+ laptop/tablet
+Message-ID: <20261206234720.GA1295860@bhelgaas>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -69,79 +66,185 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261109210714.3862-1-ilpo.jarvinen@linux.intel.com>
+In-Reply-To: <CA+4QHAwQMesW7cseYkESyOZB=EQWS99DX2eNq4xa-VrUkwtXYw@mail.gmail.com>
 
-On Mon, Nov 09, 2026 at 11:07:00PM +0200, Ilpo Järvinen wrote:
-> Hi all,
->  
-> When CARDBUS=n, there are still leftovers in the bridge setup code that
-> add annoying corner cases by confusing CardBus bridges with normal PCI
-> devices. This series attempts to truly disable CardBus bridges when
-> config asks to do so as it seems the most reasonable way to prevent
-> those corner cases. That is, this series removes ability to select only
-> "partial CardBus support", full support for CardBus remains in kernel
-> and can still be enabled with CONFIG_CARDBUS. The alternative to this
-> would be to sprinkle pci_is_cardbus_bridge() everywhere to work around
-> the corner case is not reasonable given CardBus is quite old and rarely
-> used legacy technology.
->  
-> Disabling CARDBUS also implies the entire Multi-Function Device is lost
-> because CardBus bridge at Function 0 gates enumeration of the rest of
-> the functions that are not CardBus related (multiple drivers affected).
-> This is intentionally not addressed with Kconfig dependencies; see the
-> changelogs for the rationale. Towards the end, part of the patches are
-> marked as RFC because they might have an impact on existing configs for
-> that reason.
-> 
-> The series first fixes a few issues in PCI core and CardBus integration
-> (4 patches, the first one is totally unrelated to CardBus but CardBus
-> integration will use the same label in a later change). The fixes can
-> be applied on their own if needed. After that, there are some
-> preparatory changes and the main move of CardBus setup into
-> setup-cardbus.c. Finally, the series moves a few CardBus specific
-> quirks and the resource name getter into setup-cardbus.c to keep them
-> out of the other PCI core code.
-> 
-> 
-> Cc: Adrian Hunter <adrian.hunter@intel.com>
-> Cc: Alex Dubov <oakad@yahoo.com>
-> Cc: Dominik Brodowski <linux@dominikbrodowski.net>
-> Cc: linux1394-devel@lists.sourceforge.net
-> Cc: linux-mmc@vger.kernel.org
-> Cc: "Maciej W. Rozycki" <macro@orcam.me.uk>
-> Cc: Maxim Levitsky <maximlevitsky@gmail.com>
-> Cc: Sascha Sommer <saschasommer@freenet.de>
-> Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-> Cc: Ulf Hansson <ulfh@kernel.org>
-> 
-> 
-> Ilpo Järvinen (11):
->   PCI: Free device name when pci_setup_device() fails
->   PCI: Use Header Type in __pci_bridge_assign_resources()
->   PCI: Use Header Type to detect CardBus bridges in
->     pci_resource_alignment()
->   PCI: Fix off-by-one in CardBus resource names
->   PCI: Move pci_read_bases() wrapper with BUILD_BUG_ON() to pci.h
->   mmc: sdricoh_cs: Depend on CARDBUS
->   pcmcia: yenta_socket: Always select CARDBUS
->   PCI: Move CardBus device setup to setup-cardbus.c
->   PCI: Move CardBus legacy mode quirk to setup-cardbus.c
->   PCI: Move Ricoh RL5C476 MMC quirk to setup-cardbus.c
->   PCI: Move CardBus resource names to setup-cardbus.c
-> 
->  drivers/mmc/host/Kconfig    |  2 +-
->  drivers/pci/pci.c           | 25 +---------
->  drivers/pci/pci.h           | 23 ++++++++-
->  drivers/pci/probe.c         | 27 +++++-----
->  drivers/pci/quirks.c        | 45 -----------------
->  drivers/pci/setup-bus.c     |  6 +--
->  drivers/pci/setup-cardbus.c | 99 +++++++++++++++++++++++++++++++++++++
->  drivers/pci/setup-res.c     |  2 +-
->  drivers/pcmcia/Kconfig      |  2 +-
->  9 files changed, 144 insertions(+), 87 deletions(-)
+[+cc Maciej because I see "retraining failed" below]
 
-I applied these (except "PCI: Use Header Type in
-__pci_bridge_assign_resources()", which I understand to be superceded
-by "PCI: Consistently use Header Type to detect bridge headers" at
-https://lore.kernel.org/all/20261201155844.2278-5-ilpo.jarvinen@linux.intel.com/k)
-to pci/cardbus for v7.5, thank you!  Sorry for the delay.
+On Fri, Dec 04, 2026 at 01:20:37AM -0500, Seth Coulter wrote:
+> Hi Ben,
+> 
+> Thanks for looking at this. Everything you asked for is attached to:
+> 
+>   https://bugzilla.kernel.org/show_bug.cgi?id=222380
+> 
+> It was collected from a fresh boot with BIOS defaults, except Intel VMD,
+> which must be disabled for Linux to see the NVMe drive. My D3cold
+> workaround (udev rule setting d3cold_allowed=0 on 31:00.0) was disabled.
+> BDFs matched (GL9755: 31:00.0, Root Port: 00:1c.0). The acpidump has the
+> MSDM table removed. Kernel 7.3.4-arch1-2, BIOS GZ301ZE.321.
+> 
+> I also reproduced the failure in that same boot with an SD card
+> inserted (s2idle) and captured the before/after state. On resume:
+> 
+>   pcieport 0000:00:1c.0: broken device, retraining non-functional
+> downstream link at 2.5GT/s
+>   pcieport 0000:00:1c.0: retraining failed
+>   pcieport 0000:00:1c.0: Data Link Layer Link Active not set in 100 msec
+>   mmc0: enable PCI MSI failed, error=-22
+>   sdhci-pci 0000:31:00.0: PM: dpm_run_callback(): pci_pm_resume returns -22
+> 
+> After that every SDHCI register reads 0xffffffff, and the GL9755 config
+> space also reads all 0xff. Root port LnkSta goes from 5GT/s DLActive+
+> before suspend to 2.5GT/s DLActive- after resume. With D3cold blocked
+> the reader survives resume normally.
+> 
+> Two other notes, possibly unrelated:
+> - "mmc0: Card is consuming too much power!" appears when the card is
+>   inserted, but the card still works.
+> - The kernel is tainted (OE) by the NVIDIA proprietary driver, which
+>   logs a flip-timeout warning during suspend. I can retest without it
+>   if that would help.
+> 
+> Files in the tarball:
+>   Fresh boot:   gl9755_nnvvv.txt, gl9755_cfg_space.txt (after setpci
+>                 800.l=1), rootport_nnvvv.txt, rootport_cfg_space.txt,
+>                 pcie_topology.txt, acpidump.out, kernel_bios_version.txt
+>   After resume: after_resume_journal_kernel.txt, after_resume_dmesg.txt,
+>                 gl9755_after_resume_nnvvv.txt,
+>                 gl9755_after_resume_cfg_space.txt,
+>                 rootport_after_resume_nnvvv.txt,
+>                 before_suspend_lsblk.txt, after_resume_lsblk.txt
+> 
+> Happy to collect anything else or test patches.
+> 
+> Thanks,
+> Seth Coulter
+> 
+> On Thu, Dec 3, 2026 at 8:20 PM BenChuang[莊智量]
+> <Ben.Chuang@genesyslogic.com.tw> wrote:
+> >
+> >
+> > Hi Seth,
+> >
+> > > -----Original Message-----
+> > > From: Adrian Hunter <adrian.hunter@intel.com>
+> > > Sent: Monday, November 30, 2026 12:30 AM
+> > > To: Seth Coulter <seth.coulter5@gmail.com>; Bjorn Helgaas <bhelgaas@google.com>; Ilpo Järvinen
+> > > <ilpo.jarvinen@linux.intel.com>; BenChuang[莊智量] <Ben.Chuang@genesyslogic.com.tw>
+> > > Cc: Ulf Hansson <ulf.hansson@linaro.org>; linux-pci@vger.kernel.org; linux-mmc@vger.kernel.org
+> > > Subject: Re: mmc: sdhci-pci-gli: GL9755 fails after resume on ROG Flow Z13 laptop/tablet
+> > >
+> > > + Ben
+> > >
+> > > On 16/11/2026 23:10, Seth Coulter wrote:
+> > > > SUMMARY
+> > > > sd card reader fail to function after wake,fix blocking D3cold
+> > > >
+> > > > Possibly same as (2024, unresolved)
+> > > >
+> > > https://lore.kernel.org/r/CAKfmkPK+T0887-uQORxOzb
+> > > cz-ZxBY%2BwKLYPRoiQiUfNhffQBEg%40mail.gmail.com&data=05%7C02%7Cben.chuang%40genesyslogic.com.tw%7C3ae3656
+> > > e1e584b97737808df4e36027c%7C4e753840bf6b40a19645185818deeb52%7C0%7C0%7C639315666036079550%7CUnknown
+> > > %7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3
+> > > D%7C0%7C%7C%7C&sdata=XnK%2BZxQAPnKupmj72J0K%2FfhyxHM2vBO2K81K%2FOiwGbA%3D&reserved=0
+> > > >
+> > > > HARDWARE
+> > > > Laptop=ROG Flow Z13 GZ301ZE_GZ301ZE
+> > > > BIOS=GZ301ZE.321-04/17/2025
+> > > > Chip=GL9755. ID 17a0:9755.
+> > > >
+> > > > DISTRO
+> > > > Arch Linux
+> > > >
+> > > > KERNEL
+> > > > Versions used=7.2.14-arch1-1, 7.3.4-arch1-1, 7.3.4-arch1-2
+> > > >
+> > > >
+> > > > PROBLEM
+> > > > When= waking from sleep.
+> > > > Sleep mode=s2idle
+> > > > Reader after fix=No errors after d3cold rule change + card read after
+> > > > wake 42MB/s
+> > > > Log=link retraining fails, registers read 0xffffffff
+> > > > Frequency=3/3 in controlled test 4/5 earlier
+> > > >
+> > > > REPRODUCE
+> > > > Default settings.
+> > > > 1.Boot
+> > > > 2.systemctl suspend
+> > > > 3.Wake(enter or spacebar)
+> > > > 4."sudo journalctl -b -k -g 'retraining failed|regulator output did
+> > > > not become stable'"
+> > > > Expected=no errors. Reader still works
+> > > > Actual=link retraining fails registers read 0xffffffff. ~30 seconds of retries.
+> > > >
+> > > > TESTS
+> > > > L1.2 off? Fixed? No. 3/3 failed.
+> > > > D3cold off? Fixed? Yes. 6/6 clean.
+> > > > Long sleep tested? Yes. 16 minutes.
+> > > >
+> > > > WORKAROUND
+> > > > udev rule=ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x17a0",
+> > > > ATTR{device}=="0x9755", ATTR{d3cold_allowed}="0"
+> > > >
+> > > > ALSO SEEN
+> > > > Fails at boot=sometimes
+> > > > Every boot:
+> > > >         pci 0000:31:00.0: calc_l12_pwron: Invalid T_PwrOn scale: 3
+> > > >         pci 0000:00:1c.0: mask Replay Timer Timeout Correctable Errors due to
+> > > >                         0000:31:00.0 hardware defect
+> > > >
+> > > > ATTACHED
+> > > > gl9755-lspci.txt
+> > > > rootport-lspci.txt
+> > > > resume-fail.txt
+> > > >
+> >
+> > This looks similar to the previously reported GL9750 issue.
+> >
+> > Could you collect the following information from a fresh boot with the
+> > default ASUS ROG BIOS settings?
+> >
+> > The BDFs below are based on your logs (GL9755: 31:00.0, Root Port:
+> > 00:1c.0). If they are different on your system, please use the correct
+> > values.
+> >
+> > GL9755
+> >
+> >     sudo lspci -s 31:00.0 -nnvvv > gl9755_nnvvv.txt
+> >     sudo setpci -s 31:00.0 800.l=1
+> >     sudo lspci -s 31:00.0 -xxxx > gl9755_cfg_space.txt
+> >
+> > Root Port
+> >
+> >     sudo lspci -s 00:1c.0 -nnvvv > rootport_nnvvv.txt
+> >     sudo lspci -s 00:1c.0 -xxxx > rootport_cfg_space.txt
+> >
+> > PCIe topology
+> >
+> >     sudo lspci -tv > pcie_topology.txt
+> >
+> > ACPI tables
+> >
+> >     sudo acpidump -o acpidump.out
+> >
+> > Best Regards,
+> > Ben Chuang
+> >
+> > > >
+> > > > AI used to help verify problem and find repair.
+> > > >
+> > > > Happy to test patches
+> > > >
+> > > > Seth Coulter
+> >
+> > ________________________________
+> >
+> > Genesys Logic Email Confidentiality Notice:
+> > This mail and any attachments may contain information that is confidential, proprietary, privileged or otherwise protected by law. The mail is intended solely for the named addressee (or a person responsible for delivering it to the addressee). If you are not the intended recipient of this mail, you are not authorized to read, print, copy or disseminate this mail.
+> >
+> > If you have received this email in error, please notify us immediately by reply email and immediately delete this message and any attachments from your system. Please be noted that any unauthorized use, dissemination, distribution or copying of this email is strictly prohibited.
+> > ________________________________
+> >
+> > Genesys Logic will participate in CES 2027 (January 6-9, 2027). Visit our booth at 36123 in the South Hall 2, Las Vegas.
+> > ________________________________
