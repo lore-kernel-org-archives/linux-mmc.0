@@ -1,44 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=154.81.10.188
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626058;
-	b=GG4ngqdnin4OMGPkvu7YnUDelOTpmhTFKVigga6H+XslHzkfkukd+6S25Mo71RFSsQ/7
-	 /JBa9oY/n9GPs+ODt/hQek1w55jWojz8+tg7CIsKSa5q3Y9lZZS5ugRddnQsq0FkMtVbF
-	 BDp9dj2JX4pEWEjv+9lJSSh+0qST/8ulkX0cpoJ7SBPsiS9JVuUVPAqMAtMq57Pava959
-	 tFSHC0Q8R/UHz6mlR9Q2WWQaSijSaKhiX+W4Wxl6umq5CCBcSwa6zI59k6CrdJpc2KH3K
-	 jkQ7XafYxW8uNulDZF4IwjZnpDKQX+VzCXHefkRuDkzpBOBphtAqJCq8iAuKLsjgG4Q==
+	t=1796629808;
+	b=Vmh21Be1yvD0nng3WS8kJVGxspOHEVrQNj0DUKupA0ZSQqGCeoKwvjfjByE9US0i8hJR
+	 2aXS+nV2y1es5NvSS9uprKlB+uJIU5OTFhKAWWOaYhjJ1T9q56pl/xdX0wNYlwknVw/cA
+	 wvH2XVi26iPXVy8tcUiQ+0D0l20ybYifwQvFkEA1HIOTMq/wOHE/v3EPfAL41wDhJdMsu
+	 OzmFJ9YTIpqOs5Giwbi8EEOraa/h15CudBrXf+IU4Y4d52J1ivhISsd6C2HFPRdK7d3Nv
+	 btOYI7NhhOWgrRSaXE7w4ssfoHu+YyBDN2JTEbNGA6uPxzimVs60jxtht9SBzhdG75g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626058;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=2QYowF0rgD1aB1IpmSaBB0cihhgN5Hp+N0IfsB65l3A=;
-	b=IFIQVdnke44HzUO6l6inJEHtTZPmASV9clEadke5F7scXyACH+kMYLtNsWKiS/vRMJpL
-	 ovdYbjLswAOVdx9DVmRqwe/fha2oQofdDmcqI5Z2f7iVSj5ev8mAbipcg48A8t40O7lRn
-	 1/p5/M4/86MmxJ2So+OftRvTA4H3G4TFtVjWCl4ikwAa6akN5S3g5Eji8JwGc4xV83pLN
-	 xrEcK0LAHRkj/SpnzpwJsADlgDy1TSJ4+CrLSCesqAd2xY7SLLuhSVlwIjpn856gfGySS
-	 TeTiBc6L8Uhe241jU9Z9dqgYZY3kQACN3PRVJO45+TKDsM5JR//AshxBa0oAbaL3qDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629808;
+	h=Received:DKIM-Signature:Received:From:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:To:Message-ID:In-Reply-To:References:
+	 Subject:X-Bugzilla-Product:X-Bugzilla-Component:X-Mailer;
+	bh=Tf0eSbsFAydWiYd2JeSh8jXEK4DiMezihWEw3ICTvvE=;
+	b=f7vAjoRLsLOnf8xvg2zJV7sAhh6AevzX8ZTTfRTTh3G32nTQZTLBZyHfsJ9vvYq9lXjf
+	 Kj2FpA948hjDXd3vYWdQi6RokxMGEO84YL8HF0vxm1Z0EO/gYsC+WG1yCpYNNrXCzUiEB
+	 urxrfxKd6SjqIDAK8h3xR8hohwx1/sWxMo31d0JWEZQ9zZwNyRpJrtBjGpJ1DCZdqdSEU
+	 t6qKBQiD2d5DlonKj9NfSM89aoC4QX2L7PeHax58W+tJV08iDEewwTU35UCI+GgvbOZSH
+	 XaxeXg2TPtY0JWLCQYFybGne7jQmcC04FQLPu5/vhxjpWpU0e4yFHnDJaMZZPm7nnvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=i+svgHk+;
-	arc=none smtp.remote-ip=154.81.10.188
-Received: from mail-m10188.netease.com (mail-m10188.netease.com [154.81.10.188])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foKaj3mL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD07F606A324
-	for <linux-mmc@vger.kernel.org>; Mon,  7 Dec 2026 06:47:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD07F606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C23606A31D
+	for <linux-mmc@vger.kernel.org>; Mon,  7 Dec 2026 07:50:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=i+svgHk+
-Received: from [172.16.12.48] (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 6ff5beb4d;
-	Mon, 7 Dec 2026 14:47:25 +0800 (GMT+08:00)
-Message-ID: <c64e2443-476b-49a2-b63d-629df66fd6a9@rock-chips.com>
-Date: Mon, 7 Dec 2026 14:47:24 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foKaj3mL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FA351F0093B;
+	Mon,  7 Dec 2026 07:50:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796629808;
+	bh=Tf0eSbsFAydWiYd2JeSh8jXEK4DiMezihWEw3ICTvvE=;
+	h=From:Date:To:In-Reply-To:References:Subject;
+	b=foKaj3mLpKTDLRAs+WDuDZVCXYeLwhICvcawnq0vJIRD6yUTg6qs2zJCTi48YGHCp
+	 afAH53O8tP0f2ZKZMWxijLIjtbWlple4nvI9Hr2LatvEy50BEzkMjVef0IHWv6CzNN
+	 8EZUpldkkMAzSUgr/i3PyVno+3jaBmbw7jt066upIUhPGYm2Qsr/wTf9Np6ukL3j9h
+	 ZnSjW1lcR5mKJpySaPnqjkRR1cpY28TqjG2YnlIHP2kChcFMr91uQtVFDNYPKADTa0
+	 4Oiw5ZQb4OpeYRCzT9ETV4CwhP2UTG3xRcCinsoyZL7OuHE6I51wZJvhFljG+CLXRm
+	 34uw132HP6NWw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 5A0BB3808236;
+	Mon,  7 Dec 2026 07:50:08 +0000 (UTC)
+From: m via Bugspray Bot <bugbot@kernel.org>
+Date: Mon, 07 Dec 2026 07:50:16 +0000
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -48,53 +54,29 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, linux-mmc@vger.kernel.org,
- Ulf Hansson <ulfh@kernel.org>, Jaehoon Chung <jh80.chung@samsung.com>
-Subject: Re: Subject: [BUG] mmc: dw_mmc: UPD_CLK stays pending after SD write
- error
-To: dwc duck <dunweichao@gmail.com>
-References: <CAMXO0CWzxbw55CrRf81=WpV0GgD6NvB6fipyfH7ODVHEqMagtg@mail.gmail.com>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <CAMXO0CWzxbw55CrRf81=WpV0GgD6NvB6fipyfH7ODVHEqMagtg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa24f41dadb03a4kunm70015ecd335eb9
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQkhCQlZNGExDTE1NHk
-	NKGUtWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUpLSU9PT0hVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=i+svgHk+2A/huNS1qy7Kh/G0oRxh7XNoeZjjHObJohlSA4Xg9UiFssiMbRV4LjjL2mlOlvNqPp5wLjCOALTpkjLU0EY776DAs1mfXotrkhB4GYE0d1MTobwehx2PtpFCof+UudhiNj0C0el78tLbkaQVr2gIRYaMj8kq3iSpMM0=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=2QYowF0rgD1aB1IpmSaBB0cihhgN5Hp+N0IfsB65l3A=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+To: ulfh@kernel.org, linux-mmc@vger.kernel.org
+Message-ID: <20261207-b204161c13-c563400ba568@bugzilla.kernel.org>
+In-Reply-To: <20261203-b204161c0-f8ada5b0e9d8@bugzilla.kernel.org>
+References: <20261203-b204161c0-f8ada5b0e9d8@bugzilla.kernel.org>
+Subject: Re: sdhci: Lenovo GL9750 SD Host Controller  - low speed, a lot of
+ messages in dmesg
+X-Bugzilla-Product: Drivers
+X-Bugzilla-Component: MMC/SD
+X-Mailer: bugspray 0.1-dev
 
+m writes via Kernel.org Bugzilla:
 
-在 2026/12/07 星期一 11:35, dwc duck 写道:
-> |Hi, On an MC3308 board running a vendor kernel based on Linux 5.10.144, 
-> I can reproduce an SD controller hang by inducing a write error during a 
-> sampling-phase sweep on a disposable test card. During error recovery, 
-> the controller still reports DATA_BUSY when the driver resets the CIU. 
-> The subsequent clock update times out, with CMD stuck at 0x80200000 
-> (START | UPD_CLK). Further recovery attempts also time out. I checked 
-> the generic dw_mmc code in v7.4-rc6. The reset path still requests 
-> CTRL_RESET without checking DATA_BUSY first. I have not reproduced the 
-> issue on an unmodified mainline kernel. Could you confirm whether 
-> CTRL_RESET is intended to be safe while DATA_BUSY is set? One possible 
-> explanation is that the reset stops the card clock while the card still 
-> needs clock edges to release DAT0. I do not yet have a simultaneous 
-> SD_CLK/DAT0 capture to confirm that mechanism. Would it make sense to 
-> preserve the CIU while DATA_BUSY is set and still perform the FIFO/DMA 
-> cleanup?|
-> 
+Manually setting the clock to 100 MHz, yielding ~28 MB/s also did the trick:
 
-No,a full reset including the CIU is recommended.
+# cat /sys/kernel/debug/mmc0/clock
+200000000
+# echo "100000000" > /sys/kernel/debug/mmc0/clock
 
-The update-clock command failing because of data busy is predictable
-behaviour. When data busy is asserted, the card is holding DAT0 low, and
-the host has no way to force it to release the line. Note that the
-recovery code has already issued CMD12 (SEND_STOP) to the card.
+View: https://bugzilla.kernel.org/show_bug.cgi?id=204161#c13
+You can reply to this message to join the discussion.
+-- 
+Deet-doot-dot, I am a bot.
+Kernel.org Bugzilla (bugspray 0.1-dev)
 
-If DAT0 stays low forever, the only remaining option is to power-cycle 
-the card and re-enumerate it.
