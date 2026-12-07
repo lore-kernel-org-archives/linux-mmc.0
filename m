@@ -1,90 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654819;
-	b=xGcI9DlCQUlLfuTcNFZnkK5s/WI0D364YZ+4GXvX83WwtTPb9Yd2i6d7jIT6kSknWaln
-	 Rikf7i65WR2HgZ7b/kbdOY6OXGPyiZLw9+iP4dRhnvsKKuSb5Ww416lZK+iGDgIefjI0U
-	 5fmmDglfgDaDsAmDlf2aycooFjWV8wYgCdfOWIsmDqi4KGhbtswUQ4XRmIsUC3bVlI/3I
-	 1T2sbfQ7duaqhm9Z4aDDcht61IMk/222fTCWog1V5HfkGHEb/6rOUyYFbvh40ttNoqoRJ
-	 cb3NSkSKmQQnR8y564NoXcrO3bHpW4dWDnSpxu/+ZpwphCvR3qMQ33DTi1zPTZjl8sA==
+	t=1796669875;
+	b=r9SlMBU00c+lPC/jUlcHYrfzcK4CwPY0oD63c4SAW6Rs9tvJiwzvKFFY9AwCChTCw95T
+	 a661lZx+ieRxoVXTgGOyzKq9aY5amZIt6L63lQL03OLz+STYXp5/Qh+FXbACBI9/53u4S
+	 vSzeCO173rsK+nIdIZYZpTmbPAcA42M68SqasGhACJrbjpQEPTxF0/QyalU+gT79z2VF0
+	 PfkF+9li/2bqo+LsiLaUEwqNJ+9jEdaEA4p5X6J8zINE3QfE9xrfnrc4lyNjWd41pyrb3
+	 bogTsZzKFmX3MFPOSRGE64p8Wsa7SyySHns8eNNLYlluOYaSxrx83Q1929pkdF68iRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654819;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=2lTZ3/POnBfDlxant0A/DxeTGe7YDKpsBdQEN1TT8tI=;
-	b=dKHDIzJJfGJuMDmgNS4fdzfbAvorl9HGZAlxcpuLQR2vh18930RJMWFuAOPSPVkReYVN
-	 gHjas5UCQUCNewNPF6ZF7IiGNfX3swaVRAaI+Qe2aJs+XE4evupSTfda9RnGsVL962Rnt
-	 PDO1/ERQjgmgdluLX/kWPP/herxmiYBzcwSasmm2Zxq5dpNqQouzffMixFk65sSXA7PHq
-	 o9Y/lberfLsKZadDNed0nmyYCFhZ3mBCanj+W/eRZL2RrTdct2FpIQ+DXSXPKC0sLHGLb
-	 RvI9MxX30DwmyZZyCbDsmhMP3Z3FU/RwjQUs2Dy9ifEXiyTRmAdph76cVSJFbPRJ9Bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669875;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=zmRKG8CSmWcaRJWFGRa6wlKZ8XGp3szBDhEji2bFP4s=;
+	b=tnwF+89vennVOMY394BOiekvzEU/zx50CGMIIcbcoDFbiN+8QDkKyBH+zIdRvW8nWPTY
+	 s1R/T3qbxFR1/NFzIRTs+Waub1UzSv4HlIWUnoPpdjDpG3EZp7NR4kyuGa5QrW+2odX2H
+	 L7UGiCY/is8YJqm17qjB4ofb0wrWmzhwUtgw04fifLSweoPxLfPGA7yaQqM1WLbtYik6i
+	 WYAOxElmsd6cK2D29SY5blMYIk0AlExxFA4dqhf5EdK7nsgn67mgJ8Q01TUd8wDg+8Sih
+	 GZW5Z6kU460lDUU44pZJvL3FquPHWPuiglt9QKeYV/Y2VFKXiU5Vz3lEaGhxDZQjXkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TEXCYqdE;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TNtpmnP2;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB26E606A332
-	for <linux-mmc@vger.kernel.org>; Mon,  7 Dec 2026 14:46:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB26E606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A4F606A31D;
+	Mon,  7 Dec 2026 18:57:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43A4F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TEXCYqdE
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a9be758734so2806666f8f.1
-        for <linux-mmc@vger.kernel.org>; Mon, 07 Dec 2026 06:46:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796654817; x=1797259617; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2lTZ3/POnBfDlxant0A/DxeTGe7YDKpsBdQEN1TT8tI=;
-        b=TEXCYqdEK7CiFzi6uVp0ERUj1+O1aWo5bEm3m7Jf3BERm2xfnG3SpXQnmoRRxPlxRI
-         9TcWmJ1P9UtibN+XU7zRwV/CDQrRjVyD67bOi86tE/9Ung4k/9U+gv/VNkjLDmJ18keg
-         vuBLOgWYsl4LAVm2wvvloadqVtZaSuKpZ8nsHLDRRtBqkeXwk+2EyrDfoRwYkitsH9q2
-         dMaGw2tHeDr7tBmYtnRaWt8GoF6nco5f1rMCgTUsD/71wDOBQ/SSNJwZZwpJKcXLabWd
-         q4OOOdcfXgCZpW7tFWsQ4CGON9dKCEc5kjXrvelAOnAVr6hFudSKjZ41W2W1eoyKBM97
-         UaBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796654817; x=1797259617;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2lTZ3/POnBfDlxant0A/DxeTGe7YDKpsBdQEN1TT8tI=;
-        b=ALgqRWdPxe7plGI9mlf27SvyRRnU30BbicU8GnudNt5lIrbG6993nxZ2NKPBTcZLzR
-         /ue7tOh2Oo+HkPbYZYFbsIv3rWDufwbeX8gCb8L61i4bxhbIhERBrsu7KMKDWSNyfGxs
-         MHuhfFQGPQnrMDSlDKgB0LSJHfiPwzhTYmnEXAsyz2ooCGW6a9Bzq82XFmh/bM7RC4uK
-         vcgpC4hqBR9SYagMhWllIgydwp3lY+qAo59XDYyjvcY5D10c1jI9UaIMXSkDDjCbxVgv
-         ryEFcHXj4lavW1ZS0va+vHIJUCZZmvfjBP1wkk9uTrtHnisaGeB3LfBigBLZrr5zZj0V
-         cL5A==
-X-Gm-Message-State: AB4q+uFdsuVL/PA+MtExRL4Jo01golD1retCgy2Tw/le0EwkLedqAg1N
-	x+UctESCtZOCsXTOklIDCjFHYPblmc/fEADzQbmW9765tC3DRAZn6+cBIhtlw5CjLMw=
-X-Gm-Gg: AZFdTZc8deI1GWSkLlhgzbm0OWjGsU3TQNOR02rzjo5WD6LUezPVVkTL/WnoNhRC2DE
-	Q7RYpk8/OxbPD3f97qVT3/7pSITPlGg6qqPrv9ceJ8MdLjP8abC66HYi3JRYLWZZdIPtVQQl8HU
-	BVqINHBj3YjIXxbDubBX9h39CDWddrVcyGxgYGvYlhBfVI5XYzRJ7ckz88rqM9FXIIMCBxlsJgx
-	Uc6Ov6gcJgFfNNP9uNv/Gpr1hZy7UqHhNdzcpbHKbDIBt3nNAqerOkqUXBTPYRHhe0CjJoHpmJZ
-	YAC26R6k/d3Gn3F6ykfJdbM5y1/LdhoHfv7fcva4Hyhyh9LuiyRHdRfaMMM17vUQ1T9I7LICARa
-	dHlvK756WqeQTLYbqP0dvUpFYhehR7a+4Xdq8JyBn81XuAEZj9U3XW9zza/1NRtVPWk6Z0vTLHZ
-	93DLE4cSzRtfgxNpG2nxf7eIDnrqbOwqndIZ5we8H++I4Y0Ozi5ZNcQsh3rgxP692AN66XzLrqh
-	D/vgolMesa7j7dT9NkcGedcCIF/z1l63O9j/rTbT56E2m4kiE3ZkKWn+OHYtRZT/K3erZTbU6eR
-	NBj7hPSfpbYeMCgLb8hI1caFOIrGCSIExS0qFBHU+prYw/ZAEqkvuDO5aqVXIVJOwPQRosfP8kQ
-	X9dvdgSBY5NKoYcCBwry64w==
-X-Received: by 2002:a5d:584c:0:b0:4ca:79b7:2a5d with SMTP id ffacd0b85a97d-4d1e974e5b4mr21056319f8f.26.1796654816929;
-        Mon, 07 Dec 2026 06:46:56 -0800 (PST)
-Received: from localhost (ip-005-146-085-079.um05.pools.vodafone-ip.de. [5.146.85.79])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d17426825csm23244805f8f.46.2026.12.07.06.46.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:46:56 -0800 (PST)
-From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: linux-mmc@vger.kernel.org
-Subject: [PATCH] mmc: Don't include <linux/mod_devicetable.h> in <linux/mmc/card.h>
-Date: Mon,  7 Dec 2026 15:46:50 +0100
-Message-ID: <20261207144650.711569-2-u.kleine-koenig@baylibre.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TNtpmnP2
+Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c001:b47a:e9f6:978c:2c06])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 700a4b399;
+	Tue, 8 Dec 2026 02:57:51 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -93,71 +48,106 @@ List-Subscribe: <mailto:linux-mmc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2436; i=u.kleine-koenig@baylibre.com; h=from:subject; bh=3+oZc9t4yEhMLgefvc8frO5dRN5jqoKNSqfsmCGBBsY=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrFsbb+/yPW8g30Xry8y8SeqXZBB4kVqF68Ijph NQk2c4FkGaJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxbG2wAKCRCPgPtYfRL+ Too7B/9EEnzygi3YM1bhtTzWLfhgb+WaqcVK1kbQqHkvUeBqrc3P93umWMT550JxrnBSboaGaG4 KIDPfYZn7HMLI8wqbpZDd+7NXvToiNKxjvAJVNqNi1mIF0dUGo3OJHuGgfMlWofWb0caJyT5sNl 9Z6ZTBzUhWE+qPDRrgTzxnLexZMi7tzdXbquOB9BsKkjvF3R/FhWWDxV6ZG/zf9dJEwXHUQd5CU MWWRlUTFMmU5PlMEtih1nAZkJOGImwDeNUeu0VsIv8OwK5agI4cuXY0ufbX50gCmq3JF9hRO6oU fkqWEOx7aw5RpUxJ80vbhMys1f0tIuh/goAbqve3GwGgV0tX
-X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] mmc: rtsx_usb_sdmmc: init led_work before LED registration
+Message-Id: <719DC5A6-41EA-4493-80AF-9BF372F7C8C5@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 02:57:41 +0800
+Cc: linux-kernel@vger.kernel.org
+To: Ulf Hansson <ulfh@kernel.org>,
+ Sean Rhodes <sean@starlabs.systems>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ linux-mmc@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa251de953f03a1kunm3cbd9f1812634d
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCS0kZVhlJS0wZTxoeSxkeHVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0pBGU9MGkEeQh1NQUJMQxhBSR
+	hLTVlXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=TNtpmnP2jwIGDR39Dkg7Z05as8yMg/mDMHRKyFES5ou08XaAqLDzQHJPlETDa9mluengXhO+wjjN4P+aRiA+y8tVpQTz4y4iyyLxbIpXUS3TurNFMB6sbgt//OST+k/90QDCW1afo21V79rnO+dUmAJifeXp99EW1GvT7kEVLFs=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=zmRKG8CSmWcaRJWFGRa6wlKZ8XGp3szBDhEji2bFP4s=;
+	h=date:mime-version:subject:message-id:from;
 
-The consumers of <linux/mmc/card.h> don't need all the structures
-provided by <linux/mod_devicetable.h> but only a handful:
+rtsx_usb_sdmmc_drv_probe() registers the LED class device before it
+initializes the work item that serves it:
 
-$ git grep -Eho "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|auxil=
-iary_device_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_device_i=
-d|css_device_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id|fsl_mc_=
-device_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_device_id|i3c_=
-device_id|ieee1394_device_id|input_device_id|ipack_device_id|isapnp_device_=
-id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device_id|mhi_device=
-_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_device_id|pci_epf=
-_device_id|pcmcia_device_id|platform_device_id|pnp_(card_)?device_id|rio_de=
-vice_id|rpmsg_device_id|sdio_device_id|sdw_device_id|serio_device_id|slim_d=
-evice_id|spi_device_id|spmi_device_id|ssam_device_id|ssb_device_id|tb_servi=
-ce_id|tee_client_device_id|typec_device_id|ulpi_device_id|usb_device_id|vch=
-iq_device_id|vio_device_id|virtio_device_id|wmi_device_id|x86_(cpu|device)_=
-id|zorro_device_id|cpu_feature)\>" include/linux/mmc/card.h $(git grep -l m=
-mc/card.h) $(git grep -l mmc/host.h) | sort | uniq -c
-      3 acpi_device_id
-      2 amba_id
-      2 cpu_feature
-      4 dmi_system_id
-     75 of_device_id
-     10 pci_device_id
-      1 pcmcia_device_id
-      6 platform_device_id
-      2 pnp_device_id
-     43 sdio_device_id
-      1 spi_device_id
-      2 usb_device_id
+  err =3D led_classdev_register(mmc_dev(mmc), &host->led);
+  ...
+  INIT_WORK(&host->led_work, rtsx_usb_update_led);
 
-acpi_device_id and of_devcie_id are already provided by
-<linux/device.h>, to continue providing sdio_device_id
-<linux/device-id/sdio.h is included. The remaining users get the
-respective definitions via other includes such that
-<linux/mod_devicetable.h> can be dropped.
+Once the class device exists, a write to its brightness attribute
+(mode 0644, owned by root) calls rtsx_usb_led_control(), which does
+schedule_work(&host->led_work).  If that happens before INIT_WORK(),
+host->led_work is still all zeros and __queue_work() rejects it:
 
-The change passed a build test for aarm64, loongarch, m68k, mips,
-parisc, riscv, s390, sparc and x86_64 using allmodconfig.
+  ------------[ cut here ]------------
+  WARNING: kernel/workqueue.c:2432 at __queue_work+0x83f/0x970, CPU#0: =
+sh/94
+  Modules linked in: rtsx_usb_sdmmc kprobe_widen(O) rtsx_stub(O) =
+rtsx_usb mfd_core
+  CPU: 0 UID: 0 PID: 94 Comm: sh Tainted: G           O        7.3.0 #1 =
+PREEMPT(lazy)
+  RIP: 0010:__queue_work+0x83f/0x970
+  Call Trace:
+   <TASK>
+   queue_work_on+0x7c/0x80
+   brightness_store+0xc8/0x130
+   kernfs_fop_write_iter+0x1d7/0x280
+   vfs_write+0x602/0x7d0
+   ksys_write+0xc9/0x160
+   do_syscall_64+0x116/0x5f0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  </TASK>
+  ---[ end trace 0000000000000000 ]---
 
-Signed-off-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
+The work is not queued.
+rtsx_usb_led_control() is missing from the trace because it tail-calls
+schedule_work().
+
+Between led_classdev_register() returning and INIT_WORK() there is only
+the error check, so the window is short: the write has to land there.
+
+Call INIT_WORK() first.  The work item depends on nothing but host and
+on rtsx_usb_update_led(), both available at that point.
+
+Fixes: c7f6558d84af ("mmc: Add realtek USB sdmmc host driver")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- include/linux/mmc/card.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Tested on v7.3 (KASAN and lockdep), driver built as a module.  probe(),
+run on a stub platform device, was stalled for 1 s right after
+led_classdev_register() with a kretprobe and 255 was written to
+/sys/class/leds/mmc0::/brightness from the other CPU: the WARNING above
+in 3/3 runs without this change, in 0/2 runs with it.  On master
+(d14d00a5fea1) the patch was applied with git am and checked with
+checkpatch --strict only; it is not built there.  On v7.4-rc6
+(292ac9b693fa) the unmodified in-tree driver still reproduces: 3/3
+runs hit the same WARNING, at kernel/workqueue.c:2527.  The reproducer =
+is
+available on request.
+---
+ drivers/mmc/host/rtsx_usb_sdmmc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/mmc/card.h b/include/linux/mmc/card.h
-index 9dc4750296af..aa69a99bf0f8 100644
---- a/include/linux/mmc/card.h
-+++ b/include/linux/mmc/card.h
-@@ -8,7 +8,7 @@
- #define LINUX_MMC_CARD_H
+diff --git a/drivers/mmc/host/rtsx_usb_sdmmc.c =
+b/drivers/mmc/host/rtsx_usb_sdmmc.c
+index b77c1ee8618a..c72b91895d5b 100644
+--- a/drivers/mmc/host/rtsx_usb_sdmmc.c
++++ b/drivers/mmc/host/rtsx_usb_sdmmc.c
+@@ -1417,11 +1417,12 @@ static int rtsx_usb_sdmmc_drv_probe(struct =
+platform_device *pdev)
+ 	host->led.default_trigger =3D mmc_hostname(mmc);
+ 	host->led.brightness_set =3D rtsx_usb_led_control;
 =20
- #include <linux/device.h>
--#include <linux/mod_devicetable.h>
-+#include <linux/device-id/sdio.h>
++	INIT_WORK(&host->led_work, rtsx_usb_update_led);
++
+ 	err =3D led_classdev_register(mmc_dev(mmc), &host->led);
+ 	if (err)
+ 		dev_err(&(pdev->dev),
+ 				"Failed to register LED device: %d\n", =
+err);
+-	INIT_WORK(&host->led_work, rtsx_usb_update_led);
 =20
- struct mmc_cid {
- 	unsigned int		manfid;
-
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
---=20
-2.56.0.rc1
+ #endif
+ 	ret =3D mmc_add_host(mmc);
 
