@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669875;
-	b=r9SlMBU00c+lPC/jUlcHYrfzcK4CwPY0oD63c4SAW6Rs9tvJiwzvKFFY9AwCChTCw95T
-	 a661lZx+ieRxoVXTgGOyzKq9aY5amZIt6L63lQL03OLz+STYXp5/Qh+FXbACBI9/53u4S
-	 vSzeCO173rsK+nIdIZYZpTmbPAcA42M68SqasGhACJrbjpQEPTxF0/QyalU+gT79z2VF0
-	 PfkF+9li/2bqo+LsiLaUEwqNJ+9jEdaEA4p5X6J8zINE3QfE9xrfnrc4lyNjWd41pyrb3
-	 bogTsZzKFmX3MFPOSRGE64p8Wsa7SyySHns8eNNLYlluOYaSxrx83Q1929pkdF68iRA==
+	t=1796669971;
+	b=MLZTwMn9c1HuYfNtoBt8ApaZCTYJkWcl75EE1vbYB2TA2CN5tZz1tPpoUkb3XtyTcOVG
+	 8mKqsogRgKiiy6KYtN9JEtr1ZnbQUp9A6UVClrzw+tq/72WEFyZVm/L1rMCuuvo4Pr49c
+	 CaRMPLtiM4qpZpX/4E25fvQPi6xN9y8GnUPaBbkBW+TooYovk37tBaj3IZclCGlX0tthI
+	 wKjr8sJAaHhhKZ34zqjHlaqeXxzQxSfxZk0Qyu1XCSVRaJYWc7SLp78qUycqwYb9zEg41
+	 OfFFi9tJhW8Yh6YTFrEjSuT2gqQVhdSdvirBgts0LNx/B0Gn1bduSsHLLllY7Bkz6Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669971;
 	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
 	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
 	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=zmRKG8CSmWcaRJWFGRa6wlKZ8XGp3szBDhEji2bFP4s=;
-	b=tnwF+89vennVOMY394BOiekvzEU/zx50CGMIIcbcoDFbiN+8QDkKyBH+zIdRvW8nWPTY
-	 s1R/T3qbxFR1/NFzIRTs+Waub1UzSv4HlIWUnoPpdjDpG3EZp7NR4kyuGa5QrW+2odX2H
-	 L7UGiCY/is8YJqm17qjB4ofb0wrWmzhwUtgw04fifLSweoPxLfPGA7yaQqM1WLbtYik6i
-	 WYAOxElmsd6cK2D29SY5blMYIk0AlExxFA4dqhf5EdK7nsgn67mgJ8Q01TUd8wDg+8Sih
-	 GZW5Z6kU460lDUU44pZJvL3FquPHWPuiglt9QKeYV/Y2VFKXiU5Vz3lEaGhxDZQjXkw==
+	bh=xZlVGOCYfueD4zUKvp0j582nKgTUlxifNbGL6uTMQ+o=;
+	b=nqPoqRC8V3qa182PM1L0rghGN8tFieIvY7OHhdMnlRmDAE+S0Zf85CGuf0h/a21CP1z0
+	 vm6ysB5JnKIL1JU1rvKal+TLhJnJ3yTakqd1ZMryHbLdRpHWDqQ80ZqL8iz2ijMZTNXi+
+	 sso0oll8aFREKy4xB0NNCWN39c131E891+Fnkt4cN/cLkzsBg76LuOCGVogOcl/Xegct1
+	 J9HfN2m05+W5qO8/wikurerQ8RZOnPos47SQ6mMiOpmizwrVnx0c0Dqf/ymDgkyvk+cWO
+	 nCYVR2Ty+9qFQg++B2PKPk3hjWr1H7cyXUc+eICEBb1oTb9NgXHdVKgljntI4iHIKyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TNtpmnP2;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=B+TZB9cE;
 	arc=none smtp.remote-ip=45.254.49.197
 Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A4F606A31D;
-	Mon,  7 Dec 2026 18:57:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43A4F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E02606A31D;
+	Mon,  7 Dec 2026 18:59:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E02606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TNtpmnP2
-Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c001:b47a:e9f6:978c:2c06])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 700a4b399;
-	Tue, 8 Dec 2026 02:57:51 +0800 (GMT+08:00)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=B+TZB9cE
+Received: from smtpclient.apple (unknown [219.143.180.254])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 700a5534d;
+	Tue, 8 Dec 2026 02:59:26 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Content-Type: text/plain;
 	charset=us-ascii
@@ -49,105 +49,121 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] mmc: rtsx_usb_sdmmc: init led_work before LED registration
-Message-Id: <719DC5A6-41EA-4493-80AF-9BF372F7C8C5@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 02:57:41 +0800
+Subject: [PATCH] mmc: alcor: init cmd_mutex and timeout_work before requesting
+ the IRQ
+Message-Id: <55847919-D1CB-4154-B484-85DF557A8553@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 02:59:15 +0800
 Cc: linux-kernel@vger.kernel.org
 To: Ulf Hansson <ulfh@kernel.org>,
- Sean Rhodes <sean@starlabs.systems>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Pan Chuang <panchuang@vivo.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
  linux-mmc@vger.kernel.org
 X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa251de953f03a1kunm3cbd9f1812634d
+X-HM-Tid: 0aa251e0068a03a1kunmf21879b8126442
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCS0kZVhlJS0wZTxoeSxkeHVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0pBGU9MGkEeQh1NQUJMQxhBSR
-	hLTVlXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDH0gaVkJDQh9PTEIaSB0fHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSkJVSk9IVUpDS1VJTk9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=TNtpmnP2jwIGDR39Dkg7Z05as8yMg/mDMHRKyFES5ou08XaAqLDzQHJPlETDa9mluengXhO+wjjN4P+aRiA+y8tVpQTz4y4iyyLxbIpXUS3TurNFMB6sbgt//OST+k/90QDCW1afo21V79rnO+dUmAJifeXp99EW1GvT7kEVLFs=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
-	bh=zmRKG8CSmWcaRJWFGRa6wlKZ8XGp3szBDhEji2bFP4s=;
+	b=B+TZB9cEkY+7mHXFA5RFW5y2pDaEglAgjV4CX+wwz4Xozzgp5k3wIXJinH3Q2KtKDDqSbVUR7oekAAE5IcR49Yf9VoJyNnWQpI6DAIK2caMuDQKwKLz8gO+V8oYcJXYptt3aGPbgt3XRQ4Nm17Wg6O7a0aHimq9gU01t172zsIw=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=xZlVGOCYfueD4zUKvp0j582nKgTUlxifNbGL6uTMQ+o=;
 	h=date:mime-version:subject:message-id:from;
 
-rtsx_usb_sdmmc_drv_probe() registers the LED class device before it
-initializes the work item that serves it:
+alcor_pci_sdmmc_drv_probe() requests the threaded IRQ before it
+initialises the mutex the irq thread takes and the work initialised next
+to it: devm_request_threaded_irq() comes first (alcor.c:1102),
+mutex_init(&host->cmd_mutex) and INIT_DELAYED_WORK(&host->timeout_work,
+alcor_timeout_timer) only afterwards (alcor.c:1108-1109). host is the
+private area of the mmc_host allocated by devm_mmc_alloc_host()
+(alcor.c:1087), which is zero-filled, so cmd_mutex has never been
+initialised in between.
 
-  err =3D led_classdev_register(mmc_dev(mmc), &host->led);
-  ...
-  INIT_WORK(&host->led_work, rtsx_usb_update_led);
+The IRQ is shared (IRQF_SHARED) and the action is linked before
+devm_request_threaded_irq() returns. If an interrupt is delivered in =
+this
+window and alcor_irq() returns IRQ_WAKE_THREAD, alcor_irq_thread() runs,
+and its first statement is mutex_lock(&host->cmd_mutex) (alcor.c:576) on
+that zeroed mutex. With CONFIG_DEBUG_MUTEXES=3Dy this is reported during
+probe():
 
-Once the class device exists, a write to its brightness attribute
-(mode 0644, owned by root) calls rtsx_usb_led_control(), which does
-schedule_work(&host->led_work).  If that happens before INIT_WORK(),
-host->led_work is still all zeros and __queue_work() rejects it:
-
-  ------------[ cut here ]------------
-  WARNING: kernel/workqueue.c:2432 at __queue_work+0x83f/0x970, CPU#0: =
-sh/94
-  Modules linked in: rtsx_usb_sdmmc kprobe_widen(O) rtsx_stub(O) =
-rtsx_usb mfd_core
-  CPU: 0 UID: 0 PID: 94 Comm: sh Tainted: G           O        7.3.0 #1 =
-PREEMPT(lazy)
-  RIP: 0010:__queue_work+0x83f/0x970
+  DEBUG_LOCKS_WARN_ON(lock->magic !=3D lock)
+  WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa42/0x1500, =
+CPU#1: irq/26-alcor_sd/80
+  CPU: 1 UID: 0 PID: 80 Comm: irq/26-alcor_sd Tainted: G           O     =
+   7.3.0 #1 PREEMPT(lazy)
+  RIP: 0010:__mutex_lock+0xa49/0x1500
   Call Trace:
    <TASK>
-   queue_work_on+0x7c/0x80
-   brightness_store+0xc8/0x130
-   kernfs_fop_write_iter+0x1d7/0x280
-   vfs_write+0x602/0x7d0
-   ksys_write+0xc9/0x160
-   do_syscall_64+0x116/0x5f0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  </TASK>
-  ---[ end trace 0000000000000000 ]---
+   alcor_irq_thread+0x28/0x640 [alcor]
+   irq_thread_fn+0x45/0xb0
+   irq_thread+0x275/0x470
+   kthread+0x1dc/0x220
+   ret_from_fork+0x3ca/0x530
+   ret_from_fork_asm+0x1a/0x30
+   </TASK>
 
-The work is not queued.
-rtsx_usb_led_control() is missing from the trace because it tail-calls
-schedule_work().
+after which lock debugging is disabled for the rest of the boot
+(debug_locks_off()). With CONFIG_DEBUG_MUTEXES=3Dn and
+CONFIG_DEBUG_LOCK_ALLOC=3Dn the fast path in __mutex_trylock_fast() only
+tests lock->owner; an all-zero mutex reads as unlocked and the =
+lock/unlock
+pair completes without a diagnostic.
 
-Between led_classdev_register() returning and INIT_WORK() there is only
-the error check, so the window is short: the write has to land there.
+Initialise both before the interrupt is requested. timeout_work is not
+reached from alcor_irq_thread(); it is initialised next to cmd_mutex and
+moves with it. If devm_request_threaded_irq() fails there is nothing to
+undo, as before.
 
-Call INIT_WORK() first.  The work item depends on nothing but host and
-on rtsx_usb_update_led(), both available at that point.
-
-Fixes: c7f6558d84af ("mmc: Add realtek USB sdmmc host driver")
+Fixes: c5413ad815a6 ("mmc: add new Alcor Micro Cardreader SD/MMC =
+driver")
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Tested on v7.3 (KASAN and lockdep), driver built as a module.  probe(),
-run on a stub platform device, was stalled for 1 s right after
-led_classdev_register() with a kretprobe and 255 was written to
-/sys/class/leds/mmc0::/brightness from the other CPU: the WARNING above
-in 3/3 runs without this change, in 0/2 runs with it.  On master
-(d14d00a5fea1) the patch was applied with git am and checked with
-checkpatch --strict only; it is not built there.  On v7.4-rc6
-(292ac9b693fa) the unmodified in-tree driver still reproduces: 3/3
-runs hit the same WARNING, at kernel/workqueue.c:2527.  The reproducer =
-is
-available on request.
----
- drivers/mmc/host/rtsx_usb_sdmmc.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/mmc/host/rtsx_usb_sdmmc.c =
-b/drivers/mmc/host/rtsx_usb_sdmmc.c
-index b77c1ee8618a..c72b91895d5b 100644
---- a/drivers/mmc/host/rtsx_usb_sdmmc.c
-+++ b/drivers/mmc/host/rtsx_usb_sdmmc.c
-@@ -1417,11 +1417,12 @@ static int rtsx_usb_sdmmc_drv_probe(struct =
+Tested on v7.3 (x86_64, CONFIG_DEBUG_MUTEXES=3Dy, =
+CONFIG_PROVE_LOCKING=3Dy)
+with alcor built as a module and no AU6601 hardware: a stub registers =
+the
+alcor_sdmmc platform device with a fake register block and raises the
+interrupt while probe() is between devm_request_threaded_irq() and
+mutex_init() (window widened to 1 s with a kretprobe). Before: the
+WARNING above in 9/9 boots. After: the WARNING in 0/6 boots. An
+interrupt with a zero INT_STATUS (alcor_irq() returns IRQ_NONE) gives no
+warning either way. No new build warnings. Not compiled on master.
+A reproducer is available privately on request. The unmodified driver =
+still
+reproduces on v7.4-rc6 (master 292ac9b693fa): 3/3 boots show the same
+DEBUG_LOCKS_WARN_ON with the stack at alcor_irq_thread+0x28/0x640 =
+[alcor].
+---
+ drivers/mmc/host/alcor.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/mmc/host/alcor.c b/drivers/mmc/host/alcor.c
+index 45528909a758..892a62a19593 100644
+--- a/drivers/mmc/host/alcor.c
++++ b/drivers/mmc/host/alcor.c
+@@ -1099,15 +1099,15 @@ static int alcor_pci_sdmmc_drv_probe(struct =
 platform_device *pdev)
- 	host->led.default_trigger =3D mmc_hostname(mmc);
- 	host->led.brightness_set =3D rtsx_usb_led_control;
+ 	alcor_write32(priv, 0, AU6601_REG_INT_ENABLE);
+ 	alcor_write32(priv, 0, AU6601_MS_INT_ENABLE);
 =20
-+	INIT_WORK(&host->led_work, rtsx_usb_update_led);
++	mutex_init(&host->cmd_mutex);
++	INIT_DELAYED_WORK(&host->timeout_work, alcor_timeout_timer);
 +
- 	err =3D led_classdev_register(mmc_dev(mmc), &host->led);
- 	if (err)
- 		dev_err(&(pdev->dev),
- 				"Failed to register LED device: %d\n", =
-err);
--	INIT_WORK(&host->led_work, rtsx_usb_update_led);
+ 	ret =3D devm_request_threaded_irq(&pdev->dev, priv->irq,
+ 			alcor_irq, alcor_irq_thread, IRQF_SHARED,
+ 			DRV_NAME_ALCOR_PCI_SDMMC, host);
+ 	if (ret)
+ 		return ret;
 =20
- #endif
- 	ret =3D mmc_add_host(mmc);
+-	mutex_init(&host->cmd_mutex);
+-	INIT_DELAYED_WORK(&host->timeout_work, alcor_timeout_timer);
+-
+ 	alcor_init_mmc(host);
+ 	alcor_hw_init(host);
+=20
+--=20
+2.43.0
 
