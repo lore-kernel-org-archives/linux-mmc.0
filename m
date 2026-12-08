@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724958;
-	b=IYrKnsubCMbdMCjhVkgqcv+C82fTuKrTN19AIsTtstyArKEOmchq3loisrBHNR4qO3RS
-	 j3rZD93yiwyGu017tgYF34GxJ3yykT3n9vZRnOuhMt5teGlQgJYLx1IdTP0lALWAI7+jy
-	 UzgdweMm/aEgFqWgefd10dzRY8bvAgFQjwvjKiCdVhE8Ba9q9ERv8kjKpEeyLoKKFr3AJ
-	 +b0YpLmtDHY+GqKDTk3suAfUKLoTAch92mQ1tP4ranhSPGtFkRX5x2MIhySmS2CkN+gz4
-	 3BUqWDaGossuHZ1TvYhQbZvNdz5oyq58quGHVSBDV9FeYLYekNh110a6T5yFlQ57YsQ==
+	t=1796729065;
+	b=pwi/eZyMfvG+mYm5a7+sRq50VGiVrFPHm9wEFzM/RlG+jIP3g0/oyuygFZv3aoeoQh2z
+	 Dg2yFP1IKdAuh5cirfFh/rMudNFgHz7BKrhjRAa2ZmVL6JzNbgbYL1rcCnGTdPc5+254t
+	 7dKnL3rYCyX05BMm7jbvEORXOgymc4oFeuwbSse/k5kPsK2cyDh82KDJJvMqT7kePGtmw
+	 TaZXbV1wFds9a2SGnYLAe2GfKmoiAyGCO3B+FdyU9YpXXDm9mrhSTGarg027cMCZYCcN+
+	 YFzR96KViclFQ1squEqbFZUhUg1Pwr6RMTwulkNdpAF6+PdZmGVVm4bGrprWj2BdZfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724958;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=zrVgI5MgBEznwjif3NkzAdrMKPnCkDoY64VeA2CV28k=;
-	b=s2yLwx0yfwROBGNWIuwlIUUYIyiY6Exry3lJfGvN9jT+VSgj2Xq+7PHGRclB//jC+fbS
-	 qMyIhI0OokDUep77KjlNGkOkKvzQVvGeHFqFMjQH5cLIFdxQYnbi0vobyzCvrsul1y3Rw
-	 0Ue1xfOurBcQv9wbYKIBokOyKwQUUvqiUngWsqD6WOeGmbBu+YQa5pSEdVK3tduRs1pjn
-	 EpeshZOexKlqphRXP+MEvZUh+EMCVl2a1yYN8XOJTSthyRyAFBbB31m1GFxSwwMMJybxB
-	 lNOOwCtT/ToDCmq3Pw3CVCg7YmV53L/TU08IPeJ/2keTVK8t3KnMwXiE0D61RUwwacg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729065;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=qCWghmbVE4WW3qjtBWoolmKD5nAzrkzkzDfYYghXXj4=;
+	b=oE0nbQ5DcN1+If7mBpekbdKdDnWUXDni3t1EB3LcJB84B5z7uCk91eSZq+XmoEpGnMWg
+	 TsBFr4/cFgMfes3f6sG40p889mcDFIQfDEfopBXmgDDA6O/QMZKbeZjl3+6sARB7frvms
+	 2JqbY03kiCpX6UV0loT6a5HjDZ6a4Sc+yujXSlAZIKBMZ2Uf3ntLlUyEQyHaCGpctpJ1r
+	 Mltj4L4FnrOu26NBAqw1uPlABRUSJ7FK8r7zIZpK/+y+VtqXFky7OtQtZ4R1Why11lxdI
+	 gvp0ZX7ZjO02Qwx68dPzFHYURu25y0WcHrMUZhhBiNF3cXuYJvOvzYKTCbZzDprXB6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XeVas7rp;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=ccKRTROx;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E55606A32F
-	for <linux-mmc@vger.kernel.org>; Tue,  8 Dec 2026 10:15:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96E55606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5494606A31D
+	for <linux-mmc@vger.kernel.org>; Tue,  8 Dec 2026 11:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5494606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XeVas7rp
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id C10E54E41908;
-	Tue,  8 Dec 2026 10:15:55 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 964C360259;
-	Tue,  8 Dec 2026 10:15:55 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EE67511EA0BDD;
-	Tue, 08 Dec 2026 11:15:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796724954; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=zrVgI5MgBEznwjif3NkzAdrMKPnCkDoY64VeA2CV28k=;
-	b=XeVas7rplX8i03IKab5JhGnb2Y7eqpGkGFQbPtryfZe27f0Mzu1/ybP8QUa0OYejsG91Yf
-	o8/1vt8DE2MnTZ72ECmLP46fZw2p0YpppHGUSOMnbbkXiZDYyDvWT6lI9RyXhNtuwsBbAX
-	ffWyoJmnieFfrIwRWJNb+cLLADS32G6i1IAU+FSw6FmhKCfcwz7ow5jPXEfSp8UDiSP+Oa
-	YS4JwOGWmmMVRiTya9ky3kH6UisIFsLngStOOQxI4VvReJHkyxyqfCvrg0WDIZnWf3+2fQ
-	MXV2l1EDLr+N2k7L1M1KMmfnXGb42Bqx8gt8eNbu4KtlN5zwTmXrkoVxXBwxrA==
-Message-ID: <8327f24c-276d-49a9-91e7-a25ad57e177d@bootlin.com>
-Date: Tue, 8 Dec 2026 11:15:52 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=ccKRTROx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=qCWg
+	hmbVE4WW3qjtBWoolmKD5nAzrkzkzDfYYghXXj4=; b=ccKRTROx4m9UL1EiuPLi
+	FlpP+8wVnQ7Jl6JO4zseWc6h5uRL2HMiJqMpm47aKG3TY7fH1Ni+A2eX6XmmpqXt
+	apPY0Ev5fjk48XAQEs8vlSgb0Wc62/5ZFfu0mPGxymGzJNubuchHfO5ZL7TT0ftd
+	h0gg9waDgJrR499wxZsKRnv/1xyddf6qprcfPw689IG7Zi/vmkd7A7AV2SaPhhZZ
+	HuwMcNuQFwVzIjYvS/9JGFO4FHQarNk6Mz+uxHf5w0YXWOl9mZ3jdrTKf0gfyAGE
+	WbL8B7iXR78QruSdei8i/6i2vEwp6Hb1iixaFcda7cI/OA1ARmNGohFd2Dj22j1K
+	kQ==
+Received: (qmail 2281885 invoked from network); 8 Dec 2026 12:24:19 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 8 Dec 2026 12:24:19 +0100
+X-UD-Smtp-Session: l3s3148p1@XlNQlR1iBNYujnsb
+Date: Tue, 8 Dec 2026 12:24:18 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+Subject: Re: [PATCH v4 3/3] mmc: renesas_sdhi: Add RZ/G3L HS400 support
+Message-ID: <axfo3h-II5TwE40T@shikoro>
+References: <20261124-sdhi_hs400-v4-0-df452ccd9bca@bp.renesas.com>
+ <20261124-sdhi_hs400-v4-3-df452ccd9bca@bp.renesas.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -62,68 +65,53 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: mmc: snps,dwcmshc-sdhci: add snps,no-phy
- property
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Terry Zhou <terryzhou05@gmail.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, linux-mmc@vger.kernel.org,
- devicetree@vger.kernel.org
-References: <20261204104245.1188981-1-richard.genoud@bootlin.com>
- <axLLnqiwDD5CCT5w@xhacker>
-Content-Language: en-US, fr
-From: Richard GENOUD <richard.genoud@bootlin.com>
-Organization: Bootlin
-In-Reply-To: <axLLnqiwDD5CCT5w@xhacker>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="pubMtLNjbcZBKAgt"
+Content-Disposition: inline
+In-Reply-To: <20261124-sdhi_hs400-v4-3-df452ccd9bca@bp.renesas.com>
 
-Le 04/12/2026 à 15:18, Jisheng Zhang a écrit :
-> On Fri, Dec 04, 2026 at 11:42:45AM +0100, Richard Genoud (Synaptics) wrote:
->> Some SoC integrations do not connect the Synopsys DesignWare PHY to the
-> 
-> The host controller can support any compatible phy, so
-> "... do not connect any PHY to the ..."
-Ok
+--pubMtLNjbcZBKAgt
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> 
->> SDHCI controller. Document the snps,no-phy property to describe such
->> configurations.
->>
->> Signed-off-by: Richard Genoud (Synaptics) <richard.genoud@bootlin.com>
->> ---
->>   .../devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml         | 6 ++++++
->>   1 file changed, 6 insertions(+)
->>
->> diff --git a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
->> index 9e663e24defd..9cbe4da6f757 100644
->> --- a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
->> +++ b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
->> @@ -87,6 +87,12 @@ properties:
->>       description: Specifies the drive impedance in Ohm.
->>       enum: [33, 40, 50, 66, 100]
->>   
->> +  snps,no-phy:
-> 
-> compatible string can indicate this no phy. I'm not sure which is
-> better.
-yes, that's what sashiko pointed out, maybe something like it's done 
-with canaan,k230-emmc vs canaan,k230-sdio
+On Tue, Nov 24, 2026 at 04:31:21PM +0000, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+>=20
+> Add HS400 support for the RZ/G3L SoC.
+>=20
+> RZ/G3L needs a second HS400 enable register, SDm_SCC_HS400MODE2
+> (offset 0x020), alongside the existing TMPPORT2 path. Add a
+> TMIO_MMC_HS400MODE2 flag (bit 16) for controllers that need it.
+>=20
+> RZ/G3L HS400 mode does not use internal divider and supports
+> only one divider value "0" in the SD_CLK_CTRL register.
+>=20
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-> 
->> +    type: boolean
->> +    description:
->> +      Indicates that the Synopsys DesignWare PHY is not connected to this
->> +      controller instance.
->> +
->>     hpe,gxp-sysreg:
->>       $ref: /schemas/types.yaml#/definitions/phandle-array
->>       items:
->> -- 
->> 2.56.1
->>
-regards,
-Richard
+I am now reviewing this patch as well. But it might take until tomorrow
+because I need to look at it from different angles with breaks
+inbetween.
+
+
+--pubMtLNjbcZBKAgt
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsX6N8ACgkQFA3kzBSg
+KbbciBAAmljEPgOqRW0W2mBfzqDlHX2e5hHQCg3MKg0g897GSbk7+f8ffyuz1Ars
+ENJoSoUCZfIBujHMVkZvXpQxL9NbZQ7WAzD82sZZ2FMeOtIjMHRG1pyvwtRiLRM2
+U6zEaiF+1W0EhyQrHq7JuDovl0TRMP78RZh9ohVVid9k1KphHyulXT0xCaPpw4lD
+GnyarWatieu3DVMb/oleULSK0xn8cCAGqfqTPHXjpdu+WoOeYVmBaPstWVzHvu18
+Sg0gqlQB7VcNk9fkFgqzoO5j5HzxcTeySYGKODFfkDuD369sfanpA5zY0B02Wwps
+Q6zFE26+CP1w7h1Nt17Eq1CEKN9C1kyx/CGaDpYh6vMmnhQuLBA/AC5LIEv/hQ0l
+iEbzy/REwY2TCNwG7izc2ytbT77gDahMUx4E1Vwct+YTFNbAtZXtmOWwvKfo3gKy
+Dre2+Y4Zwdx4qAquftCBHOZ4xJJISuM+khA9cSLEQzW3+AhGTzqi9OrGPsjQpxby
+IFkJyfwhoYPvxtsmu+AFCVXsPLerPtZKS0xEwwe7RjyrvqhM3OyurKZgL5BERX/X
+GkV6pKTVVNrQaZb6uoxLJKC9wvzVgwll2EMHtzZF/Ukh63paQ5uQMxdDPX5wBU+2
+C4emXgxn3CHuwG5TwXuJDZh88O7joUZ8/v+xHaIidhgeArzak3Y=
+=hrXK
+-----END PGP SIGNATURE-----
+
+--pubMtLNjbcZBKAgt--
