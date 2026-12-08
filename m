@@ -1,112 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720638;
-	b=gZk8fm9ouVJuZGoGM05R7WrGOdn9J+YdkRhWPkgsOQWLq5XTsHZz4hYojHtukL7t9sjo
-	 L3hI9Hi7hIoAevZU7YmpVb35OQEoMaUEO5w9zlXXev2nddEJqF8M4ZwepBnd7CErFjgjk
-	 XXKJrek5Rp++5O9ZORYqGR+J6UXuT/16JrXWwRt8N+rJb/BjAgnMj9En1WtpHO2PI/0qD
-	 +uG3dbyxfSgJB5+fUObg/YzkhL61QX1IidGl19vyx3WKNGpt507eGDqvJHv6qf+dbPXd/
-	 3UoDlpyXdmUnbe8BbBZTBholiKjO0Ngb/uHQKpUqIUTRXFMrEyNAZsmLcXo09Io5Sbg==
+	t=1796722869;
+	b=GUSSPrltpCaYL9kOz3stnTIWHpBOLg0WPrCawmal53m2T27a5eKzR9VllbDFZE49CmsE
+	 LwGhjtb5C306tVQNdPuOIIf5aM0oWT4F1bQ9CL+YRZU3TsDwuxq7IcNcrcNf1IojV8IAT
+	 Aunab0q+yQsF0Q+p9/HP9mZq+wvTXEE6p0P7iz5RIK56kDdREH5inqDyZxnbWf1NBhdUi
+	 CeCeWQRmOTawTzJbC6ZGiGvr4xrUINeBYeRebZwWiCzvwZcrfS/QSHvFG3k37Bwl8HRQS
+	 EremtYGhLvigHrw6c3e+YWHNzynlZ3WElPk53o4dSG3bV3Z4gz0JSXM5GwV4xdK8a5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720638;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=36gFvC8k/1sz/ugj6hBBSkJvD2aI9kEWFD8x2h5UPck=;
-	b=JbEweuJ5wEX5vIQPJWxOGOWAoivo74rAJnIrGM/b/+dvao2XDJN2UBJau99NpFBWDZCf
-	 AouClKQ1MTE4QQhkgtU3S8iO1T0DRMRi5HvzDBSlcLeI33vI60l4EvhduxoOiP2/mQFg6
-	 1Aq7KxGCzl6zJmjlCGWHMx5Rn7HBJhwckNfy3HNoXM9XudeiRlLfPTOJlxSYfp2gCt1+g
-	 sR6mYjBUrQ78EmgYyM9axEComSX3g1KKhw1ayf890IZdBGLCrsCCs35eN0qicf0S4RsdH
-	 8taz7lwRyisci2MC4xJN2H/uXK7FyiNjJMgztWw7pwvH5L0xRaxiDJ/8Dbnpcq6h0HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722869;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=u9u2EtoN9LK+ZQQG2KTnbXZMbpLoW3vwMYhCkl/ja0s=;
+	b=QS6ousRcZt9zrLUSgkESAH7rT+AvViUmJVHxhZXJdD8OmlFFwag1XgmDBr0yQlsI4zhA
+	 VWkKAx4IcLNRgx6VyIPgJWu+lESUdbQLYc1HR/MlY4Znj/CRJNyi2oG2Qk5+a/NpLRgYE
+	 k1iftmqr+KailjTXdnAPzECO06usFjnELXA2viCoet6Ik+TLOog9SfGimNfYaUCBlUb+l
+	 e71XkSiOqsZ9HAZQ2pskhZ4vJS/yYtlIHTrR9vR59P9Y3zoTT0YyKjLvHdhN144e/V6u2
+	 bk8hy1nNJ3qZptxxtaI9DrjzBrf/VvA3zfeiGbH2MVTL1e3zzz4wu9dNGkSD+j4/iDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dpmrb5s5;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VysjXxqU;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DYtrUDi7;
+	arc=none smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D971606A333
-	for <linux-mmc@vger.kernel.org>; Tue,  8 Dec 2026 09:03:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D971606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79641606A330
+	for <linux-mmc@vger.kernel.org>; Tue,  8 Dec 2026 09:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79641606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dpmrb5s5;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VysjXxqU
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B886o2J2871855
-	for <linux-mmc@vger.kernel.org>; Tue, 8 Dec 2026 09:03:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	36gFvC8k/1sz/ugj6hBBSkJvD2aI9kEWFD8x2h5UPck=; b=dpmrb5s5NRtxALX3
-	s+LD2Mc8fKiiYEDIaJwHrtZqr6mZlgjEiiAY4GU3uT9s+ylFyZ3KKxR9Kq2wibYi
-	muKIXJoYkYpnSSIGl0yQ4XXjDgOJSPSEcy/A+VR7I04aPanEn60lGy22AX5LmuVi
-	aLpMhsXYazeYaAb80pVw8wLxSRAto1tfzHGTcOn2osWSAeM5SHetm4xnTcX3iACy
-	Yk2rz4KUp9Y+5wcPl1GYdThhCNqd2a9kmKkVV5FNNIi/P0uroh9Pufs6X/PAw0sB
-	3g+cP1uAw+EEF65XssT5g/hAI7XzTOxL0mgJ0cUD+PcSaRqU2HSdIcPz0HEyTChX
-	L1EmXA==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee3n87c0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-mmc@vger.kernel.org>; Tue, 08 Dec 2026 09:03:57 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so6427153a91.2
-        for <linux-mmc@vger.kernel.org>; Tue, 08 Dec 2026 01:03:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DYtrUDi7
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso3102375e87.0
+        for <linux-mmc@vger.kernel.org>; Tue, 08 Dec 2026 01:41:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796720636; x=1797325436; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=36gFvC8k/1sz/ugj6hBBSkJvD2aI9kEWFD8x2h5UPck=;
-        b=VysjXxqUgHlSFzLpdcW54TSzkODRpUeTVvaTyPYkzvcHmLcPNRRmLXfS3pRC8hQvUC
-         8EFI9wbvLJJhbRVFJ+fC/I5o7AYtaqcWQSwFjKEReWawP1fFY0CMN+p5NL8UwupcoKk7
-         9m5+XkCAsFLHOpA5kxIVCNB8UI76FQaK08VrQ35GPy0XJLWiVQgITOS+IeqtFqiXJl2A
-         UbYuRUF8xkEyygSo8IQOnYCSV4bnsby6PDMqWresgnlQXvXWp08VN8qu15syRAPSc1ay
-         GsZVEH26FcYXf8pjE9H3SUgygrdAdFnpJxVHVQ+7CnKGF9HeYVa/p46pR3EsWNaUP6Uc
-         pipw==
+        d=gmail.com; s=20260707; t=1796722867; x=1797327667; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=u9u2EtoN9LK+ZQQG2KTnbXZMbpLoW3vwMYhCkl/ja0s=;
+        b=DYtrUDi7lwizP1cgnagHoEBt3ZKYueXE+HKgdqfX5g5QSabzK7SXLtRYn8MWyfdXSz
+         6E9LwvcQNNerXFN2GBSP4mL4EZGHJO5KVh4A2Xm4LkWx9GB726R0mtxZ2pAJQ48B9JoV
+         kJtLvffv/3HMZbITt2MgQtqkAEnPKEqy/kTlh1n5aNm3cWmByK9Eh3aabbHEtBSgnyB0
+         o7TMjCSJdLDOCc7pMd9AEkEmzxGpCy1g3PLIKIjldJeXN5YQttwidxnhveM7S300pgEm
+         ZwbbXM3TlbdBle7uQqJAyBbpFBzwox7uKKwgeWM1S3e8djp433AqQw3hZb9C9AQl5s6O
+         Jf+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796720636; x=1797325436;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=36gFvC8k/1sz/ugj6hBBSkJvD2aI9kEWFD8x2h5UPck=;
-        b=BSKTEUPf8TSFxj0JEvHvr057avpQBs0igry93XPLEwRAZrQKPI6/tZUC6fnyrmHmLz
-         zJN+GOlafyDCFoiiitl2Dv6ifPI26Sy0gyHfrxLUSZp1EmqZPDcZPspVjcu1Ow9wOyZ6
-         pEPFy8QvLTqmM7GcFgASuk98DMMQxC6Uco0S04mIkB1J7gLk6o9eJ08yFSv5xfaY/TT8
-         LE1zDUSJryNSPsBhBbeX53c7b3Vz5i4zRThemqM8ishXn4dvfLqpmVn0pzyRYhEfSySA
-         8u1hQDGr7x1ofNuXgOTNywGyzDRRRlF309D/OpYfzN/S5I1VGHoTcSWVDYcNNKONSoR+
-         5h9g==
-X-Forwarded-Encrypted: i=1; AL+hErGe2LomHMtfTlrgAyxJ4QCtU3Ti0edl3yyuk1p8jhia5e2lKUNWarp6CKCUUBp2l53Ci5BulPDEcmw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPStblJRQhehM5LG5t4TYy3AXm9LqufUwXDlZS47XFNagjfhB1
-	ksg4CSt0A8iglWoqjSPHUkDviOQit8p0q6P/6LmLunyz7/pmKC2hx36L8/DR13A3DsQC548zAz8
-	kf+Qv1Kh9DH3l2EsxOBAdcoSIng7Xq394mo39aOuayZ9+CjFinCwcVI7vK4/cMTI=
-X-Gm-Gg: AZFdTZeAvYB/96TuARAM/FKbgrXJvRf9yIMeFDS6yKzC2AdjAL+7KVZiYGSwBNqIlBD
-	AoXwEudpGzdNR4+yCAn6dDzlA4dz3tNicjzfoVJEq2DOGA3kKgsCSD8bbQ4nNv0CYQx49qVaXbE
-	QtRzYDJg9y1MNVSYwj6P0K++mibC8ChOp75/y1jFz7m8UZcSipJTk3RzASgwvmN/Eq8lyTDvV12
-	2EongCaRmqVnqKsOCv8vwDCXRnbLuVNXHL+UWIJ7wrdLYDVAWMS4nDPaNGhIcP4MPcG+yAAemPw
-	T/uWg66GeDOiHzvoBQ7neVEEyc245nnHtmFRv2n21WvVrP/CTMqLWh6YNAalUmHpYIBHvChGM+4
-	d7zD4LPZu7H6fYWQXXzx2KsQK4zUBwHiMPxXEYzvgJyRS4eoTu5b6scHfcPSPIDVx66Eyovp6TU
-	l5/GU=
-X-Received: by 2002:a17:90b:3983:b0:3a6:e99b:bbdb with SMTP id 98e67ed59e1d1-3b5e0697d30mr12820053a91.50.1796720636002;
-        Tue, 08 Dec 2026 01:03:56 -0800 (PST)
-X-Received: by 2002:a17:90b:3983:b0:3a6:e99b:bbdb with SMTP id 98e67ed59e1d1-3b5e0697d30mr12820032a91.50.1796720635568;
-        Tue, 08 Dec 2026 01:03:55 -0800 (PST)
-Received: from [10.218.31.125] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bda8dfesm3144386a91.9.2026.12.08.01.03.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 01:03:55 -0800 (PST)
-Message-ID: <d7ca4c6b-e829-42bd-abde-78c90e2d1216@oss.qualcomm.com>
-Date: Tue, 8 Dec 2026 14:33:48 +0530
+        d=1e100.net; s=20260707; t=1796722867; x=1797327667;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=u9u2EtoN9LK+ZQQG2KTnbXZMbpLoW3vwMYhCkl/ja0s=;
+        b=XlxEwHV/iedo88zNlb/fP0KEzD12OrG4IPPgBgMO0uFyfvYF62OtBLAtcgyE00IKy0
+         DOFxcVcR117kkCX8o2cBGgNWAifhyPUZ2sUUMDbFs8WfrQ3B8ILMJBMNiK6cBBMK1iZU
+         jseCcdtSEdnac1uNkMu+T6ZEQf45+WysI4mkI4E7zSv+4tzZMU5Uo/s8El9kX43nmctw
+         Ufr8MqRAzR03+I7ZZFCvHwv89YUe7YViXqkX61n1glnoqfhv71KyL/IJEw3vPPXt6Y6g
+         gt78CQM78nFICbVijG+Y3u/tEW27ZmeAnKckkNy6HYnlfQQ+rEb5ATswmiyCs0NZfjPL
+         hLmg==
+X-Gm-Message-State: AB4q+uFH324AG1oq069j84EIzbXaKzGQBoUYJ+jpvObdV1Wvnadow80D
+	xzwWxG1kKVuVF3qWJCdgoz7dF/mXKAiCcB0YcWggjoZ7V6q+T5Dj5dBu
+X-Gm-Gg: AZFdTZeqj6i4OL+wp2lq03elyqDV+KfF5qT3A+Q26/Pf9Txpavc8oo0Gs8ZuQfSx93b
+	XtpAKsNWQuZr1sTTEBlXW6YX7snHJrIAXCTzdkgPkz0zVCgqu2ac3HlomWNESeUTqMomXxUpfBd
+	JYifAZXDjf26Q68/a0ByNmb0FLL07ntgRZ95CQlLNJHAPmARaWwZcQ1GQBHyj1NdRqyYd2FDyNY
+	/B6IjaHkdO+Z9KtDfX4SMhf/FE/mNplaf8l66ChV6tZRCaip5fENPi3RkMVpUg6Fay4w5twTX8k
+	cnQIotYn+AxIcZFKiL3unsTr/Mryh8SY7uFmMMrQjgsg1luhSDoZj2a31LxK4T+YFrPpfUoCcFP
+	48z+6nEUw6XmTiq9yR9UAZX91wkrl/ux7L8iLcfGwp0yk0F/P1pSnrvqpX30NR15N1Je+nl3mbX
+	UcjcacJ+YEoL1IG8kaZzR1n6Bc0L4F+HeSandm845k3zwHONH5TxgKaK3FBjui7vF+n18gmvxoY
+	OK1uLNtlakwl4FZNhq6xUKbXHBu4YzVcw124S8vTozzkd4flfRspxMTlnFIUl98PiohTiqseENm
+	tqvrynLCCn1bKR/2dPdL/Tv8U3U/RUHlq8lYbIJ0qw==
+X-Received: by 2002:ac2:4e08:0:b0:5c3:4b2a:bb66 with SMTP id 2adb3069b0e04-5c3861d6e26mr3316858e87.57.1796722866359;
+        Tue, 08 Dec 2026 01:41:06 -0800 (PST)
+Received: from [192.168.110.140] ([31.41.93.217])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3a4cb10d9sm899163e87.33.2026.12.08.01.41.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 01:41:05 -0800 (PST)
+From: Artem Martus <artemmartus2012@gmail.com>
+Date: Tue, 08 Dec 2026 11:41:02 +0200
+Subject: [PATCH] mmc: sdhci-brcmstb: wait for forced card detect before
+ power-on on BCM2712
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -116,143 +91,140 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/6] ICE: Enable runtime PM support and fixes
-To: Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Manivannan Sadhasivam <mani@kernel.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
-        linux-mmc@vger.kernel.org, linux-scsi@vger.kernel.org,
-        Eric Biggers <ebiggers@google.com>, Ulf Hansson <ulfh@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        "Martin K. Petersen"
- <mkp@kernel.org>,
-        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-        Adrian Hunter <adrian.hunter@intel.com>,
-        Harshal Dev <harshal.dev@oss.qualcomm.com>
-References: <20261203-qcom_ice_pm_enable-v3-0-86f79ce468b5@oss.qualcomm.com>
-Content-Language: en-US
-From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-In-Reply-To: <20261203-qcom_ice_pm_enable-v3-0-86f79ce468b5@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: AJXYEy4YKsp21kEKA-ip0Vr7Yw84ZUmx
-X-Authority-Analysis: v=2.4 cv=WZ+Z+EhX c=1 sm=1 tr=0 ts=6b17c7fd cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=jNo4SiIz331UeuKwWMIA:9 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX0twgpiezfY3T
- VoBbI4zj+vMdsczmLaRDE1DV7N2OrWRlT368uZLmZZbE6Y549CgOLfgiArPOXAt+QYgqEXcLzA6
- WsWDpwowdycHrWMZA8r2hEkGgsv+vkw=
-X-Proofpoint-GUID: AJXYEy4YKsp21kEKA-ip0Vr7Yw84ZUmx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX1mZ17IbI44gR
- +3uTa6DULjeoTk2BLVBN5Cb9w2WpNq/WkIeGUJrHeS2Bvcz1yjA7phUEYCJ+xIVLHJzTQURssTS
- zd75bkS22N3HGkOEv7En/dnNUxfoUnW9m4e7KlHclt/eMGu29LKgVZ5Ylxaw5WC+a88hrujMbqw
- hGxeSHHfBKs1+K/og6JNMDMGEfD0LCrzwIzi1hoFY09CUIf/qLGk5jVZVfY4HfJvQL63SjkHyLA
- KfPDQisTusRDAhyQEwLk0wpUGTiD3opS33H1VKu3DWp16tFYq8g9X2xchOadmMs0SpG3TdR5WWN
- O2+UA9pSVI4+4nB33ogHBKwMJtp1s3FI/SoFu/O4W2vuu7/Tgetrk9Q4K5rRaQY/6JnyenW196+
- zql5RXloMQWXp0i8bMg8YGtu/UKnPQLg5hAJtTHnuyeLKsb02HhN3i0tRyOvOxHb/bvjWx4lOR8
- LCnUPkyHHdegG98yhlw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 spamscore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 clxscore=1015 adultscore=0 malwarescore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080030
+Message-Id: <20261208-bcm2712-emmc-cd-power-v1-1-15c56ffe6e74@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MMQ7CMAxA0atUnrFoAiItV0EMsWOoh6RVgqBS1
+ btjGN/w/wZNqkqDa7dBlbc2nYvBHTrgKZanoCYz+N5fnO8HJM4+OI+SMyMnXOaPVDyFgSjwmcY
+ xgbVLlYeu/+/tbqbYBKnGwtPvZu2xyPqCff8CzLoZjYIAAAA=
+X-Change-ID: 20261208-bcm2712-emmc-cd-power-378bb7c4b99d
+To: Adrian Hunter <adrian.hunter@intel.com>, 
+ Kamal Dasu <kamal.dasu@broadcom.com>, Al Cooper <alcooperx@gmail.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Ulf Hansson <ulfh@kernel.org>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Stefan Wahren <wahrenst@gmx.net>, 
+ Andrea della Porta <andrea.porta@suse.com>
+Cc: linux-mmc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Artem Martus <artemmartus2012@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796722864; l=5045;
+ i=artemmartus2012@gmail.com; s=20261208; h=from:subject:message-id;
+ bh=Gx/QRv86Byv2Zuyy9f8y+mcbUUKmrmHNJrsXfofeSLY=;
+ b=47wg+60nCm64lbWaIVeFSLWQq5pSIwBejp4kgX+w6YhKnsv3OyVHSnq11vlJNVQ7WTCa7toQc
+ KKUUS1m014pBp7d2UcOLb2IC92g2Pe/oHmD32/dULlB77dO5p07JjxU
+X-Developer-Key: i=artemmartus2012@gmail.com; a=ed25519;
+ pk=/sSmEB5RJcv57mQk2ahLm6x/m5+7VFZOSR4MaZTa06M=
 
-On 03-12-2026 17:52, Kuldeep Singh wrote:
-> This series fixes ICE initialization sequence where ICE is modeled as a
-> standalone device and referenced by storage controllers through
-> qcom,ice.
-> 
-> Currently, ICE driver enables clocks during probe and keeps them
-> prepared after probe completes. This keeps the ICE clock voted and
-> hence, any key programming call from blk-crypto succeed even when
-> storage driver don't have valid ice instance.
-> 
-> Add runtime PM for ice and link with storage consumer so that PM core
-> will take care of calling ice suspend/resume sequence. Post that there
-> will be no consumers of exported ice resume/suspend APIs and hence, drop
-> them too.
-> 
-> While implementing runtime PM on ice, I noticed couple of other issues
-> like core clk left enabled on failures of iface clock enablement, and
-> require polling to complete hwkm bist tests. Make these fixes along-with
-> this series.
-> 
-> The sequencing bug i noticed in initial versions is fixed with
-> device_link_add as ice clocks are necessarily on when storage is runtime
-> active.
-> 
-> =====================
-> Merge strategy
-> =====================
-> There are fixes in storage drivers(sdhci-msm.c and ufs-qcom.c) alongwith
-> ice driver so better to merge from soc tree with ACK from relevant
-> maintainers.
-> 
-> Validation:
-> - Standard and wrapped keys
-> - Hibernation sequence
-> 
-> Tested on shikra-evk, kodiak rb3-gen2 and sm8750-mtp.
-> 
-> Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+On a BCM2712 Compute Module 5 the eMMC is sometimes found only after
+~134 seconds. Until then every command gets no interrupt and is ended
+by the 10 s software timer; err_stats shows 13 request timeouts.
 
-Hi,
+sdhci_brcmstb_cfginit_2712() forces card presence through the SDCD test
+override (SDIO_CFG_CTRL_SDCD_N_TEST_EN) for non-removable and polled
+slots. A bootloader may hand the controller over with the override off.
+U-Boot releases before v2026.07 do so for the CM5 eMMC, leaving
+SD_PIN_SEL in SD mode and PRESENT_STATE reporting no card; U-Boot fixed
+its side in "mmc: bcmstb: Fix non-removable check in bcm2712 init"
+(8de24e226d74 in the U-Boot tree). After cfginit turns the override on,
+card detect debounces for one to two milliseconds. The core switches SD
+Bus Power on roughly 1 ms after the reset, and if card detect still
+reads absent at that moment the controller clears the power bit again:
+POWER_CONTROL reads back 0x0e instead of 0x0f. sdhci_set_power_noreg()
+caches host->pwr and never writes the same value twice, so the bus
+stays unpowered until mmc_rescan_try_freq() runs out of retries at the
+first frequency and power-cycles the card.
 
-I am noticing ice is becoming difficult to maintain/support 2
-implementations i.e legacy and "qcom,ice" standalone.
+Before switching power on for a forced-present card, wait up to 50 ms
+for PRESENT_STATE to report the card present and stable.
 
-As per current behavior:
-(1): For legacy ice,
-1. ice clocks are controlled by storage consumer.
-2. With CONFIG_PM=y, storage suspend/resume inherently calls ice
-suspend/resume.
-3. With CONFIG_PM=n, ice clocks are always enabled.
-4. ufs/sdhc ice is part of storage DT node itself and hence, enabled as
-per ufs/sdhc enablement status.
+Tested on a Compute Module 5 whose U-Boot predates the fix above, with
+this change backported to the Raspberry Pi 6.13 kernel: 40 of 40 warm
+reboots found the eMMC at 0.9-1.2 s; without it, the stall recurred
+within a few reboots. The tested build also re-wrote the power bit if
+it read back clear after the write; that never triggered in the 40
+boots and is left out here. A diagnostic build caught the drop on a
+stall-prone boot (POWER_CONTROL 0x0e right after writing 0x0f, card
+detect not yet present); after waiting for card detect and writing the
+bit again it brought the card up at 0.92 s instead of 133.9 s. Mainline
+has no CM5 device tree yet; on mainline this patch has been
+build-tested only (arm64 defconfig, W=1).
 
-(2): For standalone implementation(i.e qcom,ice):
-1. ice platform owns the instance and provide to storage consumer on
-request(devm_of_qcom_ice_get)
-2. With CONFIG_PM=y, storage consumer controls ice suspend/resume.
-3. With CONFIG_PM=n, ice clocks are always on after probe
-4. For UFS only board and sdhc_ice being enabled default, keeps sdhc_ice
-clocks always on after probe too running into power compliance failures.
+The diagnosis and this patch were produced with the help of an AI
+coding assistant (Claude, by Anthropic) and reviewed by the submitter,
+who ran the hardware tests described above.
 
-Introducing runtime PM in ice for standalone(2.4 mainly) in this series
-is breaking legacy implementation(check sashiko comments) and keeping
-two implementations for ice and *managing* them is becoming a burden.
+Link: https://github.com/home-assistant/operating-system/pull/3700#issuecomment-4430229511
+Fixes: 78d08697e393 ("mmc: sdhci-brcmstb: Add BCM2712 support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Artem Martus <artemmartus2012@gmail.com>
+---
+Mainline was build-tested only (arm64 defconfig, W=1). The hardware results
+in the changelog come from the same change on the Raspberry Pi 6.13 kernel;
+a pull request for the Raspberry Pi kernel will follow.
+---
+ drivers/mmc/host/sdhci-brcmstb.c | 34 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
 
-I see 2 options to fix 2.4(which is imposing the major challenge):
-1. Selectively enable qcom_ice instance for ufs/sdhc in board dts rather
-than making ice default available for both storages.
-2. Drop legacy implementation and adapt qcom,ice implementation in DT
-and keep driver changes to support legacy ice for backward compatibility.
+diff --git a/drivers/mmc/host/sdhci-brcmstb.c b/drivers/mmc/host/sdhci-brcmstb.c
+index 7c17a3cd6a6c..90474b08e9e8 100644
+--- a/drivers/mmc/host/sdhci-brcmstb.c
++++ b/drivers/mmc/host/sdhci-brcmstb.c
+@@ -293,6 +293,38 @@ static void sdhci_brcmstb_cfginit_2712(struct sdhci_host *host)
+ 	}
+ }
+ 
++/*
++ * sdhci_brcmstb_cfginit_2712() forces card presence through the SDCD test
++ * override for non-removable and polled slots, and card detect then takes a
++ * millisecond or two to report the card. If SD Bus Power is switched on
++ * before that, the controller clears the bit again, and
++ * sdhci_set_power_noreg(), which caches host->pwr, never writes it a second
++ * time: every command then times out until the core power-cycles the card.
++ */
++static void sdhci_brcmstb_wait_cd_2712(struct sdhci_host *host)
++{
++	u32 want = SDHCI_CARD_PRESENT | SDHCI_CD_STABLE;
++	u32 present;
++
++	if (!(host->mmc->caps & (MMC_CAP_NONREMOVABLE | MMC_CAP_NEEDS_POLL)))
++		return;
++
++	if (read_poll_timeout(sdhci_readl, present, (present & want) == want,
++			      100, 50000, false, host, SDHCI_PRESENT_STATE))
++		dev_warn(mmc_dev(host->mmc),
++			 "forced card detect not settled before power-on (present %08x)\n",
++			 present);
++}
++
++static void sdhci_brcmstb_set_power_2712(struct sdhci_host *host,
++					 unsigned char mode, unsigned short vdd)
++{
++	if (mode != MMC_POWER_OFF && !host->pwr)
++		sdhci_brcmstb_wait_cd_2712(host);
++
++	sdhci_set_power_and_bus_voltage(host, mode, vdd);
++}
++
+ static void sdhci_brcmstb_set_72116_uhs_signaling(struct sdhci_host *host, unsigned int timing)
+ {
+ 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+@@ -342,7 +374,7 @@ static struct sdhci_ops sdhci_brcmstb_ops = {
+ 
+ static struct sdhci_ops sdhci_brcmstb_ops_2712 = {
+ 	.set_clock = sdhci_set_clock,
+-	.set_power = sdhci_set_power_and_bus_voltage,
++	.set_power = sdhci_brcmstb_set_power_2712,
+ 	.set_bus_width = sdhci_set_bus_width,
+ 	.reset = sdhci_reset,
+ 	.set_uhs_signaling = sdhci_set_uhs_signaling,
 
-1 in above is quick to implement and was already proposed here too[1]
-but suggestion was to keep ice enable default and disable clocks after
-probe.
+---
+base-commit: 7aa13b7bc3a4d1efc0cbe3d24233db2c033cbf01
+change-id: 20261208-bcm2712-emmc-cd-power-378bb7c4b99d
 
-To achieve 2 in above, it's one time effort to migrate existing legacy
-ice DT users to standalone implementation but will make life easier and
-have same implementation for all the ice consumers.
-If not missing any caveat considering backward compatibility(old dtb +
-new kernel, new kernel+new dtb), then I'd prefer option 2 otherwise
-option 1 is straightforward.
-
-Any thoughts?
-
-[1]
-https://lore.kernel.org/linux-arm-msm/20260629-ice_emmc_support-v8-0-1a26e1717b85@oss.qualcomm.com/
-
+Best regards,
 -- 
-Regards
-Kuldeep
+Artem Martus <artemmartus2012@gmail.com>
 
