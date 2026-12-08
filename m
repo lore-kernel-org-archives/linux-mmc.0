@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740494;
-	b=xqwW1mRqcPrGGqPPdJi3453I8lw5scpS1t9hRw+RauVEVnCimAdGljjB/9cKm3oz060f
-	 7Pb/iKnS6/45MbomTzFdzIHbLi71ikG59v5KgszLXv6Ia8tHZ8+pq3AWn1piY3V0Alzou
-	 +0FhKW9RlS4z5PMDLIGM7XUbhAoQe8FgPxwoUWpQ1o9Ehx1v1oATd//3hW7r6m7jpttcP
-	 Rb7g15C4F23+R1aEnGhGI1x5P17kKeftJrGEyPOermz5OlXPwYFKduiTLtSRBsC+lbmy3
-	 EYfriedE3uLXVmIvQ+z7p6Oc0t8RpzOlks8hM3pfsZ3E3YKZriDw+ttSTb+gW/Af4bQ==
+	t=1796743312;
+	b=zbRq2a78PYOdn7BiSbpQmzUMa369MlFpeB51z+DTnEAihet+xwdoDP9Dx1VqYqqYhBJS
+	 KIu4BAglhF6wNpeGYIsjWdCjOa8gHFXQGigH62+eTQMSGq9PJE8WI6nnkFt1eHoTqoi4C
+	 bcD+t4csP3D80Cdt6xkc+gngZr5P71QrwcrExWi3goT94o726akFabofSE1OrE+8p5Z8M
+	 2ZXr7CdKEG/rJKzOw0KkYHz+bw6mHtcpOJ/uXYeG62szXjVZ6H8xqlOugnzqeGRk2iceT
+	 RUhGgEv7OwYqb8aeCYki6MCnsElZZ5Tdu76kX1s5MjxYUOP0INP+tqD7NvFtzmq1Fxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740494;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=skNs+MTSnW18XpmuByVr+/DZDB9cS2eJcVjqEakIzdY=;
-	b=UXKrY/Xwv1WbAaeUYT7wckycA6NvFCYs60D9go3kC7CzNiki9zG744h+wSBo+nYO0Pd7
-	 j6hv2dBpx7Edj+jl1CLEffKYODyRrYB67aBGf3xfQllsGvBPInbvVL8zYT8vkqlIQcjWe
-	 n/q/M+CiVO7gQBCYM8f9eU82gq7MFg1Z5VNoPYqchqAGBuc/6B+4n1XTY+eSRicXU0XOx
-	 5Fxj4YsZCbtvUbDWn96iRvXxfg6s4reYbO9YJjTzQX7kPgwLsXRGFBb1iWN9HhhyDm5Bx
-	 wvlIs0QAG8dKJRZ1kZcf4N0tuONvENT+LOIKtPCpdVjCnN4jjZyGZCs/MtkEuVPFbuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743312;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=iRGvHTf6Wt8P7+R/020gHkppYUSPYPZFIfMdXRvUFUM=;
+	b=zWanPAQiFCb8OJJq0HoClwbopPG8ge7sKVUqCZ6kz8GUk3GMERlpzKeA5GHCsgLU5MTY
+	 snnlBnrpABoSSGbIixUmFI6e9bgXBqjXznu5dTuUwblBrO5GmWL0WJLj79AbOh3OSUZCn
+	 6N39IgihIVYVjqlLXFBpW4OsdGwhALtgYsmHbYHbrRYtYVDlx6RLEkIoes824KOQrX0e1
+	 Vd1vqKN1tlJNUr4U6v922/7sAobwVCojc/BzIYkC0+rpe+rHwU4uK+iKIqGa1rXbkyhgO
+	 /Z+UeJbzy75imQ57theec1f07RgkrpzvMAiB8K0dxI4MheaYc256v31E05HimQyNpUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hqHcEp70;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lzE9vjFr;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70172606A31D;
-	Tue,  8 Dec 2026 14:34:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70172606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0EB7606A338;
+	Tue,  8 Dec 2026 15:21:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0EB7606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hqHcEp70
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lzE9vjFr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=sk
-	Ns+MTSnW18XpmuByVr+/DZDB9cS2eJcVjqEakIzdY=; b=hqHcEp70Jh8fj7srxy
-	Y5skOgBWm1KtRIj9vRhyTHwTTPebQooEDHo8TBo2i6j2imeIhWKn1QM/Pka3hY9K
-	QXMg8vyqIFfzgdWsppKK25EVd3NTaSbuHKsYoVtV5uJkslLjXYanskLpwIZpBacJ
-	RqGGHSICzUs+FbVFtfH7shD3w=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3l09hFRhrRlmoOA--.36186S2;
-	Tue, 08 Dec 2026 22:34:09 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Adrian Hunter <adrian.hunter@intel.com>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=iR
+	GvHTf6Wt8P7+R/020gHkppYUSPYPZFIfMdXRvUFUM=; b=lzE9vjFrvXhz7t/FHp
+	2/3BTrGp1o35zyVzBxJu+P5LRnpZgci43Glhx197FemMVKE0R8hi4dINpthJQR4V
+	ZudJXYWpfHIwD1fCtFr245v8/SCc3y8p6q5BblfvtqaYeUf7DRYHvZei9MSCpIYL
+	snCBUV+JfdBMz7LPYaINzJpik=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDnT19zIBhr7LkoNA--.55399S2;
+	Tue, 08 Dec 2026 23:21:25 +0800 (CST)
+From: GuangFei Luo <luogf2025@163.com>
+To: linux-mmc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	Ulf Hansson <ulfh@kernel.org>,
-	linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] mmc: sdhci-of-ma35d1: check pins_default before pinctrl_select_state()
-Date: Tue,  8 Dec 2026 22:34:08 +0800
-Message-ID: <20261208143408.2157112-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	Arnd Bergmann <arnd@arndb.de>,
+	GuangFei Luo <luogf2025@163.com>
+Subject: [PATCH v2] mmc: sh_mmcif: fix NULL pointer dereference on mrq->data
+Date: Tue,  8 Dec 2026 23:21:08 +0800
+Message-Id: <20261208152108.1636-1-luogf2025@163.com>
+X-Mailer: git-send-email 2.37.3.windows.1
+In-Reply-To: <20261208094157.171-1-luogf2025@163.com>
+References: <20261208094157.171-1-luogf2025@163.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -64,49 +65,41 @@ List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3l09hFRhrRlmoOA--.36186S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJF1rGryUXw1xWr15ury5CFg_yoW8WFyfpa
-	9xAr93KF47Zr4FvFyDJ34DZay5Wa1xXryjka45Kw4xAFW3uryjvrsrKa4UKryUGrWfXr45
-	J3Z8A34kuFs2q3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jMWl9UUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9wI+0WsYFWIQuwAA31
+X-CM-TRANSID:_____wDnT19zIBhr7LkoNA--.55399S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKFy8Xr1UXryrXrW5XF43Jrb_yoWktFX_u3
+	45JFn7ur1jvrWkWrn2grW3ArW8G3Wqgwn5Wr40g3yruw4rJrW8Aw4v9ws8Z3s3urWUtrZx
+	urs5Zr18J3y7AjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRiQzs7UUUUU==
+X-CM-SenderInfo: poxrwwisqskqqrwthudrp/xtbC1BUGn2sYIHU8bwAA3t
 
-In ma35_probe(), pinctrl_lookup_state() returns an ERR_PTR() if the
-"default" pinctrl state is missing, which is then passed unchecked to
-pinctrl_select_state(), causing an invalid pointer dereference inside
-pinctrl_commit_state(). ma35_start_signal_voltage_switch() already
-guards both pins_default and pins_uhs with !IS_ERR().
+sh_mmcif_start_cmd() sets host->wait_for = MMCIF_WAIT_FOR_CMD for every
+command, including those without a data phase, so mrq->data is NULL when
+such a command times out.  sh_mmcif_timeout_work() then unconditionally
+stores to mrq->data->bytes_xfered, dereferencing a NULL pointer.
 
-Check !IS_ERR(priv->pins_default) before calling pinctrl_select_state()
-in ma35_probe().
+A command timeout is a routine event on a slow or wedged card, so this is
+easily reachable.  Guard the store with a NULL check on mrq->data.
 
-LLM assistance was used for code review.
-Compile-tested on x86_64; runtime testing was not performed due to lack
-of the required hardware.
+v2: the MMCIF_WAIT_FOR_STOP case in sh_mmcif_irqt() was guarded in v1 as
+well, but that state is only reached for CMD18/CMD25, which always carry
+data.  Drop that hunk.
 
-Fixes: addc9ecb9ddb ("mmc: sdhci-of-ma35d1: Add Nuvoton MA35D1 SDHCI driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
+Fixes: d372d206e6e0 ("mmc: sh_mmcif: rework sg_miter handling")
+Signed-off-by: GuangFei Luo <luogf2025@163.com>
+
 ---
- drivers/mmc/host/sdhci-of-ma35d1.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/mmc/host/sdhci-of-ma35d1.c b/drivers/mmc/host/sdhci-of-ma35d1.c
-index 2a826de97..1c4507918 100644
---- a/drivers/mmc/host/sdhci-of-ma35d1.c
-+++ b/drivers/mmc/host/sdhci-of-ma35d1.c
-@@ -229,7 +229,8 @@ static int ma35_probe(struct platform_device *pdev)
- 	if (!IS_ERR(priv->pinctrl)) {
- 		priv->pins_default = pinctrl_lookup_state(priv->pinctrl, "default");
- 		priv->pins_uhs = pinctrl_lookup_state(priv->pinctrl, "state_uhs");
--		pinctrl_select_state(priv->pinctrl, priv->pins_default);
-+		if (!IS_ERR(priv->pins_default))
-+			pinctrl_select_state(priv->pinctrl, priv->pins_default);
+diff --git a/drivers/mmc/host/sh_mmcif.c b/drivers/mmc/host/sh_mmcif.c
+index af7106e..58822cb 100644
+--- a/drivers/mmc/host/sh_mmcif.c
++++ b/drivers/mmc/host/sh_mmcif.c
+@@ -1391,7 +1391,8 @@ static void sh_mmcif_timeout_work(struct work_struct *work)
+ 		BUG();
  	}
  
- 	if (!(host->quirks2 & SDHCI_QUIRK2_NO_1_8_V)) {
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
+-	mrq->data->bytes_xfered = 0;
++	if (mrq->data)
++		mrq->data->bytes_xfered = 0;
+ 	host->state = STATE_IDLE;
+ 	host->wait_for = MMCIF_WAIT_FOR_REQUEST;
+ 	host->mrq = NULL;
 
