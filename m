@@ -1,64 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731857;
-	b=ugqvghIjmkq0QF12cCTHDrcVkrhB3nsE0CReChYO+plchr3do2+wUr+jlfPVYy04gRdY
-	 eMGRqLozZEM/UW2IdgLvoiJtLhThorRQXUwDUNIW4L8ia52Lgf5Sn8fdR1zVxUkIsct12
-	 0mZ+Wg132PH+2YUw4QLN2BvVRLd4Uv0POg71O8BZdsBOs/w93FgXnpNST6A42dExa+HLt
-	 i2vdhV1cD7gARLnJiVk+mysHtSaDCU/g1LKQs/9CX9EgdRP+lMZMLG1wYycKv/WkjzaON
-	 iDrrauTUUXC1cvtULMpAshCVHD8g7FB624gqyiatSMknxGm/VC72up7XHSoneHtd4ig==
+	t=1796732088;
+	b=PrSmIySRcltMYfoqznpxYy4mT/urtnzLK0JDQS8+NYFtp5WHM8thZDKkxX4ie4KODdm7
+	 OD3mEXSGxxqJ9Zfo/6/l2d/XSnubpsGxSjfENCo1Jzuu6NQkf7RtmhU/TdKvLenvG4pM8
+	 aAh+mcpgxHMS1vjZDIOLm/RFfy3BjBrK3Fl2pQw4Ruk33ZYd8676qEl6fimcf1QwWn1r/
+	 n/iCcLXBVUyJ3o7V2qYMwYUXT8/YVMlBhq/B6+TjTzNfGuiB9alyzxvlGPGW1xjUgWpJV
+	 7GckERURQbQimr7tzCB5LHIM76TI3ln2oW/yX3psCztHL0Xjz7STnpT5ojWlEKlyOQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732088;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
 	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=d8PiexdK9Xli2rGKkLj27N/oZnAeqyEINowgVXGV3qA=;
-	b=V32TPoM1tjro4A1wh1JWiZpyj21ikhk1Vf/gPdUE5vd24PIqFSD+QNP8M4ZRAoiC21RU
-	 dqPAx38tZLAwjE1tXQ7lJW9G0j/kx8JKmel4WvlfKBOf2LHkpXt8G+/KLMjE2LbCBJ0Fk
-	 1+OCgkqXu1yfKuJ9GAx1vlkBAaQyCK5LBfgVf53pS2//cFhLDohcDbWbk5ngka2R2OK6/
-	 tmyQp3ffC4c/1ispDHGzMkfsIA5ewGTRiRDyE5RrkZz/RvIM7W4mPv9r8QFCZpg0XpcZa
-	 9KlgdRCH9Xjyshqhlz5cLFEXZ4SvdB2NAu+B3sRa01px3yObQbRl5XSU9xOIISlovuQ==
+	bh=SdP1cRmn6LtkmtOETSzKJ9NRNClroOU+MwT3bCSZcAo=;
+	b=Ip9LhEGGXVFDdTDwxk1xjNjwQTD9SbCgIWob4XKTnwmM7J8a43Gby9/dh/w09fbOsE4F
+	 5FJoagPiXfa3xA4F97r6KpegYFlm41y02ja4OMwdHmrDkrQ3BnL+u3R1lxj3TzLZlbVFz
+	 okYr98KzQfIiuwktjp6tHViNimu7vTyypBf9Ob6ubLbGUEcQckFD8Rqpk5IQ28iBGb/s6
+	 ED9zJ4AJwLiQ8y8Y/meyIlY3fW+ZQ5/+sLXNCKdIarmgkVWg7FtNWv1HZ9BAPnxhiYqxo
+	 81DKAeyX/gJiGsDzKXNZAanI2e9AqigrkPT5yRkRfHnppFTUvqgt11rg4pA3vHQ1agg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="DxjC/8Eg";
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=ZrdNNwuO;
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C0A606A32F
-	for <linux-mmc@vger.kernel.org>; Tue,  8 Dec 2026 12:10:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53C0A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A19606A31D
+	for <linux-mmc@vger.kernel.org>; Tue,  8 Dec 2026 12:14:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A19606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=DxjC/8Eg
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=ZrdNNwuO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=d8Pi
-	exdK9Xli2rGKkLj27N/oZnAeqyEINowgVXGV3qA=; b=DxjC/8EgK+7WlwD5EaMb
-	5x7AG4NnZMtk/qpWwTjJ3aNU0+ByDAt5yt2NECgpT6e7jk5XuN8xApfMW1lGey7n
-	678REsMh4MdeumdrW/+IRkVTZpu/L6x8jfsU1KdLfkFL1Sysw68k+tWy7fbA8SgP
-	WPoK6eZvrOuWAzDWu0YcSrA8mNYNlgru/guRwTHLA5gb3y4OpaPpftZKRTG1EtST
-	rXy57FNEFxEhd/0kaKxNrmbpxc9u35jYSTFLM0qwO+FGasF43/qGoObU3/S1y2qg
-	pjSDIAVI7qXQlSIQyOm8gJTNqg3ubA1S4WI056gWZAJTIiVeYSEVJNFD2OCZxq4f
-	eA==
-Received: (qmail 2297162 invoked from network); 8 Dec 2026 13:10:54 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 8 Dec 2026 13:10:54 +0100
-X-UD-Smtp-Session: l3s3148p1@uj/mOx5ixJMujnsb
-Date: Tue, 8 Dec 2026 13:10:53 +0100
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=SdP1
+	cRmn6LtkmtOETSzKJ9NRNClroOU+MwT3bCSZcAo=; b=ZrdNNwuOiL0akW6pfrWe
+	VTDDPvECK1uLZXOvW1GNpEPbokgTbNsvQDpmsqPIoIqcCp4ifXf1qVjviTTwn44p
+	Tp2Y4x3M482/8h5f/vz1F04oTpqgJW3UQL4qyz3hGxJckOhfJTw9DrtESdM4TKZJ
+	18GWaDKVIMS+JIUCBIPTz42R++j7mnZxcWNnUiKTBnXgO6ujlpbjKECiweYzghra
+	Qxhy/WBJy2/7p/iG1otf6HEEgRUgoTn+EHAiqWmAqKwKuk6/7JqW1c8KSuz8wDDB
+	nO1K+gbrOD8PIYuCk2HSTsoGkIPvR16LAJBLmDaJQ87LHcy9FMYpyv0uvDQbVwew
+	/w==
+Received: (qmail 2298163 invoked from network); 8 Dec 2026 13:14:44 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 8 Dec 2026 13:14:44 +0100
+X-UD-Smtp-Session: l3s3148p1@2ICpSR5iwqUujnsb
+Date: Tue, 8 Dec 2026 13:14:44 +0100
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 To: Lee Jones <lee@kernel.org>
 Cc: Ulf Hansson <ulfh@kernel.org>,
 	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
 	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
-	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 06/13] mmc: renesas_sdhi: Guard host->cmd access in
- internal DMAC issue work
-Message-ID: <axfzyZp-fm0N20Cj@shikoro>
+	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+	Allen Pais <allen.lkml@gmail.com>, linux-mmc@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 09/13] mmc: renesas_sdhi: Disable internal DMAC BH work
+ items on release
+Message-ID: <axf0tORkxsKgsT3S@shikoro>
 References: <20261123191703.179283-1-lee@kernel.org>
- <20261123191703.179283-7-lee@kernel.org>
+ <20261123191703.179283-10-lee@kernel.org>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -69,101 +71,57 @@ List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="knGXi/rv7LhRHf28"
+	protocol="application/pgp-signature"; boundary="AZn+sSYHeenyG40l"
 Content-Disposition: inline
-In-Reply-To: <20261123191703.179283-7-lee@kernel.org>
+In-Reply-To: <20261123191703.179283-10-lee@kernel.org>
 
---knGXi/rv7LhRHf28
+--AZn+sSYHeenyG40l
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 23, 2026 at 07:15:50PM +0000, Lee Jones wrote:
-> renesas_sdhi_internal_dmac_issue_work_fn() unmasks TMIO_STAT_DATAEND and
-> dereferences host->cmd without holding host->lock or checking that
-> host->cmd is still non-NULL.  If tmio_mmc_reset_work() times out and
-> clears host->cmd under host->lock after tmio_mmc_cmd_irq() queues
-> host->dma_issue, or if unmasking TMIO_STAT_DATAEND allows a concurrent
-> data-end error completion to clear host->cmd via
-> tmio_mmc_finish_request(), evaluating host->cmd->error triggers a NULL
-> pointer dereference.  Unmasking TMIO_STAT_DATAEND outside host->lock
-> also races with concurrent updates to host->sdcard_irq_mask.o
-
-Doesn't that apply to the sibling as well?
-
-> Acquire host->lock across renesas_sdhi_internal_dmac_issue_work_fn() and
-> bail out if host->cmd has already been cleared, matching the sibling
-> system DMAC implementation.
-
-In general, this seems to be a good idea. But the sibling acts on
-host->data, not host->cmd. Or does this mean 'host'-access in general?
-
-> Fixes: c330601c9c93 ("mmc: renesas_sdhi: take DMA end interrupts into acc=
-ount")
-> Closes: https://sashiko.dev/#/bug/linux-57271e16-2f7e-4151-a686-57ab2474f=
-e6f
+On Mon, Nov 23, 2026 at 07:15:53PM +0000, Lee Jones wrote:
+> renesas_sdhi_internal_dmac_request_dma() initialises both
+> host->dma_issue and priv->dma_priv.dma_complete, which are queued onto
+> system_bh_wq during DMA transfers and error handling.  However,
+> renesas_sdhi_internal_dmac_release_dma() only clears host->chan_rx and
+> host->chan_tx without disabling or draining either work item, allowing a
+> pending execution of renesas_sdhi_internal_dmac_complete_work_fn() or
+> renesas_sdhi_internal_dmac_issue_work_fn() to run after controller
+> clocks are disabled and the host structures are freed.
+>=20
+> Disable and drain both work items with disable_work_sync() in
+> renesas_sdhi_internal_dmac_release_dma().
+>=20
+> Fixes: 85683fb39d9b ("mmc: sdhi: Convert from tasklet to BH workqueue")
+> Closes: https://sashiko.dev/#/bug/linux-e1bb7b26-9b96-4c86-b680-6ce4e6a73=
+315
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/mmc/host/renesas_sdhi_internal_dmac.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
->=20
-> diff --git a/drivers/mmc/host/renesas_sdhi_internal_dmac.c b/drivers/mmc/=
-host/renesas_sdhi_internal_dmac.c
-> index 0c3967f758c2..6831fc34cd22 100644
-> --- a/drivers/mmc/host/renesas_sdhi_internal_dmac.c
-> +++ b/drivers/mmc/host/renesas_sdhi_internal_dmac.c
-> @@ -450,6 +450,13 @@ static void renesas_sdhi_internal_dmac_issue_work_fn=
-(struct work_struct *work)
->  {
->  	struct tmio_mmc_host *host =3D from_work(host, work, dma_issue);
->  	struct renesas_sdhi *priv =3D host_to_priv(host);
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&host->lock, flags);
 
-The sibling uses spin_lock_irq(). I think it should be updated to use
-spin_lock_irqsave() as well.
+That makes sense to me.
 
-> +	if (!host->cmd) {
-> +		spin_unlock_irqrestore(&host->lock, flags);
-> +		return;
-> +	}
-> =20
->  	tmio_mmc_enable_mmc_irqs(host, TMIO_STAT_DATAEND);
-> =20
-> @@ -462,6 +469,7 @@ static void renesas_sdhi_internal_dmac_issue_work_fn(=
-struct work_struct *work)
->  		if (test_bit(SDHI_DMA_END_FLAG_ACCESS, &priv->dma_priv.end_flags))
->  			queue_work(system_bh_wq, &priv->dma_priv.dma_complete);
->  	}
-> +	spin_unlock_irqrestore(&host->lock, flags);
->  }
-> =20
->  static bool renesas_sdhi_internal_dmac_complete(struct tmio_mmc_host *ho=
-st)
-> --=20
-> 2.56.1.750.gf70dc682cf-goog
->=20
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
---knGXi/rv7LhRHf28
+
+--AZn+sSYHeenyG40l
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsX88kACgkQFA3kzBSg
-Kbbx6g//UCPl16GN49FIB7jnW+CcOhqbqkDLKfcjCrKk9LTRw1Zay3/ahH/EsQfZ
-W8HEt+MIx0cuzeexXY2fkJTDQWd3SjwSmBtgOn1vWdo5/SDqQvKiuiIHQNPY/fbp
-jPfuqKkEoOoVM6iyEmaaw6OzUAO3iZ1TVBBaR+S5PBnFQeUaDYTWS35Nfl2wwbkD
-MtfxFFb5dOIsexiCapqGiJntmfbhv2P77PVncqINmr6MAi6MOH7qeFK0OeUghR7w
-WliA0KFTD86MZ8wRfhS5mKoQtyB3T5vGlQHMu14h+mCG//dCqjZAPRaIzKPa3myD
-oFPIS2ZKFfFE04v1BSyMGplio3+E+iTRz7GhgN/F5T+eRwM/KHvBGpIemRPoaxQ9
-r5iibfXFJI97JslZTZHgXeV7HWYzbVLeM8qF/uB9xwzVQyaWP8b5JdZ6R3gq1252
-pS1JM05nM3oDEJakMqXDhQ5dLVhDti+CqEN3fj7vkHj0+2fteL/kLnjUcy01VpcI
-mqAU3b/iAwHixRw1mXlYuldtVhoGJ2IPNaVRA4vRfeYNF/oB+bRMBwqNgkHdCwrb
-ELxEI2mBJTC/sCiQW6rw5YGgJZdPT9Ni315JHxldzwCrvceGziFJaq3S6vKRfyZw
-+4kU6ISdzS1gyFyKOrSDgOpIvaNjUodobubY8AZW3cxC5oZW/rI=
-=Yxe4
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsX9LQACgkQFA3kzBSg
+KbZ1IBAAnCrwndreARVN8XYSbFkdvdWfDYuAoKnlSnMgEuMkXI+4Qu6VhcuQDePP
+jEvVlJEFjZY2EhXMYAAq6b2F/cODdzsAVT1Vm6NIwxzMP8Zu2zMxHPlFw3MN8Mxg
+NQHwwrU8AhT820tLLwU6LsVq2CmhpUHqI/tBYcBnCgoK5qUYTM2XUVWDigo5w5Kk
+V+y+5aB7q4/JX7hWBmDTDtW6KnXlCt7p1D4SxwXhwHk71a0Hu7q8Q6jyJ+VTyFqK
+fthOV2vbm0TytGh0JSqfwRyPzvT3WSw7oWFXWF3ktAbtciSqgt/xjD4yIuJRioTD
+F0p90/driN0s0kyJ8ccrw3zXaSsx79jVblN0Rm3K1wKlz5xeYT52za4woo1LFNf+
+WxDQGTt2oWEl3f8CY447Erhu2M97ispbTxjQLKwwpqSLj7BaUhj5uIBZZUE0EPxZ
+lCdT/gxBm8IADykzdgalNB6K2LwRRPzHIYZQFlgROeaQyT183iJiiTqtp3Teqz41
+WkIwX48OEWRvhiaPGSxtHmRTLM25PacoHMOKA8U730dAnKwmOFNHullx91hc1npF
+ZB3R9QwRrKG+2PfUg4qGIkc2WlS0qfTykr7IAtfAUtJrFkuhcrYad7Af7+24ncEo
+VXDQuo2AoFm2jkE7HiPVjA0Gxv0pcZNTeMhhEDs77fQrky3feUE=
+=pQQI
 -----END PGP SIGNATURE-----
 
---knGXi/rv7LhRHf28--
+--AZn+sSYHeenyG40l--
