@@ -1,100 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796788027;
-	b=bXapWwFQE4UkB5bUQOmxkd6w+oKuzMJN5yONLECUkm4e7hUcRzqNGigxyhkVI02/dnVp
-	 k3VIRLLZ/SzPTPNn12npTicobFKYdCbbODrAa9xSFt+tuJaHyUdEupXxF45bWmD5CH7a+
-	 VSRB3WZoRiUxsMczq4EdNsLfERw9if55slDe+lNyl4McglMK4Wnd3FKLHO/s7Ili/vjpi
-	 btR9WY7lAp+iJxYpDicT+uLaT5eSIQmhsuqL5GT2rJLT0N64/JUXVuexhsuMmzNvLeF6J
-	 hRv0up8PbUgoOMmM9zUeHZpWdWlPNxtx5vhc0HAA3zrLV5y9QReMGY1i0onKZm5yhcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796788027;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796789508;
+	b=slgCi6TyMSWIENpXdip/Ter1uyajH/V17Lc4eaMFajKp0iI79c0XXfhYbfaCwDObr3Px
+	 aIPwh3RPLSHCwLengU02nxYzfx9f4tsrnJK/nyZwxx0sfFeFue/iTd+jUkABxfwS0f+lY
+	 6eU8Dr2QF1mgsU2TbeG/IQoa47IvY9Z8ErkHvIiU2Plb1vh4klDxOsV93YblzWhPb0V3C
+	 7RwPVXQXZH4qx0t25ohcqdcecDo5d618POXgKLdyBN7YJaEg1ZcwAkdzZnC4FaSPv3WC9
+	 Wiit+BIwxUN/EVyUZ1kcw32m7cc6DeAMimARk6jIEmHc7LvBs1KAJ6KR7GGzIvkfivg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789508;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oaKb4wVARVcdcqUrAoso27Tl2fhtuC3ugYnblQp5cEc=;
-	b=Fh1lT5jgeK8glYYjsFQdFtA/XkvZM217HBW3Qe64JbklcraRAmGkydADasm3gVsUbueE
-	 6IW4296+vuoyd3vSBWxio1FPylVZC5GG0f6DTAb9skhFHA0RZ9Aof7UswNth/Df7SGJTV
-	 SpYBsif+exLDn+o39UNx3GzKacw4EIfavPIpL55JcgdjbEsxw/OIeaJydb7M0VK6JdT6m
-	 deI0JrDy7Dc6JoqwlxeKtBceP2Av2G0Jo+xhZPeXogmWvoqsnH307freNn3POYzaZ28Zi
-	 /JNe1TzQgi91zi+yBfqDOl5HvMi/s4DeLBbSc30myiCYArD0shFU0bG1lHgItsRJIhA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u2lfi1rF;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ls6HfwYPZsoyQ1b8dfvQRlWdmnenfZWksyqqe/kIWUs=;
+	b=mh8NRJxtduy3x71NQGZZw9I1bLLM9Sl739XHHX6UiR7XwB8+lhV7rFCbZXsqIiK5kBvA
+	 LXuf1SrbujqPxmw+357BRQlPcQmz78FprOV59wLXHhQr/QItX22wLugWdbVSyGhyWLRJP
+	 70ozh7J7TgoS6ICmAMAJKoRwImK7LrfqZZwZ/H/4gouAiYJJJtMErC0d9ZmAFY7igmuBu
+	 Rc3AGB2JTBNwJY6RI2+ES+nvEs1M1wmw2p92rchYOcvWupBXRx/uV6KkjDozG/XfFDEGV
+	 P/4LSUG6PBu18d8rAbHLWJnPzGShgUVTmA7tA3aUFOFKLmT9wAEu63rfiYvkney63jQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=mKjY0GDi;
+	arc=fail smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BD7606A31D
-	for <linux-mmc@vger.kernel.org>; Wed,  9 Dec 2026 03:47:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77BD7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDA29606A31D
+	for <linux-mmc@vger.kernel.org>; Wed,  9 Dec 2026 04:11:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDA29606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u2lfi1rF
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so258707b3a.1
-        for <linux-mmc@vger.kernel.org>; Tue, 08 Dec 2026 19:47:07 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=mKjY0GDi
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b4f4095a7aso5611297b3.0
+        for <linux-mmc@vger.kernel.org>; Tue, 08 Dec 2026 20:11:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796789507; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cX7R+9+ZuUTh8RbpzVd9I3osYH3u4LBN6eAeYRFwKI2a89F/ujZviIFYugZJQdeHor
+         Rau6w6+yZYysgGdJuaIrNSuUETxtPlmfc2fpYOEu1W8fv//Pd4CELXZtfuG+9FpHOd/L
+         rzy3U461S9T1vJKsHbrvIbSncwas+r4VzrpF4fknqGE4bCCmZQinUjj+g6IhbiEfc7Zs
+         mHIlSeH3L/QUFSbY07cuLl4KtqAN97ePmzTZOY3sWn5hmYioZ3sq3BcKn9w9ptYaijJi
+         F4Lfkv7wHpc1bZpwwrQ+kcz1drwS1TxYee+LAaRGM5hkrUjW6w40Fl7XCvKK1VG/HOwI
+         h0QQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Ls6HfwYPZsoyQ1b8dfvQRlWdmnenfZWksyqqe/kIWUs=;
+        fh=Q5AbToi/8Nsz4UQRTo3XCmTrzVeXIJjUZSEM8K/ABys=;
+        b=l1OZIXktPdTICvgeKlbGCTCZqV9mP++FGtDAvlEWLAUMs60DY+VQFICtsfC+kAK0h0
+         MF4GS/uH2sq0vejVFG7ioD78heRZnFNKdujdRo+jcsuiSrVQn5IatnLjih8VKZhChAe5
+         lKiMO7N3x8idvfs4lZqjdw9RriVnUmpztMzwvw0OAkKHTMQRcPpns74kUvCrFG+NPGca
+         WhlEgX4bN1pE7avrlAxGtP9i7afEWjfbkdI649T9PQDxMkW+k21e/3/Bm+VDXEzMLTVW
+         5fBdcRk4D4xGO9Sn7+STMFMLX8W21y5DY8RkoMEburiSoOJ+a6qEITCQONCSH8UOZf/P
+         TDBQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796788027; x=1797392827; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oaKb4wVARVcdcqUrAoso27Tl2fhtuC3ugYnblQp5cEc=;
-        b=u2lfi1rF8CqrFfSoN4D9oNHytU6gwY9hk2pmZlaO/wUu/QcNghg8ozR1BREp1/6U5S
-         JxNm78H90GQyT6e5gJAZwhnHQ5A4SivlbPUnjTeAiGLJ1Xt6YC7JqbtMmHFGw/xvDAMf
-         9Xzqd0fIaEFuMW3FnqbCNgS3rxdlci1AgAMT2DA4tKE8jkYorI19nq3f7TAdGuhlzd+U
-         o+ufBdS3TiKJrQ10R8q7gAbUWcA6cAC+ogn0yGHT/W6lFZBYnslp0ejYh20m7VYNeWWz
-         nIXTeW0/zDfRQ45Kc2PXyo4++d6XGfrRTrcdM9iemhowzlG7Aa8B5IjCShO6N+k9+pNT
-         DC7A==
+        d=chromium.org; s=google; t=1796789507; x=1797394307; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ls6HfwYPZsoyQ1b8dfvQRlWdmnenfZWksyqqe/kIWUs=;
+        b=mKjY0GDif4W2LfWPMWaZp+mgMAYm1/O2kinVg/LhjtIMVYhQR3iNNQW1v2EEByQc1J
+         d6aPca7QcNOpGiv7blknw0x1T2lYngGJWQM1bYezSptaZ3BovTgvQe1XtuTvqd2xgWlC
+         Kf/LIYSzpoqEKzD7jBMtZ3XvU1meL6tH09leg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796788027; x=1797392827;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oaKb4wVARVcdcqUrAoso27Tl2fhtuC3ugYnblQp5cEc=;
-        b=qHnAgk1GiY9XYNkCGFQ5jJpyoO7QMDEppqUSuw8AzdyPhNP5dVd5gOlV7htocnaI4G
-         gDpXUOGK982D1AY92XmYeMFLTNCohpyLurKbXDHV6Dah0fkSMCwGReX29vIUjae+xmgZ
-         Kx6XRWjHzSDoj9GrS6n3CxdgzuXyTyfEADvuDfeR8duxhoxGPSf74UeQThjeNT8jee3m
-         +YPNOfftXLyAbRksa8oySPTzU5crfJKL3UxROmd5F+8w7yYeCibSp6nISSliU5xIGrtN
-         4MfQwcIOSw2vVaWg/fBeqyrm8Le7qulMu8LmCUTAz9PYtABuO/bSCUZ6/3YyO8ksb2D8
-         Wylw==
-X-Forwarded-Encrypted: i=1; AL+hErEopsWydzVz1CmMraMDWc6rB7U9gLUCdkSKTxHMZ+6YtdfFwDpSJrDeE6jRMHti5IrB06eKkwUeqho=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZQh97WOXM3BdLwNpZ9HBgOnOvecG8RcwEf/jYn2csxELzZ+Wx
-	Cq4pW5aPCb2pq0wrozxfsgBM+yaXUZUdnAwjIaNbLeI/qeZA0qkCy//C
-X-Gm-Gg: AZFdTZchZzKyFV/0YISQXTp3sPta9KNDUNiSgCm21HV17u1YZXBsJpcK/CWkoSjv1Oc
-	PNHHUPS6Aj0GCYUVBg3cQgBqzecLxEHCxeEeouTTtS3/n+d6PSdQOSskOBmMnlzSye2oPJ1wkA/
-	jc6lkleCTuIlI9qfbolNsvneEuVwzEsvfQ2r5Np80fx1YN6ggsPceRA2Lb0JscFf7bFLT8ucH+p
-	RZTEmolucPQ0q+dO8JtpSr0LDhAduLCNMuVske+MDln1CVoXSBdgfRRy6obQaeiHl/en2PzidJt
-	pt2r+rosPqB/ABgdUuc0rEfekmor+FlFG3oQ/tX+zueLnqPqLINZ/rMq48m0mqjdZISIZm/WC5Q
-	yT4o6R1SxKoxMoHoSmtBeLS14kR04F32rnAQeC83vByFoLGs9vbkye5fPb8tLKyiDP5lSt7BtUd
-	kP3/cdY87+trfAsqvCgBvfII+ileIDFNuNXA2DWHnBGJa8jXJ8j6RgbW37C33YFEPYVeXEeLqz0
-	sI/byTXtoYEvBW4kl8cs4lvz0EgVJQ29Y+O17OB6N4AxpuOHTlCuyx+VEX9uMsFfOeYJGaShmKV
-	BkQzfXea8R+N9p0om19MfHSUAg==
-X-Received: by 2002:a17:90b:1345:b0:3ac:adce:60ad with SMTP id 98e67ed59e1d1-3b86f59470bmr1565223a91.22.1796788026759;
-        Tue, 08 Dec 2026 19:47:06 -0800 (PST)
-Received: from shan-YTG-XXX.. ([2a14:4900:2208:6a2::642])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8845fa8cfsm84835a91.8.2026.12.08.19.46.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 19:47:06 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Xin Yin <yinxin_1989@aliyun.com>,
-	linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev
-Subject: [PATCH] mmc: meson-mx-sdhc: use raw spinlock for the regmap
-Date: Wed,  9 Dec 2026 11:46:54 +0800
-Message-ID: <20261209034654.237594-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796789507; x=1797394307;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ls6HfwYPZsoyQ1b8dfvQRlWdmnenfZWksyqqe/kIWUs=;
+        b=RtylPMPqjTCrga969Z+LkVmba0pp+/1kB5qlK4OwRCumVA33P2ecOnKQMx7vcDoaZ/
+         SLJaFlBuE+i+xjF5n9Zym/aJKuhiguH09Jaw0Xie11v/eFoZ8IF6NqOwMRPMTJMbRKaz
+         mD2Q8F+tn8gKMfzcIP9Z4ceABxDU/287s87+lZwF2Sw+wqf/1P4m03HQPnMwO1JUfd2p
+         S/fkgirPmIcC4eEDs9Pg3nbgj31YbUH15pPUe74x778skV9QdbiVMjGqOs52t76BGh7p
+         4qY4YS73W1FZvd//9QpImZp/hcbL42P8gq5C9zTAxqr0NSobfyEHoVw6rfHYjOkVdXVs
+         0xaA==
+X-Forwarded-Encrypted: i=1; AL+hErF4WfNzSrVWcafw5pig5tIx+iLZdonOU4mBQesQrF5mnZIITvCy+ssi6oiWmqfyn0iFtFQ1OoywaIU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxZtQQ41sF5tHZyKf63cEtyo4s+f7uKS8htxqXZjWK+7y28Hc4
+	Px8/L9V/1TJgXYinxcVwM1R4pZffL+X6HzeystZLQY1ucVv+NpsM1C7ylCRqgMXqrUh7UeYpIZb
+	8m8D07QV+D4ikpKjq6EnAbURd7O4yKphAmpmv9LrX
+X-Gm-Gg: AZFdTZf6oy8Uo2okvOFc7uF9P8osq2SGP0vUHd3h4RgDlJVCHaRnyyzkxV4wtoPJlRM
+	i645lEPRnua+rEM1ejpvVvYlqIJXBCQc+A9EcJyiCTw6gx1znWqMUKZiBNproDC2tiFXnJyMbHO
+	mxCHCrm2cAATKqRlTU29IUs96W+DXZV+5xxJIyWskU8Aq7dzcIhV/1R2dUplfsj7nCVb79d33G6
+	STfnWhrWcnAsc85Pq8HuA6nzR76RZGQ6naDXPBPuS7N/IimIxs9iJ09dea4X5iqaknEml+L+ZEK
+	gBw7yRGEAkUNgusaK8Em5yWEHx/WubK8+ujPF26LDL5gSB24BSOWcU26B3ncUYIOTs1rHG10m1g
+	jzovSXGSUm7sSVukz1EAC/ts3cf1FttuUUQSW
+X-Received: by 2002:a05:690c:6602:b0:8b4:ccfc:e397 with SMTP id
+ 00721157ae682-8b7359e56b3mr6976967b3.11.1796789506786; Tue, 08 Dec 2026
+ 20:11:46 -0800 (PST)
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -104,36 +101,58 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201-gl9763e-lpm-ordering-v2-1-85e6bfac7f62@chromium.org>
+ <TYZPR01MB42608E41EAF3CEFF8C611B7FD74B2@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
+ <CAMdUbCNRWm6RTmAF3Hj319ri1Sg_pnoHku_BTzEZwiz9SBr6qA@mail.gmail.com>
+ <TYZPR01MB426037CC656711F45A2818EED7572@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
+ <CAMdUbCPA4uk-ZyRGaKJZwLvpBtpJEdjkYZD0qwUF7EPTci8D=Q@mail.gmail.com> <TYZPR01MB4260BE328B5DBEB196641F90D7562@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
+In-Reply-To: <TYZPR01MB4260BE328B5DBEB196641F90D7562@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
+From: Athira Palliprath <palliprath@chromium.org>
+Date: Wed, 9 Dec 2026 09:41:34 +0530
+X-Gm-Features: Aa3M54q28DSzRXDjIAK-edsjYs7-BjkGHnmEVXinR9pwpILASsRCpmUtlqlPeDg
+Message-ID: <CAMdUbCMzPm3WeEj5XVtK3q2fFdB3EU3=RC50423szfjWexieBw@mail.gmail.com>
+Subject: Re: [PATCH v2] mmc: sdhci-pci-gli: GL9763E: Fix LPM ordering and
+ restore hw settings on resume
+To: =?UTF-8?B?QmVuQ2h1YW5nW+iOiuaZuumHj10=?= <Ben.Chuang@genesyslogic.com.tw>
+Cc: Adrian Hunter <adrian.hunter@intel.com>, 
+	=?UTF-8?B?U2VhbkhZQ2hlblvpmbPlrqPku7Bd?= <SeanHY.Chen@genesyslogic.com.tw>, 
+	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>, Sven van Ashbrook <svenva@chromium.org>, 
+	Tomasz Figa <tfiga@chromium.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"stable@vger.kernel.org" <stable@vger.kernel.org>, Seth Coulter <seth.coulter5@gmail.com>, 
+	"ulfh@kernel.org" <ulfh@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-meson_mx_sdhc_irq() is registered as the primary handler with
-IRQF_ONESHOT. Handlers of such irqactions are not force-threaded on
-PREEMPT_RT, so it runs in hardirq context.
+Hi Ben,
 
-The handler reads ICTL and ISTA through an MMIO regmap. MMIO regmaps
-use a spinlock_t by default, which can sleep under PREEMPT_RT.
+Thanks for confirming the 0x888 behavior and for being okay with handling
+it in a separate follow-up patch!
 
-Set use_raw_spinlock so these atomic-context reads use a raw spinlock.
-There is no functional change without PREEMPT_RT.
+On Tue, Dec 8, 2026 at 3:28 PM BenChuang[=E8=8E=8A=E6=99=BA=E9=87=8F]
+<Ben.Chuang@genesyslogic.com.tw> wrote:
+> I haven't noticed any obvious issues with the v2 changes.
+> Could you also confirm whether the PCIe configuration
+> space has been verified to be properly restored after
+> D3cold resume?
 
-Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogic Meson SDHC host")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
- drivers/mmc/host/meson-mx-sdhc-mmc.c | 1 +
- 1 file changed, 1 insertion(+)
+On both system resume (pci_pm_resume_noirq()) and runtime resume
+(pci_pm_runtime_resume()), the PCI core runs pci_pm_default_resume_early()
+-> pci_restore_state() to restore standard PCI/PCIe config space (BARs,
+PCI_COMMAND, PCIe capability, MSI, etc.) before gl9763e_resume() or
+gl9763e_runtime_resume() is invoked. Our patch then restores the GL9763E
+vendor config registers (AXI_REQ, HS400_SLOW, L1DLY, HS400_RXDLY) and the
+AER replay-timer-timeout mask via gl9763e_hw_setting() right after
+disabling LPM negotiation.
 
-diff --git a/drivers/mmc/host/meson-mx-sdhc-mmc.c b/drivers/mmc/host/meson-mx-sdhc-mmc.c
-index fb49ea71289e..059a5f2b2949 100644
---- a/drivers/mmc/host/meson-mx-sdhc-mmc.c
-+++ b/drivers/mmc/host/meson-mx-sdhc-mmc.c
-@@ -62,6 +62,7 @@ static const struct regmap_config meson_mx_sdhc_regmap_config = {
- 	.reg_bits = 8,
- 	.val_bits = 32,
- 	.reg_stride = 4,
-+	.use_raw_spinlock = true,
- 	.max_register = MESON_SDHC_CLK2,
- };
- 
--- 
-2.43.0
+On hardware (brya/taniks Chromebook with d3cold_allowed=3D1), I verified
+across 10x s2idle + 32 MB direct I/O cycles that PCIe config space,
+0x8a0, 0x8e0, and the AER replay-timer-timeout mask remain intact with
+zero I/O errors. To be completely transparent, our brya/taniks test unit
+typically stays in D3hot during s2idle rather than cutting Vcc in the lab,
+so while standard s2idle and runtime D3hot were tested directly on
+hardware, the full Vcc-off D3cold restore path is verified by inspecting
+the PCI core + driver resume sequence above.
 
+Best regards,
+Athira
