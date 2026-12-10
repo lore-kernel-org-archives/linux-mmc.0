@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935862;
-	b=L4Vobs6KkHhVlR4RQXDDJtgsn8vaIpQpk0NX2eFTfq6NllKhfLq7R+uXIktlhXJBg8Ni
-	 TKtGvVWk6b/+BDtyszL02oV4foZc19DB9+fOMTL6EPXBDyXcbqljxDVR7ihZ4QrZ6doZ+
-	 2A2K6eNx6H8TcKq7MTIziVhaUTdd/BQR7VNhYv8k6lhe8/M4LM/zNl722zykYOtb8PryX
-	 l3rClRYjb7WDp/vrGRsn6+Q0zaIHQ383w787khjk3t3e3zM36W5NcpR8mhQS6vUftJF8V
-	 zG6UQrAdgJo9pkpQRYMB0M8/cd2bxVfMTaESU4Ozp2yYm66j92p0FmOVwWC/abPScCA==
+	t=1796943628;
+	b=cWbXusqWgG8IEvBbHNHohgrRjqrbw7Wg6tyoJYGygcnRDiBkoMooSIHHuNvT6Tw6U+NV
+	 ijuwR1PAH+GT7dSzuxMIZmK26vWuX3ir2vHfpYqF/Gqj4yiK5zrTKCdy6GmDTQx+8jBbw
+	 Qw+1cjJR+IDvOAK5QztTACBcH9o4i8AUte7Lh30h+bntg5d+SJgims0hRW9H5DLMEe/bF
+	 D5hVD7k6+m3ehgWebZDM84a1uyTflhHkh7MJ2NwIGIJ+ilHh/gjIAHc/aKJuNUjGj56jQ
+	 ddAvGCSN6RLLq+wveJBsMAfBrBxdlIuuSN5LMKH2atfzuU2oOXsWEr3y1gRRexxzkXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796943628;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=z8y40MwRr2dTNFBDcUcwrkGfjrnz0TmbEcxUGlW3AY8=;
-	b=mZ8EtTziSPDeGxpSrkEsC6pixxn0i2ucA0N1wZd+VI+hAZcuPrcTudftL5FvBYvHBE7U
-	 uP5qvQOPttYyOrzke0GzSalHVkAS/3bNgzOxQbxFZnApP9px3b8TPxmhpTVIss0+L944J
-	 GdsOXS2TBY7KtrPh3c7YrfAnL3j9p1BPhXgPKF8Zci7qEIj4trO8wlkIMHMemXix+fyyk
-	 27zSlqqpufEnmXw5OgrD3DtwvvFsFhH0xl8/x8MM4IfQ/3gZGc+XiC5E6AQLsLyQ601rf
-	 abJ6pC6v6W5i+uKYd94t0kqTBwjOag6c2NIJ8dXjxjssNPaLFEb+GE65IA8xwL8T6FQ==
+	bh=nM00Kz8KQcSn/c5nrM7VXVxKGEt3NzTu+urppuBUlYI=;
+	b=KMDgjsNuDpT0RxzAD0KUVJhpnjTNxRLJbSZVrM2uh5WMY/pd0f4ow5PPGl9s1kPLUJRw
+	 CY2k4ZBrmeNs6b+CeTarBSeyZBtcNaPOTuEl2FkupGkavfBTBr0/56ZJWXVv4jP37zCf8
+	 2AXYwxflDtKx6M22Vvp2o5qqDE7rWkdTadgCr+0z5xpCvCNl11/IUlsZbdrlt5COXwLu3
+	 VWPRKIJH99R1oke12Kj5umkoVeZYmO/SpAjTTscEKQHAL7an33buyOo95CHknivAXkTtK
+	 fU0FX7/XwHx/VK4CYPRcGYyW3AyyRqyQykMe+ZWyFLZ8v3r1QYWKps2yEs3KC4S+Gjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICFlE0iF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfW+HxrO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E05F606A329
-	for <linux-mmc@vger.kernel.org>; Thu, 10 Dec 2026 20:51:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18BE1606A327
+	for <linux-mmc@vger.kernel.org>; Thu, 10 Dec 2026 23:00:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICFlE0iF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE7971F00936
-	for <linux-mmc@vger.kernel.org>; Thu, 10 Dec 2026 20:51:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfW+HxrO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BB231F00A06
+	for <linux-mmc@vger.kernel.org>; Thu, 10 Dec 2026 23:00:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935862;
-	bh=z8y40MwRr2dTNFBDcUcwrkGfjrnz0TmbEcxUGlW3AY8=;
+	s=k20260515; t=1796943627;
+	bh=nM00Kz8KQcSn/c5nrM7VXVxKGEt3NzTu+urppuBUlYI=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ICFlE0iFsJJM+ZjCdDFv4CRc69kK8ww/cZr/VznBEMwGdCLqM+5hy/1gS38UYnlwc
-	 HTWN5Su7fqueqdUuHQXZNG0ME/aoaZwNGoisop019HvbISvWtZvX74/8H7uI4PlLwu
-	 g616Yx8TTlFVtEide+lS3SELVK2Dd5E5TYPJnmuvbE/DDlbWTqpTFNrx5aqpko1OTB
-	 bl7FI/LNwzg2t9ySE4lFKDYEMgqHYf9o9Wn7Q3JQvh8ZBjZ84ONqaSnPaK3lNT/4ko
-	 gQE6X4b49/bRA/3nyLwH2gMe1RWGmDJf1RIdeE84PxnfrDKw+clJ9soHMm3fQ6bBRH
-	 WYpX3WT+QKzYw==
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3b03b687cbcso2433081fa.2
-        for <linux-mmc@vger.kernel.org>; Thu, 10 Dec 2026 12:51:01 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFKTnQqUFlNkNZa6M2Kou9FKWFbricbRfbfx8gv9/ltxjeZUW9UL4FGJMRLs0GQ41ANOhOHCPlvCpc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZ9RCiHtAvYe3V11p13k9QT9uTuFdAx+jUo47iwcMkFATT3wYv
-	OZ5536VVNo2Ju3SycTk+ZQunNuArMECXzSMXuIWe3ZIkfDguPakzQJGsEK5R61xf2k9GsDTQlKl
-	BW1njrFxT+5Kw6cbMmBB72pplBzq0pVs=
-X-Received: by 2002:a05:6512:a87:b0:5c3:239d:57aa with SMTP id
- 2adb3069b0e04-5c50552ad44mr98800e87.37.1796935860785; Thu, 10 Dec 2026
- 12:51:00 -0800 (PST)
+	b=HfW+HxrOTeuM83/NKZblY8ydRwzDRMnpxb08M7oDsmJLHgQ24Grh1H6xgLSWQ/ZLK
+	 oRIA/nroyBDy9ixf9UGG+i67bTOClsyLOlJkc1Pd/FhdQUOBrXzClWA3Ysi7m34E18
+	 5z3wV9NW0+9IsNeLcntqTkKz6wIYb5+x6hSneVMFkdU9OvqwZ82/DNpYqULfGBLTKg
+	 MpxopNPLEabCe+geue8nr3Hnv4eojwwgsfbQrwh+vCqcT6TbFxHGUahwmmv80miQhw
+	 Nrpqb4yH8i0LdUTuKGq2zo0DyAgEYPchQ18ByB5ey4qqeYJzR1j4x+00THFEfN1zgw
+	 UiwGNmTMcqIHA==
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c39bb7c053so9257e87.1
+        for <linux-mmc@vger.kernel.org>; Thu, 10 Dec 2026 15:00:27 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGhcSPvVsOjYJ3Qz0ZfUAMr0k7kZ0wxXfxH6h2BjE01TUkbloTHA4J/xWvkB19GkyKKWwDUR5ZEyfE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9iIL5er52bNn0cxFXymAXjALEFYUX0ON1JIb9lQoJ5RC8wWzA
+	99G/Nrmyal6HPaic0AqvDV4xThwmefXLJz08lAfEL8AISrHJ3r571/BqDxmZnOwy+EUja6x/luQ
+	SFyH0C6C2LpomlmfFDXVSGYmkpH9CAcM=
+X-Received: by 2002:a05:6512:10d2:b0:5c3:9bc4:366e with SMTP id
+ 2adb3069b0e04-5c50556bf29mr126634e87.65.1796943626465; Thu, 10 Dec 2026
+ 15:00:26 -0800 (PST)
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -59,14 +59,15 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-stm32mp21-sdmmc-remap-v3-0-025f882cf760@foss.st.com> <20261210-stm32mp21-sdmmc-remap-v3-5-025f882cf760@foss.st.com>
-In-Reply-To: <20261210-stm32mp21-sdmmc-remap-v3-5-025f882cf760@foss.st.com>
+References: <20261209-stm32mp21-sdmmc-remap-v2-0-590a8679074c@foss.st.com> <20261209-stm32mp21-sdmmc-remap-v2-1-590a8679074c@foss.st.com>
+In-Reply-To: <20261209-stm32mp21-sdmmc-remap-v2-1-590a8679074c@foss.st.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 21:50:48 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmjhoDcADPMU=PtHxo-UMYAVJa79ZJfEtUdHfWCw3sAvg@mail.gmail.com>
-X-Gm-Features: Aa3M54r1t9myrqfymdeaOCyxUXHNeHlOqRU69w_uPHBKAg3hCp2ASfnl8qiZMvU
-Message-ID: <CAD++jLmjhoDcADPMU=PtHxo-UMYAVJa79ZJfEtUdHfWCw3sAvg@mail.gmail.com>
-Subject: Re: [PATCH v3 5/7] mmc: mmci: allow variant init to return an error
+Date: Fri, 11 Dec 2026 00:00:12 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn7SGYFPP+faKwyj_sW_2u42JiA064uGbHTy=eDALW-Mg@mail.gmail.com>
+X-Gm-Features: Aa3M54p7STgmm6_LQ4mEYqydVeameLFLGICSq96zb-HxDz8yfUslUi0WxFiTb6k
+Message-ID: <CAD++jLn7SGYFPP+faKwyj_sW_2u42JiA064uGbHTy=eDALW-Mg@mail.gmail.com>
+Subject: Re: [PATCH v2 1/6] dt-bindings: mmc: arm,pl18x: Drop the PrimeCell
+ reg size requirement
 To: Christophe Kerello <christophe.kerello@foss.st.com>
 Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
@@ -78,14 +79,17 @@ Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 5:44=E2=80=AFPM Christophe Kerello
+On Wed, Dec 9, 2026 at 5:40=E2=80=AFPM Christophe Kerello
 <christophe.kerello@foss.st.com> wrote:
 
-> The variant init callback can't report any error, so a variant has no way
-> to abort the probe when a resource it can't work without is missing.
+> The SDMMC register window on STM32MP2 SoCs is 0x400 bytes long. These
+> devices supply arm,primecell-periphid, so the AMBA bus does not need to
+> read the PrimeCell ID registers.
 >
-> Make it return an error code, and abort the probe when it fails. All the
-> variant init functions return 0 for now, so no functional change.
+> Remove the fixed 4 KiB size requirement from the PL18x reg description.
+> The ID-register discovery behavior is common to PrimeCell peripherals
+> and does not need to be described in this peripheral-specific binding.
+> Keep only the MMCI-specific register-window information.
 >
 > Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
 
