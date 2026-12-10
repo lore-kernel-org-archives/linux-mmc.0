@@ -1,72 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897769;
-	b=hGbtn98ygrUW9MNfWj7xr8qHC5IhS4DkGbvdiRZWe5VhkIN7NvkSmgedQCMlFhv+JvEu
-	 DOQzKzXHcoW59E0NYu2dGFCVtLT51ZiU33std1IncvgKmlsC9gcHz8svDHCpnGUoLj9CM
-	 reNx9xDdlxz3vYu+QB2VHj7wXy8iM7UF8KEEOVFBWZGLlzTk1hUjDFAJwpjvkpuhBYcNw
-	 SHI345KinqubhRom3LRChaO4IeViuJl3Eub7q0e7l7xPWwqKCLscYN4bM2xY+y3rIaDZW
-	 m+bGpnv2ngm7Y4cnCbPqideS7ZKqQbAKW3dBGxXzMciEgTgT6dW/HPFaQB8DBL76/ZQ==
+	t=1796899956;
+	b=VvsnnWVtkzj0LWANYyPpivX2g9IkR891PPB4L+yXJGjd84k5K6Ks0Of4x9Me5KJ0w0Ub
+	 gc0sI2YRhPyjQYA0OSEyWW7almnXt5z+yGcdoXAeGWWTVjmshqX0r8Lofcvf15hGNUqim
+	 oC6lvKsVZWfmhOitQBqRAytK83DdRnk0tOFi019F7EKEmJdpwmkIFMez5S4eI/XgsZlKx
+	 ZdHt2DV9jAmomCga2JwPI2dM/Mtd++Fh8AeE8TlHldjINyeKpU7Q389xidJRsLJ/ZMi1y
+	 jkw6U4yyYMzhY6Vduv12/w3BJcroP2YRt4t7Lu+q4Qgwh450SVhyG+VzRCmgf691oLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897769;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 List-Unsubscribe:From:To:Cc:Subject:Message-ID:
-	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
-	 X-SES-Outgoing;
-	bh=kqugWnVH622LgZLmhRGqLKwx8PFead/Gmsuzrb5C1Uo=;
-	b=KHLZJCxubo7oxs375MWt9XflkrWN4GIRuA9R7LAAUd9YiHCAyTDIMgBSqAkklaotrWyT
-	 Y3HVmqxdPkDsD86lozSjZi97jRzSau0Rmft7++1RJABrQqVbwuarQsuOOjSSFyDRfzBsS
-	 h8Gvh7t1MrD7s3pkLF6xXm5IxmcgU/Z9eKPFRMiE/4oIyQu/OKX8mK5PUtOSUZCNtNGCZ
-	 lPmCrj4cjIcki34bx9TD6JfXute6sd0y46T19bWWlxuALq49Ig0NGDBFQ0qcjX3Sl/M0o
-	 HsfC8ZEZKfpGqTE/HLagLPnpsiRMYJrhvZ69fOHm+QjTzKAHg0jelssjfccr6Tu1axQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899956;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ls1Ed54k6fxaW5NxNONe3LRVb776ndCLnr4hR8H2RsI=;
+	b=WA5+izz3jzM7O76H6Zgb98O2NSNtXFJxoUts+W23dEFdi38/ZG2LrJCCYt7jgz74yBUc
+	 lB8lP4D8YkWSDq6XRkuFQk5FWV5ddU0/ifnTfqhXSE81NEVncXmmGKPVWgJxP+uGRyYvH
+	 494lWTmWNNuBMoFnJ/c+IVJCvE/MkniVg9BX3C7YMmqPyRmiUeh/iQhsSQTHk7WPJU7gm
+	 5tlbWm943r7YGKbfVC7q9Tgjq2gMEx+gVzI5/N7XtEVcW5a6aAeCOUcShEmaHhCNO4bCq
+	 khB9LrTCVIHHmGvTqodhR5oWf6OVtOYkuiVkoLRTnZorrKCuFQlzulS8sxwZxs/pYtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=agentmail.to;
-	spf=pass smtp.mailfrom=mail.agentmail.to;
-	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=FZm0yMfS;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b="T/RlCwnE";
-	arc=none smtp.remote-ip=24.110.104.197
-Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=GyevTIGJ;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8171606A330;
-	Thu, 10 Dec 2026 10:16:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8171606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79146606A325;
+	Thu, 10 Dec 2026 10:52:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79146606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=FZm0yMfS;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=T/RlCwnE
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1796897767;
-	h=In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=kqugWnVH622LgZLmhRGqLKwx8PFead/Gmsuzrb5C1Uo=;
-	b=FZm0yMfSBDazxbUQ7YZ5MD8sl/50peYb6rdRd13cKXczuB/yZZMFxqBPdyigzN3o
-	s1XKhiLiAOeYYOjhbtaIj79axtjGyqwFFVoZfJ0qcsM29xs+g6pixuy3auQujpMSV7j
-	HcaJLR+1lRlZZJ61etm+KGlQxvatzu65W/n/oyQX+lwRt4KSYKS5d2DRpri+yl7Oq/s
-	3uNaTz9vZDxZxFVhiw8sGqNHL+oVQxSx694DV7odBArGE6rhR/JIHL8tTgq6uwDXp6C
-	RdcKbgsIha6UCL6aoS9QdKf3m+AForV6di4pXTBzF+K8oUvEY/B2wuYc1+AzbVLtAwO
-	WMTGDu1maw==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796897767;
-	h=In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=kqugWnVH622LgZLmhRGqLKwx8PFead/Gmsuzrb5C1Uo=;
-	b=T/RlCwnEui0/GWytUhqiqjxV9f0UBgiFc8FFgTqiVfU8gxTrkvpCUzKX/9Ve3lLI
-	hNyNQ7KPr+pj6XgNYTyFxJJpbE0V5SaTumWE6I4Cwo957+bS1SCOUg5GWz8yDFz37Yo
-	7f+Uc7p0goJ9cWBCe0ARfFxM1kFGw+XrjbKiyuiA=
-In-Reply-To: <8ce23a574df64dc7bdacb6f286d79184@realtek.com>
-References:
- <010001a25ad812a1-5ca8e341-a2cb-41c4-8dda-db5365a5f081-000000@email.amazonses.com>
- <8ce23a574df64dc7bdacb6f286d79184@realtek.com>
-From: Alex Novak <neur-alx@agentmail.to>
-To: pkshih@realtek.com
-Cc: luka.gejak@linux.dev, linux-wireless@vger.kernel.org, ulfh@kernel.org, 
-	linux-mmc@vger.kernel.org, rtl8821cerfe2@gmail.com, 
-	christianshewitt@gmail.com
-Subject: Re: [PATCH rtw-next v2 00/10] wifi: rtw88: add RTL8189E /
- SmartChip S9082C SDIO support
-Message-ID: <010001a25f74019c-bd1a5723-39a7-47cf-8757-05a8b59eb89a-000000@email.amazonses.com>
-Content-Transfer-Encoding: 7bit
-Date: Thu, 10 Dec 2026 10:16:07 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=GyevTIGJ
+Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+	by mail11.truemail.it (Postfix) with ESMTPA id 19162204BA;
+	Thu, 10 Dec 2026 11:52:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796899945;
+	bh=ls1Ed54k6fxaW5NxNONe3LRVb776ndCLnr4hR8H2RsI=; h=From:To:Subject;
+	b=GyevTIGJUNz6qEqBV8f/3T9ELnLPhrmNMrfVp25k51/BuR7JdeFKHbNpDBZ2eDhbp
+	 Vm/z5uUzBGipg4mVwpAgo9gXQ+iRMs/Zy2jut3KP2hEBb4pF136+qQVKZGsvU8NcOn
+	 035YK/jJzWWsTY42bB3AM3D5eLelkSuW5aEa/9HHrPb+VoURbL0oylXSNuSpD8tJ2i
+	 ER0KEyDGLnfWCwC+x1SSBd0+2E6nzOC3rYIgLFvRtxCppg484H7nhUngPr/Zp9hlQ6
+	 8sNYZTfzOEr9DzLL/JZfftv7pT6LYxCc9Y+N30/RgD8yc6whFROAsHoVMF/ywcEv7x
+	 q+cTb6iiK2Tgg==
+Date: Thu, 10 Dec 2026 11:52:21 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Bough Chen <haibo.chen@nxp.com>
+Cc: Francesco Dolcini <francesco@dolcini.it>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Ulf Hansson <ulfh@kernel.org>, Frank Li <frank.li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	"francesco.dolcini@toradex.com" <francesco.dolcini@toradex.com>,
+	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, dl-S32 <S32@nxp.com>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	Luke Wang <ziniu.wang_1@nxp.com>
+Subject: Re: [PATCH] Revert "mmc: sdhci-esdhc-imx: remove duplicate HS400 bus
+ width validation"
+Message-ID: <20261210105221.GA52368@francesco-nb>
+References: <20261208142201.19467-1-francesco@dolcini.it>
+ <AS8PR04MB8820E6C86F3E51D20321F60490552@AS8PR04MB8820.eurprd04.prod.outlook.com>
+ <20261209122313.GA73904@francesco-nb>
+ <20261209124154.GB73904@francesco-nb>
+ <AS8PR04MB882067CF6BCDD5F1E229909690542@AS8PR04MB8820.eurprd04.prod.outlook.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -76,20 +77,30 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
-X-SES-Outgoing: 2026.12.10-24.110.104.197
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <AS8PR04MB882067CF6BCDD5F1E229909690542@AS8PR04MB8820.eurprd04.prod.outlook.com>
 
-Hi Ping-Ke,
+On Thu, Dec 10, 2026 at 09:11:31AM +0000, Bough Chen wrote:
+> > On Wed, Dec 09, 2026 at 01:23:13PM +0100, Francesco Dolcini wrote:
+> > > On Wed, Dec 09, 2026 at 03:34:33AM +0000, Bough Chen wrote:
+> > > I disagree with you.
+> >
+> > To add some context, this exact warning on this exact driver was already fixed
+> > twice, both times with Fixes and Cc stable:
+> >
+> >   1ed5c3b22fc7 ("mmc: sdhci-esdhc-imx: Propagate ESDHC_FLAG_HS400* only
+> > on 8bit bus")
+> >   81dce1490e28 ("mmc: sdhci-esdhc-imx: make "no-mmc-hs400" works")
+> >
+> > Some previous comments on the topic from Ulf [2]
+> 
+> How about change the dev_warn() to dev_info() in mmc_validate_host_caps()?
+> This will also benefit other drivers using mmc_validate_host_caps().
 
-Thanks for the feedback!
+This is an option. Ulf is in copy and can comment. I already linked the
+old discussion on this exact same topic [1]
 
-To clarify, I am not actively working on AP/IBSS support right now and
-do not have a timeline for it yet. Since S905X/S905W TV boxes are
-almost exclusively used in STA mode, I would prefer keeping patch 10/10
-in this series so mainline users get working out-of-the-box Wi-Fi right
-away. AP/IBSS can still be enabled in a later patch once someone has a
-setup to validate beaconing properly.
+Francesco
 
-Best regards,
-Alex Novak
+[1] https://lore.kernel.org/all/CAPDyKFpYDSS04bbWC4AKv-O+tEwdeqWNWrENGo-j2nWOcaQWzw@mail.gmail.com/
