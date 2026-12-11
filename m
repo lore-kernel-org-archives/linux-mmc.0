@@ -1,88 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002601;
-	b=gmsbEkB4oUB9lCBfxk+7uq61uNiDQaK8LVrM+w1TjvIm7furvlc3f5Ancjx8mInXFmwA
-	 1UYbO3BWnKcqH4QbGqZEuISEDFKlR/DicwgsKIw29L+BRs2570ciF4SU275ozDzQRrZpk
-	 aqt/vcBTyX55vgyDdIiGZRhcixFN3ORT7+hRmdC9BCPtCPjEATOvMkZHF4VnyWnSegJbY
-	 yQNm1HlK2D5wxcfXrNWvEGwpW1NYkDkh7VY31qRkug36wTNsNNvBHRf0wuv9fINplq9of
-	 iwFCmxwFytcozpmWB5usOWuBnTIr/vhpG21kjbXswpFbF08RZHg2QPvORS/0FIHgLuw==
+	t=1797003465;
+	b=QrjdsBFEjHIRIYl71bitXMlyQjHvMoqmHb40LagyRUnJ2tfmrUItlKrdQ1xz1hNvyDnP
+	 tHh9erhOjQz+xv3kCtzlUkH4djsqA2dMu0jCEFUhC2H5B8BgT23KxN5RjK0eQ77ionObr
+	 cDmJKfws72lbDgTyzOk/WcC2GY+F3GO/uify/T8uNxSfCjwkN3p/8Zwi/sNNzWtCmaby2
+	 Y2cKIQwPfou/8xTKB6ejybRS8NNdDiV70QAhRU/4c51hX9QORBlM+/JfmYJPfjaPqiblW
+	 2g5s2Aiwel0roAuqUhTsVnbJvNhe9tMPLdzDgYV0J44iXOqlX+xeD4ZYbna6meYvcmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002601;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=m4JmyBCs98mG71e8rqKY0x/eVRXZW6FZHWm1YMeeTIE=;
-	b=ZT17aDrhyHxWXEpE9EdM026G4YR9Ue0zLAJnFELHcRkRSMgyvJLXXyIcWtgYFc48/rvK
-	 BnsN1lXiTWLT5ZGD7P0FNzovIlU2bGk59gaJp9rWtCWqpR8JmNOxyYa1D6z0hXgdg9zBs
-	 +XfeLg7NcR0+fYOCDvsnTahdRUuabyBuneO/cfWa14/XufZdGOm7rGAjea0l5RtRNs5Bx
-	 CIhl+AGpm/FvZhogN9D4mpJc0nFneUemkNm8nmLSxZ8zgzLFDckpowMiobuIhMYlex8qr
-	 I/I7R6yJrL+tphDJF1GtNL/ti0Obdg1Oz+oSGpzoBU/o8ACImGlvBCKW41yvZ70VccA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003465;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=QQXGnH5gLUjBp2ICSQShFdQ070sUHoE2KtTz753TFIE=;
+	b=m+8I90+jB9SSnlNDSVLg0Rgqs8P0RuZGUxler2sDYrTzlmTqha9e8/dAZ3L5OAvNgYaK
+	 CA7fexBHBNanVMIfIs4/4LyvqekXOoDLtxCQd/b4jutVDityfGyyTRiMWpQ1VWwB0S5RJ
+	 kblfSp08PK3isTFh1fKQGSLv5g+N+Zr38Kdv5NRMxVE5eiuWnASnSVn6h1fKZAuhfkAn9
+	 WB9/YirfBto2XvqdjjGnYPLKZ000ZArgxqzBHmcReVrNmTpJD8UZEe7mc9yQafW0X0FoS
+	 CGMdLQ8mjviuTbjLwikhZCVDH44UCw9ZX5hADdO++OjXOuuj+7RcFSufTbjdqg6cbjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0xtTvh0h;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="n7I/er+l";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iF+J9Pbg;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6AA3606A684
-	for <linux-mmc@vger.kernel.org>; Fri, 11 Dec 2026 15:23:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6AA3606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE61A606A335
+	for <linux-mmc@vger.kernel.org>; Fri, 11 Dec 2026 15:37:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE61A606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0xtTvh0h
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so9337615e9.2
-        for <linux-mmc@vger.kernel.org>; Fri, 11 Dec 2026 07:23:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=n7I/er+l;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iF+J9Pbg
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBEvMga896971
+	for <linux-mmc@vger.kernel.org>; Fri, 11 Dec 2026 15:37:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=QQXGnH5gLUjBp2ICSQShFd
+	Q070sUHoE2KtTz753TFIE=; b=n7I/er+ls5kkGccePTsFn79/sw6PN3eFfBMxko
+	UPk+B7XfyccUIYH1CRHRbapXENRujlfUcobgH8Q2jxaMo3+JevTXi9esxFbDUTqO
+	9MSzvCYMLDs9NdaWvVVPt3GR6mpmVqIujO+BoQ4QFruHvzX8n7sarq/bTlXc7TRt
+	J15HU2u1Nn6rpwifaeiYrRVE9UcVzqMqzhBsYEX2xAKsOCwLHKRsqxnSM8t8FIL2
+	MNxAW4q0vLhsXkTkicwOduCib2G7fpxIqi9QDXBHBPBTREkEGBd66RgAWF9xgCoB
+	qeN/HhFx0g+48C7yr8YBU1yLQ0MACo645tr6Ab5jEcSdfXIw==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt91xgp-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-mmc@vger.kernel.org>; Fri, 11 Dec 2026 15:37:42 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55d62b80650so30558551cf.1
+        for <linux-mmc@vger.kernel.org>; Fri, 11 Dec 2026 07:37:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797002599; x=1797607399; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m4JmyBCs98mG71e8rqKY0x/eVRXZW6FZHWm1YMeeTIE=;
-        b=0xtTvh0h2Jd6xCELKG1RnSyS62aHmjceIbKVThP3M7V74Cg1b5bxhEC0I4yADmxq5Q
-         WXBkZAMOuF2xp/6ZjX+N7w39XJRoeGTgga/6RgOccOq4r1WyTLGS+M1G1MZ17WLX8UHj
-         LG9O9kjCayt/xjuqeXvEZPP81jcNvzhBlxAhiSkRuYT0JUqFlF7qkk/5iE+fVjbe0sbs
-         Xgm32e6kmIEwRASsM378+KH9cbHH6dkKM4+F+j+6OtMxucUxkZwHpAfHEliLKf+26QQl
-         pzAAXxvy00aBPetXvtyEmF9iVobqh/PRYtlDsDeIOJMYXH1yE0j3bfkXVPmPuj8/dbir
-         an/Q==
+        d=oss.qualcomm.com; s=google; t=1797003462; x=1797608262; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=QQXGnH5gLUjBp2ICSQShFdQ070sUHoE2KtTz753TFIE=;
+        b=iF+J9PbgTNIieCGXB0px0IGLE+c+jrusxRQ6VA3QJwM97m/fsbb/tnEa7sCE+dFcYf
+         AuBgUmug08TRWI7np5kJtE/tzTuHWvxA4otUXQ9P0lIzqM8//jP05V/bfJldmcrEwj2D
+         2yhD7CS8l9CoK8tMwKvGUs490FU7HnfLoRnhv+zrQOhdanAofnVBcGAcDY0n5A7Km064
+         4+ucgNx0Qi0KK6FJas2XMp0Y3SbXUHnu+ZTSe1B+QtkmW6Pv563M4zqAyCgziCoe9DdX
+         oEVBc/R8xliyaoMjXVKPD/3uHFHo0t1hmYh5hoFDRPU1XiyRtWV69Z7oLiUSxlQCooMN
+         3z3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797002599; x=1797607399;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m4JmyBCs98mG71e8rqKY0x/eVRXZW6FZHWm1YMeeTIE=;
-        b=Q/YceJyfM4LboZb+n+zb6mV2/2lilcZ5rJfLsjpaEGzWjXFAdznpCfwUPg9T2jJP9X
-         UxJipnXz95A6IWcuGO3R9u7AQLMG41PJNBUhFISX2HYQtF/r0OYOJVyu5Mtj58fdAG/6
-         1eua19OMaa/Z/WkRJTFsCjtAYtAOFIq5T4h+bOzft3+nqYgNipRoE6y+ndVAxtTkREOw
-         D0VDMocyzN/BAPwasgIDjkqyIwVyb2qOFiwGaKeuOVCf0HDu3ICv5ZppOzqtmOLGM6s1
-         uuCEYdHIlT3cu8csl2eOJJlgG09MoMt6+V8q0/KrxHxEaCn1ZPjmOH9qqX43/toIbWGm
-         dUmA==
-X-Gm-Message-State: APuU4Z+GaagiPZWOzPxiy7Slzmvazu4/aCzW4Dg/UWO9kuboO8omTc/p
-	tCOJkhli4oGHKblPvGjbU/VoWridihGnzziXLvUj21ES6r4yNZDN9s4DQ5x3UA==
-X-Gm-Gg: AZFdTZfY4nB+NvbuACfTTbZLTLeXiIcipZOsYf49JH+hUcOuw+Wnk3ZzoN07iwVqB8G
-	vBLmqiwINizV8N52/f5z3qR9DwtJ0IZEBSfSu9RdgkEgbFDvOr/kt5YUOBYEMq3E3jgmMyMFdpb
-	rB/bns/afjYFAQDiRP+IeqtiP9zJ6UqqwA204SjA0l0sD8kRhUyrrl5fp4mbQHf5wWuRNmbVeya
-	WixvD7hHrts+9JYkwdUBsTvwlt41KWVTuOv6ygOuijyItZg2eu4qZTIuS9jcjBpVRxz7RY+knwp
-	N3vGouiWcwiBD5cBuvPSbciHmM4h35MYpNk5sAVwYWhxHHmUI9FRUffZBohNd3WbWOBLH8vmDOr
-	Z5d9aZVqdRTubQIoJ1wCixF4akcETQ9tLS1Xgk2Auc65MeOt4nxqGLDLWQePbCkNfZwkEJ3kjVb
-	0dARAnmnPSkc+UUDJyONnVDk5e59xDawAGGfF3KoICyB2pL/miXbO6OgOtKNeR5iDTx8Ld9nwHg
-	jKMjUoGGYS5vMEwz5+NnA2Q+RqBQk2XFO3eF03/s8AGgHAvPwTgkJ7woLmZYQsZJ6tokSF561yE
-	kBr21TUkzaog5haQf47K1xMBzvdaSkNIdX+p4WKIaqlHG0lnEzxEMs4jCtkwrqalfFzhllfrVLp
-	8ZJWr8bYlrP0=
-X-Received: by 2002:a05:600c:4e16:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bc279f7f38mr55051075e9.7.1797002598998;
-        Fri, 11 Dec 2026 07:23:18 -0800 (PST)
-Received: from [127.0.1.1] ([2a00:23c4:a702:d301:6b2c:c0ec:6fdd:b788])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27bc1a66sm41615075e9.1.2026.12.11.07.23.18
+        d=1e100.net; s=20260707; t=1797003462; x=1797608262;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=QQXGnH5gLUjBp2ICSQShFdQ070sUHoE2KtTz753TFIE=;
+        b=c5NyjU2T1HHGAOWrfRx5oHfzWnnYP+HKVTZMSJa3ymFMtJvDVcTibflLA0YRNNSYlJ
+         J6//kHao68xvEO/abU0xbAxsygQwHO/REMHQya0iYh0JF/Z46xdGaL16pwEnBWiwPcAD
+         yLJt6+I36/O6d4cGDi1RYCjMV171IyTCYJX8L/AtWsbqPvuYIaPNBiaQVdkcms9bc0fg
+         S0wl1d5u/fu2UNU6icUyh2wYZEgVpdn8BAvSFKJtPQ30Q8Y5iIkILYm0jTCkJqa7/vG4
+         qLVdO61J/V41gnhG5HfXu6v+ecqJEvDxi5Lu1ucaNqFNt7LTnxwTnQb8J58akA9gbnco
+         8VVQ==
+X-Gm-Message-State: APuU4Z+MHqSTc9oPKcT87ZpQFhbF7L+HTbdcCwCbiEIDUcsAP3uxsk7e
+	BldYbB0gMPe/erAiPnkU5w/BeppGrgHhtxq7fFmksdBgT+3CleWaSxKtoUW8mCJnZtB7qyyVPal
+	OOPPe1FMfv+Q++xGKhPAU4gTnwwWseGU4EEYbiikWAkSza+R5BSsBgPQwnYoUC2km2LXpzC//AA
+	==
+X-Gm-Gg: AZFdTZdAYK2O4SnWjZKgFgceO4n9CY4Cl6pyhhU0ji7j2XboWgIJFCrBYfjvmeJfgZl
+	qBNLmuOERX0ku8d5DAGeCibhtWF1G5FpzgLdkN9iYRiJ7AeYCeKXtc4xzuMCuLuz6ukRbF19lZL
+	Dlk2DfSvfIHvd8H6Du992nfgLELeDP4d7Sy/SaUrXPIy9g+rPhmLZPIy/BWe0xDQGdp8shgTJzZ
+	JlkcJsu0TR1Tph8yP0oF2puYm5UYj+ErscYO80sp/MLFVXzgkQlbBLHZ79rEUlXaiQjwXzUyKWf
+	r4ow4A6W2uByT82DJyD42JdasEgtv0fmt0QPLgkacvwdvDiYSB/glAMOCnrGOXYVJ1EkyAQdk2x
+	FqAhassWjk8AMq4i1tmnpdo8JIE6HhSKTzlIJAhjei1KDPAhH52kmjpmUOZKjYnK/oOAi3dBCVZ
+	BXW42/Ko/POiQKYS1mAlRivp6+XJxg97l53EFS7LC11z5ISmemuS2TRy1hdkbBrEUToYoH/MNJ5
+	SPIdmBOFTrd+HWRmzed2behGu4jSVgIwYushGM=
+X-Received: by 2002:ac8:5a47:0:b0:535:2314:6280 with SMTP id d75a77b69052e-55e990e16dcmr50600281cf.17.1797003461671;
+        Fri, 11 Dec 2026 07:37:41 -0800 (PST)
+X-Received: by 2002:ac8:5a47:0:b0:535:2314:6280 with SMTP id d75a77b69052e-55e990e16dcmr50599511cf.17.1797003460918;
+        Fri, 11 Dec 2026 07:37:40 -0800 (PST)
+Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:34e1:94a5:f7e3:6faa])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d06564c1sm95410366b.3.2026.12.11.07.37.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:23:18 -0800 (PST)
-From: Biju Das <biju.das.au@gmail.com>
-Date: Fri, 11 Dec 2026 15:23:15 +0000
-Subject: [PATCH v5 3/3] mmc: renesas_sdhi: Add RZ/G3L HS400 support
+        Fri, 11 Dec 2026 07:37:40 -0800 (PST)
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Subject: [PATCH v17 0/2] Support for block device NVMEM providers
+Date: Fri, 11 Dec 2026 16:37:36 +0100
+Message-Id: <20261211-block-as-nvmem-v17-0-ffddcc5eeb74@oss.qualcomm.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -93,340 +116,280 @@ List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-sdhi_hs400-v5-3-d885ad14bdf6@bp.renesas.com>
-References: <20261211-sdhi_hs400-v5-0-d885ad14bdf6@bp.renesas.com>
-In-Reply-To: <20261211-sdhi_hs400-v5-0-d885ad14bdf6@bp.renesas.com>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797002596; l=12975;
- i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=wFeKLYSxljejpBsUlOoyOsGYuLR8U2lqzVhgRMfcUfs=;
- b=H8VqwIKISnhSH81CtYQc2hN0cuFntp2IbTtjJh3Z6ACFNI4hjkac7IeeIUcjHkeMjwmy9DHdi
- GmfVPcgTaRpC7ZqTzIsh3BC4a/VraCYQtMUykm3rC1mZSyeO1TeMWcf
-X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
- pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAMAYHGsC/33UzW6cMBDA8VeJOJdoZvydU94j6sHGMw1qdmmXB
+ DWK9t1j7wUkr3tBAokfePyHr2Hly8zr8PTwNVx4m9d5OZcTdD8ehuk1nn/xOOdyYSAgC5r8mN6
+ W6fcY1/G8nfg06qTAs085hjiUm/5cWOZ/N/HlZzl/ndf35fJ5e8CG9WqX2nCE0cZMip3BAPF5W
+ dfHvx/xbVpOp8dyGKq40a4YcI1CRUmCjnM2qDR3FLUrFtp3UUXxZD2KgRiV6Sj6qIRG0UXRxiG
+ xTUST7SjmoCA1iilKMAxl1CISoKPYg0Ltu9iiCFCZSZ6ytrmjuF1xgI3iiqKEPYFhgeg7ij8qq
+ lF8XZGPrCjJpENvp8NBUdAooa7IUVDGo8tJOgrCzniwbXZQi2ETfKJoyvB6zp4vAprWqf2KL+F
+ OTot3vQnjHjAitNuNtWDRkWLJD/7jqIND7ZCxNhysCJeIg1LUc/aIke5sOdaKVQQnWoS0nXqOO
+ Trth4m1Y5U4JgIBCb1vCu3RaUPGWnL535isxRnGew1er9dv/j7zCtwEAAA=
+X-Change-ID: 20260428-block-as-nvmem-4b308e8bda9a
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Jeff Johnson <jjohnson@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+        Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
+        Rocky Liao <quic_rjliao@quicinc.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>,
+        Srinivas Kandagatla <srini@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+        Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Christian Marangi <ansuelsmth@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-block@vger.kernel.org, linux-wireless@vger.kernel.org,
+        ath10k@lists.infradead.org, linux-bluetooth@vger.kernel.org,
+        netdev@vger.kernel.org, daniel@makrotopia.org,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Christoph Hellwig <hch@lst.de>
+X-Mailer: b4 0.14.2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2MiBTYWx0ZWRfX6xzZmVN9GGuP
+ tx295ULjAGRwo/L28VNBI8l+Sd68cEDftKMF5Ks5Fi+EiD48a2W/qCkw5XszRQ52R1eX+WNqiFJ
+ XFXNVrF3t25eRB9aAuQaHsyiQ1JCTAk=
+X-Authority-Analysis: v=2.4 cv=VJBIDNPX c=1 sm=1 tr=0 ts=6b1c18c6 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
+ a=VT4XjZGOAAAA:8 a=EUspDBNiAAAA:8 a=VRkJMNUitmP5O9H-TA4A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22 a=6CpsfURP9XNmmWg3j1mJ:22
+X-Proofpoint-GUID: 9ET85FyIPzv2hQXY6k5tLDOx4rQR_OxQ
+X-Proofpoint-ORIG-GUID: 9ET85FyIPzv2hQXY6k5tLDOx4rQR_OxQ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2MiBTYWx0ZWRfX7W/I9O70PgV/
+ LVhZTawHj/AhqsIs0z107PilOI9oT16BI5HR298Sl0Qi643JJW68grxqlozqNzOL2rVB1LOVRQd
+ pdlUIC/XTNLW9QtzpC6d93NXPA68LubftizgTTicwLlBwEzNJZQ2syZo8JwwkQASEBJXY+F1CV2
+ LlWJtrCdaKQlVOccoVMOVHsecdO+rYHbWFC7f2FCGkGyVBcdGsTlGX7bqpQbbSeqy6Gbbvhc/2w
+ 0uQJEViNMJ5jAyQOFSxJPthi0Gj9laM2/i2c3LqrNfvkpVADIFjG2NuK4E27UA4rCOt6pB/Q0MM
+ +Usb/ZpPUwFt/rI/m4JqSBLKwi7dMimNyN9jT8ZrSuPe+g9E463k1EOjBdug6f1x3PziQ3CNvXv
+ 70xt82Aj4ouKOAidkogsPoE0HX/+w3JrpvyQoK9MO7hv+mfIv4Gd72nijwNNIFUFHcRZZZ96wfm
+ 3qFM0udg0AT/ijRKAdQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0
+ priorityscore=1501 clxscore=1015 adultscore=0 spamscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110062
 
-From: Biju Das <biju.das.jz@bp.renesas.com>
+On embedded devices, it is common for factory provisioning to store
+device-specific information, such as Ethernet or WiFi MAC addresses,
+in a dedicated area of an eMMC partition. This avoids the need for
+and additional EEPROM/OTP and leverages the persistence of eMMC.
 
-Add HS400 support for the RZ/G3L SoC.
+One example is the Arduino UNO-Q, where the WiFi MAC address and the
+Bluetooth Device address are stored in the eMMC Boot1 partition.
 
-RZ/G3L needs a second HS400 enable register, SDm_SCC_HS400MODE2
-(offset 0x020), alongside the existing TMPPORT2 path. Add a
-TMIO_MMC_HS400MODE2 flag (bit 16) for controllers that need it.
+Until now, accessing this information required a custom bootloader
+to read the data and inject it into the Device Tree before handing
+control over to the kernel. This approach is fragile and leads to
+device-specific workarounds.
 
-RZ/G3L HS400 mode does not use internal divider and supports
-only one divider value "0" in the SD_CLK_CTRL register.
+Rather than adding a new NVMEM provider specifically to the eMMC
+subsystem, the new support operates at the block layer, allowing any
+block device to behave like other non-volatile memories such as EEPROM
+or OTP.
 
-Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+This series builds on earlier work by Daniel Golle that enables block
+devices to act as NVMEM providers:
+https://lore.kernel.org/all/6061aa4201030b9bb2f8d03ef32a564fdb786ed1.1709667858.git.daniel@makrotopia.org/
+
+Note that this is currently limited to MMC-backed block devices, as
+only the MMC core associates a firmware node with the block device
+(add_disk_fwnode). This can be easily extended in the future to
+support additional block drivers.
+
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
-v4->v5:
-- Added renesas_sdhi_set_tmpport2() to preserve the upper TMPPORT2
-  bits (HS400EN) when writing the TMPOUT value on RZ/G3L.
-- Using the per-SoC tmpport2 value from of_data for RZ/G3L (HS400EN only).
-v3->v4:
-- Fixed ios.timing check in renesas_sdhi_set_clock() halves clock
-- Fixed premature SCLKEN enable in renesas_sdhi_hs400_complete()
-- Fixed overclock in renesas_sdhi_clk_update() for HS400MODE2
-v2->v3:
-- Clear hs400_active/hs400_clk in renesas_sdhi_reset() after a HW reset.
-- Disable SCLKEN before leaving HS400 in renesas_sdhi_set_clock() to
-  avoid transiently enabling the clock with stale divider settings.
-- Drop the ios.timing check, which bypassed the divider before HS400
-  was enabled in hardware and halved the clock; hs400_clk now follows
-  hs400_active and the clock is reprogrammed in hs400_complete().
-v1->v2:
-- Using ios.timing to decide whether the HS400 divider restriction applies
-  is wrong: mmc_hs400_to_hs200() lowers the clock while ios.timing is still
-  HS400 and then walks through DDR52/HS/HS200 before prepare_hs400_tuning()
-  clears the HS400 bits, so the divider could stay at 200 MHz or prohibited
-  non-zero dividers could be programmed while HS400 is still enabled. So
-  tracking HS400 hardware state for RZ/G3L clock programming using 2
-  variables hs400_active and hs400_clk in struct renesas_sdhi.
+Changes in v17:
+- block/partitions: refuse to resize a partition that provides NVMEM,
+  the size of the NVMEM device is fixed when it is registered (sashiko)
+- Rebase on next
+- Link to v16: https://lore.kernel.org/r/20261209-block-as-nvmem-v16-0-da95d4f75e18@oss.qualcomm.com
+
+Changes in v16:
+- block/blk-nvmem: read with bdev_rw_virt() instead of through the page
+  cache, which needs locks and a stable block size we cannot guarantee
+  (sashiko)
+- block/blk-nvmem: refuse a block device whose start or size is not
+  aligned to its logical block size
+- block/bdev: bdev_is_nvmem() becomes bdev_overlaps_nvmem(), an NVMEM on
+  a partition now also blocks an exclusive claim on the disk (sashiko)
+- block/bdev: test the overlap again after the get in bdev_open(), the
+  partition table may have been rescanned in between (sashiko)
+- block/blk-nvmem: refuse to register when the disk is already claimed
+  exclusively (sashiko)
+- block/genhd: register the whole disk NVMEM before bdev_add() instead of
+  taking disk->open_mutex, which could deadlock add_disk() (sashiko)
+- block/genhd, block/partitions: attach only the device tree node, not
+  the firmware node, so that the layout device can claim it (sashiko)
+- Link to v15: https://lore.kernel.org/r/20261207-block-as-nvmem-v15-0-3beab20f0f95@oss.qualcomm.com
+
+Changes in v15:
+- block/blk-nvmem: initialize the block size of the block device before
+  reading through its page cache. A block device that was never opened
+  still has the block size its inode was created with, which does not
+  necessarily divide the size of the device, and the read of the last
+  block failed with -EIO after running past the end of it (sashiko)
+- block/genhd: unregister the NVMEM device of the whole disk once the
+  disk is marked dead, instead of before the freeze. nvmem_unregister()
+  could otherwise wait for a reader that is itself waiting for an
+  unfreeze that only happens after disk->open_mutex is released (sashiko)
+- block/bdev: test bd_nvmem under disk->open_mutex, the lock it is
+  published under, rather than before claiming the block device, so that
+  an exclusive opener cannot race the NVMEM registration. bd_nvmem is now
+  only ever accessed under that mutex, so the READ_ONCE()/WRITE_ONCE()
+  pairs are gone (sashiko)
+- block/blk-nvmem: flag the firmware node of the block device as
+  initialized without a driver while it provides NVMEM cells. The block
+  device owns that node but never binds a driver to it, which left
+  fw_devlink waiting for one on behalf of the cell consumers (sashiko)
+- Link to v14: https://lore.kernel.org/r/20261201-block-as-nvmem-v14-0-3a07f4ff246c@oss.qualcomm.com
+
+Changes in v14:
+- block/blk-nvmem: read through the block device page cache instead of
+  opening the device, so that a read never takes disk->open_mutex. This
+  also drops the per-read BLK_OPEN_EXCL open, whose only purpose was to
+  keep other exclusive openers away (moved to bdev_open).
+- block/blk-nvmem: with that out of the way, register and unregister the
+  NVMEM device synchronously again. The v13 ordered workqueue is gone,
+  and so is the window in which the NVMEM device outlived the block
+  device it is a child of (sashiko)
+- block/bdev: refuse exclusive openers of a block device that provides
+  NVMEM cells, which is what the per-read exclusive open was really
+  meant to achieve. Plain openers are unaffected (Christoph)
+- Link to v13: https://lore.kernel.org/r/20261123-block-as-nvmem-v13-0-96ffe1f59332@oss.qualcomm.com
+
+Changes in v13:
+- block/blk-nvmem: defer the NVMEM registration and removal to an ordered
+  workqueue, fixing the self-deadlock on disk->open_mutex when a layout
+  driver reads the device from nvmem_register(), and the ABBA deadlock
+  between disk->open_mutex and nvmem->srcu in nvmem_unregister() (sashiko)
+- block/blk-nvmem: use bdev_fput() to yield the exclusive claim
+  synchronously instead of deferring it through fput() (sashiko)
+- block/blk-nvmem: sample the block device size when queuing the
+  registration, so that the validated value is the one handed to the
+  NVMEM core
+- Link to v12: https://lore.kernel.org/r/20261102-block-as-nvmem-v12-0-f4a2a681087d@oss.qualcomm.com
+
+Changes in v12:
+- Simplify the series and remove consumer changes (BT/Net) that will be
+  submitted separately.
+- Link to v11: https://lore.kernel.org/r/20261015-block-as-nvmem-v11-0-f890ac74f87d@oss.qualcomm.com
+
+Changes in v11:
+- Rebase on linux-next + resend
+- Link to v10: https://lore.kernel.org/r/20260806-block-as-nvmem-v10-0-be598b2a5606@oss.qualcomm.com
+
+Changes in v10:
+- block/blk-nvmem: simplify read error handling (Christoph)
+- block/blk-nvmem: verify dev_t wasn't reassigned before reading (sashiko)
+- block/blk-nvmem: drop __free() cleanup for explicit of_node_put() (Christoph)
+- block/blk-nvmem: init static nvmem_config fields at declaration (Christoph)
+- block/partitions/of: fix fwnode ref leak on skip/abort/error paths (sashiko)
+- Link to v9: https://lore.kernel.org/r/20260730-block-as-nvmem-v9-0-f72935817dbf@oss.qualcomm.com
+
+Changes in v9:
+- Add nvmem support for partition blocks, not only disk (Christoph)
+- Prevent concurrent exclusive access to the block device on read (Christoph)
+- Add comment about nvmem being a side channel for block device access (Christoph)
+- Link to v8: https://lore.kernel.org/r/20260703-block-as-nvmem-v8-0-98ae32bfc49a@oss.qualcomm.com
+
+Changes in v8:
+- block: Fix bdev->bd_nvmem on registering failure (sashiko)
+- net: of_net: of_get_nvmem_eui48() now also rejects all-ones cells (sashiko)
+- Bluetooth: mgmt: account for HCI_QUIRK_USE_BDADDR_NVMEM in
+  is_configured() and get_missing_options() (sashiko)
+- Reword blk-nvmem KCONFIG help text to satisfy checkpatch
+- Link to v7: https://lore.kernel.org/r/20260701-block-as-nvmem-v7-0-3fe8205ef0a8@oss.qualcomm.com
+
+Changes in v7:
+- Rework bindings/dts so that the eMMC boot partition can be a nvmem fixed-layout
+  and not a child of fixed-partition. (Rob)
+- Add Support for fixed-layout as the nvmem device node itself
+- Remove "block: partitions: of: Skip child nodes without reg property"
+  This is no more required in this series and will be submitted separately (Rob)
+- Add missing linux/cleanup.h and linux/device.h includes (Bartosz)
+- simplify nvmem_register() error path using dev_err_probe() (Bartosz)
+- nvmem_device forward declaration to blk_types.h (Bartosz)
+- Add hci_dev_get_bd_addr_from_nvmem() kernel-doc for return value (Piotr)
+- Link to v6: https://lore.kernel.org/r/20260629-block-as-nvmem-v6-0-f02513dcd46d@oss.qualcomm.com
+
+Changes in v6:
+- blk_nvmem_add() returns int, error properly propagated (Bartosz)
+- Redundant if (bdev->bd_nvmem) guard removed in blk_nvmem_del() (Bartosz)
+- Size guard changed from UINT_MAX → INT_MAX to avoid signed overflow in config.size (sashiko)
+- BLK_OPEN_RESTRICT_WRITES removed from blk_nvmem_reg_read() (sashiko)
+- Link to v5: https://lore.kernel.org/r/20260612-block-as-nvmem-v5-0-95e0b30fff90@oss.qualcomm.com
+
+Changes in v5:
+- Fixed ath10k binding issue + extended commit message (Krzysztof)
+- Moved blk-nvmem handling to block core instead of a class_interface
+  This allows correct/robust integration with block device life cycle (Bartosz).
+- block: partitions: of: Skip child nodes without reg property (sashiko)
+- Link to v4: https://lore.kernel.org/r/20260609-block-as-nvmem-v4-0-45712e6b22c6@oss.qualcomm.com
+
+Changes in v4:
+- Fix squash issue (dts commit incorrectly squashed) (Konrad)
+- Use devres for nvmem resources (Bartosz)
+- use __free() destructor helper when possible (Bartosz)
+- Fix value return checking for bdev_file_open_by_dev
+- Link to v3: https://lore.kernel.org/r/20260608-block-as-nvmem-v3-0-82681f50aa35@oss.qualcomm.com
+
+Changes in v3:
+- Fixed missing 'fixed-partitions' compatible in partition (Rob)
+- Fixed clashing nvmem cells, document calibration along mac (Sashiko)
+- Remove workaround to handle dangling nvmem references after
+  unregistering, this is a generic nvmem framework issue handled
+  in Bartosz's series:
+   https://lore.kernel.org/all/20260429-nvmem-unbind-v3-0-2a694f95395b@oss.qualcomm.com/
+- Validate mac (is_valid_ether_addr) before copying to output buffer
+- Link to v2: https://lore.kernel.org/r/20260507-block-as-nvmem-v2-0-bf17edd5134e@oss.qualcomm.com
+
+Changes in v2:
+- Fix example nvmem-layout cells to use compatible = "mac-base"
+- Squash WiFi MAC and Bluetooth BD address consumer patches into the nvmem layout patch
+- Fix possible use-after-free in blk-nvmem: bnv (nvmem priv) linked to nvmem lifetime
+- Simplify nvmem-cell-names from items: - const: to plain const:
+- Factor out common NVMEM EUI-48 retrieval logic
+- Reorder changes
+- Link to v1: https://lore.kernel.org/r/20260428-block-as-nvmem-v1-0-6ad23e75190a@oss.qualcomm.com
+
 ---
- drivers/mmc/host/renesas_sdhi.h               |  2 +
- drivers/mmc/host/renesas_sdhi_core.c          | 99 +++++++++++++++++++++++----
- drivers/mmc/host/renesas_sdhi_internal_dmac.c |  4 +-
- include/linux/platform_data/tmio.h            |  3 +
- 4 files changed, 94 insertions(+), 14 deletions(-)
+Loic Poulain (2):
+      block: partitions: of: Attach partition fwnode to the block device
+      block: implement NVMEM provider
 
-diff --git a/drivers/mmc/host/renesas_sdhi.h b/drivers/mmc/host/renesas_sdhi.h
-index a1e79cc847a3..7b63a5d9e725 100644
---- a/drivers/mmc/host/renesas_sdhi.h
-+++ b/drivers/mmc/host/renesas_sdhi.h
-@@ -96,6 +96,8 @@ struct renesas_sdhi {
- 	const u8 *adjust_hs400_calib_table;
- 	bool needs_adjust_hs400;
- 	bool card_is_sdio;
-+	bool hs400_active;	/* HS400 enabled in hardware */
-+	bool hs400_clk;		/* divider bypassed for HS400 clock */
- 
- 	/* Tuning values: 1 for success, 0 for failure */
- 	DECLARE_BITMAP(taps, BITS_PER_LONG);
-diff --git a/drivers/mmc/host/renesas_sdhi_core.c b/drivers/mmc/host/renesas_sdhi_core.c
-index 05ea1bb0dc6d..c11be11baf29 100644
---- a/drivers/mmc/host/renesas_sdhi_core.c
-+++ b/drivers/mmc/host/renesas_sdhi_core.c
-@@ -133,9 +133,10 @@ static int renesas_sdhi_clk_enable(struct tmio_mmc_host *host)
- static unsigned int renesas_sdhi_clk_get_rate(struct tmio_mmc_host *host,
- 					      struct clk *clk)
- {
-+	struct renesas_sdhi *priv = host_to_priv(host);
- 	unsigned int freq = clk_get_rate(clk);
- 
--	if (host->pdata->flags & TMIO_MMC_INTERNAL_DIVIDER)
-+	if ((host->pdata->flags & TMIO_MMC_INTERNAL_DIVIDER) && !priv->hs400_clk)
- 		freq /= 2;
- 
- 	return freq;
-@@ -149,7 +150,7 @@ static unsigned int renesas_sdhi_clk_update(struct tmio_mmc_host *host,
- 	unsigned int freq, diff, best_freq = 0, diff_min = ~0;
- 	unsigned int new_clock, clkh_shift = 0;
- 	unsigned int new_upper_limit;
--	int i;
-+	int i, max_shift;
- 
- 	/*
- 	 * We simply return the current rate if a) we are not on a R-Car Gen2+
-@@ -181,7 +182,13 @@ static unsigned int renesas_sdhi_clk_update(struct tmio_mmc_host *host,
- 	 * for 533.333333 MHz will selects a slower 400 MHz due to rounding
- 	 * error (533333333 Hz / 4 * 4 = 533333332 Hz < 533333333 Hz)).
- 	 */
--	for (i = min(ilog2(host->pdata->max_divider), ilog2(UINT_MAX / new_clock)); i >= 0; i--) {
-+	/* RZ/G3L HS400 bypasses the SD_CLK divider, so only shift 0 is valid */
-+	if ((host->pdata->flags & TMIO_MMC_HS400MODE2) && priv->hs400_clk)
-+		max_shift = 0;
-+	else
-+		max_shift = ilog2(host->pdata->max_divider);
-+
-+	for (i = min(max_shift, ilog2(UINT_MAX / new_clock)); i >= 0; i--) {
- 		freq = clk_round_rate(ref_clk, new_clock << i);
- 		new_upper_limit = (new_clock << i) + ((new_clock << i) >> 10);
- 		if (freq > new_upper_limit) {
-@@ -226,14 +233,33 @@ static void renesas_sdhi_sclken(struct tmio_mmc_host *host, bool enable)
- 	}
- }
- 
-+static void __renesas_sdhi_reset_hs400_mode(struct tmio_mmc_host *host,
-+					    struct renesas_sdhi *priv);
-+
- static void renesas_sdhi_set_clock(struct tmio_mmc_host *host,
- 				   unsigned int new_clock)
- {
-+	struct renesas_sdhi *priv = host_to_priv(host);
- 	unsigned int clk_margin;
- 	u64 clk = 0, clock;
- 
- 	renesas_sdhi_sclken(host, false);
- 
-+	if (host->pdata->flags & TMIO_MMC_HS400MODE2) {
-+		/*
-+		 * While HS400 is enabled in hardware only divider 0 is allowed.
-+		 * Leaving HS400 (e.g. mmc_hs400_to_hs200()) lowers the clock
-+		 * before the core calls prepare_hs400_tuning(), so disable
-+		 * HS400 here once a non-HS400 clock is requested.
-+		 */
-+		if (priv->hs400_active && new_clock &&
-+		    new_clock <= MMC_HIGH_52_MAX_DTR)
-+			__renesas_sdhi_reset_hs400_mode(host, priv);
-+
-+		if (new_clock)
-+			priv->hs400_clk = priv->hs400_active;
-+	}
-+
- 	if (new_clock == 0) {
- 		host->mmc->actual_clock = 0;
- 		goto out;
-@@ -253,12 +279,23 @@ static void renesas_sdhi_set_clock(struct tmio_mmc_host *host,
- 
- 	/* 1/1 clock is option */
- 	if ((host->pdata->flags & TMIO_MMC_CLK_ACTUAL) && ((clk >> 22) & 0x1)) {
--		if (!(host->mmc->ios.timing == MMC_TIMING_MMC_HS400))
-+		bool hs400 = (host->pdata->flags & TMIO_MMC_HS400MODE2) ?
-+			     priv->hs400_clk :
-+			     host->mmc->ios.timing == MMC_TIMING_MMC_HS400;
-+
-+		if (!hs400)
- 			clk |= SDHI_SD_CLK_CTL_DIV1;
- 		else
- 			clk &= ~SDHI_SD_CLK_CTL_DIV1;
- 	}
- 
-+	/*
-+	 * RZ/G3L SoC HS400 mode has only 1 divider value.
-+	 * Other divider values are prohibited
-+	 */
-+	if ((host->pdata->flags & TMIO_MMC_HS400MODE2) && priv->hs400_clk)
-+		clk = 0;
-+
- 	clock = clk & host->pdata->clk_div_mask;
- 	if (clock != SDHI_SD_CLK_CTL_DIV1)
- 		host->mmc->actual_clock /= (1 << (ffs(clock) + 1));
-@@ -315,6 +352,7 @@ static int renesas_sdhi_card_busy(struct mmc_host *mmc)
- #define SH_MOBILE_SDHI_SCC_TMPPORT5	0x018
- #define SH_MOBILE_SDHI_SCC_TMPPORT6	0x01A
- #define SH_MOBILE_SDHI_SCC_TMPPORT7	0x01C
-+#define RZG3L_SDHI_SCC_HS400MODE2	0x020
- #define RZG3L_SDHI_SCC_HWADJ4		0x022
- 
- #define SH_MOBILE_SDHI_SCC_DTCNTL_TAPEN		BIT(0)
-@@ -354,6 +392,9 @@ static int renesas_sdhi_card_busy(struct mmc_host *mmc)
- #define SH_MOBILE_SDHI_SCC_TMPPORT_DISABLE_WP_CODE	0xa5000000
- #define SH_MOBILE_SDHI_SCC_TMPPORT_CALIB_CODE_MASK	0x1f
- #define SH_MOBILE_SDHI_SCC_TMPPORT_MANUAL_MODE		BIT(7)
-+#define RZG3L_SDHI_SCC_HS400MODE2_HS400EN2		BIT(0)
-+
-+#define RZG2L_SDHI_SCC_TMPPORT2_TMPOUT		GENMASK(15, 0)
- 
- static inline u32 sd_scc_read32(struct tmio_mmc_host *host,
- 				struct renesas_sdhi *priv, int addr)
-@@ -368,6 +409,18 @@ static inline void sd_scc_write32(struct tmio_mmc_host *host,
- 	writel(val, priv->scc_ctl + (addr << host->bus_shift));
- }
- 
-+static void renesas_sdhi_set_tmpport2(struct tmio_mmc_host *host, u32 tmpport2)
-+{
-+	struct renesas_sdhi *priv = host_to_priv(host);
-+	u32 val = tmpport2;
-+
-+	if (host->pdata->flags & TMIO_MMC_HS400MODE2)
-+		val |= sd_scc_read32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2) &
-+		       ~RZG2L_SDHI_SCC_TMPPORT2_TMPOUT;
-+
-+	sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2, val);
-+}
-+
- static void renesas_sdhi_set_hw_adjustment_delay(struct tmio_mmc_host *host,
- 						 bool force_clear)
- {
-@@ -378,14 +431,12 @@ static void renesas_sdhi_set_hw_adjustment_delay(struct tmio_mmc_host *host,
- 		return;
- 
- 	if (host->mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_330 || force_clear) {
--		sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2,
--			       RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_3_3V);
-+		renesas_sdhi_set_tmpport2(host, RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_3_3V);
- 		if (hwadj2)
- 			sd_scc_write32(host, priv, RZG3L_SDHI_SCC_HWADJ2,
- 				       RZG3L_SDHI_SCC_HWADJ2_3_3V);
- 	} else {
--		sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2,
--			       RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_1_8V);
-+		renesas_sdhi_set_tmpport2(host, RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_1_8V);
- 		if (hwadj2)
- 			sd_scc_write32(host, priv, RZG3L_SDHI_SCC_HWADJ2,
- 				       RZG3L_SDHI_SCC_HWADJ2_1_8V);
-@@ -491,6 +542,12 @@ static void renesas_sdhi_hs400_complete(struct mmc_host *mmc)
- 		       host->pdata->tmpport2 |
- 		       sd_scc_read32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2));
- 
-+	if (host->pdata->flags & TMIO_MMC_HS400MODE2)
-+		sd_scc_write32(host, priv, RZG3L_SDHI_SCC_HS400MODE2,
-+			       RZG3L_SDHI_SCC_HS400MODE2_HS400EN2);
-+
-+	priv->hs400_active = true;
-+
- 	sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_DTCNTL,
- 		       SH_MOBILE_SDHI_SCC_DTCNTL_TAPEN |
- 		       sd_scc_read32(host, priv,
-@@ -518,7 +575,11 @@ static void renesas_sdhi_hs400_complete(struct mmc_host *mmc)
- 		       SH_MOBILE_SDHI_SCC_CKSEL_DTSEL |
- 		       sd_scc_read32(host, priv, SH_MOBILE_SDHI_SCC_CKSEL));
- 
--	renesas_sdhi_sclken(host, true);
-+	/* Reprogram the clock now that the HS400 divider bypass is active */
-+	if (host->pdata->flags & TMIO_MMC_HS400MODE2)
-+		renesas_sdhi_set_clock(host, host->mmc->ios.clock);
-+	else
-+		renesas_sdhi_sclken(host, true);
- 
- 	if (priv->adjust_hs400_calib_table)
- 		priv->needs_adjust_hs400 = true;
-@@ -612,11 +673,9 @@ static void renesas_sdhi_adjust_hs400_mode_disable(struct tmio_mmc_host *host)
- 	sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT3, 0);
- }
- 
--static void renesas_sdhi_reset_hs400_mode(struct tmio_mmc_host *host,
--					  struct renesas_sdhi *priv)
-+static void __renesas_sdhi_reset_hs400_mode(struct tmio_mmc_host *host,
-+					    struct renesas_sdhi *priv)
- {
--	renesas_sdhi_sclken(host, false);
--
- 	/* Reset HS400 mode */
- 	sd_ctrl_write16(host, CTL_SDIF_MODE, ~SDIF_MODE_HS400 &
- 			sd_ctrl_read16(host, CTL_SDIF_MODE));
-@@ -627,9 +686,21 @@ static void renesas_sdhi_reset_hs400_mode(struct tmio_mmc_host *host,
- 		       ~host->pdata->tmpport2 &
- 		       sd_scc_read32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2));
- 
-+	if (host->pdata->flags & TMIO_MMC_HS400MODE2)
-+		sd_scc_write32(host, priv, RZG3L_SDHI_SCC_HS400MODE2, 0x0);
-+
-+	priv->hs400_active = false;
-+	priv->hs400_clk = false;
-+
- 	if (sdhi_has_quirk(priv, hs400_calib_table) || sdhi_has_quirk(priv, hs400_bad_taps))
- 		renesas_sdhi_adjust_hs400_mode_disable(host);
-+}
- 
-+static void renesas_sdhi_reset_hs400_mode(struct tmio_mmc_host *host,
-+					  struct renesas_sdhi *priv)
-+{
-+	renesas_sdhi_sclken(host, false);
-+	__renesas_sdhi_reset_hs400_mode(host, priv);
- 	renesas_sdhi_sclken(host, true);
- }
- 
-@@ -682,6 +753,8 @@ static void renesas_sdhi_reset(struct tmio_mmc_host *host, bool preserve)
- 				sd_ctrl_write32(host, CTL_SD_STATUS, sd_status);
- 
- 			priv->needs_adjust_hs400 = false;
-+			priv->hs400_active = false;
-+			priv->hs400_clk = false;
- 			renesas_sdhi_set_clock(host, host->clk_cache);
- 
- 			/* Ensure default value for this driver. */
-diff --git a/drivers/mmc/host/renesas_sdhi_internal_dmac.c b/drivers/mmc/host/renesas_sdhi_internal_dmac.c
-index 8d50b652de9d..6aab5b9c522b 100644
---- a/drivers/mmc/host/renesas_sdhi_internal_dmac.c
-+++ b/drivers/mmc/host/renesas_sdhi_internal_dmac.c
-@@ -167,7 +167,8 @@ static const struct renesas_sdhi_of_data of_data_rzg3l = {
- 	.tmio_flags	= TMIO_MMC_HAS_IDLE_WAIT | TMIO_MMC_CLK_ACTUAL |
- 			  TMIO_MMC_HAVE_CBSY | TMIO_MMC_MIN_RCAR2 |
- 			  TMIO_MMC_64BIT_DATA_PORT | TMIO_MMC_TUNING_DELAY |
--			  TMIO_MMC_INTERNAL_DIVIDER | TMIO_MMC_HWADJ,
-+			  TMIO_MMC_INTERNAL_DIVIDER | TMIO_MMC_HWADJ |
-+			  TMIO_MMC_HS400MODE2,
- 	.capabilities	= MMC_CAP_SD_HIGHSPEED | MMC_CAP_SDIO_IRQ |
- 			  MMC_CAP_CMD23 | MMC_CAP_WAIT_WHILE_BUSY,
- 	.capabilities2	= MMC_CAP2_NO_WRITE_PROTECT | MMC_CAP2_MERGE_CAPABLE,
-@@ -182,6 +183,7 @@ static const struct renesas_sdhi_of_data of_data_rzg3l = {
- 	.clk_mask	= 0x200000200,
- 	.max_divider	= 2048,
- 	.clk_div_mask	= GENMASK(9, 0),
-+	.tmpport2	= SH_MOBILE_SDHI_SCC_TMPPORT2_HS400EN,
- };
- 
- static const u8 r8a7796_es13_calib_table[2][SDHI_CALIB_TABLE_MAX] = {
-diff --git a/include/linux/platform_data/tmio.h b/include/linux/platform_data/tmio.h
-index 274288a327aa..ce675324c975 100644
---- a/include/linux/platform_data/tmio.h
-+++ b/include/linux/platform_data/tmio.h
-@@ -59,6 +59,9 @@
- /* Some controllers have hw adjustment delay */
- #define TMIO_MMC_HWADJ			BIT(15)
- 
-+/* Some controllers have HS400MODE2 */
-+#define TMIO_MMC_HS400MODE2		BIT(16)
-+
- struct tmio_mmc_data {
- 	void				*chan_priv_tx;
- 	void				*chan_priv_rx;
+ MAINTAINERS               |   1 +
+ block/Kconfig             |  11 +++
+ block/Makefile            |   1 +
+ block/bdev.c              |  12 ++++
+ block/blk-nvmem.c         | 175 ++++++++++++++++++++++++++++++++++++++++++++++
+ block/blk.h               |  24 +++++++
+ block/genhd.c             |  13 +++-
+ block/partitions/check.h  |   1 +
+ block/partitions/core.c   |  29 +++++++-
+ block/partitions/of.c     |   3 +
+ include/linux/blk_types.h |   4 ++
+ 11 files changed, 268 insertions(+), 6 deletions(-)
+---
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+change-id: 20260428-block-as-nvmem-4b308e8bda9a
 
+Best regards,
 -- 
-2.43.0
+Loic Poulain <loic.poulain@oss.qualcomm.com>
 
