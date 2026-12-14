@@ -1,83 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232026;
-	b=QpUvrHwRd2SH42qP53FK/PNLb4MlyOLxZI8UBA+7jGJnhGPjA0DwrbXaDM9ipYx8P5eM
-	 hdnlR+ZNgk/rxnZMcqclHG48lTkS7Z8NjASeaDjaKYyHVGj9kOW9WKAn9teoYSl8kC4Ku
-	 sWxkyaBA8n5Oc4k169WIaSKBSYlD2ERCXwENP8qG5309rE4zLTrgupXyam4k1XdBeclr7
-	 25djYoi2sjfFhrt2IbE6aa7cQGSwteQPzU7lpMbbdyiUQJWhNVSIWu2S5WBAfbOQBnZHV
-	 ULAP/LdOpHUCF5nN/P/83jpG0mxo/R3LKy1zsJ9ygTYGqTicaS3eMzyOxCQ98SYqZzQ==
+	t=1797239282;
+	b=vm4EKfjIxRDpER3r3kKRrbRP9VYyzWe9IKIxswIIHy/H6Ka/XwvGVPDYBs3NIWiIDVuC
+	 +baJn/iPN25gRowzBP3ellQdbwGI85aSPBxJaye98Fy1gjtDqcj6gnARf8+THKrprr8oA
+	 PUJ514HGOWFciz1A36AN4G/Wz8r8WRJhhOrD9DWT3QXLqtgk7QcaIB2zecYVlv1oBaLJR
+	 BhxqJDyKOSnfn72D4wZwJ4jFRBmtEMAGPkbrvgXv+fCTwZX4UUIYfcIWqKFFyPGapxwJ6
+	 EGxU6bnMJA6VvHii+srbce44xAnivgSdzPdF2wKaZUEblFnHa+yzWlZaOHBuU7xqixA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232026;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=rcXkcQEivX9zKxjbkCK+LjPPLtFbj12iJgZ5Go8gbCM=;
-	b=Ip9476ttNXnnxQJg/CHeWFQgE/WKqM+PASbM1g8fuNAPfEI83uNeo9hUCn2Hx0U52Am+
-	 iSfmBPCU6Wyl2LwZIA5STHy+bBJWTCZi8PfHtxQlY3RLQ1uxPkAKKGQkVjcDJRGEVzyRp
-	 syrHCbQriquNgZaOAJ9bmE9cZ6Z5p1PTEoE1ic88CjhhuzNi/9BMHKwzHGzBlQwltHL8q
-	 wOqlj4wJWXU0+LuNzQj/REcJvzQJ8Qm3XJHIz/u26n5mBgKQBOg+a7YgI7eH190ZiTvGj
-	 WiUJ2g903H3prQGCvezhhTnZasu9BTrrB5f3o9B63FcqIYsoBR8/+P6QWehmg5rNAsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239282;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+dsiee7UNVogrd6x/mJSfRW1k57x8gV+JrmXQSxMh70=;
+	b=YStgJaBF3kkWRucG0R+RjKm7skKcT8XUFlBmhTAf9ZHxBP0/0Kzly21rJAE5AtBRB7RG
+	 QAGkTLbgiK8FCYlTbPLGHtSchmcIbxw6cH2tEgmycDSWI+85EIItK/ckmaD4zStpxIDOo
+	 g2N3HnOqFrPKwGHFhyHFxr9JT93r0ioTZPn+lWL6CsdwobRaE9wSLzOppm6vQ4mRLw8/B
+	 ExdMuFIgv7BbpFlbENfL2zsIPZIZTmQgfrjl58EGC5FMejR8qREAjYGlwzzye3sZEz4Do
+	 EFTy+NM6p9kEUPxWPL35VqP+230vu8EWNFrZ2uKZHLIS8cWO3PtyO028Pq4K+UIzaRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R+rJgEIw;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkKlxaLp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F02606A327;
-	Mon, 14 Dec 2026 07:07:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3F02606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF856072387;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R+rJgEIw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797232025; x=1828768025;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=rcXkcQEivX9zKxjbkCK+LjPPLtFbj12iJgZ5Go8gbCM=;
-  b=R+rJgEIwH9VT/vdzgKM+y7VnMpUOIt4tBdKreY0mbTIe+OoA7fZko11p
-   CzRSx3pQuMLXxLnIuGPKWsogvLMdK0Hk5ujN5ApXJeHqzJMlM+eTlOS4h
-   wQp814GH84vsB9DiAhT4Vl2aZbsn6DwcCs8gCIZy3GnRHRgyHWKhgxojs
-   KU1SWsp99ab2/qLoGbu/vPpDKUgkBT3CCY+ZC4Y7hGcp0iR68MQj2w5gm
-   VTHWEvAD1WyzJYkIBw4SuKTit2p2xdF6zEmOt62OwlkKyENAnp9M9szTg
-   WihCfYIOrUxRBV7++n27+fme0iGAqXcEVsJT8Aj38YgEJVfDLKlwqWBO4
-   A==;
-X-CSE-ConnectionGUID: A8yqMFjOQjWvF1m13gvSvw==
-X-CSE-MsgGUID: Hs3FT77nRWeLGYmxbBMz8A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6256830"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6256830"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:07:04 -0800
-X-CSE-ConnectionGUID: hNsZRBr9S36pqp5Tseoa1g==
-X-CSE-MsgGUID: qgjGSJ7oTmOFfbbu55I1Aw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18530149"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa013.fm.intel.com with ESMTP; 13 Dec 2026 23:07:02 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xd09D-00000000GCV-1SkX;
-	Mon, 14 Dec 2026 07:06:59 +0000
-Date: Mon, 14 Dec 2026 15:06:35 +0800
-From: kernel test robot <lkp@intel.com>
-To: Kamal Dasu <kamal.dasu@broadcom.com>, linux-mmc@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkKlxaLp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45A651F02836;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239282;
+	bh=+dsiee7UNVogrd6x/mJSfRW1k57x8gV+JrmXQSxMh70=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JkKlxaLpXfmBRnze9Wzxi8Bdp6oEkHnft/olsRG5Q9xudXWlgjjq+LslNG86JbCyI
+	 uMohBKEldTWt1QpmQ8wXp8OY62afCHIaknPAxKN/0jzQDXwo8lkbxkXiUVWj7jZHK/
+	 9mB/j+Yjeg0yfRjM/RmQlfXZQubiy6HUBW0LeZBgXCKM6XWEfMxiXBTi2PNF4lNdeN
+	 +LBCdnqGnDuO2exhXHjX/qPeRghjbn3NjjUHSeLW0axZV/OHXcjaKQxE75Je9SNwR9
+	 TihrNkkY5dOLtj6msXjXxJkk8EI4PV+HpCjiTYWKrxogxK2J/N+C33VoWonseRIqkF
+	 mRHOTGAdTsuIA==
+Date: Mon, 14 Dec 2026 10:08:00 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org, 
+	linux-mmc@vger.kernel.org, stable@vger.kernel.org, Aaro Koskinen <aaro.koskinen@iki.fi>, 
 	Ulf Hansson <ulfh@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Kamal Dasu <kamal.dasu@broadcom.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 4/4] mmc: core: Add MMC pstore backend driver
-Message-ID: <20261214145602.QBgNgbvw-lkp@intel.com>
-References: <fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu@broadcom.com>
+Subject: Re: [PATCH] mmc: omap: use host->dev in the spurious IRQ message
+Message-ID: <20261214-adaptable-whispering-skylark-b3bac9@quoll>
+References: <20261212073427.3131600-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -87,44 +57,121 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu@broadcom.com>
+In-Reply-To: <20261212073427.3131600-1-yuanfuxie@stu.pku.edu.cn>
 
-Hi Kamal,
 
-kernel test robot noticed the following build errors:
+On Sat, 12 Dec 2026 15:34:26 +0800, Yuanfu Xie wrote:
+> mmc_omap_probe() requests the interrupt at drivers/mmc/host/omap.c:1466
+> before it creates any slot.  Line numbers are from master b3b75d4f18c4;
+> in v7.3 everything up to :1385 has the same numbering, but the
+> devm_kzalloc() call there spans two lines (:1386-1387), so every
+> statement after it sits one line lower (:1414, :1467, :1487).
+> request_irq() publishes mmc_omap_irq() and unmasks the line, and the
+> first slot is only allocated by mmc_omap_new_slot() at :1486, which sets
+> host->slots[id] at :1292.  host is the zeroed allocation at :1386
+> (devm_kzalloc_obj(); devm_kzalloc() in v7.3), so host->slots[0] is NULL
+> throughout that window.
+> 
+> An interrupt that arrives in the window, for example one left pending by
+> the bootloader or kexec, finds host->cmd and host->data NULL and takes
+> the spurious path at :733.  The dev_info() at :735 evaluates
+> mmc_dev(host->slots[0]->mmc) first, so it dereferences NULL before the
+> status check at :737.  The fault happens in hardirq context, where it is
+> reported as "Fatal exception in interrupt" and panics the machine.
+> The window is narrow: from request_irq() it spans pdata->init(), the
+> workqueue allocation and, inside mmc_omap_new_slot(), the mmc_host
+> allocation and three optional GPIO lookups before the host->slots[id]
+> store at :1292, so the interrupt has to be pending when request_irq()
+> unmasks the line and arrive before that store.
+> 
+>   BUG: KASAN: null-ptr-deref in mmc_omap_irq+0x51f/0x640 [omap]
+>   Read of size 8 at addr 00000000000000c8 by task swapper/0/0
+>   Call Trace:
+>    <IRQ>
+>    mmc_omap_irq+0x51f/0x640 [omap]
+>    __handle_irq_event_percpu+0x115/0x430
+>    handle_irq_event+0x59/0xc0
+>    handle_simple_irq+0xdf/0x100
+>    handle_irq_desc+0x60/0x80
+>    irq_work_single+0x94/0x110
+>    irq_work_run_list+0x46/0x60
+>    irq_work_run+0x18/0x30
+>    __sysvec_irq_work+0x51/0x210
+>    </IRQ>
+>   BUG: kernel NULL pointer dereference, address: 00000000000000c8
+>   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> 
+> 0xc8 is the offset of mmc in struct mmc_omap_slot.
+> 
+> Report the message against host->dev instead.  It is set at :1413
+> (:1414 in v7.3), long before request_irq(), and a spurious interrupt is
+> a property of the controller rather than of a slot.  The interrupt still
+> has to be registered before the slots are created: mmc_omap_new_slot()
+> calls mmc_add_host(), which starts the host and issues commands that wait
+> for this interrupt.
+> 
+> Fixes: abfbe5f7854a083ca324282bf7e39f10bc438313 ("MMC: OMAP: Introduce new multislot structure and change driver to use it")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+>  drivers/mmc/host/omap.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+> 
+> Tested in a QEMU guest (2 CPUs) on a v7.3 kernel with KASAN and
+> lockdep, with omap.ko built out of tree on x86_64 from an unmodified
+> v7.3 drivers/mmc/host/omap.c (two ARM-only I/O helpers come from a
+> build-time -include header, so the driver source is byte-identical to
+> the tree).  The module was bound to a stub platform device "mmci-omap"
+> whose platform data is allocated by the stub (nr_slots = 1), whose
+> registers are a reserved 4 KiB page that reads zero, and whose interrupt
+> is a virtual irq_desc with dummy_irq_chip/handle_simple_irq, raised from
+> an hrtimer through irq_work, i.e. in hardirq context.  A kretprobe on
+> dma_request_chan() turns the -EPROBE_DEFER of a boardless boot into
+> -ENODEV, and pdata->init() returns -EIO, so probe tears the interrupt
+> down right after the window instead of driving the fake registers.  A
+> kretprobe on request_threaded_irq() then held probe for 1000 ms right
+> after request_irq() returned, and the interrupt was raised inside that
+> widened window: 5/5 runs on the unpatched module produced the report
+> above, each ending in "Kernel panic - not syncing: Fatal exception in
+> interrupt".  With this patch applied the same run raised the interrupt
+> in the same window, printed "Spurious IRQ 0x0000" and reached the end of
+> the script, 1/1 run.  The unmodified window without the kretprobe delay
+> was not measured.  checkpatch reports no style issue; its only complaint
+> is the missing Signed-off-by.  The order is the same on master
+> b3b75d4f18c4, where the patch applies.
+> 
+> A reproducer is available privately on request.
+> 
 
-[auto build test ERROR on linus/master]
-[also build test ERROR on v7.4-rc7 next-20261211]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Kamal-Dasu/mmc-core-Add-panic-context-host-operations-for-pstore-backends/20261210-180454
-base:   linus/master
-patch link:    https://lore.kernel.org/r/fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu%40broadcom.com
-patch subject: [PATCH v6 4/4] mmc: core: Add MMC pstore backend driver
-config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261214/20261214145602.QBgNgbvw-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214145602.QBgNgbvw-lkp@intel.com/reproduce)
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261214145602.QBgNgbvw-lkp@intel.com/
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
 
-All errors (new ones prefixed by >>):
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
 
-   sh4-linux-ld: drivers/media/i2c/tc358746.o: in function `tc358746_probe':
-   tc358746.c:(.text+0x1d2c): undefined reference to `devm_clk_hw_register'
-   sh4-linux-ld: tc358746.c:(.text+0x1d38): undefined reference to `devm_of_clk_add_hw_provider'
-   sh4-linux-ld: tc358746.c:(.text+0x1d3c): undefined reference to `of_clk_hw_simple_get'
-   sh4-linux-ld: drivers/mmc/core/mmcpstore.o: in function `mmcpstore_rw.constprop.0':
->> mmcpstore.c:(.text+0xa94): undefined reference to `__moddi3'
-   sh4-linux-ld: drivers/mmc/core/mmcpstore.o: in function `mmcpstore_register.isra.0':
->> mmcpstore.c:(.text+0x1038): undefined reference to `__umoddi3'
+Best regards,
+Krzysztof
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+
+
+
