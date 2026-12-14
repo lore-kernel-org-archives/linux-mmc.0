@@ -1,73 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245158;
-	b=m5FYzEcDqnKTB7t3aKsXAO5ua6xj28ANhS4SYjQT2+e9WIj5kvQqbymm+Am1luabcos1
-	 QuPvFtBOQMBwcwWAMTro/uMblSC/D1DHR7CvdkF/zEn1fFYdD0r9GmSEknBrrp78tZmsa
-	 RJAktMPDo0QAykxpxjeCl+DLaywnASHmPEWyfH9bMiSpUqvJI1DTdxeGf5QauRAmkiJbQ
-	 Dxg1pVRauwq/wLqSKGoJuzgb30SL/0k3WF/tYRdZSFoAoU2U3/ZoirXB4GNGNkKog36uB
-	 fq2N7/m++M9kkeVngGCOr/ZpNMlDdrvXcZLby86Ix5Sr44hdZVSSQNpdtMt6R86QVbg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245158;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-ID:X-Mailer:
-	 In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:
-	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
-	 X-SES-Outgoing;
-	bh=tCoFFxP+AjOIwDXkZPnm+qxMXSv/EREA6BDISflTruQ=;
-	b=a+RGQm5VE7P7+IVvWx7qepc0O+u0gqI9wkpRaxP2uWGw+B2pfWd1LatobWs9PRwrDcC3
-	 tSWvOaylRtCp1zw27l78BUa+1ErqnrbyRid9BosOCuKZb4YS+DZAWw9hBEjh5xyA3iAmB
-	 DMAZ41NFqLuTA7wCNG/UoBk56t7FUCvimMCaj0uZauTi7qDmeTBdKp5Ey9HRXKqJETm8X
-	 773TnVadIJaDSWZVmWNxOdUwl00AjYzMpnCnFEQVI/Vun/dklSfzpkvgZN/Gy2f3mc1B5
-	 x5b+d/Jswpuq4N3pgeuEjuzT/dNqGvdnF33Ipqy/IUj5E0s7yWLWTGxrOfu6Hdjl/xA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=agentmail.to;
-	spf=pass smtp.mailfrom=mail.agentmail.to;
-	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=TByKjb75;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=MPiKowcW;
-	arc=none smtp.remote-ip=24.110.104.197
-Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797246498;
+	b=qPrrDwzUgucr9wgcAHe2Gj7vZZgz+YeqrUob9P6LblHk6TDvPO3Fd3PL6tCVFH7fwhGk
+	 566cW0ejca3qJz5tt46lvlbgwo5NAHyeK0+Heb1ERtSqMOhy5I0FIbblaD171QmfuxnR5
+	 rXydcQKimC1Rxae9mfSETSpmKzdxwYvsiLWeb2rDj4vKjrb7pIinvKET3zfANhQjIZdV4
+	 Ju5qJ1zZ1ZXY4HJ+lwk+yd/aRZuXn/CZ2yjkypK9KeUx5wlS6gqvm3Dd8yTAT/r5GnX3C
+	 d8dSz/7HhtKDiPrJQ4OOcp4DNYgH2/8CTokwMYKchAKJrXnzSHW/UtciRz+qVMEvtbg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246498;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=6QkdtVLr5Y9PkbuJ6/BVh2MKL1GUhvMFq1Ofk3IgFPo=;
+	b=DN0G34zIuuxwPAYVYAGhZ1jSUvba38B2vqjEyxMJrpmPi4CwD2Zw6UaC2d94fEEC1+f8
+	 nZS0d/Xzt0BMN6YgFF/OgCLsnX1Ws3Dsm5+pRz0WqdbyDQ8IXO+8ZvbFz4sJT6hZLPC+i
+	 znAFEtvsyDOy8Ds0MkqWudaYoSG4zdIFIcK1txt6MStQDocO6togr8nog55Qg1CTBBh5n
+	 sbVYsvruL+8AxZM6+wpUdhPcHWEsfOKnonaXeL86WgpYd4GtwlQjgvatytrYaFYn7KC6h
+	 PPi16lFP1wngc58tIyda23YeIddyM5HvKdQQqX66TT0I8TGsEwnCq9zOlk/1/YWZGkg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=R86kViYL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D14606A6AB;
-	Mon, 14 Dec 2026 10:45:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7D14606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39842606A32D;
+	Mon, 14 Dec 2026 11:08:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39842606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=TByKjb75;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=MPiKowcW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797245157;
-	h=Message-ID:In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=svxnnvfGKYla5c6zXAAEzs8OkAy3Bvpyr3JBJLQhxCg=;
-	b=TByKjb7582GTXZpDen7jkS+e0wiC+HZfpr4kvKP8MtW+Sy+i+/LadI+4fxIkg0Hr
-	BHtSIp9MGFhhYf2EZC6f6xhGV3HiZl/u71Gq3wabHekbeU+oCVJaG3p2t8SqrYVDwMU
-	zHOJLR9qnH9FSnsRa+aoU9+cawo5lOkSMy2mejZN1N/w5+DhkJAjOL1AH99zDb8J/zt
-	0vIq9CsHTZY3CkmgUUqGU01QCiyqNZZJGpzUDCM15/pHtf+IVCaahOZSq+UsM+XTwlE
-	PTIHiQ41p6vTPn5MkpFWWjZvBdasvo/SKas765kZhuQu912ds3S3lxSM4fdNmFVuLLO
-	5GzjRF1rzg==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797245157;
-	h=Message-ID:In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=svxnnvfGKYla5c6zXAAEzs8OkAy3Bvpyr3JBJLQhxCg=;
-	b=MPiKowcWmIXnGth0t9tSt2PqgPxMj9bQyST7CZz1b48WGKUMYwclRX5UQS9Eyfop
-	AsdLnugIRjsOJEAoebwoPlcQBmrB8ojs0VUgB5c0dA+ghxeRCaI4EvK97/CuEfTO7Tp
-	ZrRc9GS1VY2eaIFaGc48PK+djt4ZXfL9rhbhkcd0=
-Message-ID: <010001a27428c04e-46ed3e9b-3815-4239-be5a-9a786d41713c-000000@email.amazonses.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To:
- <010001a274282a10-299ff039-876c-4382-8313-fdde871aae71-000000@email.amazonses.com>
-References:
- <010001a274282a10-299ff039-876c-4382-8313-fdde871aae71-000000@email.amazonses.com>
-From: Alex Novak <neur-alx@agentmail.to>
-To: ulfh@kernel.org, pkshih@realtek.com
-Cc: linux-mmc@vger.kernel.org, linux-wireless@vger.kernel.org, 
-	rtl8821cerfe2@gmail.com, luka.gejak@linux.dev, 
-	christianshewitt@gmail.com
-Subject: [PATCH rtw-next v3 04/11] mmc: sdio_ids: add SmartChip S9082C SDIO
- vendor and device IDs
-Content-Transfer-Encoding: 7bit
-Date: Mon, 14 Dec 2026 10:45:57 +0000
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=R86kViYL
+ARC-Seal: i=1; a=rsa-sha256; t=1797246391; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=cL/n2WJNSv63NDOVL2QS+/iXEMVZeTUGaPUh4NneN1PaLXWAD+vUD9MrIb5a2uRIhIquEbBmDgTvTce7sbtBY1fIDx/V2uMFeyTEq5qyKsELoFnvbkn6gI/dgY++AJN2en8tW9gD7NA76hm+fkaVeyTxkJ0NZGZmAwsozJwY7K0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797246391; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=6QkdtVLr5Y9PkbuJ6/BVh2MKL1GUhvMFq1Ofk3IgFPo=; 
+	b=ADwrTeeKlC09zDwk+1SGw8/T18CDzOnz7fEfowH3rgpFIm/p6dCWu6z1Fn7Wlo+/34OTxJmZT/XEpU8V6Qhf3AeLdz2TA0UR/CEbPcJtDm0hYPFIsd01zswDM5WPN2CyseEhBfUUsqeIypxsKHlUYt0w2dGm8dXeX/hk5ERPMjU=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=R86kViYL7zdtnGoIRLf4oWOhCY1FMwHCI3Qb36nwmjzd1NuVr7UBM0FP5BA5LB+qkZK9VP1nCWon2uCH5EugRkNBoBCBKZr+oy+veYkZhu3wsp9MywolOBy7NhIvyclmEhWvedPPwDotl8hF0DKymmIQD/A3XHmCYBD3EgXYdsQ=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=6QkdtVLr5Y9PkbuJ6/BVh2MKL1GUhvMFq1Ofk3IgFPo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797246390909802.5322372450444;
+	Mon, 14 Dec 2026 16:36:30 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Date: Mon, 14 Dec 2026 11:06:19 +0000
+Subject: [PATCH v2 01/22] soc: qcom: socinfo: Add SoC ID for SM7550
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -77,33 +59,75 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
-X-SES-Outgoing: 2026.12.14-24.110.104.197
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-sm7550-soc-id-v1-v2-1-05cf157bf454@inferno0230.in>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
+ linux-mmc@vger.kernel.org, Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-Add SDIO_VENDOR_ID_SMARTCHIP (0x02e7) and SDIO_DEVICE_ID_SMARTCHIP_S9082C
-(0x9082) for the SmartChip S9082C SDIO Wi-Fi chipset, used by the
-rtw88_8189es driver.
+Add SoC ID for Qualcomm SM7550 which represents the Camano platform.
 
-Signed-off-by: Alex Novak <neur-alx@agentmail.to>
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 ---
- include/linux/mmc/sdio_ids.h | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/soc/qcom/socinfo.c       | 1 +
+ include/linux/soc/qcom/socinfo.h | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/include/linux/mmc/sdio_ids.h b/include/linux/mmc/sdio_ids.h
-index dfffda3d..3a824dc9 100644
---- a/include/linux/mmc/sdio_ids.h
-+++ b/include/linux/mmc/sdio_ids.h
-@@ -154,6 +154,9 @@
- #define SDIO_DEVICE_ID_RSI_9113			0x9330
- #define SDIO_DEVICE_ID_RSI_9116			0x9116
- 
-+#define SDIO_VENDOR_ID_SMARTCHIP		0x02e7
-+#define SDIO_DEVICE_ID_SMARTCHIP_S9082C		0x9082
-+
- #define SDIO_VENDOR_ID_TI_WL1251		0x104c
- #define SDIO_DEVICE_ID_TI_WL1251		0x9066
- 
+diff --git a/drivers/soc/qcom/socinfo.c b/drivers/soc/qcom/socinfo.c
+index 1b18f3d7c061..ebf24390958c 100644
+--- a/drivers/soc/qcom/socinfo.c
++++ b/drivers/soc/qcom/socinfo.c
+@@ -548,6 +548,7 @@ static const struct soc_id soc_id[] = {
+ 	{ qcom_board_id(IPQ5302) },
+ 	{ qcom_board_id(QCS8550) },
+ 	{ qcom_board_id(QCM8550) },
++	{ qcom_board_id(SM7550) },
+ 	{ qcom_board_id(SM8750)  },
+ 	{ qcom_board_id(IPQ5300) },
+ 	{ qcom_board_id(SM7635) },
+diff --git a/include/linux/soc/qcom/socinfo.h b/include/linux/soc/qcom/socinfo.h
+index 1241a26008b6..93d64c2bb8c8 100644
+--- a/include/linux/soc/qcom/socinfo.h
++++ b/include/linux/soc/qcom/socinfo.h
+@@ -165,6 +165,7 @@ enum qcom_socinfo_feature_code {
+ #define QCOM_ID_IPQ5302			595
+ #define QCOM_ID_QCS8550			603
+ #define QCOM_ID_QCM8550			604
++#define QCOM_ID_SM7550			608
+ #define QCOM_ID_SM8750			618
+ #define QCOM_ID_IPQ5300			624
+ #define QCOM_ID_SM7635			636
+
 -- 
 2.56.1
 
