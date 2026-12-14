@@ -1,101 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269714;
-	b=yooMdHCR87MolRuruR5Jj25ppD2GqAseVW2IdI0rseM+jqHO8yKj53v14XxWb2tVSmf2
-	 qnTuSLZ8Dxhyot1Mjkh9mKD/899n4GwKJjr3NTCOVQBFc/Ftp6GZciH0SQOg0xBi9GrQc
-	 SApjHMk0IhjFGIszViTMv3RV5vN09epCoWlkNQ7xifweP4JxUbWlpS3Rg1wzgltvg3ixr
-	 aDVS97CCeZ/okIDr77v014sd9nzWQnIHdi4DB1ITBJs1EAhnWhVEYV4lBc0aB34JJ9P3J
-	 Qvtb4nbPd4gw0r935iFgpOultIJziNTopwXjLOQsHTn6452tArme8T0AA7bqaPr8wLQ==
+	t=1797272472;
+	b=HDurirpT8zCDQa3MBcoi4Nle+xq/lIH9so0Zb3jiYiN5GnUkXYm10PB7DFizOkITG+GL
+	 VVkoTouycQfj52CiHBD2raAmKUdPfZWweBkf6NhAOTrhXDh9fGOeP1nYJACDTT0vpbcn7
+	 2eHgiLpMuatTryoFlnz8gqzBn+fyC3QX3A43b4+i0AHRBxfor9FYgjOS9b7YrxoFyG+Fl
+	 49Uh+CpbpLr7NIpvNw7kA0yUZ5kUaX/5BZHKQhYCELRw12PU6I7OKu39aZui80Jl9VIYi
+	 GQ6BPutHKyTcuaOcUIFndmuKTmUR5XRYBbvRkDeRCIrTZw9svXQWAtszKU7yWmJ+0TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269714;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=M4ywIaeBE32rDH+riwKySxgPsUcBxKm8yB2Zo1m1NGI=;
-	b=xTywB5/c5mUPI1SIL4shn0F6P2JjjfayqDrq1wSKSrk72ulrcWNsZ0bjXb/9V8DSDI76
-	 djf0JDaHvbYtOQb8m8MLJOnv6C2P7ZTqE9st3vv/gDPVfP0n8seiQt4IUQ7a+wd3rKdrK
-	 DiAemdm9tNol5jvwpucrc7Ej77i7eIYQsFFvS/ngVWElihvi1p3ExCL/JN/rUXxwJkIvx
-	 8fpU83JyMWa6qu8z8lgoFI/cq6SdE6wQIxkokCfxMf+SSuabUuq/Qh585P9CcJUAzro10
-	 Xm6Tiw0tjVfy1ebNpURlD6WdY5QDxz/sBYHepIU7OJzbvvSl6RyM1eErxFbHbV3UpYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272472;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=ZgKwZ2asAPzkxHRiInrtd0a7JN1bjeBEi2NeVskWmSE=;
+	b=CoZV3ZPpusfuSoS5W3gkegL7Jof5ZKGQQI1+PMXGtV2ixl/nDMm2996MC/dhyugB7foX
+	 nzq5heI/5vgWPn6R1M2Nu7N+aIAIuW2ehBJRmJ4+GcYcsMi6y4AaYqzVEi9Pety7wtmMn
+	 WqQ8JC+uHLXAFxz2yq0AKUpsjrS7WpuhjEhFH2Ed0MEFsLqBrn4qA5o8/6hTt0Ngl3KpN
+	 Y6E+AEK0Cg22FmE9pMF7ywHtCgCs7keYDS+lvc8zWdYKXnycY2P3hIZ286qKROJhDFsQk
+	 t6mKc/fg7ece47w3tLvhZBcETtu4SSHo7RRcRyIVQXlSjwB2LojubjhYBg/fAvGVIzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7XTylbu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rBf/48Rr";
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D660E606A31D;
-	Mon, 14 Dec 2026 17:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB3B606A327
+	for <linux-mmc@vger.kernel.org>; Mon, 14 Dec 2026 18:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB3B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7XTylbu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B64C91F01564;
-	Mon, 14 Dec 2026 17:35:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269714;
-	bh=M4ywIaeBE32rDH+riwKySxgPsUcBxKm8yB2Zo1m1NGI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U7XTylbuesesrMk6fzBucvuLcPWpx8U332typXRihncCum+FaojsM+LQhe435D+dx
-	 DO1atLHrMj9rCQj4JZRhw+yvfhvFqonmyjl0goAm+cidWWMqJT/ILH3wBFrlAWJH0N
-	 M5tz43puVGT258zvAmegkxOpPNdNlvG2BPRg8GmGaUi3nww3SQqG6iNY8ysvwNXcBQ
-	 ZXTgv648HJ29UWf0Qs/MEYkuQW9spbxrsQyScDerhNJw736Wjx5dcOcOD1yIttYGw1
-	 cZUnPq7tD0U88ZE/F1C0zo+c88mc0SLQ7xyXBCv9YDp1sdap/TvPxI+Ob9WdQm+p9F
-	 qyUJCB7iqahSw==
-Date: Mon, 14 Dec 2026 17:35:02 +0000
-From: Lee Jones <lee@kernel.org>
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: linux-kernel@vger.kernel.org,
-	=?iso-8859-1?Q?Michal_Miroslaw?= <mirq-linux@rere.qmqm.pl>,
-	Niklas =?iso-8859-1?Q?S=F6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
-	Al Cooper <alcooperx@gmail.com>, Alex Dubov <oakad@yahoo.com>,
-	Allen Pais <allen.lkml@gmail.com>,
-	Apelete Seketeli <apelete@seketeli.net>,
-	Aubin Constans <aubin.constans@microchip.com>,
-	Binbin Zhou <zhoubinbin@loongson.cn>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Cavium Inc <support@cavium.com>,
-	Christian Loehle <christian.loehle@arm.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Georgi Djakov <djakov@kernel.org>,
-	Guangshuo Li <lgs201920130244@gmail.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Hiroshi DOYU <Hiroshi.DOYU@nokia.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Jaehoon Chung <jh80.chung@samsung.com>,
-	Jan Glauber <jan.glauber@gmail.com>,
-	Jarkko Lavinen <jarkko.lavinen@nokia.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Josua Mayer <josua@solid-run.com>,
-	Juha Yrjola <juha.yrjola@nokia.com>,
-	Kamal Dasu <kamal.dasu@broadcom.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Lars-Peter Clausen <lars@metafoo.de>,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-mips@vger.kernel.org, linux-mmc@vger.kernel.org,
-	linux-omap@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Paul Cercueil <paul@crapouillou.net>,
-	Phil Blundell <pb@handhelds.org>, Pierre Ossman <drzeus@drzeus.cx>,
-	Pramod Gurav <pramod.gurav@linaro.org>,
-	Ritesh Harjani <riteshh@codeaurora.org>,
-	Robert Richter <rric@kernel.org>,
-	Samuel Ortiz <sameo@openedhand.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Tony Lindgren <tony@atomide.com>, Ulf Hansson <ulfh@kernel.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-Subject: Re: [PATCH 00/13] mmc: Assorted bug fixes across MMC host drivers
-Message-ID: <20261214173502.GO4353@kernel.org>
-References: <20261123191703.179283-1-lee@kernel.org>
- <CAPx+jO84v7nKe7h+x00MiDw1ZC19Q7t9rjwTMuiOO63ZVSq-bw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rBf/48Rr
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so37721305e9.3
+        for <linux-mmc@vger.kernel.org>; Mon, 14 Dec 2026 10:21:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797272470; x=1797877270; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZgKwZ2asAPzkxHRiInrtd0a7JN1bjeBEi2NeVskWmSE=;
+        b=rBf/48RrLdhiizlkfYpJKwTDVdHjdEmVtcDFonVxJ+VGYSetu/YcSDSmd5aQ24kexx
+         tCNS90yF6ywclJlOnjYBt/JQ+Xf6c3yu5DS9IyhptQ8opwmq05Bt9s4cWt7I/MyGGTfj
+         W5ZqctUaXbaHVPZTAwtIqFaTgWiJCO1dQFhRi3eZrIWN1vcOVfTT+PcPWZOyX09IFI24
+         qOiyzbHR1utRP4Cz3vWcPgm/8ap2qyR0foMc868ejSizcCy6EGA6VjHR3Uwv2zt5lP/d
+         QcRq8+w6nB6mW8Wt+rAvu/sYRg+lWfTjAa2lGs8xQVtd5iv/gZevZkH1YQYSGQUeJJd1
+         mAbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797272470; x=1797877270;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZgKwZ2asAPzkxHRiInrtd0a7JN1bjeBEi2NeVskWmSE=;
+        b=nMjWqw1C0RgzjIeNDFk7/PUcp/yOVUDJ4vnGRFk/rJgv91dmU74vJoQ2pjdaKD+yFy
+         LTlJAfLwFtXhGhU3FfteG/EfbzQ7/DtWY1ycUQHmzhwd8cK+LjIaCHdEoo8VwQslNv44
+         Ylp47u4+ESPt5ifZjgPH0nj5JV6u5Bfkks3l/tkojZ72Eq9fSRsqdB+M4ktuBumkd2VE
+         w2XoChSVtLM1nsS9ZHlcXAmKcXZaAJ1WY827EGwxXRrNIjbzxahe6jjPiOIMJq9tRUR/
+         jahCX9bvNyGHwGAw5aCmegdqUQbPf9hs5sH3C5/gNRfQ+plctMUAjjHIiaTe90XfkJt/
+         PkDA==
+X-Gm-Message-State: APuU4Z86DZ/d4Nw4gGLEpeHCqusuWFMAVSBUlb51o21ZLmhZtOVnc1Lf
+	/4IBVYrmLK/U7mrrMGLSGWp+JAuTrqogNu1cp49byjgMxUuBEY6bPQk7
+X-Gm-Gg: AZFdTZcf7q/59KyuPrbGMkaZAfd/Q+A3E3PhqouzyL7i4caxR4gJUX7fpV2Jt9zvobQ
+	vxGS0wRpyysCyHZZPiJImeWrOBN42Gtpu6mfiS9qUJotfl02kZT/VkDZt/TPWM5aGbDTx4Ohzw7
+	MU0D3rc3OLB0UvEWr7PdzVKOhZLCHwIXaJYeGnzzpDUpwrmVpsRCcGkVz2hkK2WUZGy6qSb+d2t
+	j59kINmpAOyyQs9rKkKbWvmhV+cebxkEn/p9OSy3s4ohoGSOH/i1Z3NbRT+6wmkkxeRkZHDR2zx
+	jOqZqfQEYpDR1CiNU2rMeebSYHzSo758hYfdM9LHOjKAQrK8oxITJjH1gkbenkXN+lcGVKGHJ26
+	ZUyelgUpJVOPewJDX36OLuXbATfOTyqikjbfhceR1YmtVIndjz2jmTGWVVgdqNlv/zF6lesQFBQ
+	VuTzeRlVB99Tfl4ALuTAFYgupcwmsc1aa+p+17HpBHE7dSO+/3+usZFdAbSXpfeYdyoWIJwYc3W
+	nQ0Y8ul2jUZaNQyjFo2hShEbaVFbNHcs8O2OirPiXgxhLwaUr13+IlrfXTwmb9tOk0ovxrgu5kI
+	lscivPQ2y3jYCmYL6LUHO85ezP5m/rlHq8kffwNBsBKRkbgupLq0lyxZYbDuPewNxw==
+X-Received: by 2002:a05:600c:b8d:b0:4bc:2bf9:ed2c with SMTP id 5b1f17b1804b1-4bc36816e5emr131105135e9.4.1797272470214;
+        Mon, 14 Dec 2026 10:21:10 -0800 (PST)
+Received: from [127.0.1.1] ([2a00:23c4:a702:d301:ee9e:26e7:a321:f165])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27beed39sm334614085e9.1.2026.12.14.10.21.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 10:21:09 -0800 (PST)
+From: Biju Das <biju.das.au@gmail.com>
+Date: Mon, 14 Dec 2026 18:21:08 +0000
+Subject: [PATCH v6 1/3] mmc: renesas_sdhi: Add macros for RZ/G3L
+ SCC_HS400MODE1 TMPOUT values
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -105,56 +92,76 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPx+jO84v7nKe7h+x00MiDw1ZC19Q7t9rjwTMuiOO63ZVSq-bw@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-sdhi_hs400-v6-1-03c8ec67199b@bp.renesas.com>
+References: <20261214-sdhi_hs400-v6-0-03c8ec67199b@bp.renesas.com>
+In-Reply-To: <20261214-sdhi_hs400-v6-0-03c8ec67199b@bp.renesas.com>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797272469; l=2000;
+ i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
+ bh=k6XKtZMcL3pYOfd1FUcuLH4SH0XAA4ICj0qURM/wJ4Q=;
+ b=5gMvMiyVdY07Yby0jK06T3pLNsG26mj/6Z8vsjypQ3klYrBM6vPkQCrSRyCgtQY4mNOuCZS0S
+ HtbT28l24R9AoSN44fltw8rPPUiYDEABzpYfHytbvcPm5SKQhEVBMq4
+X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
+ pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
 
-On Mon, 14 Dec 2026, Ulf Hansson wrote:
+From: Biju Das <biju.das.jz@bp.renesas.com>
 
-> On Mon, Nov 23, 2026 at 8:17 PM Lee Jones <lee@kernel.org> wrote:
-> >
-> > These issues were reported by Sashiko.
-> >
-> > None of these changes have been tested on physical hardware.
-> >
-> > Lee Jones (13):
-> >   mmc: cavium: Remove MMC slots before destroying slot platform devices
-> >   mmc: cavium: Prevent slot_pdev[] out-of-bounds write during probe
-> >   mmc: sdhci-msm: Resume runtime PM before accessing registers on remove
-> >   mmc: meson-gx: Fail request when descriptor chain DMA mapping fails
-> >   mmc: jz4740: Skip DMA cleanup in PIO mode during post_req
-> >   mmc: renesas_sdhi: Guard host->cmd access in internal DMAC issue work
-> >   mmc: tifm_sd: Synchronise timeout handler with request completion
-> >   mmc: omap: Shut down cover timer before disabling cover BH work
-> >   mmc: renesas_sdhi: Disable internal DMAC BH work items on release
-> >   mmc: jz4740: Apply DMA max_seg_size limit to unified tx-rx channel
-> >   mmc: dw_mmc: Disarm central watchdog when ending a request
-> >   mmc: renesas_sdhi: Fix SDIO manual tap correction in SDR104 mode
-> >   mmc: sdhci-brcmstb: Handle absent optional sdio_freq clock in probe
-> >
-> >  drivers/mmc/host/cavium-octeon.c              | 17 +++++++++++++----
-> >  drivers/mmc/host/cavium-thunderx.c            | 15 +++++++++++++--
-> >  drivers/mmc/host/dw_mmc.c                     | 14 +++++++++++---
-> >  drivers/mmc/host/jz4740_mmc.c                 |  6 +++++-
-> >  drivers/mmc/host/meson-gx-mmc.c               |  7 +++++++
-> >  drivers/mmc/host/omap.c                       |  8 ++++----
-> >  drivers/mmc/host/renesas_sdhi_core.c          |  9 ++++-----
-> >  drivers/mmc/host/renesas_sdhi_internal_dmac.c | 13 +++++++++++++
-> >  drivers/mmc/host/sdhci-brcmstb.c              |  6 ++++--
-> >  drivers/mmc/host/sdhci-msm.c                  |  8 ++++----
-> >  drivers/mmc/host/tifm_sd.c                    | 16 ++++++++++++++--
-> >  11 files changed, 92 insertions(+), 27 deletions(-)
-> >
-> > --
-> > 2.56.1.750.gf70dc682cf-goog
-> >
-> 
-> Patch 1-5, 7-11, 13 applied for next, thanks!
+Replace the magic values 0x0 and 0x1 written to
+SH_MOBILE_SDHI_SCC_TMPPORT2 in renesas_sdhi_set_hw_adjustment_delay()
+with named macros RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_3_3V and
+RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_1_8V, making it clear that the value
+selects the TMPOUT setting according to the signal voltage.
 
-Superstar!  Thanks buddy.
+No functional change.
 
-I hope all is well with you.
+Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+---
+v5->v6:
+- Updated the commit header to mention SCC_HS400MODE1.
+v5:
+ New patch
+---
+ drivers/mmc/host/renesas_sdhi_core.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/mmc/host/renesas_sdhi_core.c b/drivers/mmc/host/renesas_sdhi_core.c
+index 5e649ef20990..17ac01ff5e82 100644
+--- a/drivers/mmc/host/renesas_sdhi_core.c
++++ b/drivers/mmc/host/renesas_sdhi_core.c
+@@ -336,6 +336,9 @@ static int renesas_sdhi_card_busy(struct mmc_host *mmc)
+ #define SH_MOBILE_SDHI_SCC_TMPPORT2_HS400OSEL	BIT(4)
+ #define SH_MOBILE_SDHI_SCC_TMPPORT2_HS400EN	BIT(31)
+ 
++#define RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_1_8V	0x1
++#define RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_3_3V	0x0
++
+ #define RZG3L_SDHI_SCC_HWADJ2_1_8V	0xff
+ #define RZG3L_SDHI_SCC_HWADJ2_3_3V	0x3fff
+ 
+@@ -375,12 +378,14 @@ static void renesas_sdhi_set_hw_adjustment_delay(struct tmio_mmc_host *host,
+ 		return;
+ 
+ 	if (host->mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_330 || force_clear) {
+-		sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2, 0x0);
++		sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2,
++			       RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_3_3V);
+ 		if (hwadj2)
+ 			sd_scc_write32(host, priv, RZG3L_SDHI_SCC_HWADJ2,
+ 				       RZG3L_SDHI_SCC_HWADJ2_3_3V);
+ 	} else {
+-		sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2, 0x1);
++		sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2,
++			       RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_1_8V);
+ 		if (hwadj2)
+ 			sd_scc_write32(host, priv, RZG3L_SDHI_SCC_HWADJ2,
+ 				       RZG3L_SDHI_SCC_HWADJ2_1_8V);
 
 -- 
-Lee Jones
+2.43.0
+
