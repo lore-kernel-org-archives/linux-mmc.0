@@ -1,103 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797165159;
-	b=XUJ2XlkOBzaL47xnqPgeWIOVxqEefUBPDqs9t4RH35j+iVpSEKd41Ea2b7dqLc2PmZ7t
-	 99x7re2yMPSDj7kuijsUVt49iXi+npt2x1ZZ5xjPa427zABsjc5y+6i+rMtsZZSL8D/FP
-	 QrRwec+4WvnZA5MgQbNa7t7pDvEuFy4EhcyDEYOquVEJavleBMFKQsK7eug2L6t/uEOjU
-	 jEqTMWAEZC/Dqu5z40otr1AjSa0ryJmuRbrYuKiFp9kFAGXnwHEJ0GpKj5me6pgsY4Cel
-	 +gPWxWYIZ06wrBt6MazazF7d1HCVRXhudJxaT6ufr6YDSc2JAJdIGTubGJunmEJQ9Ag==
+	t=1797232026;
+	b=QpUvrHwRd2SH42qP53FK/PNLb4MlyOLxZI8UBA+7jGJnhGPjA0DwrbXaDM9ipYx8P5eM
+	 hdnlR+ZNgk/rxnZMcqclHG48lTkS7Z8NjASeaDjaKYyHVGj9kOW9WKAn9teoYSl8kC4Ku
+	 sWxkyaBA8n5Oc4k169WIaSKBSYlD2ERCXwENP8qG5309rE4zLTrgupXyam4k1XdBeclr7
+	 25djYoi2sjfFhrt2IbE6aa7cQGSwteQPzU7lpMbbdyiUQJWhNVSIWu2S5WBAfbOQBnZHV
+	 ULAP/LdOpHUCF5nN/P/83jpG0mxo/R3LKy1zsJ9ygTYGqTicaS3eMzyOxCQ98SYqZzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797165159;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2Kea7vPW8VHIJVTsKueqZfe2vYPiiKGzE0oeZNlUAg8=;
-	b=ncRm0xNWXds5jAdmNpFGABvCMazBE8jphw1gwvI7ZEERdBgRSrDre6bSkyq9sJzE0WdL
-	 yjcWOIdk5tt/YmKEIprtbOv0kyRoAHVEr1bmGowpeYoCxu+Dz+XVUEuOLCeS8D4uxjfNo
-	 5XUPoqHqTbXMp6m01K5pENbfkPPZT8nMv8E4bnMjeSY+KsgWVlAIU11vhOJMm21YZayNs
-	 9MS6hBojJQwMXdjsyl9yeuDxnUh2fTAOXsmVGQsMmYefJG+zcglirMeA2Zv7yQ7ERSMcv
-	 Z78TNTqDEILBZ++vrTD4V8YG/mbVb+kCDe7YNyCcb9r4mKvSA9zeC/76NM6mgq6Eqkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232026;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rcXkcQEivX9zKxjbkCK+LjPPLtFbj12iJgZ5Go8gbCM=;
+	b=Ip9476ttNXnnxQJg/CHeWFQgE/WKqM+PASbM1g8fuNAPfEI83uNeo9hUCn2Hx0U52Am+
+	 iSfmBPCU6Wyl2LwZIA5STHy+bBJWTCZi8PfHtxQlY3RLQ1uxPkAKKGQkVjcDJRGEVzyRp
+	 syrHCbQriquNgZaOAJ9bmE9cZ6Z5p1PTEoE1ic88CjhhuzNi/9BMHKwzHGzBlQwltHL8q
+	 wOqlj4wJWXU0+LuNzQj/REcJvzQJ8Qm3XJHIz/u26n5mBgKQBOg+a7YgI7eH190ZiTvGj
+	 WiUJ2g903H3prQGCvezhhTnZasu9BTrrB5f3o9B63FcqIYsoBR8/+P6QWehmg5rNAsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vkw1wjVr;
-	arc=none smtp.remote-ip=74.125.227.139
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R+rJgEIw;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25CAC606A327
-	for <linux-mmc@vger.kernel.org>; Sun, 13 Dec 2026 12:32:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25CAC606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F02606A327;
+	Mon, 14 Dec 2026 07:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3F02606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vkw1wjVr
-Received: by mail-pj2-f11.google.com with SMTP id 98e67ed59e1d1-3b468d0dbf2so444384a91.0
-        for <linux-mmc@vger.kernel.org>; Sun, 13 Dec 2026 04:32:38 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R+rJgEIw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797165157; x=1797769957; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2Kea7vPW8VHIJVTsKueqZfe2vYPiiKGzE0oeZNlUAg8=;
-        b=Vkw1wjVrB5bpw6c+avgWKYRjJrjb+VxV0YJRGTSWSI6WPTqAk8Ay6my05TRwq7yXzJ
-         dYiRR3IXqpqc7C+SzLXfnfcfI8A/Q/aURP1sVb1LIPd3U8y3hvxHuGQ/j8L4B++EtMaE
-         MSL52SQqkO7D5fdxy+UiUmVWqt8PhVyKFAZLau5FsQxmAZWR5+6+y1ALxhsEbCTgRDrN
-         WHHfX2g7y6WrOM4Ec7LwunroFp2QBZWpqRQcBeO+1UIA5o5D6gS51AKdwU2OPdLzgXmX
-         LywAMEawZ3o0FKCWaYv5Ocze9HCVztaR1aMCWAcP4wqFM8gMxic8Ymitrj2qpHzpIhwF
-         G55g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797165157; x=1797769957;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2Kea7vPW8VHIJVTsKueqZfe2vYPiiKGzE0oeZNlUAg8=;
-        b=bhDjJssNVq88pTWsNswHdmR29VNnXXsKammQYj26XNbmdtUcL5SB87dI4kwVj1pNXy
-         oIviBlkkwsKrYun0EZCTVllzfhbuxWzt86P1fKsGaza1UMI/Ir1a45zuUSVJKr+8A5V1
-         NyLEs9XIPbR00ZQNenenwCKb16slU9Xy3xnvJK+HnhNaQ9YSvR96DwUSpvISXZpz65wC
-         gD1As6la3SGQPJvbEKqC8D0bEuyh/ibbogNQCnyrJOqohsDeNLk8wozeeluxeQ97kRrI
-         mvAB48o+OU8su2pu5DSaaWrfkOn6l4KQiDngB7zXJy/67wfbDatSCstNdY8kLxpi0bZx
-         Cv0Q==
-X-Forwarded-Encrypted: i=1; AL+hErFTWPWduMXXFqaeL4nISFNO9sky9PuuMnKtWVmrSeBsX68MxcJOZ1xEubrFEwiEBYhmQKWXPmGPYhw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGOaibUObPAyOh0ikVWQ+uVjYkUARPAwgmvE+HEFKU5CW6FV4aG
-	HYOBai8xGEiGzuySGmmn7MrvLzsQGoepFMjnRoDPWGJadgtWhMGMbfP4
-X-Gm-Gg: AZFdTZdxjkxarum7CE4yvvNcyRc3Jkt1hbEDrjbbKlKxCEDZ87jTgj3UJWKpA0Z6u8G
-	2FW4YeO4nw9H/lE+lvuSpMjGofBMa6tgOdXiwQaxVN+5v/XaOBNSXzi41k11SuwlKCBNzeS+j52
-	NrfnCv2mgakd4xTS1VFcq0vcNhTmdozM75cwV6fb8dBB9LNjgCeBzTWOonJAGQbQuIB9UMoXiwW
-	cvZSWDdnCNSmvtFrKVdoGRWOAHgU11lthvFyyWjoFHvu3aqJKcCrT+Mka2ir+OLJMkKYn3gDCUL
-	sn7aPe0MwlQNfNAnqPYPoNPD8iNp2SU1UC9sMciqAMF2VkZUlzEmk2m3EYg51mFmbrwT9Kg4SUZ
-	grh2muZqUl6fj397YlG0gAijG/kyIi8N7kF/fIzBtBRwy14vDHw6d097L78LQk9uuuO7p/en9gd
-	PV3iD5gzEbnheNQyK3ciG8/s7zEiEJ4VXNkyA+BoYU4PUOkZRe0o6g9GFsCU34zxJaB5pYk4FOw
-	DbXJNyvjT6NGXoOWemhf80HJADWNOQko9ksjaXepvSm3iCQ8vo4q0a1ZriM1KRpKGPd/VqU5Ea3
-	rLOUh0KyBZuOMwNsjxNn36dNarVEoNTvz5I4ZJmw
-X-Received: by 2002:a17:90b:3fc3:b0:3b5:b5f3:5305 with SMTP id 98e67ed59e1d1-3b8e05dfd4emr2777065a91.16.1797165157462;
-        Sun, 13 Dec 2026 04:32:37 -0800 (PST)
-Received: from shan-YTG-XXX.. ([209.33.167.226])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea4536080dsm1344187b3a.36.2026.12.13.04.32.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 04:32:37 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH v2] mmc: meson-mx-sdio: Use raw locking for IRQ context
-Date: Sun, 13 Dec 2026 20:32:22 +0800
-Message-ID: <20261213123222.218791-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CAFBinCAO+3t2DkNV8qXNybfcG-uQarLW=y32e_+a2jmg0AKCFw@mail.gmail.com>
-References: <20261212055706.33695-1-shanshanzhang711@gmail.com> <CAFBinCAO+3t2DkNV8qXNybfcG-uQarLW=y32e_+a2jmg0AKCFw@mail.gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797232025; x=1828768025;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=rcXkcQEivX9zKxjbkCK+LjPPLtFbj12iJgZ5Go8gbCM=;
+  b=R+rJgEIwH9VT/vdzgKM+y7VnMpUOIt4tBdKreY0mbTIe+OoA7fZko11p
+   CzRSx3pQuMLXxLnIuGPKWsogvLMdK0Hk5ujN5ApXJeHqzJMlM+eTlOS4h
+   wQp814GH84vsB9DiAhT4Vl2aZbsn6DwcCs8gCIZy3GnRHRgyHWKhgxojs
+   KU1SWsp99ab2/qLoGbu/vPpDKUgkBT3CCY+ZC4Y7hGcp0iR68MQj2w5gm
+   VTHWEvAD1WyzJYkIBw4SuKTit2p2xdF6zEmOt62OwlkKyENAnp9M9szTg
+   WihCfYIOrUxRBV7++n27+fme0iGAqXcEVsJT8Aj38YgEJVfDLKlwqWBO4
+   A==;
+X-CSE-ConnectionGUID: A8yqMFjOQjWvF1m13gvSvw==
+X-CSE-MsgGUID: Hs3FT77nRWeLGYmxbBMz8A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6256830"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6256830"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:07:04 -0800
+X-CSE-ConnectionGUID: hNsZRBr9S36pqp5Tseoa1g==
+X-CSE-MsgGUID: qgjGSJ7oTmOFfbbu55I1Aw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="18530149"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa013.fm.intel.com with ESMTP; 13 Dec 2026 23:07:02 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xd09D-00000000GCV-1SkX;
+	Mon, 14 Dec 2026 07:06:59 +0000
+Date: Mon, 14 Dec 2026 15:06:35 +0800
+From: kernel test robot <lkp@intel.com>
+To: Kamal Dasu <kamal.dasu@broadcom.com>, linux-mmc@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Kamal Dasu <kamal.dasu@broadcom.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 4/4] mmc: core: Add MMC pstore backend driver
+Message-ID: <20261214145602.QBgNgbvw-lkp@intel.com>
+References: <fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu@broadcom.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -107,130 +87,44 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu@broadcom.com>
 
-meson_mx_mmc_irq() is the primary handler of a threaded IRQ, so it runs
-in hardirq context.  It reads the IRQ status and command state, reads the
-command response if a command has completed, and acks the pending
-interrupts through the MMIO regmap.
+Hi Kamal,
 
-On PREEMPT_RT the default regmap spinlock_t is sleeping, so those register
-accesses can sleep in hardirq context.  Set .use_raw_spinlock in the
-regmap config; the MMIO bus uses fast I/O, which makes regmap select the
-raw_spinlock implementation.  The critical sections only perform short
-register accesses.
+kernel test robot noticed the following build errors:
 
-host->irq_lock serializes the command register sequences between
-meson_mx_mmc_start_cmd(), meson_mx_mmc_irq() and the timeout callback.
-Since the hardirq path also takes it, convert the lock to a
-raw_spinlock_t and use the raw lock variants.  Behavior on non-RT builds
-is unchanged.
+[auto build test ERROR on linus/master]
+[also build test ERROR on v7.4-rc7 next-20261211]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-The threaded-only pattern cannot be copied from meson-mx-sdhc.  The SDHC
-primary handler only records error bits before waking its thread, while
-the SDIO primary handler captures the command response and ACKs IRQS
-under irq_lock; the SDIO thread then starts the next command or completes
-the request.  A threaded-only conversion would move response capture and
-ACK into the thread and needs additional guarantees for ARGU lifetime,
-ACK semantics, timeout ownership and ordering before the next SEND.  Keep
-the current state machine and make its existing hardirq context safe
-instead.
+url:    https://github.com/intel-lab-lkp/linux/commits/Kamal-Dasu/mmc-core-Add-panic-context-host-operations-for-pstore-backends/20261210-180454
+base:   linus/master
+patch link:    https://lore.kernel.org/r/fd67a93e58b61e8e3129d5e7d743e7b471918290.1796941054.git.kamal.dasu%40broadcom.com
+patch subject: [PATCH v6 4/4] mmc: core: Add MMC pstore backend driver
+config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261214/20261214145602.QBgNgbvw-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261214/20261214145602.QBgNgbvw-lkp@intel.com/reproduce)
 
-Fixes: 59472e8c2943 ("mmc: meson-mx-sdio: Switch to regmap for register access")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
-Changes in v2:
-- Explain why the meson-mx-sdhc threaded-only pattern is not a drop-in
-  replacement for this driver.
-- No code change.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261214145602.QBgNgbvw-lkp@intel.com/
 
-Link: https://lore.kernel.org/all/20261212055706.33695-1-shanshanzhang711@gmail.com/
----
- drivers/mmc/host/meson-mx-sdio.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+All errors (new ones prefixed by >>):
 
-diff --git a/drivers/mmc/host/meson-mx-sdio.c b/drivers/mmc/host/meson-mx-sdio.c
-index 5d48c8e7fbf9..b3eafed1826f 100644
---- a/drivers/mmc/host/meson-mx-sdio.c
-+++ b/drivers/mmc/host/meson-mx-sdio.c
-@@ -110,7 +110,7 @@ struct meson_mx_mmc_host {
- 	struct clk			*cfg_div_clk;
- 	struct regmap			*regmap;
- 	int				irq;
--	spinlock_t			irq_lock;
-+	raw_spinlock_t			irq_lock;
- 
- 	struct timer_list		cmd_timeout;
- 
-@@ -201,7 +201,7 @@ static void meson_mx_mmc_start_cmd(struct mmc_host *mmc,
- 	send |= FIELD_PREP(MESON_MX_SDIO_SEND_COMMAND_INDEX_MASK,
- 			   (0x40 | cmd->opcode));
- 
--	spin_lock_irqsave(&host->irq_lock, irqflags);
-+	raw_spin_lock_irqsave(&host->irq_lock, irqflags);
- 
- 	regmap_update_bits(host->regmap, MESON_MX_SDIO_MULT,
- 			   MESON_MX_SDIO_MULT_PORT_SEL_MASK | BIT(31),
-@@ -220,7 +220,7 @@ static void meson_mx_mmc_start_cmd(struct mmc_host *mmc,
- 	regmap_write(host->regmap, MESON_MX_SDIO_EXT, ext);
- 	regmap_write(host->regmap, MESON_MX_SDIO_SEND, send);
- 
--	spin_unlock_irqrestore(&host->irq_lock, irqflags);
-+	raw_spin_unlock_irqrestore(&host->irq_lock, irqflags);
- 
- 	mod_timer(&host->cmd_timeout, jiffies + timeout);
- }
-@@ -406,7 +406,7 @@ static irqreturn_t meson_mx_mmc_irq(int irq, void *data)
- 	u32 irqs, send;
- 	irqreturn_t ret;
- 
--	spin_lock(&host->irq_lock);
-+	raw_spin_lock(&host->irq_lock);
- 
- 	regmap_read(host->regmap, MESON_MX_SDIO_IRQS, &irqs);
- 	regmap_read(host->regmap, MESON_MX_SDIO_SEND, &send);
-@@ -419,7 +419,7 @@ static irqreturn_t meson_mx_mmc_irq(int irq, void *data)
- 	/* finally ACK all pending interrupts */
- 	regmap_write(host->regmap, MESON_MX_SDIO_IRQS, irqs);
- 
--	spin_unlock(&host->irq_lock);
-+	raw_spin_unlock(&host->irq_lock);
- 
- 	return ret;
- }
-@@ -457,13 +457,13 @@ static void meson_mx_mmc_timeout(struct timer_list *t)
- 	unsigned long irqflags;
- 	u32 irqs, argu;
- 
--	spin_lock_irqsave(&host->irq_lock, irqflags);
-+	raw_spin_lock_irqsave(&host->irq_lock, irqflags);
- 
- 	/* disable the CMD interrupt */
- 	regmap_clear_bits(host->regmap, MESON_MX_SDIO_IRQC,
- 			  MESON_MX_SDIO_IRQC_ARC_CMD_INT_EN);
- 
--	spin_unlock_irqrestore(&host->irq_lock, irqflags);
-+	raw_spin_unlock_irqrestore(&host->irq_lock, irqflags);
- 
- 	/*
- 	 * skip the timeout handling if the interrupt handler already processed
-@@ -633,6 +633,7 @@ static int meson_mx_mmc_probe(struct platform_device *pdev)
- 		.val_bits = 32,
- 		.reg_stride = 4,
- 		.max_register = MESON_MX_SDIO_EXT,
-+		.use_raw_spinlock = true,
- 	};
- 	struct platform_device *slot_pdev;
- 	struct mmc_host *mmc;
-@@ -660,7 +661,7 @@ static int meson_mx_mmc_probe(struct platform_device *pdev)
- 	host->mmc = mmc;
- 	host->controller_dev = &pdev->dev;
- 
--	spin_lock_init(&host->irq_lock);
-+	raw_spin_lock_init(&host->irq_lock);
- 	timer_setup(&host->cmd_timeout, meson_mx_mmc_timeout, 0);
- 
- 	platform_set_drvdata(pdev, host);
+   sh4-linux-ld: drivers/media/i2c/tc358746.o: in function `tc358746_probe':
+   tc358746.c:(.text+0x1d2c): undefined reference to `devm_clk_hw_register'
+   sh4-linux-ld: tc358746.c:(.text+0x1d38): undefined reference to `devm_of_clk_add_hw_provider'
+   sh4-linux-ld: tc358746.c:(.text+0x1d3c): undefined reference to `of_clk_hw_simple_get'
+   sh4-linux-ld: drivers/mmc/core/mmcpstore.o: in function `mmcpstore_rw.constprop.0':
+>> mmcpstore.c:(.text+0xa94): undefined reference to `__moddi3'
+   sh4-linux-ld: drivers/mmc/core/mmcpstore.o: in function `mmcpstore_register.isra.0':
+>> mmcpstore.c:(.text+0x1038): undefined reference to `__umoddi3'
+
 -- 
-2.43.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
