@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797370057;
-	b=jTmgBZuY3PfQQUG8Y/dk8J9S1RJxBnuNKc2fzINJTUbYuIC3YXGYKWvLvcjR0tGaCIPK
-	 2naVuR7x85UZkLW5o/SQblP0/vMYIM5XKo+Xe0hEXKTOuD+kjC3Q3gadYHcArqvOIK/FR
-	 KpIEbCUpXo1+cLT0uPko5ZuS71mVCxekXieUR62FfWY6WTo1a4nwJ1MrNHknyeVOvRCx6
-	 oYrXBaMVtcEUoFtvCEFF+nXcecz/V99aCLfQsMm5Yh5oDGLBYr8IkIybxozBhPD/LYw7A
-	 p0hETvou7yRWo+dVUhJ5fdOqiImmhlMBjz3GJoKm0wbODJt/XD4d9xmM5UCERzpOtxw==
+	t=1797370059;
+	b=L6qwf5bozidAJ2s3fg51gcxrd9xX8h+7uxlXyznQOr5uLprgnmNgr75DBaxmyJrCl8rC
+	 +cM04udl70tYGb2syrz6vINJhfRfzWLEixBsBuLgT9c2Gt/576BzqZggX0KYqDQPX11hv
+	 dmSaSoosGC/Nqp3PSQQ92MPGpu8bcldg0eP8K/n44ekITKYdVnfQ/bH1QMtLfnke5c4FZ
+	 3+eKdrJ9VthGOr0pedVuLMzl3ksY6uc8PKHY7N+s8KavahW3sBQrHvUvwhFbKatbsxVvN
+	 hzjvTOt9LEo//sgsw36ptvUHXbbSRPQOztd/zVZ9Eb2wwQocx2ZJKMfvS2uN0T8BxNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370059;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=vK1Uu/g8UqPMcPoFijijjye5NveHWvT2L0NUZP0dAoE=;
-	b=zydQE4HIgflWDuB6p89hBCBwUCieShldDmM0COFVxblSFIgBNlGN5vZSGtHTnUgce5h9
-	 w7ua2N2zC6QZDtg7tZUYY1ywQ9+ZQQrMAoiguIZqfUrafSlhpqaqWKk2KDNosFJf+4raC
-	 dIMPxjpQsSwSXILY+XM/lhpP+lzJgPaB1x0xrqzLlN+emqXUieRkFa6JK19S+aIH60RAM
-	 dPBz7tu9EUMKHrK1KIqiFSdsH3bMaiiGoGJLb0UQp/9MUTI/fPGhhpC2F3u/5KN7GYhZG
-	 yTzJ85XdyNLzU3j77TtPiU6onVaguVY39ZWZSKHJbPzzg7Vdn8GkWKEoQHmkzmnI+bQ==
+	bh=L1voTj+3/J+qTSib1AvAqRAbY4pwXE1ccCDlkXro9H0=;
+	b=gdtVpdLOgNfkVPdskZvygQ5pQV0uuAdw39q5gSmQFyxmD1fC5++0w7R01esDr+l/67Dh
+	 eDM64/u3t+KhnqTUcoaL//S8jg9ai1hWfk6h+P6zq/6yQwTCpgMlOFIhahtaIkDHRvNTD
+	 V5/JwGStm9Ft7kBgi28R7EV5/8x5MKF0792YknDZaBZxAfilZyVczJVLCXChawyvQgZat
+	 YTQZiCZxZGF6ZZ1ny2aG4M9afRQYzpbcq4eBOybm9Ix/0eVU0h3dDba87JMEmlYqkHh/c
+	 H3t+KKy3w7qBuwmEIxV95t1UheKfjc2RJ6D4Dpqr7jn7WULoBiQuMRbThaGNi6wXrgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Gp1itdAI;
-	arc=none smtp.remote-ip=209.85.214.228
-Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=bYP2HYRA;
+	arc=none smtp.remote-ip=209.85.210.99
+Received: from mail-ot1-f99.google.com (mail-ot1-f99.google.com [209.85.210.99])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C386606A33C
-	for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 21:27:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C386606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD1D606A31F
+	for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 21:27:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CD1D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Gp1itdAI
-Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f402a5e13bso7320265ad.0
-        for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 13:27:37 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=bYP2HYRA
+Received: by mail-ot1-f99.google.com with SMTP id 46e09a7af769-864aea1604bso630431a34.2
+        for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 13:27:38 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797370056; x=1797974856;
+        d=1e100.net; s=20260707; t=1797370058; x=1797974858;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vK1Uu/g8UqPMcPoFijijjye5NveHWvT2L0NUZP0dAoE=;
-        b=ne/GQIFa4VbsKw9s/LXTNvSkZj7F2//QTu77Tvmb6MJnNvyHeYXCFSTj9Xzoi8f9+v
-         8zwx6+QZWtbbtBhZlqrgbpoKYRTIYRmPjafIT1NLzyg49bex6VJ+4TAAkEV2PA/gXk7A
-         5O++LdQGyVx2C3ss4pfufrVJ7udpnaQaDeT9EWSwY1bMKX5NbF2omtXbLvlZoLMGP6zr
-         8Ts/tM7zo/uCHwtxkP/3VuWjVachYzIe6WKW4CwNpJbrNGsNKWAV7rwTqukdzCjIhSPM
-         TPPvynJPgnqr9KpaXsp+zrZzJbzwpdX1UZWQcTcgBY/y3OsMYvocHahocEMoQrt566Dl
-         4Zyg==
-X-Gm-Message-State: AB4q+uGbOqgLpJ2yDu6TAnrz09Gbxu7eeGdVBB/r2qnam0GyKxbj5PLP
-	+OhkwFBps46SVDP5e0gsnx2qd8pc0tGDT/5r0R9xP6JX6+r3yOqoA0RwYV72EeougOGbdM+7/ZH
-	MtYz9yz70Egu7tjgtXkU2DSWuOO2yNAohR8qnokfF54+2faLX8tj4WzaG/ZX14tZyLvSRVxaMDF
-	NnFe8E6f9WBMafG4JyEkRGcOcX9kxs2ZnCnZwxYfL5erq/vr37KitLgbDIVPaHqQ1dwfN1FhPVQ
-	ec02ZATYcQZ
-X-Gm-Gg: AZFdTZfQg4BVj6Z09qoDxQg3YNNoNZF/4zmE7z7Lw05PoE8FAav/TMFnocmrLZ5ANpQ
-	qKXsdKJTd01yDPmlzBI5PTeKxxbasnrtpulGamOSwMRMyj/kfkYiXx4dbev99GgniYaDbxNWuMJ
-	I4IBHj9xr2BMhAQxd+i34qdYGlyInTB3Psk0x/ppRhU4pDTiHSIrMUVYtKqGVZ0TLVo1G/IfIhs
-	Zn1a9Clr57G+E7FynEP9X0o3+gKa+r8WOGx8tTGm1bKrlcn0Plz4C1F10haRnlaHoHDt4Nza3HZ
-	qZtfO0jt66nHhtlXDxwJoFAIW14vWEVxqA4/yuZcswDrX4hF/QDUaXGWIGy/yNi5etHOM1CT9n3
-	aJ/yuBsl34XTw4fbwVQWfoNJhprFPVa4N486QNn2URlobQSrk+gdZ7AKanwhG6Dx/Zvro+Y1aRb
-	8eFB/DRGkeeu0G0X2ZCASPmqPuQcMZh9Dq
-X-Received: by 2002:a17:903:37d0:b0:2f3:fe85:1a0 with SMTP id d9443c01a7336-2f521246ebfmr2269445ad.27.1797370056430;
-        Tue, 15 Dec 2026 13:27:36 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f509a2e0a8sm1242615ad.15.2026.12.15.13.27.36
+        bh=L1voTj+3/J+qTSib1AvAqRAbY4pwXE1ccCDlkXro9H0=;
+        b=v0LMmZP8Xf8n7jH8sJpaZILfIwXuwOzoDiwjwcmCEGjBYhSkVOfYEVtawJqdvT5v74
+         Q87iGt2s+rqBUnGR4OE9WbcrWElIv0QLm9aJ6gwxrQLtb0kolqG06lnhYLwV8BpeAxrH
+         3rpNEeuoyxa63bjwN/ZjA35zELtws+/HNCu8D0a8LzEctlCXCRCN+HX1jK7agb1Bakm/
+         kJC8GN0jcanmLcQvlCL9OCmFq5hZJtVgPOEpq9TzQbhNJz5gXNRP1QAo64gslg5gRzCH
+         Qr3nUZzaOuTMLkojpIxIKj+yh43lONcGGsYO0n4sPwUp6ZlxiCPZl15RtqOdpgTFW9ZE
+         obGw==
+X-Gm-Message-State: AB4q+uFrhAmIZxLnEhfYBPJ2n/0JrDluU0rBJa3M651ncmu/ecDnzfak
+	7791lYRxf4TxQjaxx2boh/drGDbkJ+yqP4PLhvhF7KT8eNvP6KFJuleNAkjgRGu8YstDqwT/O/8
+	KjFB8V+QQhtnPgd+EE8fcpPkoBn532VFeNetWPiKeejM1RPs1yIUemJrxAZheNu0Y20i0JFicRU
+	GmGcGKjpY2s6vnoI6TT/Vs++zW21q27dp22yVW7dN0/RuTI+GAXIUHOgJfW94cAz9eRVT9cDXt7
+	VI0vZgz6gZd
+X-Gm-Gg: AZFdTZdCH5lQGJU69PovguzeBz9pW61qid99rc0dGkcLGE+l/mSBVDT6Na3t5/q2ESS
+	grzE9ME3RjMHhlm1SPUGYZHBXlcj33ukj/EG5YUY/puc2dEPYE3qu7oC9xKiYk+dcyq3656LWg/
+	DTeLqUnEiIExfDpy34vTvyDoElDNVq9NgdX5524ii0oC19OT4dRLUiyOHCouu7/IHsvMww00Hxu
+	YZ8DVGIjg9+Yad6mArrBHwYcIBxfdzqyb1oAOpkhlormV5O7vYax3Ec62ZgcTqUADzE1J8cBSAg
+	5GaSW3nBawjlHUbgSVZOqXDmTSgbCaMKqFAxh+dIyRQLO/zitk90bQCi5y/xpMdIqt2VulEK0m6
+	i/hFi+7J6Cl0neQiKJCxT28H+FrvC+a/RT1SYsznqT8wHyLyvrd9UT39kc6bX94Tfe2vXZ2Y1Fw
+	s0CBH656udK2E3vEL+Ly2EadcROcpbvg==
+X-Received: by 2002:a05:6830:230d:b0:862:ba3a:f057 with SMTP id 46e09a7af769-866196c1063mr656045a34.5.1797370057893;
+        Tue, 15 Dec 2026 13:27:37 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
+        by smtp-relay.gmail.com with ESMTPS id 46e09a7af769-865920d0c57sm104299a34.2.2026.12.15.13.27.37
         for <linux-mmc@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 15 Dec 2026 13:27:36 -0800 (PST)
+        Tue, 15 Dec 2026 13:27:37 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f27b91so1017139c88.1
-        for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 13:27:35 -0800 (PST)
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5ffcf15feso768428c88.1
+        for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 13:27:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797370055; x=1797974855; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1797370056; x=1797974856; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vK1Uu/g8UqPMcPoFijijjye5NveHWvT2L0NUZP0dAoE=;
-        b=Gp1itdAIiWsqxly7CbrhJidTYOZ35X1f9BhBstF2JmwIAgAAdfgDmov7Qx9NhbFiTf
-         G74vZwX1I8DFBI66krdUVQWkZ4ZoK8fev1eIvLtK8MCv0UCc2dzBQPBSZMAdrwNdJAkg
-         AaHSGSj8Dluclv5drPwU63w209vPMbOoSEY4o=
-X-Received: by 2002:a05:7022:b195:10b0:1b5:4b48:b9fb with SMTP id a92af1059eb24-1b8eaf72de1mr39800c88.5.1797370054524;
-        Tue, 15 Dec 2026 13:27:34 -0800 (PST)
-X-Received: by 2002:a05:7022:b195:10b0:1b5:4b48:b9fb with SMTP id a92af1059eb24-1b8eaf72de1mr39752c88.5.1797370053566;
-        Tue, 15 Dec 2026 13:27:33 -0800 (PST)
+        bh=L1voTj+3/J+qTSib1AvAqRAbY4pwXE1ccCDlkXro9H0=;
+        b=bYP2HYRAdUStbl/wRgVwMZAA7O3RZeO71+xqsOmVqf9JFYJcdZdNNvIszpRYtcEoLh
+         ySNsMXX4XxzLa/5l8kYacIIDRe1g5aM4hYyQUhqVCpLvsbpuWDCUDAyIzosaLJvl9ITJ
+         QhFzXBzfHQOeGDCWOX05pjLbwvflKe8fckT7w=
+X-Received: by 2002:a05:701a:6982:20b0:1b6:3987:ec5d with SMTP id a92af1059eb24-1b84ce12620mr854304c88.0.1797370056335;
+        Tue, 15 Dec 2026 13:27:36 -0800 (PST)
+X-Received: by 2002:a05:701a:6982:20b0:1b6:3987:ec5d with SMTP id a92af1059eb24-1b84ce12620mr854272c88.0.1797370055458;
+        Tue, 15 Dec 2026 13:27:35 -0800 (PST)
 Received: from mail.broadcom.net ([192.19.144.250])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b783dc76c5sm6121651c88.0.2026.12.15.13.27.31
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b783dc76c5sm6121651c88.0.2026.12.15.13.27.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 13:27:33 -0800 (PST)
+        Tue, 15 Dec 2026 13:27:35 -0800 (PST)
 From: Kamal Dasu <kamal.dasu@broadcom.com>
 To: linux-mmc@vger.kernel.org,
 	Ulf Hansson <ulfh@kernel.org>
@@ -101,9 +101,9 @@ Cc: Kamal Dasu <kamal.dasu@broadcom.com>,
 	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
 	linux-kernel@vger.kernel.org,
 	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-Subject: [PATCH v7 3/5] mmc: cqhci: Add panic-context CQE off
-Date: Tue, 15 Dec 2026 16:27:16 -0500
-Message-Id: <20261215212718.4053829-4-kamal.dasu@broadcom.com>
+Subject: [PATCH v7 4/5] mmc: block: Add a card event notifier
+Date: Tue, 15 Dec 2026 16:27:17 -0500
+Message-Id: <20261215212718.4053829-5-kamal.dasu@broadcom.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215212718.4053829-1-kamal.dasu@broadcom.com>
 References: <20261215212718.4053829-1-kamal.dasu@broadcom.com>
@@ -119,109 +119,205 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-A pstore backend that writes during a panic has to switch the command
-queue engine off before it can send a request that is not a queued one,
-but cqhci_off() cannot be used there. It calls the host driver's
-->disable(), which takes a lock that a stopped CPU may hold, and it reads
-the time to wait for the halt, which can spin forever if a stopped CPU
-was updating the timekeeper. It also returns without doing anything
-while the CQE is halted for recovery, which leaves it on.
+Add an interface for code that has to follow the card behind an MMC
+block device, such as a pstore backend.
 
-Implement the optional ->cqe_panic_off() as cqhci_panic_off(). It takes
-no lock and the wait for the halt is bounded by delays. A CQE that is
-halted for recovery is not halted again. A host driver that has work of
-its own to do can set the optional cqhci_host_ops->panic_disable(),
-which must take no lock either.
+mmc_blk_register_notifier() reports MMC_BLK_CARD_ADDED, with the card
+and its gendisk, once mmc_blk_probe() has succeeded, and
+MMC_BLK_CARD_REMOVED at the start of mmc_blk_remove(). Registering also
+reports every card that is already probed, under the same lock as the
+events, so a user that loads late cannot miss a removal or see a card
+whose probe failed. A card reported as added is reported as removed
+before its disk goes away.
 
-Tasks may still be queued in the card when the CQE is halted. That is
-recorded in mmc_host->panic_cqe_tasks, so that the caller can discard
-them in the card before it leaves the command queue mode.
+mmc_blk_select_user_area() switches the card to the user area through
+mmc_blk_part_switch(), so that code issuing its own requests leaves the
+block driver's record of the current partition correct.
 
 Signed-off-by: Kamal Dasu <kamal.dasu@broadcom.com>
 ---
- drivers/mmc/host/cqhci-core.c | 44 +++++++++++++++++++++++++++++++++++
- drivers/mmc/host/cqhci.h      |  6 +++++
- 2 files changed, 50 insertions(+)
+ drivers/mmc/core/block.c | 103 +++++++++++++++++++++++++++++++++++++++
+ drivers/mmc/core/block.h |  27 ++++++++++
+ 2 files changed, 130 insertions(+)
 
-diff --git a/drivers/mmc/host/cqhci-core.c b/drivers/mmc/host/cqhci-core.c
-index a466cd88b043..3f21acb8e6ec 100644
---- a/drivers/mmc/host/cqhci-core.c
-+++ b/drivers/mmc/host/cqhci-core.c
-@@ -399,6 +399,49 @@ static void cqhci_off(struct mmc_host *mmc)
- 	mmc->cqe_on = false;
+diff --git a/drivers/mmc/core/block.c b/drivers/mmc/core/block.c
+index c03eb77f0348..25d2612f1d7d 100644
+--- a/drivers/mmc/core/block.c
++++ b/drivers/mmc/core/block.c
+@@ -117,6 +117,7 @@ struct mmc_blk_data {
+ 	struct mmc_queue queue;
+ 	struct list_head part;
+ 	struct list_head rpmbs;
++	struct list_head event_node;
+ 
+ 	unsigned int	flags;
+ #define MMC_BLK_CMD23	(1 << 0)	/* Can do SET_BLOCK_COUNT for multiblock */
+@@ -2538,6 +2539,7 @@ static struct mmc_blk_data *mmc_blk_alloc_req(struct mmc_card *card,
+ 	}
+ 
+ 	INIT_LIST_HEAD(&md->part);
++	INIT_LIST_HEAD(&md->event_node);
+ 	INIT_LIST_HEAD(&md->rpmbs);
+ 	kref_init(&md->kref);
+ 
+@@ -3200,6 +3202,105 @@ static void mmc_blk_rpmb_add(struct mmc_card *card)
+ 	}
  }
  
-+#define CQHCI_PANIC_OFF_TRIES 1000
++static RAW_NOTIFIER_HEAD(mmc_blk_notifier);
++static LIST_HEAD(mmc_blk_cards);
++static DEFINE_MUTEX(mmc_blk_events_lock);
 +
-+/*
-+ * Switch the CQE off in panic context, see cqhci_off(). It takes no lock and
-+ * reads no time, as a stopped CPU may hold the lock or be updating the
-+ * timekeeper. A host driver that has more to do than its host controller
-+ * library does it in the optional ->panic_disable().
++/**
++ * mmc_blk_register_notifier - get told about cards gaining or losing a disk
++ * @nb: notifier block, called with MMC_BLK_CARD_ADDED or MMC_BLK_CARD_REMOVED
++ *	and a struct mmc_blk_event_data
++ *
++ * MMC_BLK_CARD_ADDED is also sent for every card that is already probed,
++ * before this returns. Events are serialized, so a card seen as added is
++ * reported as removed before its disk goes away.
++ *
++ * Callbacks run in process context with the events lock held, so they may
++ * sleep, but must not register or unregister a notifier. The pointers in
++ * struct mmc_blk_event_data are only valid until the callback returns, take
++ * a reference to keep the card.
++ *
++ * Return: 0 on success, or a negative errno.
 + */
-+static int cqhci_panic_off(struct mmc_host *mmc)
++int mmc_blk_register_notifier(struct notifier_block *nb)
 +{
-+	struct cqhci_host *cq_host = mmc->cqe_private;
-+	int i;
++	struct mmc_blk_data *md;
++	int ret;
 +
-+	if (!cq_host->enabled || !mmc->cqe_on)
-+		return 0;
++	mutex_lock(&mmc_blk_events_lock);
++	ret = raw_notifier_chain_register(&mmc_blk_notifier, nb);
++	if (!ret) {
++		list_for_each_entry(md, &mmc_blk_cards, event_node) {
++			struct mmc_blk_event_data data = {
++				.card = md->queue.card,
++				.disk = md->disk,
++			};
 +
-+	/* Tasks that are still queued have to be discarded in the card */
-+	mmc->panic_cqe_tasks = cq_host->qcnt > 0;
-+
-+	if (cq_host->ops->panic_disable)
-+		cq_host->ops->panic_disable(mmc);
-+
-+	/* A CQE that is in recovery has been halted already */
-+	if (!cq_host->recovery_halt) {
-+		cqhci_writel(cq_host, CQHCI_HALT, CQHCI_CTL);
-+
-+		for (i = 0; i < CQHCI_PANIC_OFF_TRIES; i++) {
-+			if (cqhci_read_ctl(cq_host) & CQHCI_HALT)
-+				break;
-+			udelay(1);
++			nb->notifier_call(nb, MMC_BLK_CARD_ADDED, &data);
 +		}
-+		if (i == CQHCI_PANIC_OFF_TRIES)
-+			return -EBUSY;
 +	}
++	mutex_unlock(&mmc_blk_events_lock);
 +
-+	if (cq_host->ops->post_disable)
-+		cq_host->ops->post_disable(mmc);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(mmc_blk_register_notifier);
 +
-+	mmc->cqe_on = false;
++/**
++ * mmc_blk_unregister_notifier - stop being told about cards
++ * @nb: notifier block that was passed to mmc_blk_register_notifier()
++ *
++ * No callback is running or starts once this returns. No event is sent for
++ * the cards that are still probed, so a caller that holds a card has to drop
++ * it itself.
++ */
++void mmc_blk_unregister_notifier(struct notifier_block *nb)
++{
++	mutex_lock(&mmc_blk_events_lock);
++	raw_notifier_chain_unregister(&mmc_blk_notifier, nb);
++	mutex_unlock(&mmc_blk_events_lock);
++}
++EXPORT_SYMBOL_GPL(mmc_blk_unregister_notifier);
 +
-+	return 0;
++static void mmc_blk_card_added(struct mmc_blk_data *md)
++{
++	struct mmc_blk_event_data data = { .card = md->queue.card, .disk = md->disk };
++
++	mutex_lock(&mmc_blk_events_lock);
++	list_add_tail(&md->event_node, &mmc_blk_cards);
++	raw_notifier_call_chain(&mmc_blk_notifier, MMC_BLK_CARD_ADDED, &data);
++	mutex_unlock(&mmc_blk_events_lock);
 +}
 +
- static void cqhci_disable(struct mmc_host *mmc)
++static void mmc_blk_card_removed(struct mmc_blk_data *md)
++{
++	struct mmc_blk_event_data data = { .card = md->queue.card, .disk = md->disk };
++
++	mutex_lock(&mmc_blk_events_lock);
++	list_del_init(&md->event_node);
++	raw_notifier_call_chain(&mmc_blk_notifier, MMC_BLK_CARD_REMOVED, &data);
++	mutex_unlock(&mmc_blk_events_lock);
++}
++
++/**
++ * mmc_blk_select_user_area - switch the card to the user area
++ * @card: the card, with its host claimed
++ *
++ * Unlike a plain CMD6, this keeps the block driver's record of the current
++ * partition in step with the card.
++ *
++ * Return: 0 on success, -ENODEV if the block driver is not bound to the
++ * card, or another negative errno.
++ */
++int mmc_blk_select_user_area(struct mmc_card *card)
++{
++	/* The block driver may have been unbound from the card already */
++	if (!dev_get_drvdata(&card->dev))
++		return -ENODEV;
++
++	return mmc_blk_part_switch(card, 0);
++}
++EXPORT_SYMBOL_GPL(mmc_blk_select_user_area);
++
+ static int mmc_blk_probe(struct mmc_card *card)
  {
- 	struct cqhci_host *cq_host = mmc->cqe_private;
-@@ -1128,6 +1171,7 @@ static const struct mmc_cqe_ops cqhci_cqe_ops = {
- 	.cqe_request = cqhci_request,
- 	.cqe_post_req = cqhci_post_req,
- 	.cqe_off = cqhci_off,
-+	.cqe_panic_off = cqhci_panic_off,
- 	.cqe_wait_for_idle = cqhci_wait_for_idle,
- 	.cqe_timeout = cqhci_timeout,
- 	.cqe_recovery_start = cqhci_recovery_start,
-diff --git a/drivers/mmc/host/cqhci.h b/drivers/mmc/host/cqhci.h
-index 8fbbc48c3f85..1070bf3075b0 100644
---- a/drivers/mmc/host/cqhci.h
-+++ b/drivers/mmc/host/cqhci.h
-@@ -290,6 +290,12 @@ struct cqhci_host_ops {
- 				 u64 *data);
- 	void (*pre_enable)(struct mmc_host *mmc);
- 	void (*post_disable)(struct mmc_host *mmc);
-+	/*
-+	 * Optional, like ->disable() for work that is specific to the host
-+	 * driver, in panic context: must take no lock, as a stopped CPU may
-+	 * hold it.
-+	 */
-+	void (*panic_disable)(struct mmc_host *mmc);
- 	void (*set_tran_desc)(struct cqhci_host *cq_host, u8 **desc,
- 			      dma_addr_t addr, int len, bool end, bool dma64);
- #ifdef CONFIG_MMC_CRYPTO
+ 	struct mmc_blk_data *md;
+@@ -3247,6 +3348,7 @@ static int mmc_blk_probe(struct mmc_card *card)
+ 	}
+ 
+ 	mmc_blk_rpmb_add(card);
++	mmc_blk_card_added(md);
+ 
+ 	return 0;
+ 
+@@ -3262,6 +3364,7 @@ static void mmc_blk_remove(struct mmc_card *card)
+ {
+ 	struct mmc_blk_data *md = dev_get_drvdata(&card->dev);
+ 
++	mmc_blk_card_removed(md);
+ 	mmc_blk_remove_debugfs(card, md);
+ 	mmc_blk_remove_parts(card, md);
+ 	pm_runtime_get_sync(&card->dev);
+diff --git a/drivers/mmc/core/block.h b/drivers/mmc/core/block.h
+index 31153f656f41..753fb65bd94f 100644
+--- a/drivers/mmc/core/block.h
++++ b/drivers/mmc/core/block.h
+@@ -17,4 +17,31 @@ struct work_struct;
+ 
+ void mmc_blk_mq_complete_work(struct work_struct *work);
+ 
++struct mmc_card;
++struct gendisk;
++struct notifier_block;
++
++enum mmc_blk_event {
++	MMC_BLK_CARD_ADDED,
++	MMC_BLK_CARD_REMOVED,
++};
++
++/**
++ * struct mmc_blk_event_data - payload of the MMC block notifier events
++ * @card: card behind the disk
++ * @disk: disk of the card's main block device
++ *
++ * Both pointers are valid only until the notifier callback returns, for
++ * MMC_BLK_CARD_REMOVED only until the notifier chain returns. Take a
++ * reference, for example with get_device(&card->dev), to keep the card.
++ */
++struct mmc_blk_event_data {
++	struct mmc_card *card;
++	struct gendisk *disk;
++};
++
++int mmc_blk_register_notifier(struct notifier_block *nb);
++void mmc_blk_unregister_notifier(struct notifier_block *nb);
++int mmc_blk_select_user_area(struct mmc_card *card);
++
+ #endif
 -- 
 2.34.1
 
