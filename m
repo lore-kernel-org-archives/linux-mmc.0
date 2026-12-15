@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797297332;
-	b=X0O2eAK1eX2wt9hKWZ8jZYYhz4VfMwMQNxb9f9xJuFrbsz60pzBZt+4UB9WoEourcLDD
-	 rw3RwlP6tSxEfBqZL/77cnpkkRBxgC959H1qxp3c1NhQBOflkrcnLuMf9GITKPi/s0DfX
-	 Eg3iajgu9tD6NeE0qErXuIH31/zGFUjbeqzEbmrjaqyrZpsS7hyU4PihbgsD9r0nAj6JE
-	 xAFuAjmDnASXioZwAJIGXRvyDMvaAneNFUPiWmzKew0BOF8p2Cduj79Jh+f0Sr1LPQtiA
-	 LuZOyYXz2IQeHtZAU4F7WzENxKsTsfRkV2H8tNOEz/LNHuSc/49D5LXoFmtpHnYPvPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297332;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0D8YFNI68JXo+s66j5Z2NPPBq3ktcnkiF9WM4dt7vEo=;
-	b=JfCPZKxcl0/iTMnlGL6d+x3DR/M8oVfIlAUpMUstHXyO5ja8HSuuma0Xkgz0Nifl1L8W
-	 Tn2eegmtnlpoPRRjJNNoO/DINRgos9dFM4L3hnAalFPDhywigVkm826Dn4EArxftDMs9y
-	 lRD/BdTcJAvhaJ7dglWWCUxJQ4rBVqoPoLUVZGs/ZMikjEWoN6R7psJzEG0cSKZyjFPaN
-	 f4JcZj1w9vRzGr/WmPwZmqfx/wYrab+NWUpTQfyqjklL0yRaqrSvdZuCnBEGor1Ui1RQy
-	 6ACBGavz/Z5DCWdSjT1EJ/J5Zme/WfdjbXii7FN493xC6HrEwhHKlcU86m2hz9SECZw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PbUBqMKp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797302444;
+	b=r9nglriiCzlBaOH28Q/IordVvnX9Sd8xLspDzs6x7hHCkzYuvAx/fQcSCx34i0ofMEiF
+	 tP7mPmzj0saYe26Uto0QR84Nkh7vNabe6aVChctSI8wlY7j4o/uGGXswKP3cClRlkvOQx
+	 gA70bf7E34LVFOO4f5iC2n5rSKTUf5ibjR4dTfDeiNp8CijHBgiS2crWiKuj8SasFEPVq
+	 ZTG0TMJxLmViDWEPPyetcWagTbgmxKtagdryzlw9o+gozLPLpX9GaLEAsN8llBiy0xIhg
+	 0sYMBFwVF+ipP+WYl9+TG5rhTqSYSLDS+Z7X4rURx8OTEc3TNqcyt+EHe8vaGagf+gQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302444;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=t8sVaW0zcNAoFJED3ja3ZyF1EuL/FInU+4gXXh/uEc8=;
+	b=CgUkQmVAj7TUf7Ts5FdGeKFlO/p5YceLapfwdFH8Nrc3oNew3kwH+/hu39GHVDdfpTUD
+	 CLSjoWgK1O09WlMozLUYZh9wz1blFPkj2X9CWx7HvVlpliEexk3z5EUuEI2NSQBkkBGH+
+	 aXSBvi2bSZNlDxW0y5BRxuvGmQshk8AUswcm4fm7ytRhpMz7m5KRptIqk92xuKN7lkt9S
+	 jn10QN7+bYd9rk3maOWt5BOxqGkYlAs8sfpnJrJBGJ/tkQep9OfI2MKjg/yROOmp5ygOI
+	 wDNL0ZI67w6QwlaIA66r4yi8VQIvPTWuuPrVPPt6vKHJ+kgBi1f0KSkOdtd3I2QhXYA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oab9JFCt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED7B2606A322
-	for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 01:15:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED7B2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BFF8606A31D;
+	Tue, 15 Dec 2026 02:40:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PbUBqMKp
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c559930c761so33982366b.2
-        for <linux-mmc@vger.kernel.org>; Mon, 14 Dec 2026 17:15:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797297330; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mHYG6xxYmq9gdK9HiegVPXylsigvQPXm4q275ZQAMY7DMJ+uj4BGKJoyQuioiOUP47
-         jqCKDPcZVFmtijyBqNP+8Cy7H+tX8tyeybMJJxHTsA6VCxssmFdanEoi6zN6l39bBe/b
-         nqTu2NeRpR3TdmEdbvJmlt5TVI1rRQOUDEgEY96biQox0Fa/dskzzXWDX2P5LaOjzMhf
-         JE5DPOYr9vw2YGPHOoZR2Yrm6EoBV21Ke7aeblbPAsxoh5vGmi9p8e0o6DEhVfYxuy7r
-         quUMgZ+MUEmvR1ilGIFuyFf5egJ9Hj3m0p/CAx+tAq8u+dygF3b1sQoGqcvAZ5ncj3qD
-         Ncnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=0D8YFNI68JXo+s66j5Z2NPPBq3ktcnkiF9WM4dt7vEo=;
-        fh=oGD8bCQMYAW2bsCfffbixPguEb9GrOiXgm1gtxjUxv0=;
-        b=r5iGD7/hqYRL9BplZGgb+lu3KH9n4jRAddD65yEwcF77z68RPz5KBJQGjNfyKzgIbx
-         97sPeT72C4bToBJDIFuDf+c4mmuTlVBy66s8heV8L0NQga3r40buMrTQrtAnYktmBwsK
-         Ha9BzXRWp1oCvCk63//Myy2xEDec02cs59IrLWOdnwjVmP4d0isOPBsXnnhoyeoWm42g
-         3dy+6up941R3eNnEjOkeqnzgTI82xnOOu2uiUzciQIgX9SGVJ2dSlQNR4vZgG8wbm2xP
-         Q62mSWqcMK7acAHrASQO4X0uENc1OKgtUHS58aQps264ulzq59Jha649JYrWI0XZW2PB
-         d7zg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797297330; x=1797902130; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0D8YFNI68JXo+s66j5Z2NPPBq3ktcnkiF9WM4dt7vEo=;
-        b=PbUBqMKprydP6QzU6Z5YnQNiIseCHGj/V7LfsV3vdFGrkkUz5zvtWr6iUn0CUFF8gW
-         HYF9vTGxHerkymtOvqe/GEtszra45+gIyFK3+q5cuqiNL03rv2clNvtZFN6wag1hVHd4
-         VQqZZEINFNi3Qm4BGjH9wNLvt762SXG0k45ggeZrCY6BywJO7tki9cTnV3K4od//pdea
-         EJtO+h6jVYELTtTc/zJWe4KzcyBeG05Cp25cQOAuwWB6OUZrrBnmcyKNXPUrHFK4Kxj4
-         uHRX2AMwAG832Fe+0mBUtaZNiFzhwgrOfTdR6Ea9H+Vy7W8t2g8F2nO1VIu0l805dA/5
-         SPNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797297330; x=1797902130;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0D8YFNI68JXo+s66j5Z2NPPBq3ktcnkiF9WM4dt7vEo=;
-        b=hS77o/5P1jzcmPnaFykWmm1gRXW1seEmP5q3oIwsP48b0ScwEAmSj3fjWdPRbBFD8l
-         OdvXWNRQr+CP+xobxNJrfqIZo6p0nGfv5lXavCAGPwpBMrDkdDusaPUNJXXAuZngLAdy
-         ztpLUdzVyukhzA7VN9Ip09EHJnI288tIcs0mwEVx+72tfvYnltZo9UCNgnLfSOmwi778
-         jI6JmOa3kvOsDgL+Oafi7EcUiRJeoNXdPC8+fAvxAw5YkYHGA7tWiQ4NOOnV/84x2IjG
-         0ZekO+mGYzuOncOR7WAW4FJ1q8G00jgZ2XgEu7nDyp4Y8O9m8QIBs85exFOxc58pnjWw
-         XXEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFZPRNErDq+B7LXbLKsqtVfAwEphVKRLT2T2jNSX0PDZEpRch7GAL6VcnqNubP/XmYdCeXiMpcXHdc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTvxI4yK62f2EFTeW2P+Jfr9A4zWhE3QyeeO9Z93BZg5puJRHz
-	M8Ivy6SfnIZ6lTtMQspVW1fEAln2YYNWqEjcTvkat9BCvG9QonBk5ahOiA/NSh+g/7H1/a8YMyz
-	We/bATe3IhmREfJMnS8qhnr1LHjNb/tBzh2uOtUUz
-X-Gm-Gg: AZFdTZdMqAKa4jnuVudxSgbWiqRFvmKJYRy4T/UakrjLyvC7q7pndbSyd4EIO7VM8nV
-	mgFwsHWACGmWaHfIx8q/5dCJtpoYcd4mn2o6qVTXDieDdFqEaYOI3QGrSE2zoBjCXW+oEumqWqx
-	Y5tHL3hqQBr9TAQa7yc/2UMqoKULnhJaPDHF2PMM2pTV+ET2LKhzVmXr1aau0DvCYGgPs0puhDO
-	DtpGmGId0TfzpEMlqmoSLyA8mFqllNCLKiDCVaxIFJXN6u5QOvWa0gE0VgH4h2ve60iGANN7LMY
-	jnEfUVBbavGR6snqEA0bRg9m1AsppO1fkyocntF1cIaADQEC6HhqepCvlolxnbOi0/yN3VbY2Ug
-	HcWkczlKXCOvRGaGD7Dp2v9GsEDRc60t2g5+kBhiw9ov2OquM/10CpeJYlpm6rrLXJ0lR4Ni0cu
-	m1Mma8cIyaKcfQdhsM
-X-Received: by 2002:a17:907:d8f:b0:c55:8609:1d33 with SMTP id
- a640c23a62f3a-c55f384f828mr575780466b.24.1797297329895; Mon, 14 Dec 2026
- 17:15:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oab9JFCt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178611F00936;
+	Tue, 15 Dec 2026 02:40:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797302443;
+	bh=t8sVaW0zcNAoFJED3ja3ZyF1EuL/FInU+4gXXh/uEc8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=oab9JFCtN/Fz2CLd/GTzn+p8mrkMy0VinC1ZIVi68j9th/Jw2w3GdyC5UD00/v6QG
+	 tvWyxpgpA6gmVZtzCP2jR460WI94AsHfiC4lDkVTGWNk5EOK9sDItUP11eyZnw9oPP
+	 Y5o8n4z7wFptVYmYJv0Z5G2wCQnfZeyCkZowous68uZJrPCQGuPA/doQ0CewFNbWDr
+	 4bWyoY2/zYkX7cVppNmcNHnHemqj2xqMYJ3/0cYjzzJY12o3No45hs5cWEUBc4g4/8
+	 lMWC8lItV7MWuzGNjUMRnfL9pNITlZ76ptGWbcDhTC3ILnpI1/D1Woypl71ZDpNZHh
+	 ObWMlM/7qy1VQ==
+Message-ID: <5687de4f-1c89-41be-a533-19208490f09d@kernel.org>
+Date: Tue, 15 Dec 2026 03:40:28 +0100
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -105,74 +51,101 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124182911.3886897-5-wusamuel@google.com> <20261124182911.3886897-7-wusamuel@google.com>
- <CAPx+jO_49seu36MmHVa6FV2adCLB7AB1C0HPK6wovq0VTVKX0Q@mail.gmail.com>
-In-Reply-To: <CAPx+jO_49seu36MmHVa6FV2adCLB7AB1C0HPK6wovq0VTVKX0Q@mail.gmail.com>
-From: Samuel Wu <wusamuel@google.com>
-Date: Mon, 14 Dec 2026 17:15:16 -0800
-X-Gm-Features: Aa3M54rtWbM16-KAf9wbQ1twVPn_tdq58E85A5AJffBDjSwWBGXV3jCwpwld3pw
-Message-ID: <CAG2KctqH=qbwu-CXpP+GrWRMEzcsg-q9Qn5bQAU0RMdcgGR06w@mail.gmail.com>
-Subject: Re: [PATCH 2/3] mmc: dw_mmc: restore IOS on runtime resume whenever
- card power is on
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Jaehoon Chung <jh80.chung@samsung.com>, 
-	Shawn Lin <shawn.lin@rock-chips.com>, Ben Dooks <ben-linux@fluff.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, kernel-team@android.com, 
-	linux-mmc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 00/22] arm64: dts: qcom: Add initial support for Camano
+ and the OnePlus Nord CE 4
+To: Aditya Choudhury <mail@inferno0230.in>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Srinivas Kandagatla
+ <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>,
+ Guru Das Srinagesh <linux@gurudas.dev>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Georgi Djakov <djakov@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+ linux-mmc@vger.kernel.org
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
+ cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
+ JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
+ gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
+ J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
+ NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
+ BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
+ vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
+ Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
+ TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
+ S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
+ FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
+ /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
+ s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
+ EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
+ rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
+ DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
+ IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
+ vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
+ oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
+ sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
+ vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
+ Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
+ BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
+ 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
+ f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
+ WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
+ XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
+ IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
+ YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
+ p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
+ GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
+ YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
+ vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
+ ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
+ QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
+ +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
+ wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
+ c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
+ K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
+ n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
+ qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 5:29=E2=80=AFAM Ulf Hansson
-<ulf.hansson@oss.qualcomm.com> wrote:
->
-> On Tue, Nov 24, 2026 at 7:30=E2=80=AFPM Samuel Wu <wusamuel@google.com> w=
-rote:
-> >
-> > dw_mci_runtime_resume() resets the controller, so the I/O settings must
-> > be restored. It does this only when MMC_PM_KEEP_POWER is set. That flag
-> > is set for a system suspend and is cleared at the end of resume, so a
-> > runtime resume at any other time does not restore the I/O settings.
-> >
-> > Restore the I/O settings whenever the card is powered, similar to
-> > sdhci_runtime_resume_host().
-> >
-> > Signed-off-by: Samuel Wu <wusamuel@google.com>
->
-> Does this deserve a fixes tag too?
+On 14/12/2026 12:06, Aditya Choudhury wrote:
+> Changes in v2:
+> - Send the SoC ID together with the SoC support, as Krzysztof asked.
+> - Use the Camano codename, as Konrad asked.
+> - Drop the qcom,ids.h patch. New SoC IDs go in
+>   include/linux/soc/qcom/socinfo.h now (commit d7875a9f4dbb), so the
+>   socinfo patch adds the define there.
+> - Krzysztof, I dropped your Reviewed-by from the socinfo patch because it
+>   changed. Please take another look. Konrad's Reviewed-by was on the
+>   qcom,ids.h patch, which is gone.
+> - Add the bindings, the SoC dtsi and the board dts.
 
-I am not 100% sure, but I'm leaning towards no. I found this via
-inspection and have neither a failure report nor the hardware to test
-it. This should only be an issue on builds with patch 3, since without
-patch 3, the host will resume during system resume when
-MMC_PM_KEEP_POWER is still set.
+Please do not remove the link to previous version. It was added
+automatically on purpose.
 
-> > ---
-> >  drivers/mmc/host/dw_mmc.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/drivers/mmc/host/dw_mmc.c b/drivers/mmc/host/dw_mmc.c
-> > index 2f60bf8adeb5..9e920275868b 100644
-> > --- a/drivers/mmc/host/dw_mmc.c
-> > +++ b/drivers/mmc/host/dw_mmc.c
-> > @@ -3487,7 +3487,7 @@ int dw_mci_runtime_resume(struct device *dev)
-> >         mci_writel(host, CTRL, SDMMC_CTRL_INT_ENABLE);
-> >
-> >
-> > -       if (host->mmc->pm_flags & MMC_PM_KEEP_POWER)
-> > +       if (host->mmc->ios.power_mode =3D=3D MMC_POWER_ON)
-> >                 dw_mci_set_ios(host->mmc, &host->mmc->ios);
->
-> In principle this means calling dw_mci_setup_bus(host, false), but a
-> few lines below we call dw_mci_setup_bus(host, true);
->
-> Are both these calls needed now?
-
-Yes, I understand it that we need both calls. dw_mci_set_ios()
-restores other settings, and its dw_mci_setup_bus(host, false) skips
-clock setup. The dw_mci_setup_bus(host, true) call reprograms the
-clock after the controller reset as noted in commit e9748e0364fe
-("mmc: dw_mmc: force setup bus if active slots exist").
-
-Thanks for the reviews Ulf!
-
---Sam
+Best regards,
+Krzysztof
