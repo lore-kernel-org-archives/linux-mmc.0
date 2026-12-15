@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374444;
-	b=F/uWC64zdlhGC7895IqnrRHb6vqR8s2h/JwVLcQ26pyRtsdrggmCFtJ7arv6HyAcx3bu
-	 vBw9YlzbJ+JwZ9r/eLe2ieIGwEAq1VbzveIl6v4tVWpMcE1z/qCe4+uucWsDU5SaINfap
-	 b1bZcf64u0c5dyu0pHldsVs3orK+TSnirF4uP1cBFqUwGxqyNnh1EdoH4z4wqYT48iqrG
-	 z7ItZ7FYWF4dQjkHyfDGcdghO4MOab7imZnu9v052vPez6HorQQVNZIkY5jNDkyaENP6+
-	 BxjEPNjXHT9XXwFautdRa3GCPPm2mphT8/0BsurYwIvrS3QtpR75kAXY5RPwTsG1u1A==
+	t=1797374445;
+	b=kK+6eqkpGcxVMJUvep4/0d9OS/uhiQ/v6WsRxDcc/qZeDxvv1xOtK7ZtIdplk+UGuJeM
+	 KtGVwW+hW99jr3xXj53z5/7pN4SPbwaMjzY9+bQ3BsaCFcATHgOhIv2YIGBK/Ev09LxpH
+	 M4Xm46eEOLyRpgFCa3ZkhiYb7tBH62+RTHWqi1m8IRff9hgqjngFmjbbyMudh5zDI0k8A
+	 R9ii6DLbwytddWOJGAzNjylloeW7GCUl+iRsVBvwJRs8aDMDWrodft0pocrs7mOc5d7iK
+	 BpvEGWfWPUBWCdf8YYrfNM10OSlEg0frNS0+lJTJt+ywGP6zt/0Jnb/Kheok/jJAdgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374445;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pEHtIfeDO94++EgIxejcIjvagV3ZgSErriaPZGzPtHo=;
-	b=RJyx0FYw33rqATV7761fDcexqPCOS17n9j9yOzN5SsjP2nJe4mSyuZo5tOB7//XJ8o96
-	 zLkig2OtT8p1ljhc1af4paBcB7yrkXNJnR2NXB+g2gB2Szqtnwk06vaKuhlR2DsTe2lVD
-	 24HlPstyWT88t9ud+z/xcNVtxD5eTfZL81Plv2zHubQSpPIMFc/A7n8w1qMy3Iu3GFIkd
-	 XsdiXOCrNml+l0clvhupeG6rLPwdpgSa7FBhUE9EWAXsfHhjzxV5ugWFKB+U0+cjKL2vJ
-	 9LRdhpuFLHPogiJaiNeQvYuvuQey3GaRWLyQHmzXE3mPrhTZc0YaDK03KLixCewqXcQ==
+	bh=yDtB3sUIUVDyFU4mDwXtt2gK8b5/ZhjqEXUx6mNUk8E=;
+	b=s5b8wLKrlAS1NfKbbYLUPo34jA/uf2/sxMWqFGArPmJ2Lr/8Pf58Tk7yhoZyX7oNbRa1
+	 EiIq/CxUkoGK8H50H6zdxknWJQqsncs1xOFXz8Q82oxNabWRDq0OeCUu7Z9w7NCS6eif+
+	 FUpc7uRLuCy08QMan2pI8XQ0A2PFoOIXYiepAdf8G1ipPgSJEGpOH7TIDpSFWEwSfdwKB
+	 NMklbhxhezu+f5Z++fiv2jaZ4NHekpou2iFGWwTKdQe3prctBxjgQt6EGnp/zCHVM1d9Q
+	 FFKRvCv49I+1Y4EZ6M7UggQ4LvzvI8wOZDjhY6WQLW7/NfzmI5YwFIZKyOC14xL1rVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C435E606A331
-	for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 22:40:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C435E606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC85606A33B
+	for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 22:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EC85606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso1089907f8f.1
-        for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 14:40:43 -0800 (PST)
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so960751f8f.3
+        for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 14:40:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374442; x=1797979242;
+        d=1e100.net; s=20260707; t=1797374444; x=1797979244;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pEHtIfeDO94++EgIxejcIjvagV3ZgSErriaPZGzPtHo=;
-        b=LCGplZcQ1y+6E3axcX2S+zjzFrQiCcp7UeHRgpom31PUtfyAWYiWOa1QX+12EWDmAP
-         uvuXC1hPcokDwwhD9gRCslnsy5v1pyIgqwomiPRoKahxHTKVZk7S94NVJK5Bu7NX50cf
-         td//x1/BE/EwBqkORyHZyeFTxypAWXscZUnJMECtIwgp4UeudkaIZiBlbv6ArrxewIw0
-         xhEhq21MLLUIZDwsfr5H6HI94IlDNSeY/EtkjUpAQqAvxeBj6iXn0oCbefj755los1Ej
-         FXLq6DtlhsBPvt88w3CLUfbRui/T24dsK1Fdghx0tLg8MSPAT8hyx6ohPPpcLS9pJrWb
-         z0Ow==
-X-Forwarded-Encrypted: i=1; AL+hErHKh6b7IaFA1XKt+q6PpKYJj/bvxzuqveGibtXRkJDduKDDzykAJCqHktASCXfVoy0DNbMIoANkXVM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOyIGWB8GSUe9MxS7l1FQ9BBVDOv7Vpjc4pM0lEG8pemCD/IDZ
-	cFr6IdYDjo7O6Dgjakv44lqQgGAilZClg1joHBtr2BxpEui4sZng682P
-X-Gm-Gg: AZFdTZevCAKaI01t7TO1zxQCMTj9CQEIGXeZVk0aTET76aw6yT+fDSnrP4b1rBDvqtt
-	mxO4VM4em27bbf/mQiQ/KlbdRDJej742iXHn8F+aWWaLFLTPqXnvjWm2+8BTNjBfaUbDXbSHaRf
-	dcugQYarWdtnO2l3PIKRcGP8KrYwmQRPDNEe05M5pWicjWRMnRV/OxusJEjuElJQPBDANq0y+ly
-	Asy+ZouTMFDbL/E4rqHX57n8kC0IDD82kaE8uDpomHczlF8NkaF/9xfD9jHxinWHBpqTc4z/WiY
-	1MQ1WnJndB8CuWg+YLp+L4ndeouhevW1aZ0UX8kY5JlM/61IOhEhAj0Bie3XCv4XRk+I2cpEY6l
-	2tsPIQRCXo2wsaZDTt2pYBWvt08lBz/qkUlXaA7ioBsHyh4p5riMgXx6LuPmCzVL5zxw6irg8s1
-	e4+kx/YCZqwlb9dzzH9Mo6oWp1x+WXzimwIxGJLOvdzvtH7y39MxJhLy98+SVNV/+0X3bhFGRaZ
-	3y+IsCoy7un1UJpohCnfNbbM5dCq+bQfBGw2771R1tTrVMHB7FOWXB+gG3Yibc8O5RvujoTjeyu
-	quEStEBV7uwbJiTFLAH0g/kn7+QNgxhSJ7YnOLJddhGYuon7zNXRnaKiLRb10O6eVspiO/vAHw6
-	c+46XeECZYNLWv0XSVtMaUzkQPg==
-X-Received: by 2002:a05:6000:2310:b0:4e1:419c:c1c0 with SMTP id ffacd0b85a97d-4ea83b8465dmr470053f8f.22.1797374442208;
-        Tue, 15 Dec 2026 14:40:42 -0800 (PST)
+        bh=yDtB3sUIUVDyFU4mDwXtt2gK8b5/ZhjqEXUx6mNUk8E=;
+        b=Ty77rVYmL5gRFWZIOFd4pIBdQtX/FKhN005yXofN8MIwHuEUVfEj3xF+gqjfDOaoDf
+         znjHnZtaSu7M4wvM+QDBHVRuWD1+NQuKW5SUIdLbEzqqIQJ10bM1hGaOQpDLDmH9Sygy
+         Z1EE3PxSk2Ki5GIB/yjIxLsBC/ldz60Yr3GsiIS/IaoRlClOP25q0+kpBqI6ZNtUqJcD
+         yAHOxowiQFUyJJAssaN26zYkB9Grx2ekO0t6OrjadrZufETb87uh6DYlIxnAri+uCTOO
+         WrnsEcsrpsWKWopbl/qIJCBhVmd9tT3EGkdUQ4Sgw1IgIsqiosmGufdOGkslAt5bqzyw
+         lP1A==
+X-Forwarded-Encrypted: i=1; AL+hErG29qXXfjAq5Z+q64ig9aeNXIbP/we3ktdbRvJ0ycRb9un9lkqgPi+FaCKlXoPQNQiFNjKBJUApAKo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgQAcN20IYhHwxCRQg9sbQM6EdE8R+zDiUu1Yjt7lssU799K6f
+	opCSKOZ8af0LNmUhCTVvgdLuWdAbG1TYAHl4Z+eiwZ09vCFmTNx7LN+O
+X-Gm-Gg: AZFdTZdnP1dGCH3M9yJ338r4TCyQhCSfCnkgEAyCs4jSXQK9FMmflx3YyyxdUZJaQqi
+	iwkEKsrs18hOHXLU428iBPRvSj5AhLUGSwUCuJol1HArBA0rXVsn3Y+P8EDHeZ3P2VdkXqBEqFl
+	w3dmQGuG4TtlaNEHXx/9UGQg0LP0zjykbaILTzZwQBva/KSDNW9H1zY5sgOeEe9TItkhvWjqYgX
+	9/cleos2pX6bT8d3UafQjScsjB+7n8M63oYzlTEDUDcdRzOUlHo6WG3pghIsYqiDfNr4VSzqNVX
+	b9cRzIAI2p2gIlmHKzyLaOkBD+2AnZKNSmB415FP4E/v3uqcrhwsiVHLRSN1jGjdOsYfl8JgRri
+	D/ZRMzuG+KMmiGBIbqwMdADLFZXpjzVavrpQe8cksh3IB4GvYio436UEVqy/mjHd4I90dC6b0uV
+	WqUB7QFqKGklpzz0ctyY5YDnugWr20wY4OKLXNCQJU9xPPPFs67MnsbV5T2BoQjzNNxWzpq59u1
+	1gG2hyzG+7yxT058uvyFsLeVhmBpDvPLrfqrNBKv53kpZUmckwPrYuB04dfABacl30JDi7VuWAs
+	3w840k5J+884JadzXB42O6kwN29oG31J1h1Bio3E+0xiS3SeJOsrhH81NQZdf0IQWBJHRJZqIdI
+	Q1G2Zz3GfFDbXEwJ/1aRwOEoA
+X-Received: by 2002:a5d:5947:0:b0:4a8:2fb7:e610 with SMTP id ffacd0b85a97d-4ea58d33295mr1010919f8f.2.1797374443694;
+        Tue, 15 Dec 2026 14:40:43 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848aaf3sm1397219f8f.2.2026.12.15.14.40.40
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848aaf3sm1397219f8f.2.2026.12.15.14.40.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:40:41 -0800 (PST)
+        Tue, 15 Dec 2026 14:40:43 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Kevin Hilman <khilman@baylibre.com>,
@@ -77,9 +77,9 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	linux-amlogic@lists.infradead.org,
 	devicetree@vger.kernel.org,
 	linux-mmc@vger.kernel.org
-Subject: [PATCH 4/5] mmc: meson-gx: run HS400 at 200 MHz on the T7
-Date: Tue, 15 Dec 2026 22:40:30 +0000
-Message-ID: <20261215224031.292008-5-tanure@linux.com>
+Subject: [PATCH 5/5] arm64: dts: amlogic: t7: khadas-vim4: enable HS400 on the eMMC
+Date: Tue, 15 Dec 2026 22:40:31 +0000
+Message-ID: <20261215224031.292008-6-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215224031.292008-1-tanure@linux.com>
 References: <20261215224031.292008-1-tanure@linux.com>
@@ -94,73 +94,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-HS400 needs a controller clock of twice the bus clock. From the
-1000 MHz input the integer divider gives 166 MHz, not 200 MHz. In
-HS400 only, run the first input at 800 MHz. Other modes keep the
-crystal, as their tuning needs a divider above one.
-
-On the Khadas VIM4 reads go from 172 MB/s to 184 MB/s.
+The eMMC is an HS400 part with its data strobe wired to the SoC, but
+the node only allows HS200.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- drivers/mmc/host/meson-gx-mmc.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/mmc/host/meson-gx-mmc.c b/drivers/mmc/host/meson-gx-mmc.c
-index a0655e04e028..bccc84fbdef7 100644
---- a/drivers/mmc/host/meson-gx-mmc.c
-+++ b/drivers/mmc/host/meson-gx-mmc.c
-@@ -147,6 +147,7 @@ struct meson_mmc_data {
- 	unsigned int always_on;
- 	unsigned int adjust;
- 	unsigned int irq_sdio_sleep;
-+	unsigned long hs400_clkin0_rate;
- 	bool has_pipeline_clk;
- 	bool has_hs400;
- };
-@@ -167,6 +168,8 @@ struct meson_host {
- 	void __iomem *regs;
- 	struct clk *mux_clk;
- 	struct clk *mmc_clk;
-+	struct clk *clkin0;
-+	unsigned long clkin0_rate;
- 	unsigned long req_rate;
- 	bool ddr;
- 	bool hs400;
-@@ -410,6 +413,14 @@ static int meson_mmc_clk_set(struct meson_host *host, unsigned long rate,
- 	writel(cfg, host->regs + SD_EMMC_CFG);
- 	host->ddr = ddr;
- 
-+	if (host->data->hs400_clkin0_rate) {
-+		ret = clk_set_rate(host->clkin0, host->hs400 ?
-+				   host->data->hs400_clkin0_rate :
-+				   host->clkin0_rate);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	ret = clk_set_rate(host->mmc_clk, rate);
- 	if (ret) {
- 		dev_err(host->dev, "Unable to set cfg_div_clk to %lu. ret=%d\n",
-@@ -474,6 +485,10 @@ static int meson_mmc_clk_init(struct meson_host *host)
- 					     "Missing clock %s\n", name);
- 
- 		mux_parent_names[i] = __clk_get_name(clk);
-+		if (!i) {
-+			host->clkin0 = clk;
-+			host->clkin0_rate = clk_get_rate(clk);
-+		}
- 	}
- 
- 	/* create the mux */
-@@ -1505,6 +1520,7 @@ static const struct meson_mmc_data meson_t7_data = {
- 	.always_on	= CLK_V3_ALWAYS_ON,
- 	.adjust		= SD_EMMC_V3_ADJUST,
- 	.irq_sdio_sleep	= CLK_V3_IRQ_SDIO_SLEEP,
-+	.hs400_clkin0_rate = 800000000,
- 	.has_pipeline_clk = true,
- 	.has_hs400	= true,
- };
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+index 124692c6914c..27cb34cf1262 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
++++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+@@ -462,6 +462,7 @@ &sd_emmc_c {
+ 	cap-mmc-highspeed;
+ 	mmc-ddr-1_8v;
+ 	mmc-hs200-1_8v;
++	mmc-hs400-1_8v;
+ 	max-frequency = <200000000>;
+ 	disable-wp;
+ 	non-removable;
 -- 
 2.56.1
 
