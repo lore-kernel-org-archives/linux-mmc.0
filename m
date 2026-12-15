@@ -1,85 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374440;
-	b=jQXq+x4GwOfJVrS9tjEXh4JGAe7/+NZ8BoWFYbtF7mZN0FttcVLtsV+SnUJxNKgADqOq
-	 BNfE5/4hy+g3d1VtaCro+pbLKH5Nqd8i1ypu/AbGvb3GHvbV6t7+iyJ0YNuYUep+mn7gn
-	 cLwOi+QJVch6ws2jfn6nYpSpmehHfxtoo/BHtvwMDuG/q8jxxmeGPbr8FiNgJOziuPyQL
-	 DexvQAkVlqDsstC+PqmHNvz2mlGrB18wz9TbqDE1bqccv38vPI6IYWRW2CcgXuvqJ4S/S
-	 SnsCZHmpAyeCKsSeRQWXrb/rgtJRaVEd1xR9GbCMMZ1IF6vzopX2eQhoa3dnyZhepTg==
+	t=1797374435;
+	b=TrZdYbPaoqbF5pIo3WjaLLTM8yDCPHg34TvZEwpxUvIMFSJ6J4CCyxP54+QyVr/OIZ3z
+	 4FLWfwHrzm+cznld8/nQS34L3uJXR15yqsDAyFDRCHG2SEt4HOfe+mVRbsCdrK/mTWRMU
+	 bBgEQEhFBCbrtxPUWUDzyDRpfqdgc3FpV+wUSa7NuoITDOiBZwBiNlQC4TJsVVOSumwvT
+	 Vqogm5p+4VFqwrM+qBjpapCUnpPSlGVMLW7K6y3r+hImit5v9QSx8V716gpxbCsCbv21F
+	 SyqGFhqtKlPVnWaW4t5W/zcvVD+YYp8GwHSF0EaUIMPOuLXb/BgoGnM92RSFP1/dbRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374440;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=bs1sKRmGXCYOA7HB0WwRAtKaVs91swjtXEuRZGjJem0=;
-	b=f4S00Q6DbBVzc18VfYX8p8ujLfNUxoyoEJAZKyMP+DgoJTSNd8LbcrNzrguLVdh64UHP
-	 gPJjCK/3jiQVYbRD/OzSasKQ3qBl7uTQaIYc2n+5F4yvYLHs0sGefoHrMxb/tXJue3qrJ
-	 AwU97mcirB7cE7I49SJWeKufubM12fp6wa8UANMyFiRIAjCyW9Ck7t8Y0CBEVXrcaCgiP
-	 pQNqn5CV/7By/heYpbGmyzp8YQJ4ofXcvGW9OdUfY8qfWOi6oOnKIuHw+obql+e3mAG9R
-	 OXEWj2jV2Vd5oRM6Sgypf39fSyxUHbLPT7hZ/J7VBAI+++duTQ9EV0hucPhSn5orGWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374435;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=O2iBGpP5NYz7oEmxbMgKldkIsFw2na8o8z0a/sdGLD0=;
+	b=MeAJvMs9ut4ghTfBP6ZYKpeNspB6z2tj7PhIG+cJyqf4z6vlvetp+woiilBilY0n8WFB
+	 0mKeWPNuZr3fd0pBBHuXJ6XIPnnwkWouhpkGbOIJg7rqon+y+bIXGcMT34ZQguE3EagT9
+	 EsIz3NrbfaBhEwxEfDIn2D0TDt+081A/WdAqvLO/e3WBDN0JFaS/W+eYxWD4qjZqGXZq8
+	 N1HMftNu/kDYqIx8ACIEHCYFgtZJ98kKguXLQrxBdwe/ORbQbeJLRQwZ0mknLUJP49wpA
+	 X0gxLvC+SkjCwqkIgixyDPrEN61bpJhWk0hplKa5C0aeAd3Hw8SP4PDMIKIPVNJVHSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="In/AlB9q";
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC13606A331
-	for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 22:40:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC13606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1049006f8f.1
-        for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 14:40:40 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49444606A31D
+	for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 22:40:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49444606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=In/AlB9q
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3869865a304so2962856eec.0
+        for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 14:40:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797374433; x=1797979233; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O2iBGpP5NYz7oEmxbMgKldkIsFw2na8o8z0a/sdGLD0=;
+        b=In/AlB9qIEFS6g43F6JN2Iuwv+VaB7Nj4Yzy030sPqvPAqp2g/nnBXDS0K7cVyoSZy
+         LPdHq3gS2uFtf+2Dd7MIhpqcRjOoeYCihPyn4kolsh7TEdZ1E2T4hxcFtkdHSO+W4zLh
+         qMtJjHAa04pqjuMxBIgtGtbfjG8obIPezKaYQJVVGohk6V0PfzTmaBoOJfb2WLdDp1/u
+         kPet7IL9y7PEC3lMHb7xab08JO/ieHm/DSA7o3y5Agt5bQzzzsCD0uMeAkVcAcy0SrQ8
+         n16u/Nwr0ky1IqkaHe8FagweYZUU26ZVeB3nqXtDuWXkJ4ArL8t8ucgul3umueydoJYa
+         Jq0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374437; x=1797979237;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bs1sKRmGXCYOA7HB0WwRAtKaVs91swjtXEuRZGjJem0=;
-        b=Xg4nlvHFnzt3QeWiIWP/WMqB/zVAxEbB+IPQTX59ixEaxlNl3yB4To6tDRU+hMWoGK
-         9/cEy/ys+PPANC8P1UHYcDb3/2NsqQ9smbRXQlL7AVLcULbFHolJ7v7GTePuCkFabkfZ
-         WX03YuB7H4GDOFILAk5xFarHkQ7LZ1jIOLz9ZKKMrd/lC+kLqXzb+ExxDHg9f48pd4ZK
-         RjF6BnI1dbZDt+fI990mJuEmX6JDveFauZNypumaYruffmNThYnUNZpBzq3eiG2/jAjR
-         /nkSlV9dpbCHHNTKWCZ1bXmy7706kMUyy3HPOZm01rP6qCiRHe7f3drCDXlHmWZ5fvYQ
-         todQ==
-X-Forwarded-Encrypted: i=1; AL+hErHumOGW0rUz0bQPlKRF5zHadsotfptKR9cz+52GAo/YYRS37IZt3nW3CrMp6ouaSMIlhBgYa1U7+hQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOGGckgnWnw9KIrG4+v+bdMoYr6b9HcFM5zH5WX6PPhb/BJe5Q
-	1xrHYp+Yi+4Wd1JJNB1a9e/8/rokOvXZHHGZffkwMV7bb19tNVBhGF5d
-X-Gm-Gg: AZFdTZcHn1aw62J9+zzqV/jklBHKN2fA/r9PT2fghdYABUtG3a4qPsl3bNk8JajjcN0
-	Slvqtd8pvZywjJNhG+xOnYOsGxT5rFUcFY68NxPk7kV2XttvPBvl+zej/7uZYc91YBeltMxZLhF
-	7nnzzz9iosxdrpA/rJgpwSHyGFFsNpDzOYiELpG/dRs3MiIUvljElGksqI7H5sro22pFQwn+O+S
-	zHQHwgcwHgqUCPdH4Eq0Bfcnm1GpWkhK9LtQGC4Ge9EoZKZ2JutJsokstiDKq1a3N+msHDGvdty
-	pqf9cJ77ee6xuDDm7/zbx1CWfG8yn8hLhB5Z5zI5WH35Weik/T8/HWxw1LY+iXjn84cJup2cFwu
-	yJbRYZfSHjA3QvrLQ0yRP3ELCQ3QoPehERH7JZL8PhSiLzChQF4Q41IVDzl04Q4x4ZXTwfpz2dQ
-	Yt6GeSzQo2FVbryxw88j0DEjNxrvg+O1V2bkvqsLliOACeTXL4146URv+AJCubZDWvGDfMiUdqK
-	Q+lqOHNP9EZlOHvpsAKip+ZOH7r/uL9jTcVUQmASMB179o1Va8vc5TD54zaKe8cx2Mqfc0C/q12
-	6W8FP5WbNzipCsltxrR5Usdvtek/WYsjgk6aB2OBAZwkHF/+P/XXO4j/oq1+1clgmqRJ82OsPx+
-	uI3Wwf8CvOQUD39duahoJ1XBIyg==
-X-Received: by 2002:a05:6000:18a5:b0:4c3:5e14:c4 with SMTP id ffacd0b85a97d-4ea5bc73449mr1426975f8f.11.1797374437139;
-        Tue, 15 Dec 2026 14:40:37 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848aaf3sm1397219f8f.2.2026.12.15.14.40.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:40:36 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-mmc@vger.kernel.org
-Subject: [PATCH 0/5] mmc: meson-gx: HS400 on the T7
-Date: Tue, 15 Dec 2026 22:40:26 +0000
-Message-ID: <20261215224031.292008-1-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1797374433; x=1797979233;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=O2iBGpP5NYz7oEmxbMgKldkIsFw2na8o8z0a/sdGLD0=;
+        b=ZITCsspbk+WPVpy7Z/4H7wIh887nN3OuxcppPrFdRuw6HMjZdCYJJRfrigRA0D0FUK
+         giGs0ETHoqZoyVJr4K2c6ofpg5oOSv/IHMM0J4YM7UjXxihaVssxS7um6MuZL9X9LVn6
+         4WciYlL01HRwnxn1dDtRVRug+ZujGn7jwsMKyI3DECgjRhR/QFyJQrQgrFgUMmwKeyoU
+         g+vU9I75FvqgNDnPFwoWA1p95JEVNTtnB4fU7Y9688sVJDX6PGtcl4s0t6/dklcKjN7B
+         +7Ja5iZIc2qz3S7gC1nTlpJR8LXGwrzwmhqEAm0fufKSwERPXvPapw49rgXQqFGEpKv+
+         BbHg==
+X-Forwarded-Encrypted: i=1; AL+hErGdQm1vMiGw2pphFbDKZD5wBsOsVm6UG7UV0bOmZW3Nc0MUW9WVzijIdc1V78ZCQn4SwrHhdRR3t2g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvIckiWftELZri8an4SsqzjWLopiAKa9DX7GXLmTdVXHrQmJZS
+	SXSlQ07ktJ3qpLotJof1K8DDW3kgix3MIFPleazQbekLBQS7qyXN1CusQ+OLcFy4rwGQfcD2r4K
+	ZFs05oixE3g==
+X-Received: from dyev5.prod.google.com ([2002:a05:7300:4305:b0:38a:4dc2:34f7])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:7315:b0:385:c28b:a4d5
+ with SMTP id 5a478bee46e88-38a5769b3bfmr114955eec.17.1797374432628; Tue, 15
+ Dec 2026 14:40:32 -0800 (PST)
+Date: Tue, 15 Dec 2026 14:40:22 -0800
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -88,57 +75,47 @@ List-Subscribe: <mailto:linux-mmc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261215224022.2177470-1-irogers@google.com>
+Subject: [PATCH] mmc: sdricoh_cs: Set .owner = THIS_MODULE in sdricoh_driver
+From: Ian Rogers <irogers@google.com>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: Sascha Sommer <saschasommer@freenet.de>, Pierre Ossman <drzeus@drzeus.cx>, 
+	Dominik Brodowski <linux@dominikbrodowski.net>, linux-mmc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-The meson-gx driver turns HS400 off on every Amlogic SoC, so eMMC
-cards stay at HS200. This series enables HS400 on the T7, following
-the T7 vendor driver, and enables it on the Khadas VIM4, whose eMMC
-(Samsung, eMMC 5.1) has its data strobe wired to the SoC.
+pcmcia_register_driver() copies driver->owner to driver->drv.owner, and
+pcmcia_device_probe() calls try_module_get(p_drv->owner) to pin the
+driver module while a PCMCIA card is bound. Because sdricoh_driver
+omits .owner, try_module_get(NULL) succeeds without taking a module
+reference, allowing sdricoh_cs to be unloaded while a card is bound and
+omitting the driver's sysfs module symlink.
 
- - Patch 1 describes the eMMC reset line of the VIM4. It does not
-   depend on the rest.
- - Patch 2 sets up the data strobe and tunes the strobe shift after
-   the switch to HS400: it reads EXT_CSD at each of the 64 shifts and
-   takes the middle of the longest working range, as mtk-sd does.
-   The good range depends on the board.
- - Patch 3 tunes the CMD input delay, which a 200 MHz bus needs.
- - Patch 4 runs the first clock input at 800 MHz in HS400 only, so
-   the bus reaches 200 MHz instead of 166 MHz. Other modes keep the
-   crystal, as their tuning needs a divider above one.
- - Patch 5 enables HS400 on the VIM4. Without patch 2 the driver
-   still clears the HS400 capability, so this patch is safe to apply
-   on its own.
+Set .owner = THIS_MODULE in sdricoh_driver to match other PCMCIA
+drivers.
 
-Enhanced strobe is not used; the vendor driver does not use it either.
+Fixes: 6a36913a33cf ("mmc: host driver for Ricoh Bay1Controllers")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ drivers/mmc/host/sdricoh_cs.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Tested on the Khadas VIM4: sequential reads go from 146 MB/s (HS200)
-to 172 MB/s (HS400 at 166 MHz) and 184 MB/s (HS400 at 200 MHz), with
-no I/O errors, also after warm reboots. Only this board was tested;
-tests on other T7 boards are welcome.
+diff --git a/drivers/mmc/host/sdricoh_cs.c b/drivers/mmc/host/sdricoh_cs.c
+index 481cb552c2b4..0108257c5060 100644
+--- a/drivers/mmc/host/sdricoh_cs.c
++++ b/drivers/mmc/host/sdricoh_cs.c
+@@ -505,6 +505,7 @@ static int sdricoh_pcmcia_resume(struct pcmcia_device *link)
+ #endif
+ 
+ static struct pcmcia_driver sdricoh_driver = {
++	.owner = THIS_MODULE,
+ 	.name = DRIVER_NAME,
+ 	.probe = sdricoh_pcmcia_probe,
+ 	.remove = sdricoh_pcmcia_detach,
 
-linux-next does not boot on the T7 as is: since 5b07c36129e7
-("firmware: arm: scmi: Add centralized detection of truncated
-replies") every SCMI clock fails, and the SD and eMMC hosts then fail
-to probe. The tests above ran with that check reduced to a warning.
-This is unrelated to the series; reported here:
-https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
-
-Patches 2, 3 and 4 are for the mmc tree, 1 and 5 for the Amlogic tree.
-
-Lucas Tanure (5):
-  arm64: dts: amlogic: t7: khadas-vim4: describe the eMMC reset line
-  mmc: meson-gx: support HS400 on the T7
-  mmc: meson-gx: tune the CMD delay for HS400 on the T7
-  mmc: meson-gx: run HS400 at 200 MHz on the T7
-  arm64: dts: amlogic: t7: khadas-vim4: enable HS400 on the eMMC
-
- .../amlogic/amlogic-t7-a311d2-khadas-vim4.dts |   7 +
- drivers/mmc/host/meson-gx-mmc.c               | 173 +++++++++++++++++-
- 2 files changed, 174 insertions(+), 6 deletions(-)
-
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-2.56.1
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
