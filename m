@@ -1,106 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414562;
-	b=gVeO0PZykUsVJ6tnIUtWOFLhmMrZIp8/AbrI+uNKeC+o+S5clPbAimHLq4vZAOfKCMDz
-	 POPVY9liqRi9W4EGAoj7aH67WfzCD5rdwazH+g+5g1fl0D7Ovrk6rXvcOh2+sXkLvOBAz
-	 5dBYkbEFQGu/EQYg+KLcbjHpvW12d5qLweh+44N1EHU0b4ivscTBkbaBbtsi8nKQx0vL8
-	 pqlOz0ubW7C4t67529RTfNmVGBneWLnIYW76k3F2JirKD6snLUfT54FL4jP2XwGyj1dFA
-	 PQw7WeyhzUwqeC/kXCFgt4ylpW62RrKvERLFyBsPscNu160Ln67swVi8yERfoN5THlg==
+	t=1797415150;
+	b=CyuUVqCBI1xxGBiJyEbaywIhbEMHJLzOEEnrXsESUZZg7l8ybkma9pv+b4+tO2jmDFDz
+	 fEx4MY8/gZ9w7m0dCJ2wW4N1uA9ugy2g9Glw7i+QTvUgfPa0NnL/Cfya2vA8bs+oW6zKZ
+	 JHcPTDhK/R5hbQA3ydVL0xOWCDH/LkCykM9Lmx9HzEuV3KbdfHdsk4pwMIKidtlfN1PsZ
+	 4VcLVL00wMZYYDJbCQ32os0qwcn5FNHbAhCTazoZO0zViAg+cm2qIVjUuGzdV08atVZC6
+	 0r4UWCN209NsebU3rEkdfh8lDHE4yJO8fbFSEEXPMpnhd7r1ch8/knlUaQbnvbUUxPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414562;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZRxb3DbT844KEZXZWDR0jkpdTcWPLYAkotDe9Cs7i7M=;
-	b=XQ2z9hQtRUrzF5q+FhB8uJ4PizNfqxEfUp3KpSei7oIFUlP5TWwy7euv6X8pDfWYd349
-	 acbu2Hiphc3YPISSAI320EUeNCpvzDjsZrBvLiS5ppRWv/9CCTST/N7ni2dkSA2u2P1TT
-	 Ga3HAS8/RKcmoTgzW9WLGS/WV9fgP2A8qmZHSh/K3aczJDIOxbgZ3krpn5l2o/PL13EnW
-	 w6Col+FDE4psnSFDrS4SLZlV3JVsS+9hlopTY347ZkNrv/8ZVdJmU83yFNuB4KdadqKgJ
-	 E0Fj5EBTowhxuLKzuspyLdOhwhutrbZriveJsCGE1dqtiSWIdlODtdEAAtAYVr9ABHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415150;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=MqF9BbO99Po4d6YtHmqdu5y9cOMnolnQXZV+wKRQqg0=;
+	b=fiAclbWDk60LTsfFyWLyMkUCWGCJCn0Pb1Tbxj1RYxBp1df+5ZvWYGONjFvakSsau5SI
+	 HharqGM2hGogd2Bt8dOuzhV6rqK/fTl8vqRsMTsrvJict6SiAMXxgIiLfXd6VtYV3Nm9s
+	 242nexODw2fD/s7Zd1Q5Mj/d12G18g8LkmlYQ7exNFjWfIJrxOIXr1ziPjMjzM+LGxhbO
+	 aNOlfW+7PQzpSotVlZ6G3dMuMguEEqISHH/dpfW7W7Qat1YwUKGvKLW1buF+PupktBxVp
+	 XzVdFoeyL+Ns/0RTCPa/hl++f8xXMBN2QZW+zD/O4L4dKs/+RgO3kocktMOWK8Kry/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ogxm2bkM;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pnjIeapd;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dm0Lem4X;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93946606A321
-	for <linux-mmc@vger.kernel.org>; Wed, 16 Dec 2026 09:49:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93946606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F124F606A31F
+	for <linux-mmc@vger.kernel.org>; Wed, 16 Dec 2026 09:59:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F124F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ogxm2bkM
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b271e573adso958174b3a.2
-        for <linux-mmc@vger.kernel.org>; Wed, 16 Dec 2026 01:49:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797414562; x=1798019362; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZRxb3DbT844KEZXZWDR0jkpdTcWPLYAkotDe9Cs7i7M=;
-        b=ogxm2bkMvC6Kf0lN6b3f0L9r+yPC4D7OblaT5ViGRLwLhu6GbQbgJco04AGWzEpO4i
-         cPuQlpj7LCFw/SFmIG8Dj+66N6xxh55i4JTQvOnS/YkvguuWZCYlpy4Sp0ZRsL6pad4U
-         QFRHjFJsXjpJG02X044+g/lpmzhIWbxVZf12D74sHxhlxrlCtZqdMSVTt4Q0VZapz5JJ
-         FJe5lXCGcHrEHTFV7xBKyaJFvKLWBp/csKS/deAC1z8kNYxc3nv4PZyqxBAlOGnXiO1g
-         /8Om6ppsd+32+9IbCis7QajAof74vQzaBdOSTJhv2YzdCopKlgQYvAdmGa4kJZ36rbQO
-         YPkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414562; x=1798019362;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZRxb3DbT844KEZXZWDR0jkpdTcWPLYAkotDe9Cs7i7M=;
-        b=mcWUnE4CI4qg5GU3Vn+CiVEhOYCR56tNDOGZfqaH51Sx/Snox2k9oNlyGE5dC1RTTw
-         h6Fq1THRhkQ4K0t1mA6lrkhR/3tWj5nIEkPmAEuSN07yrMcvSpBtfqSculfzLSPUJ8e9
-         bBKjlhmtIG5UXTzm0q53NbQcjerrjZryyBGpK1v52vkm38qE4xvYfrCvo4Hhhf5qOWvt
-         jFa/DVOnunpkLMibAlB1+3yOD2b2WtIU999KoJAVePT2tzhb4tG6NyA+gs/q7/Ly8tSm
-         QKFdxYN8MPWA+e+S1rne6NctGAVtrrU1hq3Z5Knhen/LmECfX8xAtWt4sNDetHks+u2A
-         qqww==
-X-Forwarded-Encrypted: i=1; AL+hErHgJmnj+IDPKdC+TKAiEk82MPB9TIrfCz4rbFAaF4qy8Y9LTDfmbeKGFgE8emuPucuYT77BDr6sWS0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVVYKXfuGm56QaD0I965NJ92dMXAQoEYL2DYuNEnR719tErvVc
-	+t9Fbnd4CP59pZj57F5R/Kgsi2wNYukx00wBeN+nbNradIP3lZ+W81T0
-X-Gm-Gg: AZFdTZeAQy1SpSuNlg5G8xSgb3ZVmYF+dmX/C4Y3Pmcb1p+I0uVyDHGXIvNnDfp6BaF
-	WdMjJa16IpxUhXT+apsLjGn1ord7dbd+93k59SbMfWkKwCmHd5k2aGcZGI36WY5MrKqoYmnC1jx
-	OFvPq3V0OkA/aLUAXVfBs2YEhhfsStGrYM576mtxioUnFdfkVlvdDZs+/agANPECl/VI5KTY2v7
-	mSZtemCHkzu2SCSi+4HVJdcHo+0oW+GzHxuiscEHqYRD7wGIiqK1rPQGEjSiYy/B3EW8ubAkEUf
-	aZhn1v3C1uCNgwPOC6SmWwGT44Jyi+zTHJmUubdpM/CrBapFkFS86d4/6k1LYAz276tWilYubxs
-	qqjGGDgcJ6TMrw+RVJ4tzk0QjFHllJ9xszZ5uLKzybzElT+b1WMTvr8XODw0EOqV7sc0Zy41el6
-	YV8AIPa6HQnlAUkEJwOWgnzfSQ7dkV3nHeUqyrcQL38rCfIZ9vAd2N38A/ZVNppTVOczW87aIur
-	1bNLPn1HXMpm1m6A6B0nDomWfHa1P42Q4LyGxpOJFx8QGSXqerY8f7oHv487dNse20dlnSFnu9b
-	vHgopMnryY0cp7JL5s9ZqUKeNed8++ZQfe+RRQxD08QfvNbPWHWvtX7yUW4mauHTF8P1M6yjiAb
-	NaoYNDw4=
-X-Received: by 2002:a05:6a00:4289:b0:898:3898:3826 with SMTP id d2e1a72fcca58-8f0a20af255mr1557770b3a.14.1797414561952;
-        Wed, 16 Dec 2026 01:49:21 -0800 (PST)
-Received: from shan-YTG-XXX.. ([209.33.166.175])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970567fsm4525768b3a.12.2026.12.16.01.49.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:49:21 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: ShanShanZhang <shanshanzhang711@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=pnjIeapd;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dm0Lem4X
+Date: Wed, 16 Dec 2026 10:59:06 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797415148;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MqF9BbO99Po4d6YtHmqdu5y9cOMnolnQXZV+wKRQqg0=;
+	b=pnjIeapdygfQGhbd3xuht8m7BK4WgCPjdEsgqyz9gwNoAE3E00o6ESxyh435ceCMYHHm2n
+	3W7he2MIgf5RqKQhJ5XaAaSBt5j0R4ej+jr4Nsd4AEBXDFdCj7B8CfsgQ4N+rZNq1s+Uvi
+	eA8PVYSRTMhjfMVzaZ10Luw86sIPp7Wzhf6xZsPJCLBmo1odQ+2OO5nN3FH5so3LAOqWk5
+	zHxK3ucQ/XVvHoaZqA2FLWPTSh/h5rTQ14R37TTc7Ed62+BDGa6WLB5H491irr+X20Esn2
+	bE09RL1Iyxt00i2MTJ4lhusVVX3J5D+Ue9RRxyBfQ1o8r3LBxR0z0ytm5leoBA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797415148;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MqF9BbO99Po4d6YtHmqdu5y9cOMnolnQXZV+wKRQqg0=;
+	b=dm0Lem4X6fOc17DfeGcDakQN0dsuoO0NB5D9+xMmwkOrBzNX0N7QCBX7PmBpZjZIPnJDwV
+	mhd1cTyalEE5rWAw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
 	Kevin Hilman <khilman@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	linux-mmc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
 	Jerome Brunet <jbrunet@baylibre.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Clark Williams <clrkwllms@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
-	Xin Yin <yinxin_1989@aliyun.com>,
-	linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH v2] mmc: meson-mx-sdhc: move IRQ handling to threaded handler
-Date: Wed, 16 Dec 2026 17:49:07 +0800
-Message-ID: <20261216094907.149179-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CAFBinCAHzqdkbLHXB_8DzC_Wfeaypn68uz_=pcZkyZ2vNFwUNQ@mail.gmail.com>
-References: <20261209034654.237594-1-shanshanzhang711@gmail.com> <20261209081634.ZQ9pFasM@linutronix.de> <20261209161130.Qz2Vnt0p@linutronix.de> <20261210070207.367475-1-shanshanzhang711@gmail.com> <CAFBinCAHzqdkbLHXB_8DzC_Wfeaypn68uz_=pcZkyZ2vNFwUNQ@mail.gmail.com>
+	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
+Subject: Re: [PATCH v2] mmc: meson-mx-sdio: Use raw locking for IRQ context
+Message-ID: <20261216095906.F5Gj0r-y@linutronix.de>
+References: <20261212055706.33695-1-shanshanzhang711@gmail.com>
+ <CAFBinCAO+3t2DkNV8qXNybfcG-uQarLW=y32e_+a2jmg0AKCFw@mail.gmail.com>
+ <20261213123222.218791-1-shanshanzhang711@gmail.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -110,17 +81,16 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261213123222.218791-1-shanshanzhang711@gmail.com>
 
-Hi Martin,
+On 2026-12-13 20:32:22 [+0800], ShanShanZhang wrote:
+> meson_mx_mmc_irq() is the primary handler of a threaded IRQ, so it runs
+> in hardirq context.  It reads the IRQ status and command state, reads the
+> command response if a command has completed, and acks the pending
+> interrupts through the MMIO regmap.
 
-As promised, v3 drops .use_raw_spinlock: with the NULL primary handler
-all regmap accesses run in the threaded handler, so the generic
-sleeping regmap lock is safe.
+Would you mind merging the two irq handler as previously?
 
-  https://lore.kernel.org/all/20261216094840.149097-1-shanshanzhang711@gmail.com/
-
-Thanks for catching the wording.
-
-Best regards,
-ShanShanZhang
+Sebastian
