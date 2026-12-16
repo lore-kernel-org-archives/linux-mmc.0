@@ -1,98 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797379865;
-	b=mQOw+hfkFU3L7SDw2mNw2JH+k4sj923LQ5oDrLovFXa2OHpzZMYsRAtC6Q8kImRxFKLR
-	 sJRibpoMrYQl5ViztcYWZ2CE5YoWtscdttDaySO5pYm0T4CyDDWOM3ebEn/X2GGmxPBaz
-	 U3GfRlNuivjpMJT36VZKZj96OYemy0O6TUGhuOifWFguTwks7B8CxK9lL9TeU4guxTALz
-	 HEjsjtC8nVKdvzSf+NMspbUMq2HVnvuDprmKzPRjM2RLncR6uXu5ImwFFWpmNRP5oJNkH
-	 0u4Pdk5F9RUJsP69622CSAyQMLX2zQVpfkfJUYVnaEI5EHKwk6BlhQ28MAY9mdwlndQ==
+	t=1797398685;
+	b=VSF5VRMgRFIN2pRI0PFNVRpTIr0uaqFeHZrzxr6SEV0VHBYjvg8CiVz2vH6yHy8HmcuS
+	 DeNZa0930q7UM+vR3cI4kVaKqG7XRtbaKukyfRemgBfAzW80F2ERg3fai/6BjCWXAb0n0
+	 XCdMyxXOQ5OhRhh3VV53aWr/ItKtnOf5pmZ7jHspxJD8Cf+wgXWI5HpmFSmzC/jaSGUJL
+	 UbtiLKIQ2Q3c0nKPJUrdXCFMYT+QVf4AJSMvd3yZbBZR4Hrkuitrqc9OkKgEIV4DvDIES
+	 63YtCd4icIqEJXEa3xEhNrTiXzFm7X2mNjcat1K2AIXsW2NntG7VOmFvBC82mrkemhA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379865;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=6+iv7SetYngmrbcVHCxSP9EkniyjJz+/QJn5B0yFAHM=;
-	b=SIbV8OCgOa8Awu0BBhS7Yc3bbPyzmc64hYBFCfkUk2UQYvsP5L3LtRuCXPzeDdp23w4H
-	 qOGRHH5Zh0YZlOYy8c/Hg82u7FR0eeaMA/9YClSmFWKEsPt4RDb41Rx/qYWDG2JqK5YU/
-	 ORigLibvoj2/RjeZKlFoXp3JJoKU9WEkqdxOwvVopFnEpc1HRqqcXbOD9oULOa+NBzSzz
-	 9Pyx+V60YgvSwB5qEArfueEH4M/iJFDAV7QbAAW0HdhICYf80/PcoXNEnUqbr8FfyLLMN
-	 L85IoMsE7v4kosaLZTpT1ZbB4T2pjOwaiOpTAMb58cAKVaLAyOTYbe/A3rPi8/Gzg9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398685;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eanwvxKstrEDgtvPOlU93z2iSGEc+9XPPAVjGQTpx5U=;
+	b=mRMe0soBwgCykONxlAy8VLpUs09WwReDrgCEVSZEMAi0bercg9p+o4eT1sSMNjHgx1Uu
+	 v1rqlWaBjYkAZLmv/x2X9EO+QzU0YDo93S0pBJC5hbpv6JCGjkK2BNoPJQzxbG2sXrf6q
+	 MOkn0Ec8RRx2toJeHlHX6MEDgE9pYUXKoiA3tS/RMhoZAG2fpP5TT078OLY0ZqIzIyc6i
+	 IUTclfrKKpOCmNmab5YH/ASs3wkD4tSKd3XlIjnXBKLgiTH7EYVWibmlekHTs3wcH6myL
+	 OZcSriXXqxeQUC6Xd5oBq7YPCNRpFTP4VPSotEwfRrxYKS5gWui3m5+sTPzeo2qiE1w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="S/JEmDgb";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyKU4Be+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84BD3606A31D;
+	Wed, 16 Dec 2026 05:24:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyKU4Be+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797398685;
+	b=GJs4rLPWC7JAsycOdIc73jSAxQh52fSgeztjlPXcJkzEGlJ45Dq3OIHh49VJOZwDCVSl
+	 HVUTGc77XMxDPgw91K7rhCKnHKOmDzShlRwWIyIwort4m6fn3N/BVSuqlNJdKyXIWmlHk
+	 ueDuYCivC2EjYaKBwb8y/Wy/UO2/7JsC1R6Hati5QwniGRnOO7fycQIn9VHI9cGD8WkKo
+	 sdpDDcZflMeJrhi4VlV5LKpd8PvGxlTgViWMgSvVbfWI3ad0zzJVapNpVZI5Nxc0rz5Ca
+	 iA5hSMoEATqs4FG0Z7BuAl+7wX5Xm2fht2Sw5/ybXBgTvmzNUFUmlzc/MVmLApQQEvw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797398685;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eanwvxKstrEDgtvPOlU93z2iSGEc+9XPPAVjGQTpx5U=;
+	b=CIoli935siBvlEcNmdOY5ywjFjT0SBPGOlHuUgPqge6uNyC5a9HsnsXLupn8vANjDYDp
+	 feRff37Uoa1dAVsd/Ma8vH0f6f6zhxFYAiPhMc20eFBQ4ds8jKFngXGqIpTJT6an6KBtP
+	 TzOYnXjoklo7G5yz/egv6K9gn6Fb8GLXW1J/2eso8C/PbJycnKY/BnpuIYVgcXLk9yR/7
+	 TIJTNjij6jOYO/1IQ+syKs3Hj5H7YfQtybu1SjgUXjcgtXPMxpuZ1D0IlNOJSQKvHPaXF
+	 GjTcggWpRcc6AEgQtEht14hTbP8yOKxiAHXsPTjNarA4iloVe8N73XlhmSdjFG5opug==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3943D606A334
-	for <linux-mmc@vger.kernel.org>; Wed, 16 Dec 2026 00:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3943D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S/JEmDgb
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55ee895fc8so216012366b.0
-        for <linux-mmc@vger.kernel.org>; Tue, 15 Dec 2026 16:11:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797379864; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CIwElRdu0eZOeE61a+BDV5y3ZGpoJTO8BNSjdosues5PY7CaXybSTO4k449hJxZGqx
-         EZhkQj+CdXFNuYIPCNmHOJ9Jx1py+/4BCu5CnuCUdOzUBRb8bF7H/KfEd5DTGsrbOwqr
-         5hUv9iZ9dSQPzc2PdZ8gUkI891jkzmlAB9EGXl95gx3pxIg72pIrUt4dCJijXBFZvSsc
-         NELy6xBf6wW8cJmdl3bm77c7j8lXRM6Xy+yY9JwZehm6faam6VdSe9gbzzsExdmTAHWY
-         iI1wA47qF7IOoGhxNjhwOsIHiPYeTs1m7PhGJWx7Q/vmyzzafnyZuBkY7Klcw+Hk2hDG
-         NCxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=6+iv7SetYngmrbcVHCxSP9EkniyjJz+/QJn5B0yFAHM=;
-        fh=dpvhcI20TzB3BOXYl1fXyi7YeFH9B8emeTMT1TjDdls=;
-        b=GMWvYF+sPpsEgdlELGi6E0hxHAKP/WBb/Da4xj1ZrqTZnRU1kq1jM8ZqsEU52ndl2U
-         ogQuzckeTgQryxKxFv0nrFlkxHtnWmjq86+zsjWSjPsryKiqDhWf3vbUkllKECMOQGsB
-         VA2PxkFxIOwYNAdB/Qvk8H1iCX/zJez4bYw8P+lqMAF2rmo973BPCpiiIGylovXoYQtV
-         s7b0iKqFSV0LFupBQV1m78bCEZY4RyLpXBnniM/nc0yHDunHwfWhut20fBR04rFlFX7i
-         hPULKmrwV2rB0rw2WzfmBTcdd1IVodJrwxwgRJsgo6/kRBD3eLJtV+jc4WyQNZGlUgRG
-         pcIw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797379864; x=1797984664; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6+iv7SetYngmrbcVHCxSP9EkniyjJz+/QJn5B0yFAHM=;
-        b=S/JEmDgbanV5NQXJnHtzoTMr47lIgotR3z2XNrOH+XezUxu3/dDi+30Sw+m7drJQsi
-         2bexI2+1wR2Uj7TSYMkqSDKZQikpxpxEQwBnFff6P79GgV2E99vS/uBqbgcKhkwLvu5D
-         B3S5VarfWPuOwpQtoBlwa7kqC2Ur1GFhqrXU2NihB2d51G8avFw5Yt6zBqrZ0k7eqBTq
-         twiw6JMcZr07wh8lLHDNffFc89K4S/cMs2SiZtUl+u6h5BjdmA5pa4Vwny9V0YCzEe53
-         in0z8l2fumdmvaOQYfQ2r78QoqJWdf++1cIUKPrOqmaxx0+RSPOUXZCdyb5HNeNBUSaO
-         Z2aQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797379864; x=1797984664;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=6+iv7SetYngmrbcVHCxSP9EkniyjJz+/QJn5B0yFAHM=;
-        b=cramDjigo3OEpzjwbNApJ5k6ms86poP1vpL4A3NJ0hmCu/3sCO0p7f2JlSTo4Xolvd
-         2/SP8jsJOsXzRJ7uKlssOqwoXnpiI5xZy96CSI41UYtdu+b4wncBFYs6euVJxZdfaHlC
-         oE59zl03fdPoj75uOaVfLgvQt2URonlaNZJMxXKFCWZ7G46jFWwLJ6HDwQqTuxwcjplc
-         jsiuWL/BI/NzV8KhGAxxkUHvrkPuyRUJRQZ/AtWfxGjwUj0Wg5lQFP7QX5JD2lvMgTsZ
-         EOOrt576f+PCtPOc/vdpN5pmDejN5kp3ERPlYbuha/uchYHBYpICPTzaKYfCsNFjsdWp
-         pxpg==
-X-Forwarded-Encrypted: i=1; AL+hErEeK8sDZ0n87miPMPkiaxtQic1Un9p2FV87s0iroNtRCWgHwyaL8zwpNJZFxgfuWIo9ivsmSlExbms=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcjFVcGo04yhnb7NbdX8wht+RY3I3wJragjhVtQ0Gq28lDmmx7
-	KmfOYTupgopI+QyxyqMsKfKJhRj0CaDyPMhx2ZVpbY9t59F7s1YAoH7hOGSIAlyF8fATRXx34Hp
-	PZe2cwmFt9jkNZKqNdqWGj1wMI1t1kxE=
-X-Gm-Gg: AZFdTZeq0tP7ah3IrEolkFr+kkJYf/0pahxtBF4GgFPoCs7ijKDLilH1tK3Hxb7HcWZ
-	RZ2/sYLFLo2m00mouR2zjDIYI+kgnmaZte5R6xb2d2IuEXAccb+VFKp6rzgu+ljKt0CY+WwVlcj
-	05rvyhEco8LerU+qC9cnxa4UDqiNvN/TtL7doR6oZIL37lRQSZVPNzxjQkjHFbeyCbWkFkB0cx0
-	+b97OzroYyCQUewDLzwlFaqZ1UUOKPR0CHg7BmaJ27/XM913lCndoAVFFRSbRYmVtDNNtbTworC
-	CZm/Eu86QtUcaSvjF8t6hNxksPEu33Q962+q4ZogDW0JdwpAaeFrsT0qtErA0Qz+8DkI0hdRRSi
-	UZbt+fzaFMpIV91jB/BDmematvnQZir9weDF/oDQ336c2ycfBKkfAUWIxp99FOdyGPGaigtVaE7
-	Wqf0lYjVazQ7lHLixTvbwJcZFk0iU275fPD2nurbpViuz/Z7537mrpzf32bC9uVs+Fh9sVpA==
-X-Received: by 2002:a17:906:7955:b0:c55:46d2:ad04 with SMTP id
- a640c23a62f3a-c567514b2famr27712566b.38.1797379863532; Tue, 15 Dec 2026
- 16:11:03 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id E2F811F01562;
+	Wed, 16 Dec 2026 05:24:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797398685;
+	bh=eanwvxKstrEDgtvPOlU93z2iSGEc+9XPPAVjGQTpx5U=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QyKU4Be+CUGBC18eW0fJBJ5pWB6qAdL2LbmODdFjk+r/ZUnTl89QI9dXAxdm9RgiI
+	 pWzNbFeg3RA3cCZ/AZtrwr8hZhbWG4Cujmf0/TKJ/33GXtG06m9KEW+6wcl89+YeQa
+	 gvKoMyFLQS0ZmwugMtslbr51b9P+de0DBvGhcMmWZsk4VK9TaBuyIyyrRIl+GLX6zl
+	 q52WSUbPJ/Puzb1d6Rt1JXFX7DfAsP8ranGVcy/QpRRZseLYhU+PQFCnrBHqRqr4Bt
+	 NVREMCAJxa1t/HG5Id7Z/UXmjRvOx0kyhaaxeDHZgY6Y0aKf7N4TSgLxQJeqrDMKCy
+	 MGOsg+7TN+VAw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 73A04544F3;
+	Wed, 16 Dec 2026 05:24:44 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Date: Wed, 16 Dec 2026 05:24:29 +0000
+Subject: [PATCH v2] dt-bindings: mmc: rockchip: Add RK3572 controllers
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -102,92 +82,86 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Eric Muchow <ericmuchow@gmail.com>
-Date: Tue, 15 Dec 2026 18:10:27 -0600
-X-Gm-Features: Aa3M54o27X1tZCmF8GgO2v_7JPRuO6b7WkGH74EM_UdPjIXlnB9-xEvkzLmJNqc
-Message-ID: <CADVf9grTJLJCGANMa=ThdmrWo74NKyeewgDVt+=RFAEjn3s-Ww@mail.gmail.com>
-Subject: mmc: SanDisk SN01T SDXC fails Power Off Notification, system suspend aborts
-To: ulfh@kernel.org, linux-mmc@vger.kernel.org
-Cc: adrian.hunter@intel.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-add-board-ok3572-c-mmc-v2-1-073d367b09f7@qq.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Nyw6CMBBFf4XM2jHtNKC48j8Mi9JOpRqotEg0h
+ H+Xx9blSe49Z4LE0XOCSzZB5NEnH7oF6JCBaXR3Z/R2YSBBhSRZoLYW66CjxfBU+YnQYNsaLFW
+ hpXOuVMLAcn5Fdv6ziW/VzuldP9gMq21dND4NIX638ijX3R4RRP8io0SBohbOnnOtJPO1748mt
+ FDN8/wDp4/c+8cAAAA=
+X-Change-ID: 20261216-add-board-ok3572-c-mmc-936a1fff930c
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Jisheng Zhang <jszhang@kernel.org>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797398683; l=2001;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=iC8z2F9R8k7ZcdOqr49+ptJeqSv5NS/8zK6mZh8M7sU=;
+ b=vCJRRpz+60mAT6AFVM4o2vs/Ru2xDgHGmES/5fr+o/41emirb4YET52jnGZqehdmIval2rLTj
+ y3Sq//Vo9JUD7+/hMHirF7xtJpNI3ORBfVdhKk5RD8vlCRsCnVOGnfl
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
+Reply-To: 1579567540@qq.com
+Content-Transfer-Encoding: 7bit
 
-Hello,
+From: Cunhao Lu <1579567540@qq.com>
 
-I have a SanDisk 1 TB SDXC card that repeatedly prevents my laptop from
-suspending. With the card inserted, s2idle suspend aborts when writing
-the Power Off Notification bit fails:
+Add the RK3572 SD and eMMC compatibles using the RK3576 fallbacks.
 
-    mmc0: error -84 writing Power Off Notify bit
-    mmcblk mmc0:aaaa: PM: dpm_run_callback(): mmc_bus_suspend
-[mmc_core] returns -84
-    mmcblk mmc0:aaaa: PM: failed to suspend async: error -84
-    PM: Some devices failed to suspend, or early wake event detected
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+---
+This is one of the subsystem submissions for RK3572 support.
+---
+Changes in v2:
+- Split the original RK3572 support series by subsystem.
+- Link to v1: https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
+---
+Raw dmesg: see the v1 cover letter.
+---
+ Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml   | 1 +
+ Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml | 3 +++
+ 2 files changed, 4 insertions(+)
 
-On a fresh boot, 30 consecutive suspend attempts failed with this error;
-with the card removed, suspend succeeded on the first try. Over the two
-days before that, the journal shows 7 successful suspends against about
-210 failed attempts, the failures coming in long streaks.
+diff --git a/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml b/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml
+index 21ecfaa454f4..08db29af3e96 100644
+--- a/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml
++++ b/Documentation/devicetree/bindings/mmc/rockchip-dw-mshc.yaml
+@@ -50,6 +50,7 @@ properties:
+       # for Rockchip RK3576 with phase tuning inside the controller
+       - items:
+           - enum:
++              - rockchip,rk3572-dw-mshc
+               - rockchip,rv1103b-dw-mshc
+           - const: rockchip,rk3576-dw-mshc
+       - const: rockchip,rk3576-dw-mshc
+diff --git a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
+index b5cdcc6e8f38..cd0a68d3c0f9 100644
+--- a/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
++++ b/Documentation/devicetree/bindings/mmc/snps,dwcmshc-sdhci.yaml
+@@ -13,6 +13,9 @@ maintainers:
+ properties:
+   compatible:
+     oneOf:
++      - items:
++          - const: rockchip,rk3572-dwcmshc
++          - const: rockchip,rk3576-dwcmshc
+       - items:
+           - enum:
+               - rockchip,rk3528-dwcmshc
 
-To reproduce: boot with the card inserted and close the lid (s2idle).
-The errors above appear and the laptop stays awake, retrying.
+---
+base-commit: c688a972baa90e00b3a1d0a58433cda484c885a9
+change-id: 20261216-add-board-ok3572-c-mmc-936a1fff930c
 
-My setup:
-- Kernel: 7.3.6 (CachyOS); it also happened on 7.3.5. I have not tested
-  an unmodified mainline kernel.
-- Reader: Genesys Logic GL9755 [17a0:9755] rev 01 (subsystem
-  1043:202f), sdhci-pci, built into an ASUS ProArt PX13
-- Card: CID 035344534e3031548690e79601016c00 (manfid 0x03, oemid
-  0x5344, "SN01T", hwrev 0x8, fwrev 0x6, 12/2022), SCR
-  0245848700000000, UHS-I SDR104, SD cache enabled
+Best regards,
+--  
+Cunhao Lu <1579567540@qq.com>
 
-A runtime cache flush succeeded at SDR104, so CMD49 writes don't always
-fail on this card/reader combination (shortened trace):
 
-    mmc_request_done: mmc0: ... cmd_opcode=49 cmd_err=0 ...
-bytes_xfered=512 data_err=0
-    mmc_request_done: mmc0: ... cmd_opcode=48 cmd_err=0 ...
-bytes_xfered=512 data_err=0
-
-Once, at boot, enabling the cache failed the same way before a retry
-worked:
-
-    mmc0: error -84 writing Cache Enable bit
-    mmc0: error -84 whilst initialising SD card
-    mmc0: new UHS-I speed SDR104 SDXC card at address aaaa
-
-I can't tell whether it's the card's firmware or something about this
-reader. Since the GIGASTONE "ASTC" entry already uses the same two
-quirks, I'd suggest that treatment here: turn off Power Off Notification
-and also the SD cache, since the suspend path doesn't explicitly flush
-the cache when the notification is skipped. Something like this in
-mmc_sd_fixups[] in drivers/mmc/core/quirks.h:
-
-/*
-* The tested SanDisk SN01T card (12/2022, revision 8.6) fails
-* the Power Off Notification write with -EILSEQ on a GL9755,
-* aborting system suspend. Disable the cache too, since the
-* suspend path does not explicitly flush it when notification
-* is skipped.
-*/
-_FIXUP_EXT("SN01T", CID_MANFID_SANDISK_SD, 0x5344, 2022, 12,
-  cid_rev(8, 6, 2022, 12), cid_rev(8, 6, 2022, 12),
-  SDIO_ANY_ID, SDIO_ANY_ID, add_quirk_sd,
-  MMC_QUIRK_BROKEN_SD_CACHE | MMC_QUIRK_BROKEN_SD_POWEROFF_NOTIFY,
-  EXT_CSD_REV_ANY),
-
-I've been running with those two settings applied locally, from a small
-unsigned out-of-tree module (so the kernel is tainted) that clears both
-feature bits and power-cycles the card before mmc_block binds it. In the
-first tests suspend succeeded 5 of 5 times with the card inserted (4 on
-7.3.6, 1 on 6.18.65 LTS), one of them overnight. Files written right
-before each test suspend read back intact after a remount, re-inserting
-the card applied the workaround again, and two benchmark runs per
-configuration showed no clear slowdown with the cache off. It is still
-in use on 7.3.8, and I have not noticed the error again.
-
-This is a distro kernel, so I'm happy to try a patch or a mainline
-build, provide full boot/suspend logs or the module source, or turn
-this into a proper patch if that's easier.
-
-Thanks for taking a look,
-Eric
