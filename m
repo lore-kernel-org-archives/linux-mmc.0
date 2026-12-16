@@ -1,82 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413850;
-	b=d2zgp9ijWkkm1f7nXPG+vDGu2+e2cJ5dwJXBaVOpSBqUAGvAIZHpqtrsIJFdipUKkyTF
-	 duPNqY69pDa2xC5r7AzJ2vj7W6dNGA7cp7qY0ln5NQbQtVlQeqyJv60vGLe+sQ5mWshD0
-	 Up8HxpxfNl6v+hc8pwfeX/RHYmNTMVqHNiD645lHrH8pKw/Cry9Xrrfi3nBcJ1wJ0ByUv
-	 ToSYfObDipsTVY0wdd5fhbuETuAWlsfNWN9rcC/t3KMHTxBFS5KP8IH/664QfP6y1dTrL
-	 JgN97zLdV9NkdHoTeYSkJGNJUMGhaScTUd4UMQznxzZ3HSCw54LJ1XoJWAWCb54Eg3A==
+	t=1797414538;
+	b=Nq/6R+EqJ4ZHTtUGxFsHvQf3N6T18e5bsjnCqFFIqHrp6D5hXXiNy/wE98QbvEWc8z3o
+	 ZBLK3YT6ZIwICRviZBevTHmSUK0oCxIj73LJqBnIlC5lhQ9WRNK16FFjvwS3GC4xL67Pa
+	 UWzrFp1mQyyu/AH+tqDfBUXBagbMzzJ+RKHKAmOqfUbHYWvmT+/7LZmv7tcYjmdws7+Xe
+	 WK99wQGsBOQ8xwD4HWo/hYPwXsUCfoYwoziVq5UYy4xhuFkLjW+97nWYlfmAcaXLwH5Tn
+	 qMmGHIeABvrVRNIrRScgmZLB69yA9eGWURdgelHXrIf2zsvYP84oc6pYLkFIVQNCPwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413850;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=3sS+jQ8aeLMQFoQBQaBDcqplcKDlEXIAG1kMINCdQFc=;
-	b=R9L/PZfj2wb+zpAMxh8tHaLWp3anO61LjHJNbATUFw7At11ohi2f/IdZcebBjvZagHM6
-	 GT66SbRZqXUhyf1qIFyyJAaZ5imVzixopr5Wb6t+qKd2DonrhDDcx2m+qboWweE1ttJau
-	 7183D7DU0hQT/Qa1IAJkO17W9Mr9peYBYVfeWCrlTqrYHjWMUr2RiyJ40+qLAERxA1QxV
-	 haQRqaZlei2MGXLx8Qg7J7MCpT3n8I6v7UizF+WIMJTcEa6DA+C7wMATe/SLuPrKdCkND
-	 ZJ3Jup1dMjEQyYtdwR7fGwmJe49tMMmdFaZETpx4uWva16Bp0Of1DttMc41pATOdKXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414538;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VGGQLbqPD0LGCLgIM45Iy864FOvQJoPpfIskUDJq/IQ=;
+	b=PiicRP3cFAr6o2o1ydbMqc1gNwj0OCCwJeJJtw3yshlb+GDzhzdjMtbErgNFVP9wzzxo
+	 32E3k53EJR8P/Gd+dOlq61+9m8jNou0Ezmf5W7eQY4wYMpBvXdNpAc/p0Gf7D1upQ4Dgt
+	 SZsUMLbFnL+cT8auTBi9SRq8E5lX/f+a5ZcIJlmj64hrf3VqFZf2cl/bzOf8sEhhngtgb
+	 Oxu4rVUNgXjibl88+EqkcLfu9/xOiU+X96Tm1ts7PKyfRym8NslQs10Q62k9hapxMLKBi
+	 2EyLNM+6CxITLLgldrw0Eo2LLv0xddVx3zGCUKeZcWXN2q4P0XU3CJ7ZHyx2hJHEUxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZVrDvcP3;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xwAJiZQY;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJvdxgXK;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8145606A331
-	for <linux-mmc@vger.kernel.org>; Wed, 16 Dec 2026 09:37:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8145606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 126BD606A324
+	for <linux-mmc@vger.kernel.org>; Wed, 16 Dec 2026 09:48:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 126BD606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZVrDvcP3;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xwAJiZQY
-Date: Wed, 16 Dec 2026 10:37:20 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797413841;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3sS+jQ8aeLMQFoQBQaBDcqplcKDlEXIAG1kMINCdQFc=;
-	b=ZVrDvcP3704yzZnXYhloUSUF4S4Y+MxB91iysAsxY8RxQengG0WSOsxWNpgckj/BFUTLOE
-	Ox6DIFd5BKXy6KB6RtmFjKK1GDPKSera2Zjlhv46ozgoNpJlLzFwnT++eW+/wdrgO89eUU
-	bBX88N2KzG6IRyk71I687emla6xS2Bh7apZEsruyk0q9Om8wlM2fzNJocSkP71AaoR5CWk
-	FFn05uZR8GB0crYz/OzTDhnkqyTQfHddL1iaTwp/texqCxqUbvVTIJgvN/+d0P8JVHUzFQ
-	mHvjHPqH7SoAZdNnVHTHpy11JvaY2YGBOzDOR4pGCiojOhyuFQ/hQ7+UUeNxTQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797413841;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3sS+jQ8aeLMQFoQBQaBDcqplcKDlEXIAG1kMINCdQFc=;
-	b=xwAJiZQYDJbDTRqyOwxC0rySFh3U9177eGQ+Eaw2mAi16/FEBCx9z/iQDPYYifFouVPUCf
-	bzUM/C3XcCQdNwCw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJvdxgXK
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b2382bf051so951060b3a.3
+        for <linux-mmc@vger.kernel.org>; Wed, 16 Dec 2026 01:48:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797414537; x=1798019337; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VGGQLbqPD0LGCLgIM45Iy864FOvQJoPpfIskUDJq/IQ=;
+        b=CJvdxgXKzAxn/Ps66nkOzAsSXlX/LnoP89DyrI6f3ECSRIwlL7cpaXNE1hhzIbpKRI
+         WHm1PeyPfn+dF/zu9DZVCsWAE3nM3oplArWXc+LUCFlLkZPHWKFkgRtO9AzH4hiafJMZ
+         URegl74iwjPoZQitfbRLTgB9bW7rEBGucdJ9fnhKlJTgAFa2i/p+4q9B975k82ycFjEr
+         Knpgs6GARy4LkzHXlxtgcA7cdNYYpRkcpclUmRm8ZjRNhRrypkN6PsHYaaxfzO4fkpJM
+         CGaKJGgshsJRj/njYSqaYBhK1bXeLByQ/yYc9mwUIGjHJzimRkb9/VTljOLmKzRB1aUv
+         vqXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797414537; x=1798019337;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VGGQLbqPD0LGCLgIM45Iy864FOvQJoPpfIskUDJq/IQ=;
+        b=M61n1vJ4NJnZ877yrZI8OELYzR9emnp5w7u4cuyVSVMX+9CDOmh5uUt8j+ouo0EFQl
+         QiAttyxQRHrPwTbzKRLTfADzp1Gdbu9LB1l629R+3naoPd6sBE03mn2aef2FCtogxKQL
+         UT6KKeNuedPA0jqpXbqadirt9maXGC2MLT/GKKugODipRoLAZGEL88XdWXcxYa3Bq9JD
+         iC71fi2qZan6Iu2N06D+XsirJNY2azmdsB7PgkYKieUDiDvJ6qZAy5P4lKis0vH4yXrC
+         R0owZHlruk3bEZh6ZLhdwcYfKFC3bt+5UF2UfFF1J0MvwhMKLSElbMOZPU5m2NLkk/fZ
+         iPcw==
+X-Forwarded-Encrypted: i=1; AL+hErEayw7WILwfcLeVMN9bgZcSi63E5aGoQiQNtKT4Utl8vj6Uzjzic74pvNT6NuBagdlSWFg/5jO1oxg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfCGuqIezE/Edkb4h98g30gLjvUj1MpmY/0N0KjEsixKY8eYA9
+	vZlxBhUgtrJUildx40DIjmMrfr5pTpUK3JWJJzDC4U0sxcBm9hwSI3ms
+X-Gm-Gg: AZFdTZfkcn8H9O7b6qkM93W4b2duJWuQKnuoO1kSbI+SGb3J6kxkj8X9+2NspjoGmF6
+	5pVtxy7IVwSgNL3V/WYEEJjk6+f8CsGxDhwFGd3b1q6W8BOS1uf/SeZNrldRxs5hgU0NmqwJ7kk
+	lvqrOGIibdK81VROa0IXNaFnoE+6PTnt0zkW0fmbmgBsvoLgA7E0ITMhMA64Fneo/LP2ejzTcr6
+	FrOo2v5rDXlv6hbJtzZo0sj3EMIsmoJJ/jOK/j/aBnufHseT/KCHZ/jbLGGSQ6kBaWWISYCGovL
+	RHM7fhL/Fr1d2xZqJIZYiSypD5nMoZulu/rsnbap7Z+MZ8uEDhsD42Go3YKHe/K6oMIwo/6WHkb
+	YyukRkeiNC5dggCUfndIWtb8vRpEgbzbbl5Xs+3SAQi0BAQyGrnr9+ZLcsUkbCGtNLHvOoVSETM
+	OCESS/JKW3GCPwWYD48exUlVnYLQN8j40SEuNzNn1tzsgY6n+uJgEePsXYfjly/EcuGRjYKzyaq
+	HusXp2zCCX4kPzERrh0125VoOZ1zdjMOmZw77SOgydn43W3GVqpY/RdTibtBhx/zrxoeqf7c2vK
+	t/ByigsaJlWiYM7VRs5GFhIwXmewGR95vWytARXFTOJbKaaNnqiBrNjkQmv2v1Y=
+X-Received: by 2002:a17:90b:580b:b0:3a6:f1d2:57f3 with SMTP id 98e67ed59e1d1-3b94ca43d6bmr1359909a91.58.1797414537379;
+        Wed, 16 Dec 2026 01:48:57 -0800 (PST)
+Received: from shan-YTG-XXX.. ([209.33.166.175])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38b2sm43059105ad.10.2026.12.16.01.48.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:48:56 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Ulf Hansson <ulfh@kernel.org>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	linux-mmc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
 	Kevin Hilman <khilman@baylibre.com>,
 	Jerome Brunet <jbrunet@baylibre.com>,
+	Xin Yin <yinxin_1989@aliyun.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Clark Williams <clrkwllms@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
-	Xin Yin <yinxin_1989@aliyun.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+	linux-amlogic@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev,
 	baijiaju1990@gmail.com
-Subject: Re: [PATCH v2] mmc: meson-mx-sdhc: move IRQ handling to threaded
- handler
-Message-ID: <20261216093720.atTIVJpB@linutronix.de>
-References: <20261209034654.237594-1-shanshanzhang711@gmail.com>
- <20261209081634.ZQ9pFasM@linutronix.de>
- <20261209161130.Qz2Vnt0p@linutronix.de>
- <20261210070207.367475-1-shanshanzhang711@gmail.com>
- <CAFBinCAHzqdkbLHXB_8DzC_Wfeaypn68uz_=pcZkyZ2vNFwUNQ@mail.gmail.com>
- <20261213111611.209378-1-shanshanzhang711@gmail.com>
+Subject: [PATCH v3] mmc: meson-mx-sdhc: Move IRQ handling to threaded handler
+Date: Wed, 16 Dec 2026 17:48:40 +0800
+Message-ID: <20261216094840.149097-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -86,21 +106,112 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261213111611.209378-1-shanshanzhang711@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-13 19:16:11 [+0800], ShanShanZhang wrote:
-> Hi Martin,
-Hi,
+meson_mx_sdhc_irq() is registered as the primary IRQ handler and reads
+ICTL and ISTA through the regmap before waking the threaded handler.
+On PREEMPT_RT a threaded IRQ handler runs in a kworker with sleeping
+allowed, but the primary handler runs in hardirq context, where the
+regmap access takes the regmap spinlock_t, which is a sleeping lock on
+PREEMPT_RT and causes an invalid wait context.
 
-> remaining value here.  I will drop .use_raw_spinlock in v3 and update the
-> commit message and changelog accordingly.
+The handler only checks status bits and wakes the IRQ thread, so it can
+run entirely in the threaded handler.  Register the IRQ with a NULL
+primary handler so all IRQ handling, including the regmap accesses,
+runs in the threaded handler where sleeping is allowed.
 
-I don't see a v3 yet. If you do repost as described, feel free to add
-| Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Drop the raw-spinlock regmap configuration introduced earlier: with all
+regmap accesses in the threaded handler the generic sleeping regmap
+lock is safe, as requested by Martin Blumenstingl.
 
-> Best regards,
-> ShanShanZhang
+This was found by static analysis; no runtime trace is available and no
+Meson SDHC hardware was available for runtime testing.  The
+meson-mx-sdhc-mmc object was built with COMPILE_TEST=y and
+CONFIG_PREEMPT_RT=y under W=1 without warnings, and checkpatch.pl
+--strict is clean.
 
-Sebastian
+Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogic Meson SDHC host")
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+---
+Changes in v2:
+- Merge the primary IRQ handler into the threaded handler and request
+  the IRQ with a NULL primary handler (Sebastian Andrzej Siewior).
+
+Changes in v3:
+- Drop .use_raw_spinlock from the regmap config: with a NULL primary
+  handler all regmap accesses run in the threaded handler, so the
+  generic sleeping regmap lock is safe (Martin Blumenstingl).
+
+Link: https://lore.kernel.org/all/20261210070207.367475-1-shanshanzhang711@gmail.com/
+Link: https://lore.kernel.org/all/CAFBinCAHzqdkbLHXB_8DzC_Wfeaypn68uz_=pcZkyZ2vNFwUNQ@mail.gmail.com/
+
+ drivers/mmc/host/meson-mx-sdhc-mmc.c | 31 ++++++++++------------------
+ 1 file changed, 11 insertions(+), 20 deletions(-)
+
+diff --git a/drivers/mmc/host/meson-mx-sdhc-mmc.c b/drivers/mmc/host/meson-mx-sdhc-mmc.c
+index fb49ea71289e..aef00aec1d16 100644
+--- a/drivers/mmc/host/meson-mx-sdhc-mmc.c
++++ b/drivers/mmc/host/meson-mx-sdhc-mmc.c
+@@ -534,11 +534,11 @@ static u32 meson_mx_sdhc_read_response(struct meson_mx_sdhc_host *host, u8 idx)
+ 	return val;
+ }
+ 
+-static irqreturn_t meson_mx_sdhc_irq(int irq, void *data)
++static irqreturn_t meson_mx_sdhc_irq_thread(int irq, void *irq_data)
+ {
+-	struct meson_mx_sdhc_host *host = data;
+-	struct mmc_command *cmd = host->cmd;
+-	u32 ictl, ista;
++	struct meson_mx_sdhc_host *host = irq_data;
++	struct mmc_command *cmd;
++	u32 ictl, ista, val;
+ 
+ 	regmap_read(host->regmap, MESON_SDHC_ICTL, &ictl);
+ 	regmap_read(host->regmap, MESON_SDHC_ISTA, &ista);
+@@ -546,6 +546,10 @@ static irqreturn_t meson_mx_sdhc_irq(int irq, void *data)
+ 	if (!(ictl & ista))
+ 		return IRQ_NONE;
+ 
++	cmd = host->cmd;
++	if (WARN_ON(!cmd))
++		return IRQ_HANDLED;
++
+ 	if (ista & MESON_SDHC_ISTA_RXFIFO_FULL ||
+ 	    ista & MESON_SDHC_ISTA_TXFIFO_EMPTY)
+ 		cmd->error = -EIO;
+@@ -565,19 +569,6 @@ static irqreturn_t meson_mx_sdhc_irq(int irq, void *data)
+ 		dev_dbg(mmc_dev(host->mmc), "CMD%d error, ISTA: 0x%08x\n",
+ 			cmd->opcode, ista);
+ 
+-	return IRQ_WAKE_THREAD;
+-}
+-
+-static irqreturn_t meson_mx_sdhc_irq_thread(int irq, void *irq_data)
+-{
+-	struct meson_mx_sdhc_host *host = irq_data;
+-	struct mmc_command *cmd;
+-	u32 val;
+-
+-	cmd = host->cmd;
+-	if (WARN_ON(!cmd))
+-		return IRQ_HANDLED;
+-
+ 	if (cmd->data && !cmd->data->error) {
+ 		if (!host->platform->hardware_flush_all_cmds &&
+ 		    cmd->data->flags & MMC_DATA_READ) {
+@@ -833,9 +824,9 @@ static int meson_mx_sdhc_probe(struct platform_device *pdev)
+ 		goto err_disable_pclk;
+ 	}
+ 
+-	ret = devm_request_threaded_irq(dev, irq, meson_mx_sdhc_irq,
+-					meson_mx_sdhc_irq_thread, IRQF_ONESHOT,
+-					NULL, host);
++	ret = devm_request_threaded_irq(dev, irq, NULL,
++					meson_mx_sdhc_irq_thread,
++					IRQF_ONESHOT, NULL, host);
+ 	if (ret)
+ 		goto err_disable_pclk;
+ 
+-- 
+2.43.0
+
