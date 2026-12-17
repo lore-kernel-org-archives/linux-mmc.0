@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521944;
-	b=UYBRCJsy8N5K2bUmaxlLfzqgNN3kZ9TnDFx/iTWW2nqwR+eHd8aCJXXW2e7/2tFXCMdY
-	 eVdplURSyBi4CBDSmSDLOwpDQ8sAdIBROMOmQtbNf8xvQVBive27Nk0mTtlC4eJAbdkxA
-	 bqjKVvUZHw2VoLCLocQaPVt4d5KdepyxJJYAX73gI7XqB+lKoQzl86rBGkg3v7/cY6Vzj
-	 RNOYAw/5KqYEZ+yUiUWi5EoB8qLBChSRMf7m7SFZsu6GTrLjgxbkeF0Y3aS1XZkljRbuC
-	 ruUD4ytBURO5rEN9T+T2EfpyV5tAUMrAGTcIBMxFyVxO+VHcJ4DZ26TBMaYE8J4iKVA==
+	t=1797521951;
+	b=p1Q0TKefuNiV+qVBAT+pG54XFu2udjPBgxR/wPKbp4Qab4LLFYRrWGrseaGo0io1GrY2
+	 O39GY/cWRKh5YRGoFtt0V1sqlkWSmhGDyTqCBAcCKYRfToXweG97QWdZEBMnC8WSPoLyP
+	 e/lfFgMcvbz9lTJ3V4f66NLvwLoZRxuf+cHWE2L81Ss52Ebn3LGJIaG6VdvQwy1pv8NHE
+	 geWnIoOASmVorv7gmIFzrcgOsqW7rhGJXvPxIXs2FYlzjKNIBBXEof0r7Eq9TVC3QDRF6
+	 JwEtE/OK0PCsVAfIMScEqn9uVlbf/Ktau8sdn05ufH+k3zqZZA5UyMM4jc1RGmHZcQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521951;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=G8WCwldkZDttrK7UYGRXm0nDXdgQ0EhWyZbi1Jfhycs=;
-	b=s6jZas0tdf+oGFKjcJaBfP8mWydkZIwhPa/F0sqsfVFHLCzvbYdYgx27hVBir6390EhH
-	 uyRgiV7WQtzAwUgVwLlbz+kyP5rjKO1hAp01+avY7m1JjfgEhgWyK/DyjyymNW4uwB2v/
-	 e+yIQYFmzLcyuXieFwZou63RahPUBOsO0AAwXQO4E9k/l+5pXCxOUnXualMebu/fFb8fa
-	 r+NQE1maABo/IC11aXLFHjYNwvxDmBRuPWpy0wdWEIAvu/O+xa4mKhZ+dLjclb7V9Wt6N
-	 eHA4fM/BwRScQUfKv0QGj4/2Rcado2PxOnTQk9aOMCLW1K5X8Q21Wc/XpkasZ0SK7ag==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=TyDgMtq4mP28d58Gn/8FMpe5W8cu/afpNhbgEb7frBw=;
+	b=qLWVLYZN/WIboUsC4Sks+nLjtih/G3XYCbbKDiHP5y5LlC7HLQ+sYouRzpnb5rnpadpS
+	 vzMGML35bfyyzfrMrLG+CwGXrnwWNPRz+Q+naZiAhjXpPnQahcoSNi+sFacK2OLLunlvz
+	 9QhrR5zmmTXnrgWsnxubhWtEdJwh3dG5RdU90PAIwobvIqwqaqfjoKVrVyTNPwJFmf6oL
+	 k0g7xSny5i8YgCHxnL2+275k7X4tV7n1Xwyb7ee5rvzwFXoetBNuHvqedtOXtKTWRSd+H
+	 c5wz7k5Cnqf+3s2TLsh0XmeXvsgeCrrrGo+sq0YkEj1xHhefZy0/hy75CEwetGpQ7eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gMpX/1CA";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZ2p8z8n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B84606A31D;
-	Thu, 17 Dec 2026 15:39:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8614606A31D;
+	Thu, 17 Dec 2026 15:39:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMpX/1CA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28F301F000D9;
-	Thu, 17 Dec 2026 15:39:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZ2p8z8n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2907E1F000D9;
+	Thu, 17 Dec 2026 15:39:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521944;
-	bh=G8WCwldkZDttrK7UYGRXm0nDXdgQ0EhWyZbi1Jfhycs=;
-	h=From:To:Cc:Subject:Date;
-	b=gMpX/1CAljuveSoIVZlBxR0lEhg2lJVsk8ZYKdmcXkyKxFgxc9ghslHFlQYgzOKWD
-	 JO3EvXdKpaPGQ42a5Tz2BOXyhjLARHtyl40T2QD+i3lRg03Sc8TTFSE1y1n4xwUvkz
-	 RMuqV9daeGPQyFDgJmzneCzNm6g/fykRA0YW7C26nK3BNdx81wAXvnBBF7hTFE0XeF
-	 phz4BJXMZ0oZ9wZO09wYG2eTWgkTPZmbvKNLamRtp6eU1D+YdkrwzexvMIL2XeQZYW
-	 N5vr6rqQju3RA1bzVbZd1/mENL9mjZQhgT/u7Z5yQAX29c6FiiTo3j8f9qLFuxMt6n
-	 6kTQDyugi9TMA==
+	s=k20260515; t=1797521951;
+	bh=TyDgMtq4mP28d58Gn/8FMpe5W8cu/afpNhbgEb7frBw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=nZ2p8z8njm1ejC4ri0Go8sd+BGVZO0zr3gMW11tqdBVKtJ/MJ5JWMufLFCO7JEmV1
+	 jLJ8X5gwqI8zbIAnkJm6ASFyvPRjDl4pscrt4m3exf0/ZSwDjpJuEPfywUAavSo9ua
+	 KS/8wnj57Q+ehGVRPohB4Kh6OV5MCF4ltuW9o9veIxtFguDuBDY/tkWeNtexppBeOh
+	 vfDaXJVNFfL95iqAlktXWE/vih+pvf+QBtQVBs85geSoJ7XhlaQE2SId77T+4lYOx1
+	 8Sp7zBcVw/B5OnlgCZpyMMpuwXUkQIORzQjvE4XUPnF2dynN5X8sWd5JTeDq5SPiVw
+	 lqiA2Mcwa0wMw==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Chris Ball <cjb@laptop.org>,
-	Guennadi Liakhovetski <g.liakhovetski@gmx.de>,
-	linux-mmc@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	Paul Mundt <lethal@linux-sh.org>,
-	Phil Blundell <pb@handhelds.org>,
-	Samuel Ortiz <sameo@openedhand.com>,
-	Takeshi Saito <takeshi.saito.xv@renesas.com>,
-	Ulf Hansson <ulfh@kernel.org>,
+To: lee@kernel.org,
 	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-Subject: [PATCH v2 0/4] mmc: renesas_sdhi: Fix DMA issue work locking and manual tap correction bugs
-Date: Thu, 17 Dec 2026 15:38:34 +0000
-Message-ID: <20261217153859.3079590-1-lee@kernel.org>
+	Ulf Hansson <ulfh@kernel.org>,
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	linux-mmc@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/4] mmc: renesas_sdhi: Guard host->cmd access in internal DMAC issue work
+Date: Thu, 17 Dec 2026 15:38:35 +0000
+Message-ID: <20261217153859.3079590-2-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <20261217153859.3079590-1-lee@kernel.org>
+References: <20261217153859.3079590-1-lee@kernel.org>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -67,50 +63,59 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+renesas_sdhi_internal_dmac_issue_work_fn() dereferences host->cmd and
+enables TMIO_STAT_DATAEND without holding host->lock.  If a concurrent
+interrupt or error path completes the request and clears host->cmd, this
+results in a NULL pointer dereference or a corrupted IRQ mask.
 
-This v2 series folds Biju Das's Tested-by on patch 1, incorporates
-Wolfram Sang's review suggestion on patch 2, and clarifies the commit
-messages across patches 1-3, rebased onto latest linux-next.
+Protect host->cmd and tmio_mmc_enable_mmc_irqs() under host->lock with
+spin_lock_irqsave()/spin_unlock_irqrestore(), and bail out if host->cmd
+is NULL.
+
+Fixes: c330601c9c93 ("mmc: renesas_sdhi: take DMA end interrupts into account")
+Closes: https://sashiko.dev/#/bug/linux-57271e16-2f7e-4151-a686-57ab2474fe6f
+Cc: stable@vger.kernel.org
+Tested-by: Biju Das <biju.das.jz@bp.renesas.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v1 => v2:
+ - Fold Tested-by from Biju Das
+ - Cite renesas_sdhi_internal_dmac_issue_work_fn() accurately and drop
+   stale sibling note from commit message
  - Rebase onto latest linux-next
- - internal DMAC (patch 1): fold Tested-by from Biju Das, cite
-   renesas_sdhi_internal_dmac_issue_work_fn() accurately, and drop stale
-   sibling note from the commit message
- - sys DMAC (patch 2): add Suggested-by from Wolfram Sang and point
-   Fixes tag to commit 51fc7b2ce74d ("mmc: tmio-mmc: Improve DMA
-   stability on sh-mobile")
- - tap correction (patch 3): reword commit message to describe mismatched
-   DAT1 accurately
 
-Cc: Biju Das <biju.das.jz@bp.renesas.com>
-Cc: Chris Ball <cjb@laptop.org>
-Cc: Guennadi Liakhovetski <g.liakhovetski@gmx.de>
-Cc: linux-mmc@vger.kernel.org
-Cc: linux-renesas-soc@vger.kernel.org
-Cc: Paul Mundt <lethal@linux-sh.org>
-Cc: Phil Blundell <pb@handhelds.org>
-Cc: Samuel Ortiz <sameo@openedhand.com>
-Cc: Takeshi Saito <takeshi.saito.xv@renesas.com>
-Cc: Ulf Hansson <ulfh@kernel.org>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-
-Lee Jones (4):
-  mmc: renesas_sdhi: Guard host->cmd access in internal DMAC issue work
-  mmc: renesas_sdhi: Guard DATAEND IRQ unmask in sys DMAC issue work
-  mmc: renesas_sdhi: Fix inverted SDIO check in manual tap correction
-  mmc: renesas_sdhi: Drop unused 4-tap division in manual tap correction
-
- drivers/mmc/host/renesas_sdhi_core.c          | 9 ++++-----
  drivers/mmc/host/renesas_sdhi_internal_dmac.c | 8 ++++++++
- drivers/mmc/host/renesas_sdhi_sys_dmac.c      | 9 +++++----
- 3 files changed, 17 insertions(+), 9 deletions(-)
+ 1 file changed, 8 insertions(+)
 
+diff --git a/drivers/mmc/host/renesas_sdhi_internal_dmac.c b/drivers/mmc/host/renesas_sdhi_internal_dmac.c
+index 247577e6e8ec..6b7ac077025d 100644
+--- a/drivers/mmc/host/renesas_sdhi_internal_dmac.c
++++ b/drivers/mmc/host/renesas_sdhi_internal_dmac.c
+@@ -500,6 +500,13 @@ static void renesas_sdhi_internal_dmac_issue_work_fn(struct work_struct *work)
+ {
+ 	struct tmio_mmc_host *host = from_work(host, work, dma_issue);
+ 	struct renesas_sdhi *priv = host_to_priv(host);
++	unsigned long flags;
++
++	spin_lock_irqsave(&host->lock, flags);
++	if (!host->cmd) {
++		spin_unlock_irqrestore(&host->lock, flags);
++		return;
++	}
+ 
+ 	tmio_mmc_enable_mmc_irqs(host, TMIO_STAT_DATAEND);
+ 
+@@ -512,6 +519,7 @@ static void renesas_sdhi_internal_dmac_issue_work_fn(struct work_struct *work)
+ 		if (test_bit(SDHI_DMA_END_FLAG_ACCESS, &priv->dma_priv.end_flags))
+ 			queue_work(system_bh_wq, &priv->dma_priv.dma_complete);
+ 	}
++	spin_unlock_irqrestore(&host->lock, flags);
+ }
+ 
+ static bool renesas_sdhi_internal_dmac_complete(struct tmio_mmc_host *host)
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
