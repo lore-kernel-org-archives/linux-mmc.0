@@ -1,71 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583769;
-	b=rqAlFtcVzB8HYSWPXvlTUAkFvPbq5Lo7CShXNLc3MPSDS9KOI6UfJYYFhAU0To3GoPsF
-	 /58/w/fsAqQxzmYLONgtbi817VBEFi2B4DYv3adVdbm6FXAchaAW0T+k0IDEAANhujB0z
-	 Yest3jsOS54A6XoLazLQ/OBNo60yHedhJvRIpnbX0uP7lSE8sOyielfOvzb9v4tiLKiR7
-	 yJLYyFt2G6BT3vo8BOPLRMcOaZWCmLHArOsXegqtgz03V8s/KtbS0HypzN0jlbeI7XOS9
-	 5mDIdXt2QNOcYDTnHpGBIQSA31mIdGRnxlV/9ZVSf5pBPhZGEEDLaHHLNlm8SdaVmsQ==
+	t=1797584047;
+	b=AFxOrEgpdrvEC2HESKkrMn+CUI3IdYgCILUpFm+rJxoVQfS5FieaQj5Sgyythj0koGXP
+	 fDberZV8sO9o4MGZ6Xtq5O+cjUeA8nIJY71Dd8kXdc+fB4JjJqZB8qUQFlN4w3KCEVi61
+	 H6UrCcaNGEaJ3OhbTpFiOqLlnl+nbnZTlvOVnMUP5g1u2aXsHQf1PsOck7+Th/Kqh1OSq
+	 9yR1bQaIT5rQY1XW1pj1oiDO0PABzqrQBjbNSiu0Ufby6hQ3X0q65Tl5myZx4nM7DuMS7
+	 /Xt8J17AnZffuQXWKNvM+RoAYhCwFHe12LATp7wTIp92uUS4p1mEruSqn22YbCHA7SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583769;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
-	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=XXyPkD+KJItk1qwwKGngEkxXJS/ZB40TGIpRXVpoTJA=;
-	b=jiWLOW/IUFPTaL6e013xkr3UXDz9VLA7rJdnysPFxfKgkwKPY3p3QLWNmTMcE1OgEgZn
-	 0GJFYvY1ZkNspv9PGIvsJsXMrYYpoRnZv5GDHmpBZgDs+SqAuHg3pyzT8tDDtMm2FH0FE
-	 yhBT0CT/UznZCwyozeVWWQJJOzjXqubB2dijRC+pQSA41TEkLjx1Tb1MoX1G0Sb26huKa
-	 oxsPX7rptcZyxRIdYOfZxyZ+lKLinNoAC7pN6B8THneiIk8oea2YlKVht4N4E1+XGlFNM
-	 096WVs1sw852/snIhPWfQ6Xy3buglfXmhTr+L4sJxe7heJLO1yqkV0xfPaG9ldt90Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584047;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MMPagUgD/4EnSU5iJvD4k6cZvb9uR20xdyDydP3XsOM=;
+	b=1611YnvRCt8w47suazijRW/pyHZUa22p0WPyR0gC8Gpo4Vb8hGyomi+ZhvEcvfRs+lmq
+	 9yFUbMKEQZGdGIBXqtxBlz5Cbi56xUBhFn5ZeH+HIWV+ZEr5eTjCrtb9NVXsJGkB892GR
+	 QhkT1MUCVi11Hlhud49Wmk8ypirLarqMHIrwsQd+tuMCyh9x2BD32qybJROJbvYMVrRLJ
+	 /bIIVr7h9HBrEOaNWVfCvbzplP6sXXzXrHjrlvMMnYZ4B4fzzf8F2zHM4CRL4t2nGSC2y
+	 n5EoS4RSY/M/gRhKxOxZ8QZnRgt+TQ/9tvxBEBGECjlwx7d4gvOzmHmbI75lGWKfVvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFE3E606A33B;
-	Fri, 18 Dec 2026 08:49:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFE3E606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Message-ID:Date; bh=XXyPkD+KJItk1qwwKGngEkxXJS/ZB40TGIpRXVpoTJA=;
-	b=wvJ87CFaX/GR6QVIJ/Qouh9qhsvUkSez7NS5NULNT4whVK5iEPnhgW4UXUjEm4
-	uKbCNw8twAUQfpKZaDe/V+lvMwmDsj948Q0DG4WVhOto8T4MXxG1rrCIc33UXL+2
-	aRjy2aPjGblqJ4YkvGfDHjDQIFrTlST5C7x/oBkdQNfGo=
-Received: from [127.0.0.1] (unknown [113.200.174.23])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAGrbWQ8yRrT2MJAA--.9108S2;
-	Fri, 18 Dec 2026 16:49:21 +0800 (CST)
-From: XinCheng Wang <26031212453@stu.xidian.edu.cn>
-To: Maxim Levitsky <maximlevitsky@gmail.com>,
-    Alex Dubov <oakad@yahoo.com>,
-    Ulf Hansson <ulfh@kernel.org>
-Cc: linux-mmc@vger.kernel.org,
-    stable@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Bin Yu <byu@xidian.edu.cn>,
-    Shuo Qin <23159100078@stu.xidian.edu.cn>
-Subject: [PATCH] memstick: r592: Drain media detection before stopping the I/O
- thread
-Message-ID: <179758374452.5948.15760684650236246534@stu.xidian.edu.cn>
-Date: Fri, 18 Dec 2026 16:49:04 +0800
-X-CM-TRANSID:BbQMCkAGrbWQ8yRrT2MJAA--.9108S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kr1Utr4rAw13uF1UWw1xXwb_yoW8Kw1Dpa
-	95Ga43u34ktF48Ar47Jw4UAF90yr1xJay5KryDK34fZwn3KrsYyFy0ga47ua45Cr95CFW2
-	qF45Jr4ku3yDGFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Gr
-	0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
-	rcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GFyl42xK82IYc2Ij64vIr41l4I
-	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
-	xVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
-	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8I
-	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r
-	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfU06pBDUUUU
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgULBWsj9+GLDAAAsQ
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRPg4E1p;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2556606A32F;
+	Fri, 18 Dec 2026 08:54:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRPg4E1p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B4C51F000DA;
+	Fri, 18 Dec 2026 08:54:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797584046;
+	bh=MMPagUgD/4EnSU5iJvD4k6cZvb9uR20xdyDydP3XsOM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YRPg4E1pVi6xDilcgDNx3/nvjzpPIj1m0O3yx1ZGTY/hLTcPwD8clXGU5yIfJQ77a
+	 4/3hCOMMk+CDCcpmKjJITNz5VSbD9o59zFbiPheIdOICzTKYam6bWcsjvW81lEYRFt
+	 rHSsSOY801IO6IcWxSzHpv1ggIxRwoP7m2maHsBxXy3Hav+8ZHrNjCORT8owEXw/9L
+	 UKDaaD48641aIaMAUfFnHc1ifka412Z8CzqpqT/9SOBiDWMV14qsoZX2+UL8zAvYhi
+	 cLbR31ZcfRgVBsQLANc/Ei/r7gUiJPyeTx8nhzwIWYmAORHjbnbG2/uaQmffVpI8hR
+	 pDa5nIL7QoAYw==
+Date: Fri, 18 Dec 2026 09:54:03 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, 
+	Lukasz Luba <lukasz.luba@arm.com>, linux-phy@lists.infradead.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Viresh Kumar <viresh.kumar@linaro.org>, Frank Li <Frank.Li@kernel.org>, linux-pm@vger.kernel.org, 
+	Georgi Djakov <djakov@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Radu Rendec <radu@rendec.net>, Zhang Rui <rui.zhang@intel.com>, Will Deacon <will@kernel.org>, 
+	linux-crypto@vger.kernel.org, Vinod Koul <vkoul@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, linux-usb@vger.kernel.org, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Amit Kucheria <amitk@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Srinivas Kandagatla <srini@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	linux-arm-kernel@lists.infradead.org, Manivannan Sadhasivam <mani@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
+	Conor Dooley <conor+dt@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	Wesley Cheng <quic_wcheng@quicinc.com>, linux-mmc@vger.kernel.org, iommu@lists.linux.dev, 
+	Konrad Dybcio <konradybcio@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	Guru Das Srinagesh <linux@gurudas.dev>, devicetree@vger.kernel.org, 
+	Bjorn Andersson <andersson@kernel.org>
+Subject: Re: [PATCH v2 17/22] dt-bindings: crypto: qcom-qce: Document the
+ Camano crypto engine
+Message-ID: <20261218-sincere-tan-goose-ba1031@quoll>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-17-05cf157bf454@inferno0230.in>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -74,64 +76,26 @@ List-Subscribe: <mailto:linux-mmc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-17-05cf157bf454@inferno0230.in>
 
-KASAN reported a use-after-free in try_to_wake_up() during PCI
-removal. The memstick media checker can still call r592_submit_req()
-after kthread_stop() has dropped the last reference to the I/O thread.
 
-Shut down the detection timer so that the interrupt handler cannot
-rearm it. Keep the I/O thread and DMA interrupts available while
-memstick_remove_host() flushes detection work and unregisters the card.
-Stop the thread only after that has finished.
+On Mon, 14 Dec 2026 11:06:35 +0000, Aditya Choudhury wrote:
+> Document the crypto engine on the Camano platform.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
+>  Documentation/devicetree/bindings/crypto/qcom-qce.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
 
-Host removal also powers off the card. Drop the redundant power-off
-and the manual request loop, which would otherwise run after the card
-has been unregistered.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Fixes: 926341250102 ("memstick: add driver for Ricoh R5C592 card reader")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: XinCheng Wang <26031212453@stu.xidian.edu.cn>
----
+Best regards,
+Krzysztof
 
-Notes (rev67a):
-    The report came from QEMU fuzzing. Codex assisted with reviewing
-    the crash logs, preparing the fix and drafting the changelog.
-    Validation is limited to builds and static review. The original
-    failure has not been retested on the patched kernel.
 
- drivers/memstick/host/r592.c | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/memstick/host/r592.c b/drivers/memstick/host/r592.c
-index 605b2265536fbc8d1b25fe8702cd4afbb0bdfe8a..d3fcad69891bdeeea5e9aad35424e7a6d7afa379 100644
---- a/drivers/memstick/host/r592.c
-+++ b/drivers/memstick/host/r592.c
-@@ -821,20 +821,12 @@ static int r592_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 
- static void r592_remove(struct pci_dev *pdev)
- {
--	int error = 0;
- 	struct r592_device *dev = pci_get_drvdata(pdev);
- 
--	/* Stop the processing thread.
--	That ensures that we won't take any more requests */
--	kthread_stop(dev->io_thread);
--	timer_delete_sync(&dev->detect_timer);
--	r592_enable_device(dev, false);
--
--	while (!error && dev->req) {
--		dev->req->error = -ETIME;
--		error = memstick_next_req(dev->host, &dev->req);
--	}
-+	/* Keep the request thread alive until media detection has drained. */
-+	timer_shutdown_sync(&dev->detect_timer);
- 	memstick_remove_host(dev->host);
-+	kthread_stop(dev->io_thread);
- 
- 	if (dev->dummy_dma_page)
- 		dma_free_coherent(&pdev->dev, PAGE_SIZE, dev->dummy_dma_page,
--- 
-2.34.1
 
