@@ -1,112 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600063;
-	b=k2k83iDJ0UkLtkD51PCrBuzLvf3hGJwoxima1AQpUmSTG7TOUrtWiUXSDA22funSg7Eh
-	 EBCtFwkitOjjqBu0XpG4lyCXEGVUpqlPU4Z5CFDnEid6wfKKRUFgyZJnuybd/k/BviWkK
-	 ix2p+qi52z7ZijK5CVAbrVfAf7yYlvPg2yKuGvs+r7dyzCzmOVQ9XaRvJqgYTK2NgBV2A
-	 zDmGU9vQdGuSRn6IVEx9vYGfb6m+UpgxbiriZKiqb9DZnKLVlTEt3A+kumUb0HKEIDaSm
-	 49xznZpcYQ5N3GFoWET9OpZCYqpJOuWs/Do6tcNytVMUDbsKmzIDG5YG3Do0s95wY5w==
+	t=1797621982;
+	b=H7Y4Khf+f2vP5u4624X8HKJrDLQzs6mPISazqIFddLGoVXw3dI6XZ3elTpNIvrGzKPu9
+	 PTt5n/vrjtQWN6n7pUICsoqGeBEKbKv5fH4miGWi2vH/I5ur5K+6xrfd4tFB0/IjH9niJ
+	 +rIroFj4Mq4vetesdewJiU5un5PDl09fJB11r9zRMXkkV00NREAHzpnZgTiTXIt7eQ07p
+	 IqF3bmraot9GAoyyFPpNGMcK4Aavd8UOJ8tHmmCUdZdbmi2SSkAgnEwJNEi+tMQw+ezpO
+	 X21zKgJSiEgTTINn2GUkwm1O3hNrM0d+dcpso5ecKKzawIqW2LwfGkNlXoQS68uCYEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600063;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=uoGMYMW1hkGBWDgTYFrEByOkwfI5GbTTrQ2BSHLOAv0=;
-	b=rcH8MUWu+sjg/BZnrWi1K/ZiuNRQGDSCGNQF2SUDtxGdaShhfxN16hQC98IDbCOi+px8
-	 a7I+aRzbfnTxzBrr/EAz6mLOrzx1+Gq+nxlDw3b62Mae8zErcyNA9dEmIgZF7Ukaevzrc
-	 luJq7PrwYv0/tWrSzF4MkjzjtJzuyRIo/xsCaa18LT5sDwPuoBdQaQeakIPu2UAUUlzPq
-	 z2FHosUzuUEwVu1uRMtSJ+FrY/91CIj8mIoo4t5WTNQuSsa84R9erWLsx2f0KzJY9L9Iu
-	 Bflsj3ZpYx4TMqTuRXNQEH5NImKt0q8Nal2pTtiNl9FBPdo1D742OJA8dNLhT43F6hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621982;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tY2XyvKPe4vLQ+UtwMKfCw8ticwog4f8ey7nZ72inzM=;
+	b=BUjPMcXFPio5YSJSbXRwcDKeUeMUOIc/I+k52ZcoQo5f3r5HM987PJ0mxT8Y+PUq99UW
+	 CiQo6trNOMwcT49qUCccCHdKcPWyzXVAb43daEUYjDTtuYdcGr91iZYQAQJa+d8rzjCT5
+	 mgMLO4kvd18gmLeLmxzeTMLAonPON83EvSi+fogAhe2sVKsiaV11DCVdFJ36eu1sRvBA2
+	 ayd9h44YqqpDrQ0WZURuvcyLIvqHwmLXR1VvuOyDCaxi7F/oQLrpQ0hI6BZUAYZRKg1tn
+	 Pg7+mVFmBvCTOifPLOv03CXqyLjjRHXUlZRoW6dxT0p4dHzhaiBD+aJ5w0FbnCG0p/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p2PlX+Ve;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cARHhT+x;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Jh4LVvFZ;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB8D606A33C
-	for <linux-mmc@vger.kernel.org>; Fri, 18 Dec 2026 13:21:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECB8D606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF41F606A680;
+	Fri, 18 Dec 2026 19:26:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF41F606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p2PlX+Ve;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cARHhT+x
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BICx6oc3972125
-	for <linux-mmc@vger.kernel.org>; Fri, 18 Dec 2026 13:21:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	uoGMYMW1hkGBWDgTYFrEByOkwfI5GbTTrQ2BSHLOAv0=; b=p2PlX+VeIaqGn4YX
-	/6QsyPCMX7Sj4LmJJawSLvUImVC49CJ3NyFV7nuLJEINBUjWqj14Q33ZdyDX/RBF
-	Ak3yu4N7PzcM+71jYB6GwN8D8EjD6SsKZ8I5JNcqLKHahp3o659mt61XTKcdvwk+
-	APfpy4TTIXcEUfKndLFSOJlU4rDdJvuvL7Ae28ZHowG0FYIGCbVfzDCXdxUWrGFV
-	bK5fXJPLq2C1YUJ7PZtGSqtdN2zk0KU+QX7ezVQhawwhPboA9xj+0UoMfgjAfusV
-	cZoZsS/3O7D13xHT0CHXSFkO+v5qDBGkVNWYZ4w+xcKVT8vlcvHylRrjMCf3mmQY
-	J/kJ+w==
-Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn5ang2g5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-mmc@vger.kernel.org>; Fri, 18 Dec 2026 13:21:00 +0000 (GMT)
-Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f17b5dea10so95800e0c.3
-        for <linux-mmc@vger.kernel.org>; Fri, 18 Dec 2026 05:21:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797600060; x=1798204860; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uoGMYMW1hkGBWDgTYFrEByOkwfI5GbTTrQ2BSHLOAv0=;
-        b=cARHhT+xblkLHG0slkR+eSkHnHbVND84n7WcLBo+Jcte7GJiCBupmxXek92kYVPCx8
-         96/K6T53Y5nxtrNFkfIsPHW/KnX7vGi1f/hrjH6Suo47Wlyt4t5XRf0wrNISEZIDc4SZ
-         xwTuUSJoB0bipoBD3gvQHH+F0+v/yAKQfFsVclsRQFyz1yAjJWyop7XNFKHqlel+1qh+
-         IcnN89kO0SBbHSMA4EpYdzInCZbnOOa+vxReskLV590J8jTASNOwh599snMW8usLYO+q
-         CcKUIu73iJl4O5a1qZlDxUkMGeYlzcVQDedH9Hq0KDFHXZn0rtPjlgqdhFb0lQ+f79L8
-         1/XQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797600060; x=1798204860;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uoGMYMW1hkGBWDgTYFrEByOkwfI5GbTTrQ2BSHLOAv0=;
-        b=1dKw0jAYefHW67ZHF/9zut4Ul9RQvTfrsjlhgeuu4TITAGcbSEwR1Kqi8RnQIU7CQB
-         VNqUOSDZ0Z9NIcZSUk3OKdqd9OziYD3TbONjxhO61UMIHdsPLRnIK4qR+WomYvlDTEEk
-         RqntVnd3WGzWTdv1n0JvpuydsQucY1eQ0tYNlys9OKK5cKjD32Ws/a6pXotVzzWnhNHR
-         ccdnS8dxIkhgfZsGiAqJ2JGtQdQyxGPPcU/Zj52swp8lbNuUGXfVM28O6y4ZAvEkO8DR
-         0l5XK6ftoV2lq75i9GiD/ByyuW40agl33GTOVK1fMR90OOkzU88HScnFEXuXGwUmZZyX
-         7ueg==
-X-Forwarded-Encrypted: i=1; AL+hErG1vHOcvfBLqx2+dc3tusczrxVLfEg+ivH0nopjrVWO5X51pkAt+2OjphQHg6U1VhrY4tiFj0+P8Tc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWD/5fRL1Ghx9tKrAKXAigTMNXzVe9vRfOsBzxCIo2pFCdCzaz
-	01S7r8aHb01Jxq9Aq6/OgJoYc0SsrMydULiq7aVB+7I5pxMy/76TmilbvKx9xZ1S+tIG6Fp2Flm
-	Z6M9/Z7jbItxZKcalSzCrvdd1vlSDDSJVwxe4Z1npu7PIHaaXwzagq7sbWfTMMUI=
-X-Gm-Gg: AZFdTZdEajskXII/qkfEXfFLYJkMN8poKTPZIRJgvwbxEE++oPZuGcgKwxjhPsY9VQA
-	SnpIe7PAMjuCy7ocJMsNHYrfX45YQ75Rg9Lh81/eC9tVP3WKZJQqzvsIOkF/GAndLWVCI5dOCAy
-	B0KogUGUGRfsCa4n7vVGvWvzbqYBFU8tpIel0sN7CyVJqksPoFuCmtmW1TEOCh6ueFSIATCBCxP
-	Xd3D8OlVpxM5Y5HtKTatdIHHIIXV11eCp3iMgwruKJ6Uyzej13eVhIxVM4+a664wAMwGZIwWaVq
-	Tj9vZugsOEjd/TKo2uL/bOWnAr6Dw5MBMrLJR935YeUvCsJIc7kvRtB44xax6JahspF7XUPp/fG
-	0OPvWVlHWir+NmyzsKar7gKVJT+WQiR7PSCEXPUHtpfGiItCywiXxiernsJwyz11cYenhfHSx8g
-	EdNqwVbw==
-X-Received: by 2002:a05:6122:e004:20b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5f1bfb8ed05mr2786878e0c.5.1797600060209;
-        Fri, 18 Dec 2026 05:21:00 -0800 (PST)
-X-Received: by 2002:a05:6122:e004:20b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5f1bfb8ed05mr2786860e0c.5.1797600059679;
-        Fri, 18 Dec 2026 05:20:59 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cadeb9sm267971466b.7.2026.12.18.05.20.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:20:58 -0800 (PST)
-Message-ID: <b44270da-035a-4ac3-b589-ffc420f2c682@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 14:20:53 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Jh4LVvFZ
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jrd1T2Btxzlfvpw;
+	Fri, 18 Dec 2026 19:26:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797621978; x=1800213979; bh=tY2XyvKPe4vLQ+UtwMKfCw8t
+	icwog4f8ey7nZ72inzM=; b=Jh4LVvFZ2ur3NUj8BqDi84f8dVaJ6yt3ZbHHXe95
+	l+yPP/AzJzlFFV+27UsyfzRetO59zHmWMfePBFSHlsKygUuofIbGCG60hMldvFKA
+	Lbbhj5Vo6ygEpM6FW3Oi9Y1v+1Y4G7p7y8QKpoJWxW9StapcqAlUKMDMkHhQgD9o
+	LohaOY/+eGub5Wb7iLIS//x9yY9gLB0ttHIC3Jm7Ht1iDBK1HB5ylCDY3HIwhbUk
+	eitYRSB7iC/bO9h88NmxzHBztIJxql6zCHhyTiAxPrXhyDoTMTCq580d5ScAjPOy
+	FEFyd7Zwyhz5lWQ0f2g4GxX3ON5EMpoc+uStGkfnhR9GRg==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id UiVqLCmyOQB7; Fri, 18 Dec 2026 19:26:18 +0000 (UTC)
+Received: from [100.80.227.187] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jrd1Q0GMYzlfvpM;
+	Fri, 18 Dec 2026 19:26:18 +0000 (UTC)
+Message-ID: <41193ca1-d362-4b5b-baf7-5ada6a51deea@acm.org>
+Date: Fri, 18 Dec 2026 11:26:16 -0800
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -117,83 +71,102 @@ List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 23/23] arm64: dts: qcom: Add OnePlus Nord CE 4
-To: Aditya Choudhury <mail@inferno0230.in>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
-        Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Jassi Brar <jassisinghbrar@gmail.com>,
-        Srinivas Kandagatla
- <srini@kernel.org>,
-        Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Herbert Xu <herbert@gondor.apana.org.au>,
-        "David S. Miller" <davem@davemloft.net>,
-        Robert Marko <robimarko@gmail.com>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Krzysztof Kozlowski
- <krzk@kernel.org>,
-        Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-        linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
-        linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
-        linux-mmc@vger.kernel.org
-References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-23-33971f121835@inferno0230.in>
+Subject: Re: [PATCH] mmc: core: Gate HS200 on 4/8-bit hosts and reject 1-bit
+ fallback
+To: Mo Elbadry <elbadrym@google.com>, Ulf Hansson <ulfh@kernel.org>
+Cc: Ivan Semenov <ivan@semenov.dev>, Alex Hu <alexyh@google.com>,
+ linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <1797533676.series_3_mmc_hs200.00.elbadrym@google.com>
 Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-23-33971f121835@inferno0230.in>
-Content-Type: text/plain; charset=UTF-8
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <1797533676.series_3_mmc_hs200.00.elbadrym@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Q4JHcI2a c=1 sm=1 tr=0 ts=6b25333d cx=c_pps
- a=wuOIiItHwq1biOnFUQQHKA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=nBubgT0UH4RciWPBCZAA:9 a=QEXdDO2ut3YA:10
- a=XD7yVLdPMpWraOa8Un9W:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfX5u6d2qtBM0k9
- 8/TZi6njxFf4BLWmqSpAdoPApcoz6p5fzTmjMFXi9AY/ZHT0eilLeHU54I3ON4i1CrSjBjvz5vn
- o2jAF9x4voiUs5zYwVW16lHXraJuRB+eUyZtbP0kaPK1DLuxIjl9g2fAMGeu1uCluxydnqVte3m
- 2PO8PKydb3uRVnkKC0eT/9UH6hDudY53KSJn0C/u5bdGIm5YyhTYf9SgCyfpMd5j1Ll79WwIXVA
- P1pPs0ByrnYoncFJBpfuiDvifcw6BQdaI+WfqmSL/vQGS8wZ9V42vGKdKo8GsoSIyuoGoWBbPVo
- vMQKvKt7LkgnCCEI2Tv5cYIwTAHqtG2cRC32GiwDRBi2t3gcJEiFZEEclStEG1obimgI6oKbj+r
- HQ0PKjhrGhTLkZ4TizhdO5HE4Eo5iqp20TKcBQAnf0En2oMBzTETnz6cUZVaWEPn63//2wenDat
- dnSaEZ3S5mWO3hBmg8Q==
-X-Proofpoint-ORIG-GUID: NHElxHYhtE-gN4mkK-b_iFlo84gbLepZ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfX1PbF9/CNCzac
- E/Y1y0/YsGWc2mG/UI0Say67Vyj902N/hCCtFsn6tkyKfPSgLunJwHGmkwXjJb8o2bT7FGDuTC3
- hjE1GehHOd269G0g4LMWI/VypCQ4uqs=
-X-Proofpoint-GUID: NHElxHYhtE-gN4mkK-b_iFlo84gbLepZ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 suspectscore=0
- priorityscore=1501 malwarescore=0 phishscore=0 bulkscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180052
 
-On 12/18/26 1:25 PM, Aditya Choudhury wrote:
-> Add a devicetree for the OnePlus Nord CE 4 (CPH2613, codename benz)
-> smartphone, which is based on the Camano/SM7550 SoC.
+On 12/17/26 10:54 AM, Mo Elbadry wrote:
+ > JEDEC eMMC HS200 requires a 4-bit or 8-bit data bus, but
+ > mmc_select_timing() invokes mmc_select_hs200() even on 1-bit-only hosts,
+ > and mmc_select_hs200() treats a 0 return from mmc_select_bus_width()
+ > (1-bit fallback after 8-bit and 4-bit tests fail) as success. When that
+ > happens, mmc_select_hs200() returns 0 without restoring the previous
+ > signal voltage, and mmc_select_timing() skips clearing
+ > EXT_CSD_CARD_TYPE_HS200 and skips falling back to mmc_select_hs().
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+The claim about 1-bit-only hosts is no longer true on mainline: commit
+e98f926e5a2d ("mmc: core: Validate UHS/DDR/HS200 timing selection for
+1-bit bus width") added a check to mmc_validate_host_caps() (called from
+mmc_add_host() before mmc_start_host()) that clears MMC_CAP2_HS200
+whenever neither MMC_CAP_4_BIT_DATA nor MMC_CAP_8_BIT_DATA is set.
+Furthermore, the early "return 0" in mmc_select_bus_width() for
+1-bit-only hosts predates commit ff3206d2186d.
 
-Konrad
+The remaining issue -- mmc_select_bus_width() returning MMC_BUS_WIDTH_1
+(0) on a 4- or 8-bit-capable host after falling back to 1-bit mode --
+does look like a real regression from commit ff3206d2186d. Please narrow
+the subject and commit description to that case (and drop the second
+hunk; see below).
+
+ > Fixes: ff3206d2186d ("mmc: core: Fix eMMC initialization with 1-bit 
+bus connection")
+
+If this fix is intended for stable kernels (v6.8+), please consider
+adding Cc: stable@vger.kernel.org.
+
+ > Runtime testing on a 1-bit-only eMMC host has not been performed yet.
+
+For the remaining bug, the relevant test configuration is a 4- or
+8-bit-capable host with MMC_CAP2_HS200 set and an eMMC wired for 1-bit
+mode (or otherwise failing 4- and 8-bit bus-width selection), not a
+1-bit-only host.
+
+ > Disclosure: An AI coding assistant (Gemini) assisted with drafting and
+ > compile verification; the patch was reviewed by the author.
+
+If Gemini also identified the bug, Documentation/process/
+generated-content.rst recommends noting that in the commit message
+itself (above the "---" line) rather than only in the changelog notes.
+
+ >  	err = mmc_select_bus_width(card);
+ > +	if (err == 0)
+ > +		err = -EBADMSG;
+ >  	if (err > 0) {
+
+Please consider writing this as an "else if (err == MMC_BUS_WIDTH_1)"
+branch after the "if (err > 0)" block instead of checking "err == 0"
+separately and relying on MMC_BUS_WIDTH_1 being 0.
+
+Also, in drivers/mmc/core/mmc_ops.c -EBADMSG specifically represents
+R1_SWITCH_ERROR from CMD6, so pr_err() below will report error -74 even
+though no switch error occurred. Reusing -EBADMSG to trigger the
+existing fallback path in mmc_select_timing() avoids changing the
+caller, but please add a brief comment explaining why MMC_BUS_WIDTH_1 is
+mapped to -EBADMSG (or consider returning -EOPNOTSUPP and handling it in
+mmc_select_timing()).
+
+(As a minor pre-existing note: mmc_select_driver_type() is called before
+mmc_select_bus_width() in mmc_select_hs200(), and host->ios.drv_type is
+not restored on the error path; unlike mmc_select_hs400es(), which calls
+mmc_select_driver_type() after selecting the bus width.)
+
+ > -	if (card->mmc_avail_type & EXT_CSD_CARD_TYPE_HS200) {
+ > +	if ((card->mmc_avail_type & EXT_CSD_CARD_TYPE_HS200) &&
+ > +	    (card->host->caps & (MMC_CAP_4_BIT_DATA | MMC_CAP_8_BIT_DATA))) {
+ >  		err = mmc_select_hs200(card);
+
+Please drop this hunk. Commit e98f926e5a2d already enforces this in
+mmc_validate_host_caps(), and its companion commit ca43d891b6da ("mmc:
+core: Remove checking MMC_CAP_4_BIT_DATA from mmc_host_can_uhs()")
+specifically removed a redundant bus-width capability check so
+mmc_validate_host_caps() stays the single validation point.
+
+The only way to reach this with 4/8-bit caps cleared and MMC_CAP2_HS200
+still set is by mutating caps/caps2 via debugfs (mmc_caps_set() /
+mmc_caps2_set()). Even then, the first hunk already handles the 0 return
+from mmc_select_bus_width(), and gating only HS200 here still leaves
+HS400ES and UHS unchecked. If debugfs consistency matters, it should be
+handled in mmc_caps_set()/mmc_caps2_set() (or mmc_select_card_type())
+instead.
+
+Thanks,
+
+Bart.
