@@ -1,77 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578969;
-	b=zxO7HCbwPBQx2wvljjhYkLSMymIrcUcFhczPl2u6J3rJBotuRDJy51GtDcO2sqbxnObb
-	 eOFx0QUE7c+k+xA4zb9NvZ/W8vk8qtxz0pLgwIb1MhUdShwEClgC3PjJ0j7NfGnUpCubd
-	 fw1LsZ2QlduFENEPTU8VUrewK2EDsfX8oOLkvoP8dQotIOwXOWEmxfxC0RzFnf5Tz9Jgs
-	 2L4D+ZrOa2IYFntOiUNR0mDEBU8j5D7vMCpENfESm05XrCE07kQtgTIwzqA7wx4iNZ0L7
-	 z2O62IDQL+d/etRsyGEaZrkUY3d+ZyTs4vO2ReFKqrqrUI3CvmwHB84PtNDEL61cUfg==
+	t=1797583436;
+	b=pGloBFABgqtvdC8HsoDOOWCcKxsredzTUJK+TQrN+qmLzp/o1sMvWpOmSayQt0bUX+Xg
+	 opVCbkkL3ooAKXff7tiixnUW89vT7lh36W2IUTgc7RQ35KcPKThTF27LjMBckptKSzbrX
+	 sIJY7NebdEAr2fBnumozq0GXgy3BfUtJptwZ14pzpS1tqEGRZ5qRGYWB/M/E1TRePAYzV
+	 4CdLZ7aWjScdy/U9Z6cnvzxcD6Tvb4s2mBa40kh3Qpq6MvkQhDl2kWv1+09sktFNqikTf
+	 tEI2ABpKnThRuUEW7SMB2jQzedxb1tjapwJ2BWxfOyt48tzIVPuqCg421fUTJUJ9qyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578969;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Hna+zYby5CVx/vdZvW0de6PM10ulhQAzwYanYdEdTBA=;
-	b=ILaMLtLk8Zsygi1MTXZ5j0tPNyXp6dcZSpeuEL2YLzgy9Fh5lcTx2UiaN4bjujMzV5Mx
-	 WBTNuf8aKpdb8ffhQOkojGpjioA+piEAtB7QUgafLzLcQUbcHDdGLIi78KtK3ae61X1Ak
-	 bMpAduEhJqc5jVxk1ELQKGXPUVJcMQv9Aou8FkzvJC872kULK8/tWY+emhgTtulJsH3c+
-	 K9FoNzxe20hEHO054mJ/yyZPMBQT09sRniGo9mfi4d7H6tCC76s/udQ33b7SeKGYfT5rW
-	 sAYOP2t1QS1SnXT2V4SvKLEmplhw0mmDTel51EUtjhpZZRTbXWKOnAUck05LA4P/1ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583436;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vSMSxf4n3ycZJzTdhzxzN81KHBPQ8eC5puv4JtXiznQ=;
+	b=e00rXPi+skrXoDULjLgGglQjeRchQoqt98YB+iQ31ToRiMRa9AoaT2MIONz+/A1we6Xi
+	 9vGj3aegHJrJHVjY+qaagUyfMPAyhRzCqiierQDDmACMkA581Jyklfl7dCZjgJpoibZXs
+	 vVwmJ4iiwE/i32aoQjkGMqKMyWMLVKBADc1QjBS3t4RYwzJnIKc9VBW9MTisOkHEY1DmS
+	 QKilr/XfrcRDq8QJ89acYEkxzfqQ76Eyim9/7HKcDTLEnv2NTB6bM7sEACQ9ZG6pj++xz
+	 gHvlHonD8yjjnmj2LGumbnVhl+nTCrU0V97AZcK8F8mGB6vMq4Gtms3nkfzSeCuoZQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Dc9rFxbu;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="DObOP/DI";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRoJTips;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC72606A336
-	for <linux-mmc@vger.kernel.org>; Fri, 18 Dec 2026 07:29:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFC72606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B7A606A338;
+	Fri, 18 Dec 2026 08:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Dc9rFxbu;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DObOP/DI
-Date: Fri, 18 Dec 2026 08:29:23 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797578965;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Hna+zYby5CVx/vdZvW0de6PM10ulhQAzwYanYdEdTBA=;
-	b=Dc9rFxbukN3EFsYltjbTFqCMtOIqbR6VCZJhfaU47JW29V+nITnqxBiPTwEFaxo9SrgMYv
-	C2YS4oZ3917l8aBYHG59NfsszeBFCaeNFUC7iFJRSRRKZbSSkIh7eZW96CER1CinERdmge
-	O7iTpd8DxfUm75XUsA4CGRnC137zLYQgVkxKkZwePl5onwYkYorQNp+6HQDvzvnazhfeUp
-	k/33bR/OYIWz31X5QvWxN/RM3wCjN4zsFh9h+ssrVDePgIPd74BPpLC4dsV+OUcYaqdbEQ
-	4mabV7MHYgX7bnjN2auWqPu4AzLWrrJXsHngYd+9CCuMjIyxP01+LF7bwQLFQg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797578965;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Hna+zYby5CVx/vdZvW0de6PM10ulhQAzwYanYdEdTBA=;
-	b=DObOP/DIN9vL7ADyXcxHLFUc12OT79TD/7scMt3fyK+z45PAUBy7m5sSoRerF/TfmK1wVP
-	WPdKyPjaguoi8iBw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: ulfh@kernel.org, neil.armstrong@linaro.org, khilman@baylibre.com,
-	martin.blumenstingl@googlemail.com, linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, jbrunet@baylibre.com,
-	clrkwllms@kernel.org, rostedt@goodmis.org,
-	linux-rt-devel@lists.linux.dev, baijiaju1990@gmail.com
-Subject: Re: [PATCH v2] mmc: meson-mx-sdio: Use raw locking for IRQ context
-Message-ID: <20261218072923.kODyqLs7@linutronix.de>
-References: <20261212055706.33695-1-shanshanzhang711@gmail.com>
- <CAFBinCAO+3t2DkNV8qXNybfcG-uQarLW=y32e_+a2jmg0AKCFw@mail.gmail.com>
- <20261213123222.218791-1-shanshanzhang711@gmail.com>
- <20261216095906.F5Gj0r-y@linutronix.de>
- <20261218015817.473074-1-shanshanzhang711@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRoJTips
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 258A31F000D9;
+	Fri, 18 Dec 2026 08:43:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797583436;
+	bh=vSMSxf4n3ycZJzTdhzxzN81KHBPQ8eC5puv4JtXiznQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IRoJTipslSGRJ3epJ8+3zQPtokznkSmnRL9K4gJDQn/2BuugUc83ixi9I7UpB45lm
+	 Q6vEHIRY9cRECehwEJSN9ku4G8mSV7dWYERRDO2vlV3t2W2seq2S2mBgOvWPxd7NNq
+	 MPF7A/cnfDb8zKFz5SB1KOH+NHMTv5Qo2xM7xfqqxmcrKv9KxJ+uwAtwuL6ibe0VLB
+	 gcmnL+w7oiff0rv6YG3T1hLQgkzLIMUxWnvTV8uUaaKR5osoqQLGDqDsFlTahLvGJK
+	 yOiug3kLSAPA7HTfJkgxzOXM2vpFvs93GrdkcF5uo0xqa0kkYI1AyMUM5EGJRR7p+m
+	 IPMTBlN75+pDg==
+Date: Fri, 18 Dec 2026 09:43:53 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: iommu@lists.linux.dev, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Wesley Cheng <quic_wcheng@quicinc.com>, linux-arm-kernel@lists.infradead.org, 
+	Manivannan Sadhasivam <mani@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	linux-phy@lists.infradead.org, Srinivas Kandagatla <srini@kernel.org>, 
+	linux-kernel@vger.kernel.org, Amit Kucheria <amitk@kernel.org>, linux-usb@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Robin Murphy <robin.murphy@arm.com>, "David S. Miller" <davem@davemloft.net>, 
+	Herbert Xu <herbert@gondor.apana.org.au>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-mmc@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org, Radu Rendec <radu@rendec.net>, 
+	Rob Herring <robh@kernel.org>, Georgi Djakov <djakov@kernel.org>, dmaengine@vger.kernel.org, 
+	Will Deacon <will@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Bjorn Andersson <andersson@kernel.org>, 
+	Viresh Kumar <viresh.kumar@linaro.org>, Lukasz Luba <lukasz.luba@arm.com>, devicetree@vger.kernel.org, 
+	Robert Marko <robimarko@gmail.com>, Frank Li <Frank.Li@kernel.org>
+Subject: Re: [PATCH v2 08/22] dt-bindings: thermal: qcom-tsens: document the
+ Camano Temperature Sensor
+Message-ID: <20261218-dangerous-quirky-camel-eda6d8@quoll>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-8-05cf157bf454@inferno0230.in>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -83,34 +77,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261218015817.473074-1-shanshanzhang711@gmail.com>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-8-05cf157bf454@inferno0230.in>
 
-On 2026-12-18 09:58:17 [+0800], ShanShanZhang wrote:
-> Hi Sebastian,
-Hi,
 
-=E2=80=A6
->=20
-> While doing that, I noticed a possible race in the existing driver.
-> The IRQ thread saves host->cmd before calling timer_delete_sync().
-> If the timeout callback is already running, it can complete the
-> request while the IRQ thread waits. The thread then goes on to use
-> the saved cmd pointer.
+On Mon, 14 Dec 2026 11:06:26 +0000, Aditya Choudhury wrote:
+> Document the Temperature Sensor (TSENS) on the Camano SoC.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
+>  Documentation/devicetree/bindings/thermal/qcom-tsens.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
 
-Right. But it does "save" the pointer, it "reads" it.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-> I changed both paths to take and clear host->cmd under irq_lock.
-> Only the one that gets the command handles it. I also arm the timer
-> before releasing irq_lock so a fast completion can't cancel the
-> timer before it's armed.
->=20
-> I'm planning to send the timeout fix first and the IRQ handler
-> merge as a second patch. Does that split make sense to you?
+Best regards,
+Krzysztof
 
-Yes. Two issues, two explanations, two patches.
 
-> Thanks,
-> ShanShanZhang
 
-Sebastian
+
