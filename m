@@ -1,93 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626634;
-	b=gv2lolPciY+1FFeoWf0MWc3xhJhwDpd+RCek8YMszmy0m2LOjyTWySTKj5o/tMOs+ftb
-	 9Kui5MZld0D06Fzw6Pob0iR43OPleZNIq38S3QL6dxx2rbK8cHmlkLfDS7Gl2Bf392LOB
-	 qb5h1qR6mBgbbXFQsdGIznujeqQQP+i15NhZNBMDsguvvIcm4Mwsbn4Iz/9baq7thjsea
-	 U1U1koAfayd+hQeo9KLqaLL1gwc9/Wr3iZ0XHK7zHJO8C/BQUDxWzQi4Du93QQjSqmVaF
-	 3Jy2w5hS0P8XdHvQZ2lV5od0no3VRQI4R1XOhcMgNkmJXcpaBr6s3/+lcd3LtcArZOQ==
+	t=1797626636;
+	b=JvYBYNH2cBqPW+Me/ONPMs7p4fx7hOmgGY0BD0KatMiFm/urYTbXCojd0Xsr6//qdDMr
+	 240aoTz73jyLTDCrkrBPCEuZWFIS92FmN3bO3VeHvxPbzahw/sy+NSkO0VakM1Bh9pmgu
+	 R8QNJW7W+vQYFG8jZSIBx1xFsesgeNVaczheqvMgmqxuQFfphsF+014hOgTwqirdJwwRm
+	 YHDNNytTBQtWxQi/682sxAIOBHQeVgam99FC4ZP6UxjM70cYE+k2C51opXpeuGvfYxZOr
+	 M9RtBgnjwrmjtECm2z+du9U78WmJlg0x2fpZisZVlOk8Q6Rc3s4xHhsoeRjLXqhGTfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626636;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=jvYmkVAdJMAu2r2WGFTSAspNKXEidNF/eZc5ZUaexRw=;
-	b=Wh8s/2r1oU5uCcvV2c7S21B4dHP7AY1Gr6J+k0WGlm6wJMAKCdjqgZxM2dR56kCUQtJR
-	 B/fnDACV8myR3+k/pdI8p7MEfYLZwoOZZzqQO3CrrshWklCJyoG091EFMZa+OOU2vcO0N
-	 zELz/aMuBEzQddByXQ702RY7vJC1rethN+z7Tty0GIr4V4KUAn54pafGLx/FApozCSyK7
-	 nDATHWqunJQA3vSBW/j3HhaG33SQ4AJ8CLLF/95i3VxlosVeMsnbQ4mtuo8FdYmTGE4rT
-	 kFRV9x53Uzv6L+3ftP2PV+sC6bMB4k29ybixgrmIE4K4vIrEEnICPg8emxM5inYbYeg==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=KSjfOExvjNxdgb75sTw/z6uzTarUIt2S18DXQ58UhqA=;
+	b=HQLfhvmA5mjUzrFZ6TxbuuXTOwlRNZ0N2plf+UwurBy9xDSliVnBlmH23OYPROR2xoRb
+	 pT9cSXFrP4W9fb4TpV4OEzY0Y7aQFZr0WCbc1XUnwQZ7MYw4W3E49o0rMOFLDbUb94y0K
+	 DDsi0aeL2T1iyfG2nCbkeAiTl2bkrlPT1Fs7gwsducS6M1OEDPUs/oMBVFOGuGJYgwAHa
+	 kRy4SaTHj/Lu26+kFBcnibEcVLcOuq9zT8+Kc3rcIvt5STTgm3PueN1bGbvKJygn4cwoX
+	 00QNhWe+6ZVQ0KyN3QCddgiEnVwWgp1OOdjgcPf9ueBTxxPSF4I2SJICtXo+bkuX7mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=L682pwSU;
-	arc=none smtp.remote-ip=209.85.216.100
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=KyzKouSK;
+	arc=none smtp.remote-ip=74.125.82.97
+Received: from mail-dl1-f97.google.com (mail-dl1-f97.google.com [74.125.82.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA7A7606A337
-	for <linux-mmc@vger.kernel.org>; Fri, 18 Dec 2026 20:43:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA7A7606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D4E606A68C
+	for <linux-mmc@vger.kernel.org>; Fri, 18 Dec 2026 20:43:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8D4E606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=L682pwSU
-Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b95ca1837dso1077501a91.3
-        for <linux-mmc@vger.kernel.org>; Fri, 18 Dec 2026 12:43:53 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=KyzKouSK
+Received: by mail-dl1-f97.google.com with SMTP id a92af1059eb24-1c00498b961so1104222c88.0
+        for <linux-mmc@vger.kernel.org>; Fri, 18 Dec 2026 12:43:55 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797626633; x=1798231433;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jvYmkVAdJMAu2r2WGFTSAspNKXEidNF/eZc5ZUaexRw=;
-        b=001FCUlh/nOh+dgQ1Knt0vJimyjKsGcVypG+uZHZk/wzbuxc8DBnGNS500IeOJWeSm
-         hXDQGC4AOg7c7kCIQFwcDDvKOPqKBFYHU41zR3nHjpxW1rIFaEkEFgUyPH8OPwjsbq4i
-         EnKB/uYrJQJth+5E67CZk2Qv/f6hnSjvUk2JtVMmAwF7BEFLsRfngVygMzHkB7oQ25nw
-         pUIsD9KXy1pYjuN2qKnppfxmAqbSPzfh2qizVbBUJCudYm6qLGllwYBHyAhFmT94KF12
-         XG2ofYNmR3oQ7QRjdVE89nr1QJja0qKO0W7QrTUFwb1nxOELXZ9bBrj/MlgPL2NaTtsv
-         2mCg==
-X-Gm-Message-State: AB4q+uE8gdC51oTpR/O3CNnNeMqsO3baIX0lOSjrRjIUHlorK9oBvzCC
-	Qje+oC7X/kWJTC8j1Z2n1pKWzWplJU0EC1W8EQOhj8KdnSRNUxmdmbLJU0mID+Vg2gMHOldSC9K
-	hcOPAXqPch14yrGV5VpVLhaR5YRsC0lW5AOcb2+sC/dituuZbxxft3G6qzEtwaU0o9W9I9aVk+e
-	qogV/8oAB0iqNdmih8uM6F4uhTPSczRPo3kNNHS82raEZnl9uvlbG+hKeNoUbfi09HvX6f7kEb7
-	4SPqHfGB8MI
-X-Gm-Gg: AZFdTZeQUXYbW+FFa/9VBZsYU2E5yphd5X7biGbm8pVIlgjcBfOTYx+FpPu7uUyfPSp
-	5DfcWYOAAuZbmou8Q02fMXgVRnCFFIpqYue1uSswJCc4/Iwa4v+9WqI+JXjbO+dV2tIBCUTDgN5
-	qghbF8GtY1h480reXWBvw7caT/KbKiCjNPGM6mejEJyKu/MjP629QSYXieDO1Cuq+q2OI/8/s/F
-	Z7CWyEuiWVHanLVNn4xlHV0bzM9f6n6tA7Dn/p6K70jZ2OM8WSXwm9h0mj9RbhOzmOTcOdVNfNK
-	XzTzWWbdu1MbxJo1TVYoMXVFO01HtEsoG9Qcs5tHnatkkOPX+Ih864/XfS3X28CUL83RraQXuMD
-	3a8oSHO/83002KEWoBLbwlpT6HHlnVTuwjRkYp6NokiEiLhcXX0YcCwOi0nUsnIy5d9yllRDt4y
-	+NcUwOVUIld5uL0WstXr5fIHBNubMC3HIX3EoDDd1e3lY=
-X-Received: by 2002:a17:90b:3143:b0:3b5:35eb:5e88 with SMTP id 98e67ed59e1d1-3b9702026e7mr5159823a91.27.1797626633077;
-        Fri, 18 Dec 2026 12:43:53 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797626635; x=1798231435;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KSjfOExvjNxdgb75sTw/z6uzTarUIt2S18DXQ58UhqA=;
+        b=yR7/+UjawAM/46m4z86sUHddx0PRFepdMfXMR7TrkG+mCZ2m+I3aN/OHt1qJ1TTy/D
+         UuehQp+8Xnc71ERKHcZx0iMCm7GDbHoy0Xjpj23a26lpQsPHP0JkGYwDDRHtYDnldowy
+         vZHl+Z8fg/RUGbWlU43T7LiNZexObd7ZlYzCdnnUdBq8x2bDS4f3HnK51Gj5qJv/i2qQ
+         +RoV2Z751GMvupUUmHi5U2p4xE9fslG8ldQcNKM6ki9jKKz9z03n+Y5hxkCYPiqXfdCp
+         N7VlhTQNbJpL5px+D58xMe9IpK4nPczeSqKp5Cnf9YW2pmGxxZllW0Oyo00RD6L2V2YA
+         q32w==
+X-Gm-Message-State: AB4q+uGKEZY5DNNj3nlO1VX/sgQ3ZVIqc6IF0N7PDEdP7XayNiuZFPp2
+	giaQArBfnyTXJSleLR636uPTnb8t2dVj+mhE1eUwlAIfnJMvG4fES0gURlwT6MSdVWGY6vZTaaZ
+	dTPuc23IzK7z7p6aJVhBvRmBLooQCq+GIWLnbCsxsgwp7/hlG3/zOPah3z4aOmAbmti78NUJA7n
+	7e45Q34Ip3IWbOg5t1Gpr9wzuQ9LXDELN3cPqRa2NhaN6D4kvdfiK1fPrCfbB7eJg/qrl3S1JvL
+	bmDNSWxy92B
+X-Gm-Gg: AZFdTZdo0ItqeGMiy5TgnELvcJ28+rAC4X48SIp9dNEjK9O9PflMF23bW0McHqjpuYF
+	sNWGLolXUVpBHCLpiScCMXZWRSouV6e1tiWyMb3i0C5jeQ4Bylu6zpJcyB9D/eeAyy5X4ik9p3F
+	xOhRqkFqB5jVecD9GMi2Z1Om9sR9pnuguWQFbwDk19+hK3QYS4cQmPMc4dGqW9yeOECJhQmen66
+	Pt/KHQU9KxIyOUlPfQvfwK9IlhxH/tfFQGCQ1LJB/+ZfDeFeefq4/YFDdmgicbOmyAibCq8+UEt
+	dzB62IiFlzy8ORT87V+JPpEbTUve6xLeUDQr+LP/A/7baR9rPXCF4aAI3fDd7re4ElShmv3Ijjk
+	OGYu4OvEhJDwUFT0RKP4+lefvCjTYY6uLfGl0dj4Q0dyJkyXHlWhU5ww3d5c2kQr6pZbft3QHDi
+	1hB8sEWV/1E/7XYPbyBDyqzkRWLfxBxrF630PQswpKeN0=
+X-Received: by 2002:a05:7300:2d04:b0:38a:65f0:2bc with SMTP id 5a478bee46e88-38a72653d90mr8809278eec.30.1797626634812;
+        Fri, 18 Dec 2026 12:43:54 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b98939993csm788925a91.0.2026.12.18.12.43.52
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38a602715f0sm820421eec.10.2026.12.18.12.43.54
         for <linux-mmc@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 18 Dec 2026 12:43:53 -0800 (PST)
+        Fri, 18 Dec 2026 12:43:54 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b6202bd4a2so5291009c88.0
-        for <linux-mmc@vger.kernel.org>; Fri, 18 Dec 2026 12:43:51 -0800 (PST)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-139b62317d0so7167629c88.0
+        for <linux-mmc@vger.kernel.org>; Fri, 18 Dec 2026 12:43:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797626631; x=1798231431; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jvYmkVAdJMAu2r2WGFTSAspNKXEidNF/eZc5ZUaexRw=;
-        b=L682pwSUTYKjGMMYNEq/J/cNFtVewJ/0pezNts76Qa6sDeakZ49w6gQMZLc69WamDa
-         w9gs32ifG0IVE76w20rEXdHvrIIc7VSJhRusxa8CEsBUw25bKioY7cGIOHUROHXZpyJZ
-         CaNG464PvMuoW/S0s5eE998Ip4eZ6F+LzxBHM=
-X-Received: by 2002:a05:7022:b14f:20b0:1b5:d483:8351 with SMTP id a92af1059eb24-1bc0acc8857mr6890621c88.14.1797626631001;
+        d=broadcom.com; s=google; t=1797626633; x=1798231433; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KSjfOExvjNxdgb75sTw/z6uzTarUIt2S18DXQ58UhqA=;
+        b=KyzKouSK34gzsKM1yNpDcnX94aT8WMIZJFadvW+pIofdgv1cEbK1mUYMz/0AV0PbbE
+         2Uyx7K2+vXWyFRlxQgMMMq4XQFpGULLuUMB3fEdEJGXZ6SCFa08/+ixStCtvSJcSP/xQ
+         KgGI59E55deYUDjnyz2h2tUT6+mg7E/ptqFZ8=
+X-Received: by 2002:a05:7022:b197:20b0:1b0:4272:4282 with SMTP id a92af1059eb24-1bc0acc8538mr6408963c88.17.1797626632791;
+        Fri, 18 Dec 2026 12:43:52 -0800 (PST)
+X-Received: by 2002:a05:7022:b197:20b0:1b0:4272:4282 with SMTP id a92af1059eb24-1bc0acc8538mr6408915c88.17.1797626631916;
         Fri, 18 Dec 2026 12:43:51 -0800 (PST)
-X-Received: by 2002:a05:7022:b14f:20b0:1b5:d483:8351 with SMTP id a92af1059eb24-1bc0acc8857mr6890579c88.14.1797626630143;
-        Fri, 18 Dec 2026 12:43:50 -0800 (PST)
 Received: from mail.broadcom.net ([192.19.144.250])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bf3f4d4bf2sm6803093c88.13.2026.12.18.12.43.48
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bf3f4d4bf2sm6803093c88.13.2026.12.18.12.43.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 12:43:49 -0800 (PST)
+        Fri, 18 Dec 2026 12:43:51 -0800 (PST)
 From: Kamal Dasu <kamal.dasu@broadcom.com>
 To: linux-mmc@vger.kernel.org,
 	Ulf Hansson <ulfh@kernel.org>
@@ -99,10 +101,12 @@ Cc: Kamal Dasu <kamal.dasu@broadcom.com>,
 	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
 	linux-kernel@vger.kernel.org,
 	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-Subject: [PATCH v8 0/6] mmc: Add pstore backend for crash dump storage on eMMC
-Date: Fri, 18 Dec 2026 15:43:34 -0500
-Message-Id: <20261218204340.226441-1-kamal.dasu@broadcom.com>
+Subject: [PATCH v8 1/6] mmc: core: Add panic-context host operations for pstore backends
+Date: Fri, 18 Dec 2026 15:43:35 -0500
+Message-Id: <20261218204340.226441-2-kamal.dasu@broadcom.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261218204340.226441-1-kamal.dasu@broadcom.com>
+References: <20261218204340.226441-1-kamal.dasu@broadcom.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -115,70 +119,224 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-This series adds mmcpstore, a pstore/zone backend that stores kernel
-crash logs, console and pmsg data on a partition of a non-removable
-eMMC, and can write from panic().
+A pstore backend that saves crash logs to an eMMC has to write from
+panic(), with interrupts disabled and the other CPUs stopped. The normal
+request path cannot be used there: mmc_claim_host() and mmc_wait_for_req()
+sleep, and a stopped CPU may hold mmc_host->lock.
 
-A panic write cannot use the block layer, as it sleeps and a stopped CPU
-may hold the locks it needs. The backend therefore builds its own
-requests and completes them by polling, with help from the host driver:
-patch 1 adds the panic host ops, patch 2 implements them for SDHCI,
-patch 3 for CQHCI, patch 4 allows them in sdhci-brcmstb, patch 5 adds a
-card event notifier to the block driver and patch 6 is the backend.
-Hosts that do not implement the ops, or use the command queue without a
-->panic_disable(), are refused at registration.
+Add four optional mmc_host_ops callbacks, panic_prepare, panic_request,
+panic_poll_completion and panic_complete, which let a host driver quiesce
+the controller, start a request without taking locks and complete it by
+polling, and mmc_panic_claim_host() and mmc_panic_start_request() to claim
+the host and start requests for that I/O. A host that cannot do this leaves
+them NULL.
 
-Changes in v8 (addressing v7 review):
-- SDHCI panic ops are opt-in: a driver sets sdhci_host->panic_write, as
-  its register accessors, reset and CQE code must not take locks or read
-  the time. sdhci-brcmstb does (patch 4). Hosts with quirks the panic
-  path does not handle are refused.
-- CQHCI: cqhci_panic_off() needs the host's ->panic_disable(), halts
-  from the CQHCI_HALT bit and waits up to 500 ms for it. It also handles
-  tasks that are still queued while a recovery is in progress.
-- SDHCI: the controller is put back in legacy mode (default IRQs, no
-  tuning) in ->panic_prepare(), a request that falls back to PIO fails,
-  a controller that does not reset is marked dead and its DMA buffer is
-  left mapped, and a poll timeout is no longer reported as success.
-- Core: mmc_panic_claim_host() rejects a gated clock, a removed card and
-  a host that is tuning, and keeps panic_cqe_tasks across retries.
-- Backend: CMDQ is disabled after the user area is selected, write
-  errors are picked up after programming, the card is quiesced before a
-  panic write, forced programming needs eMMC 4.5, the partition is
-  verified after opening and checked against its live size, and the host
-  runtime PM reference is kept when runtime PM is not enabled yet.
-- Known limitation: the DMA mapping is still done in panic context, so
-  hosts behind an IOMMU are refused and hosts that need SWIOTLB bouncing
-  are not supported.
+mmc_panic_claim_host() refuses a host that is not runtime active, because
+resuming it would sleep, and one whose bus is not powered or whose card is
+suspended, as commands would not reach the card. A host that does not use
+runtime PM counts as active. It detaches the activity LED and clears the
+retune state, so that no lock is taken and no retune is started, and calls
+->panic_prepare(), which has to switch off the command queue engine and any
+in-flight work without taking locks. Only if that succeeds, and the command
+queue engine is off, does it claim the host, by setting claimed, claim_cnt
+and claimer and clearing ongoing_mrq without taking host->lock.
 
-Tested on an arm64 STB board (sdhci-brcmstb, eMMC) with the command
-queue engine on and off: kmsg panic dump (sysrq crash) and pmsg recovered
-after reboot, also after an S3 suspend/resume cycle.
+A host with a command queue engine switches it off in ->panic_prepare()
+with the new optional ->cqe_panic_off() of struct mmc_cqe_ops, and
+mmc_host->panic_cqe_tasks tells the backend that tasks may still be
+queued in the card.
 
-Kamal Dasu (6):
-  mmc: core: Add panic-context host operations for pstore backends
-  mmc: sdhci: Implement panic-context write support
-  mmc: cqhci: Add panic-context CQE off
-  mmc: sdhci-brcmstb: Switch off the CQE for panic writes
-  mmc: block: Add a card event notifier
-  mmc: core: Add MMC pstore backend driver
+The first user is the mmcpstore driver added later in this series.
 
- MAINTAINERS                      |    6 +
- drivers/mmc/core/Kconfig         |   17 +
- drivers/mmc/core/Makefile        |    1 +
- drivers/mmc/core/block.c         |  108 +++
- drivers/mmc/core/block.h         |   29 +
- drivers/mmc/core/core.c          |   98 +++
- drivers/mmc/core/mmcpstore.c     | 1146 ++++++++++++++++++++++++++++++
- drivers/mmc/host/cqhci-core.c    |   60 ++
- drivers/mmc/host/cqhci.h         |    5 +
- drivers/mmc/host/sdhci-brcmstb.c |    2 +
- drivers/mmc/host/sdhci.c         |  301 ++++++++
- drivers/mmc/host/sdhci.h         |    9 +
- include/linux/mmc/host.h         |   44 ++
- 13 files changed, 1826 insertions(+)
- create mode 100644 drivers/mmc/core/mmcpstore.c
+Signed-off-by: Kamal Dasu <kamal.dasu@broadcom.com>
+---
+ drivers/mmc/core/core.c  | 98 ++++++++++++++++++++++++++++++++++++++++
+ include/linux/mmc/host.h | 44 ++++++++++++++++++
+ 2 files changed, 142 insertions(+)
 
+diff --git a/drivers/mmc/core/core.c b/drivers/mmc/core/core.c
+index 9b1de79fe95a..fab7b5b9dcbc 100644
+--- a/drivers/mmc/core/core.c
++++ b/drivers/mmc/core/core.c
+@@ -862,6 +862,104 @@ void mmc_release_host(struct mmc_host *host)
+ }
+ EXPORT_SYMBOL(mmc_release_host);
+ 
++/**
++ * mmc_panic_claim_host - force-claim a host in panic context
++ * @host: mmc host to claim
++ *
++ * Claims @host without taking mmc_host->lock, which a stopped CPU may hold,
++ * and lets the host driver quiesce the controller through ->panic_prepare().
++ * The activity LED is detached, as triggering it may take locks too. The host
++ * is claimed only if this returns 0.
++ *
++ * Runtime PM cannot be resumed from here, so a host that is not runtime
++ * active is refused instead, and so is a host whose bus is not powered or
++ * whose card is suspended, as commands would not reach the card.
++ *
++ * Return: 0 on success, -EBUSY if the host cannot be used, or the error
++ * returned by ->panic_prepare().
++ */
++int mmc_panic_claim_host(struct mmc_host *host)
++{
++	int ret;
++
++	if (!host)
++		return -ENODEV;
++
++	if (!host->ops->panic_prepare || !host->ops->panic_request ||
++	    !host->ops->panic_poll_completion || !host->ops->panic_complete)
++		return -EOPNOTSUPP;
++
++	if (!pm_runtime_active(mmc_dev(host)))
++		return -EBUSY;
++
++	if (host->ios.power_mode != MMC_POWER_ON || !host->ios.clock)
++		return -EBUSY;
++
++	if (!host->card || mmc_card_suspended(host->card) ||
++	    mmc_card_removed(host->card))
++		return -EBUSY;
++
++	/* A panic in the middle of tuning leaves the host and card mismatched */
++	if (mmc_doing_tune(host))
++		return -EBUSY;
++
++	/*
++	 * host->panic_cqe_tasks is left alone, as a panic write is retried and
++	 * ->panic_prepare() may have switched the CQE off for an earlier try.
++	 */
++	host->led = NULL;
++	mmc_retune_clear(host);
++
++	ret = host->ops->panic_prepare(host);
++	if (ret)
++		return ret;
++
++	/* A command queue engine that is still on cannot take legacy requests */
++	if (host->cqe_on)
++		return -EBUSY;
++
++	WRITE_ONCE(host->claimed, 1);
++	host->claimer = &host->default_ctx;
++	host->claimer->task = current;
++	WRITE_ONCE(host->claim_cnt, 1);
++	WRITE_ONCE(host->ongoing_mrq, NULL);
++
++	return 0;
++}
++EXPORT_SYMBOL(mmc_panic_claim_host);
++
++/**
++ * mmc_panic_start_request - start a request on a host claimed for panic I/O
++ * @host: mmc host, claimed with mmc_panic_claim_host()
++ * @mrq: request to start
++ *
++ * Unlike mmc_start_request() it does not retune, trigger the LED or switch
++ * off the command queue engine, and the host starts it through
++ * ->panic_request() without taking locks. The caller waits for it with
++ * ->panic_poll_completion() and then calls ->panic_complete().
++ *
++ * Return: 0 if the request was handed to the host, or a negative errno if
++ * it is invalid. An error of the host starting it is in the command of @mrq.
++ */
++int mmc_panic_start_request(struct mmc_host *host, struct mmc_request *mrq)
++{
++	int err;
++
++	if (!host->card || mmc_card_removed(host->card))
++		return -ENOMEDIUM;
++
++	mrq->done = NULL;
++
++	err = mmc_mrq_prep(host, mrq);
++	if (err)
++		return err;
++
++	host->ops->panic_request(host, mrq);
++
++	return 0;
++}
++EXPORT_SYMBOL(mmc_panic_start_request);
++
+ /*
+  * This is a helper function, which fetches a runtime pm reference for the
+  * card device and also claims the host.
+diff --git a/include/linux/mmc/host.h b/include/linux/mmc/host.h
+index 3c0ea74e3e35..d6dc8597e54d 100644
+--- a/include/linux/mmc/host.h
++++ b/include/linux/mmc/host.h
+@@ -273,6 +273,38 @@ struct mmc_host_ops {
+ 	 * negative errno in case of a failure or zero for success.
+ 	 */
+ 	int	(*uhs2_control)(struct mmc_host *host, enum sd_uhs2_operation op);
++
++	/*
++	 * Optional ops for pstore backends that write during a panic. They are
++	 * called with interrupts disabled and other CPUs stopped, and must not
++	 * sleep, take any lock (a stopped CPU may hold it), read the time or
++	 * arm timers and work items. A host that cannot meet that leaves them
++	 * NULL. That includes mapping the data for DMA, which takes locks with
++	 * an IOMMU or a bounce buffer.
++	 *
++	 * @panic_prepare: called by mmc_panic_claim_host() before the first
++	 *	panic request. Switch off the command queue engine, terminate or
++	 *	reset in-flight work and leave the controller ready for a new
++	 *	request. Returns 0, or a negative errno if it cannot be used, in
++	 *	which case the host is not claimed.
++	 * @panic_request: start @mrq, called by mmc_panic_start_request(). It
++	 *	has no return value, so a failure to start is reported in the
++	 *	error of the command of @mrq.
++	 * @panic_poll_completion: wait for @mrq by polling the controller,
++	 *	including the busy phase of a command with a busy response.
++	 *	Returns true if it completed without error, with the response in
++	 *	the command. Otherwise returns false and sets the error of the
++	 *	command and data of @mrq.
++	 * @panic_complete: called after @panic_poll_completion to release the
++	 *	request's DMA mapping and clear the request state so that another
++	 *	request can be started.
++	 */
++	int	(*panic_prepare)(struct mmc_host *host);
++	void	(*panic_request)(struct mmc_host *host, struct mmc_request *mrq);
++	bool	(*panic_poll_completion)(struct mmc_host *host,
++					 struct mmc_request *mrq);
++	void	(*panic_complete)(struct mmc_host *host,
++				  struct mmc_request *mrq);
+ };
+ 
+ struct mmc_cqe_ops {
+@@ -293,6 +325,14 @@ struct mmc_cqe_ops {
+ 	 * to deal with that.
+ 	 */
+ 	void	(*cqe_off)(struct mmc_host *host);
++	/*
++	 * Optional, for pstore backends that write during a panic. Like
++	 * ->cqe_off(), but called with interrupts disabled and other CPUs
++	 * stopped, so it must not sleep, take any lock or read the time. Sets
++	 * mmc_host->panic_cqe_tasks if tasks may still be queued in the card.
++	 * Returns 0, or a negative errno if the CQE cannot be switched off.
++	 */
++	int	(*cqe_panic_off)(struct mmc_host *host);
+ 	/*
+ 	 * Wait for all CQE tasks to complete. Return an error if recovery
+ 	 * becomes necessary.
+@@ -569,6 +609,7 @@ struct mmc_host {
+ 	int			cqe_qdepth;
+ 	bool			cqe_enabled;
+ 	bool			cqe_on;
++	bool			panic_cqe_tasks; /* tasks may be queued in the card */
+ 
+ 	/* Inline encryption support */
+ #ifdef CONFIG_MMC_CRYPTO
+@@ -761,4 +802,7 @@ int mmc_send_abort_tuning(struct mmc_host *host, u32 opcode);
+ int mmc_get_ext_csd(struct mmc_card *card, u8 **new_ext_csd);
+ int mmc_read_tuning(struct mmc_host *host, unsigned int blksz, unsigned int blocks);
+ 
++int mmc_panic_claim_host(struct mmc_host *host);
++int mmc_panic_start_request(struct mmc_host *host, struct mmc_request *mrq);
++
+ #endif /* LINUX_MMC_HOST_H */
 -- 
 2.34.1
 
