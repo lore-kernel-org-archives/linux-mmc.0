@@ -1,86 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596556;
-	b=i59DAh6CoWAuP9MbUAV4yqUHG5PwPzrdIrDGjz7ryMNq0XZf0GPDY0rM+v3HYnXTGqzG
-	 6/9eVaHxxKO0txpIaj1IEQUxNZqFeeB8YC+cIofk9y+uooGshSBCxk9rGiEvBHUcoZsk4
-	 e1/hC2FhPvOHjOWb9cEtKu4xzMJ+LcgIsOmAlugHyHvr6T0YGIc8P8lZq1niVLC8aKKrJ
-	 YxsTo+eDN1dPeMUywBbqAPwxjlw7qSyugQwHKTjvyEs57BdDf1lwqZ3HpNLPJHIFB/D6b
-	 md6Xe3q1hH71YlW6C6VZVDdMwgcNwcSVMUN6Oab7F6y08m8gd1Hd1VI2PZN0OmRiW5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596556;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:To:Cc:Subject:Content-Language:From:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UqK9Vva1OCm7vyjGt8GiOhYacc495clfKNYghfgofN0=;
-	b=jtY9yaNz1WfiRMBgCy6XqOxWnwfSUHuED12HywS0ACcvSjXp4GLgw4i67HR/0IwkZQLa
-	 S/CAGsGUPdpxycVb9XWMaZ2+u0TdnYFcShIPk5/okHoHn8ulvk05dMc3VnKDvMYhft3yx
-	 JAFdfmA/g5XkN47YypAkjg163Kju/7DUa8lJCgNuJmAa/1K58IiJNXgtZh2j4pbRSM7CV
-	 PYXoNvuMB9jRTAOTwEHm+OSIa15kti/DQ3Qpg71n/IsugrNf5LPjA1YrEAmZHVfVz+/Pt
-	 XtPb+b85uMX6GX84+k3UUHZSyZerYVr1RzapfHXYX7QpLfUQDalOt0ThduM9LiBZALg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vCJ7JKjo;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797596782;
+	b=O2EgimnKAv2ABQBuArxT2Gyxy8/LEBt9XmUH/1wcTgazFf76c6LNIx5uRGvxBXA1lsHt
+	 TGQO/ftdJDtrHUEMfFI6p5WJVRuREiP7O0mvucJ6pdtOKCEj0ZZJMKnR0bRFD9h31gFqu
+	 OuyeQR0rDQ6wyDhSwRHCy9jlaoHsQg2geReaOtaCWDYk2zjAS8O0VnEG9rarRtamh+3ia
+	 /WvnxFqT53byNh8IX7cMFxuXAQ9ne/q882c3TQpDmyXQRtxw0q5EcaN7aTyU5grmqYFN5
+	 qSw+SizEh2EOQtl+YLLRoEwCVfpCrv61LhlMQk0ZfqCd34alzEG2C5rVZvRyE9ZQkkA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596782;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=pqCj0re6FwLSoRaahpgVM9gbDoEzisc1ZeR6+Tqlpm0=;
+	b=LRsyg0aik+7kpnOtFDl7AgR5BjJZ9ltU9qLILa0qbbRXN5D9c20VFG11ptLADtU8CqUF
+	 4dB7x3lg4O2lfP52FUuAU+0bnvGs2cqkLsUtJmQXb8rLt/6jMs05gqmIbIXsUeEp5CZuq
+	 6q0kgb8HNFQ1jCywSxW2TM/JR3JvQa7S9WI0kDnPpbSnc6OBRfXgHufhzkjXN2s+WX+lV
+	 IQeScTlMWdMZMAdwD+XnVIlfJWgoO5f9OBYdJzSHYrr4dhI0XwhWJfL0Tt7l7sjBv2/BC
+	 ChHuRVjdFOtH7+3l9210tLpQ0ygMq+LwugzVPDcXDJMJw/qzCrSDfO8Gv8Ph8GFi9MA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b="BWUrF21/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35430606A32D
-	for <linux-mmc@vger.kernel.org>; Fri, 18 Dec 2026 12:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35430606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82A2606B892;
+	Fri, 18 Dec 2026 12:26:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C82A2606B892
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vCJ7JKjo
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-49412eb1474so1218760f8f.3
-        for <linux-mmc@vger.kernel.org>; Fri, 18 Dec 2026 04:22:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797596554; x=1798201354; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:from:content-language
-         :subject:cc:to:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UqK9Vva1OCm7vyjGt8GiOhYacc495clfKNYghfgofN0=;
-        b=vCJ7JKjoECdEmCoeYAHu2MZuNHmpGP/y7fS++R13YyEOsT1HSr+FudXlM3fTYbfjQe
-         KvfdYWdlwFpq6sbuzlVqS3ZDJ26nwyF/2aOqRKbBC/ZSnM7eJd5YkibQWp+X3PTjALH+
-         hxFn4jsRU8T1Loo8a0kf2xAPDAbmCTn2kjWFciBhHDYMnimBbVlAbb95UUYDbLD5GlNZ
-         IhwlP2Tnnaz7C/SL7Mp5JB38caP33GdQkvNVZEyKAwzUhCim8+alM36JxYQGRJHsmBfs
-         VlkT+Mk/zj9szqB/iEgkafZZq0VP73i8+vF5Ok8vTmuGdNFl8wSMUTnfa39dEjL7gWiB
-         uh5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797596554; x=1798201354;
-        h=content-transfer-encoding:content-type:from:content-language
-         :subject:cc:to:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UqK9Vva1OCm7vyjGt8GiOhYacc495clfKNYghfgofN0=;
-        b=vyliszvZTr2E4kFh9pSjfSouXoeHiRG3afrKJ93GCpjrT/FUMFA1v7zSpT18gA3ClS
-         VC8f7EiFPAOoc7GpffUbJb2bEMjS1eV7bUgx9x3PS3VS+oC5wvniopnQjyGA9lIYD45j
-         kjU8QscmXw0/rdu3zBsmT7EpGM037aOqUq3/lDZ3/NrA2GXZu/U7/osyjh/ZKvCF3hG1
-         +j6oKheiuRZ7+jklCvMHVjWDOZmKUX9ta2gJxy4UnJvpnc34qC6y6pYso80H3vCRo2ON
-         ccESlmMNr8BvpqHGDv26QjqyYLikCrxSdE+6WTD3YlYpb2CNMmIkVJlwl857oIv2bMLI
-         eWQg==
-X-Gm-Message-State: AB4q+uFlOsn2f6C1VVu4qM7em1vT0dxhNvZoiRJLoCsQpAJbKpO8nCiS
-	4b7bqqd/QK/TXTbDWUxK8QgkECnfx31j5Fug9i1V92nMtyMqf/HC9o8qjb2Sow==
-X-Gm-Gg: AZFdTZfcMVYrNLYJh5N218YMaM3SJd8Vb/g8ZKQf6CPLU0Q0NoXGjsfEwnwti5WLZaL
-	erlb4KnQOmuNrN8nKFf17ZAWo9zhh2ko1ONBUfP9xbVwzz2Umfl2JUnomBLCiqnxOMMszf4j/KE
-	WjiC67/4mPUPApXwZ3Mx7fMGaKl4qqVaiCMMBLpEqm2eFkwLzx3zSHEL1CV28aA6fbCz0sFtmgP
-	Tzuxr9ti+id42/pxaFIygN7g2TNwpHyNzzIrUj0jXMxHe6vi8PLIQ6uf4CC3x3bNO84r+BBLyxG
-	IOMqCRBuBVB8YYG0n2HFO20xt8n/h59/bUAgS8YP6mkORCP4zIRfQLUXwYmXH9dKjVqBtTeEjFD
-	saM9V2e6L4f4QzEyJDbdD8SH5vMiaCoBpDWaLXjyg1JM7LugwkdSHy5pSEFFuagdmun/Qxsdev6
-	X05a+Eih/0njz6NijvaKaonx2y+1rP7zpVpcU8SDVujyPC6UtEos/R1pUSid5aUH/7OvXfpY8pG
-	kOHiLLX8YjBwFVx+Nq9rMRRWj2bjoagARGMVlzvPykRFEJVwxDpq2xPhiG+1fW4BtmE/QgyVGOn
-	LxpB/Q5IXEgPYDjI6dit1L22J9ZQfahbz2+u8ILjCUkeIvUgJmCXRr192+wYLJfS4dFu7hQK9Zp
-	gJiJUClKEAR7EoLlYrx5JHz2kj9cdqScsdou+4D5iGvnTD+SnYNlkTeLspJgsy+JAZyC66g==
-X-Received: by 2002:a5d:64c9:0:b0:4ab:f0ca:853e with SMTP id ffacd0b85a97d-4ed70addac1mr2836854f8f.10.1797596553620;
-        Fri, 18 Dec 2026 04:22:33 -0800 (PST)
-Received: from [192.168.1.11] (adsl-dyn163.91-127-234.t-com.sk. [91.127.234.163])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327725sm19601212f8f.33.2026.12.18.04.22.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 04:22:32 -0800 (PST)
-Message-ID: <d5d963c8-6137-4ec4-8acb-58fc0b809c78@gmail.com>
-Date: Fri, 18 Dec 2026 13:22:31 +0100
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=BWUrF21/
+ARC-Seal: i=1; a=rsa-sha256; t=1797596726; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=NO9dqC3Ht/di9ngaDIioeYGdI4nO9ECG5Ho/BoRft5/N72gIpxUT7xmX45DHMR4pJzj+3ZsM2E7q37AhbBIOBmryhUTVbvWfq+fCqCGa1K0Q1BIj+/wAjApLEHH2bgt0tUDFrr9aexZ9nTjxU078h5mnPDUwdBsS3r9Es67/PNs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797596726; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=pqCj0re6FwLSoRaahpgVM9gbDoEzisc1ZeR6+Tqlpm0=; 
+	b=DKlDkhDqOeYB1u42pkWX4DbaMUlpJxQg42qazwA4RKKVE78EKzgNp53jS0htbPSBwJfLy5XTwiGt3AlQVBmtdNVEwIEx7pGj2WREtroefq0T7gzM1Nyr3x/t9Teer7muY6Z/dtZ9ox/9dZ5ne1cyVvOLuOTVKa0mM0TGauAAdvE=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=BWUrF21/Q7LJoZ1WI/InpAod8jW9irBjMiuARApluY7S3uunxQANLsTQ42iOYSnIv8f2l179GFVr9SPP/wUFqoQcq9X6JylSTTg68qg2esaNTvs0lFTQZRbQ66zAKAMKnOHih2cw2EBGlPhjvIuEy0kupd0ODzSNtsFF4E6P1Tg=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=pqCj0re6FwLSoRaahpgVM9gbDoEzisc1ZeR6+Tqlpm0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797596724262499.87665273140806;
+	Fri, 18 Dec 2026 17:55:24 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Date: Fri, 18 Dec 2026 12:25:03 +0000
+Subject: [PATCH v3 06/23] dt-bindings: arm-smmu: document the support on
+ Camano
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -90,82 +60,71 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: linux-mmc@vger.kernel.org
-Subject: mmc: sd: ADATA High Endurance microSD (manfid 0x1d, 12/2025) times
- out on SD cache flush
-Content-Language: en-US
-From: Lukas Belak <lukas.belak1@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-sm7550-soc-id-v1-v3-6-33971f121835@inferno0230.in>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
+ linux-mmc@vger.kernel.org, Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-Hi Ulf, all,
+Add the compatible string for the APPS SMMU (MMU-500) present on the
+Qualcomm Camano SoC.
 
-ADATA High Endurance 64GB microSDXC cards (A2) manufactured 12/2025
-intermittently fail the first SD cache flush after boot. I reported it
-to Raspberry Pi first and was asked to bring it here:
-https://github.com/raspberrypi/linux/issues/7865
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+ Documentation/devicetree/bindings/iommu/arm,smmu.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Kernel log:
+diff --git a/Documentation/devicetree/bindings/iommu/arm,smmu.yaml b/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
+index 6748351c7812..08ea4de8736a 100644
+--- a/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
++++ b/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
+@@ -35,6 +35,7 @@ properties:
+       - description: Qcom SoCs implementing "qcom,smmu-500" and "arm,mmu-500"
+         items:
+           - enum:
++              - qcom,camano-smmu-500
+               - qcom,eliza-smmu-500
+               - qcom,glymur-smmu-500
+               - qcom,hawi-smmu-500
+@@ -627,6 +628,7 @@ allOf:
+         compatible:
+           items:
+             - enum:
++                - qcom,camano-smmu-500
+                 - qcom,eliza-smmu-500
+                 - qcom,glymur-smmu-500
+                 - qcom,hawi-smmu-500
 
-   mmc0: new UHS-I speed SDR104 SDXC card at address 0001
-   mmcblk0: mmc0:0001 00000 58.0 GiB
-   mmc0: error -110 writing Cache Flush bit
-   I/O error, dev mmcblk0, sector 0 op 0x1:(WRITE) flags 0x800 phys_seg 
-0 prio class 2
+-- 
+2.56.1
 
-So it is the CMD49 write of the Flush Cache bit in sd_flush_cache()
-that returns -ETIMEDOUT, not the later check that the bit was cleared.
-The card keeps working afterwards. When the failed flush belongs to an
-ext4 journal commit, the journal aborts and the root filesystem goes
-read-only; otherwise the boot just continues.
-
-Card (4 cards, identical apart from the serial):
-
-   manfid 0x00001d  oemid 0x4144  name 00000  date 12/2025
-   fwrev 0x0  hwrev 0x0  121737216 sectors
-   ext_perf: 18 (cache and command queue advertised)
-   ext_power: 01
-   queue/write_cache: write back
-
-The full CID, CSD, SCR and SSR of one card are in the issue linked
-above.
-
-Cards of the same model and the same CID name from 11/2025 (121802752
-sectors) show queue/write_cache = "write through" and have never shown
-the error (47 boots in the journal of one, 15 cold power cycles in a
-row on it). I have not captured ext_perf of an 11/2025 card yet and
-can do so.
-
-Frequency: 3 of the 4 cards from 12/2025 have shown it. On one card,
-2 failures in 13 cold power-ons and 2 more on warm reboots. It is
-always the first flush in early boot (issued by systemd-growfs-root),
-which then takes 8-19 s instead of under 1 s. Not power related:
-reproduced with the official 27 W supply and no undervoltage flag.
-
-System: Raspberry Pi 5, SD host sdhci-brcmstb (brcm,bcm2712-sdhci),
-kernel 6.18.60 from Raspberry Pi (6.18.60+rpt-rpi-2712), also seen on
-their 6.18.34. Root is ext4 on dm-crypt on the card. This is a vendor
-kernel; I have not reproduced it on mainline. Command queueing is not
-in use on these cards.
-
-The SD Physical Layer spec (4.17) gives the card 1 second to complete
-a cache flush. quirks.h has no entry for manfid 0x1d. Would an entry
-like the following be acceptable, or do you prefer another way to
-handle it? Untested sketch:
-
-	/*
-	 * ADATA High Endurance microSD cards manufactured on 12/2025 time
-	 * out on the SD cache flush. Cards from 11/2025 do not advertise
-	 * the cache.
-	 */
-	_FIXUP_EXT("00000", 0x1d, 0x4144, 2025, 12,
-		   0, -1ull, SDIO_ANY_ID, SDIO_ANY_ID, add_quirk_sd,
-		   MMC_QUIRK_BROKEN_SD_CACHE, EXT_CSD_REV_ANY),
-
-I have an affected card on a board I can power-cycle and am happy to
-test a patch or collect more data.
-
-Thanks,
-Lukas
