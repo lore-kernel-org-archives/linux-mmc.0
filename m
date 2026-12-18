@@ -1,102 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.129.254.87
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559108;
-	b=Te4Qy8OoUWPKrKsHclQiWsNg8Z6QwfDZIJVk8cyOkdY1TyrDYSWB/FpA52TXygE21z+N
-	 fvsXNGM8bJhuQ3bV24w4z0buxTECmPbueg7LU/KViLhmbFzm1I1CbNkDXVtZ8QHtOtlfR
-	 zS0eBReQnaV18fUW2B2kRG4AVYtbcZLn3ZzyyS42l2AbATM9nhWK1nTlPS9FiRhvxjzaa
-	 E0xiQ3U0lfonmDwYcoBEbqGtFEZ3RegMGA3NefhLIvMjStpOn5YCG6yfxOKCsoaSh+c23
-	 TkKRLVYDxI4vtshf96bMrFzv0bBq22qWG7hzxsdqchsCf0KleYg61osf27XsypoVLGQ==
+	t=1797561170;
+	b=gV84qBoA+H6FDhAOceBAv2JMaXLEnrPq7szCJHNyZMKBOgSU3398vqXYlEgJP6NBmPDr
+	 nZrJj+vQ/2++FThFSjXTkrvaqehY0B0DELoEg6ljNLmAiIPJoUVRaICeEfj48J4BvtZTB
+	 ZTxW/uG2lP1QEOymkcIGrE/6QnP6kKMaQNb7Eq1vxMu0ggOoN1YaC/XVqSCMNVQU8h9Ne
+	 kDXrwveI8neNGeHIfRhe3LTYKLOUevDOHZOlUI1UQnJrnOz1xQ82EBcBVtoHB+LnyAtNy
+	 6CltMhr9Wx1EXTgdY4FR+FlapYrvnoWYM2+Be405ImV8OQsa6SSoqSxNOYAugk4le8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559108;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YZwENhe0YUh6yV4A0itN5CEvaXZ4Qcw6mCtbIDYAt6s=;
-	b=ChMpEjuvmuwAOATKj/X3jXNqtla0ONw2hxWU0Kq4UUd364AEJone3MTh+SZQIcXBNAau
-	 iWBb8/QzSgkQY19HrNNEuZD5cMnE5cacTSfQbSGff+QQk/EDfRC97HFDnKNr4XlYzMZ3m
-	 C4Y9HgN+DUQ4opHjT1qwpuG5p+SP+2m+Lxr6pgbgakKJ/g1ngnbGRkL1h+3kLkyE3ZEJ/
-	 qMgfqJN934fgnNSR0Hm8UniyoXLM8omEfTCcxoBvIUMogbEijmDJHYQeP5lHutHBAXWmB
-	 6tgvqO2rW8QkVtYQz3N6tvd7+51AXv9CE6jxeH90OrxvQhXFYnk4Y4bMRzcxuEam8Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561170;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=EvmbWw/Hg2WmqONQ85PBMKWCg2O5cHPOXbRZoMxo8sc=;
+	b=gCMVn+3I4HN0QJSgqsl2bqYatly2C8qWH2Uko41eLmPcO/EX+ias2hEqImIksseLFU+7
+	 A5IlJzUm7TCdwnImQN/Ko/9iWyldNe2MuChZGFrCMa1hw6gIX+hoE59sdCT1QtE9o4Tyx
+	 96dIqtTTEP01JrOnGC4bawxcoaCXhvuryjdnZe5ADJOvP31Bz1M9zjHOsMzLrqbE2Bw5K
+	 EvZxovH9SB9l7Ueem4b90Vgdx+48FgxHu70n1noTp9BCFja2bjZ1EynW8+uKsRL3ccgWb
+	 y9V98S03cEfuuSOcIsQokCkpKUIAC0fIBiuAwMIeYEAwAn2PSF/LAq24yKzqiH0C3Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cyvjaC8c;
-	arc=none smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=T174W8nv;
+	arc=none smtp.remote-ip=103.129.254.87
+Received: from mail-m25487.xmail.ntesmail.com (mail-m25487.xmail.ntesmail.com [103.129.254.87])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA53A606A6BF
-	for <linux-mmc@vger.kernel.org>; Fri, 18 Dec 2026 01:58:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA53A606A6BF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CC8606A31D;
+	Fri, 18 Dec 2026 02:32:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73CC8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cyvjaC8c
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94b067cc4bdso189999585a.0
-        for <linux-mmc@vger.kernel.org>; Thu, 17 Dec 2026 17:58:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797559106; x=1798163906; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YZwENhe0YUh6yV4A0itN5CEvaXZ4Qcw6mCtbIDYAt6s=;
-        b=cyvjaC8cIp41tsKLgKLs2kJun94uihpYVo2/U/XMmDRXog9tTa6tX0DUb6Hp8+Z2BC
-         Oi/2JIJzPQT1Iiebh5Y0i4UZoBiTVkXCv8AUH5I/Y5VBK1zRtThk6X3qQkYuyifWgbuu
-         qQM6x8fD4eN/oL63fgblnBxZQSQOnN28n91mA52K6jdhN4xYgQ5dIkXxkXa9iZ6iw37Z
-         3zPPY4D2q3DscfbqKnEsGksoU3dR9QRSJP1xTOyp9MPsgc1hfDgv2aWe05+TYgWC1GoZ
-         8GJaxiOlYsmWg+5bNIijyM4VEzv1HcAbG9bwVWnzLVqmGYCiTDWJi0YnLeA3SOj31RAg
-         osPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797559106; x=1798163906;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YZwENhe0YUh6yV4A0itN5CEvaXZ4Qcw6mCtbIDYAt6s=;
-        b=s0Xkq7/DZwK+kWISm8ZaD5/GOKqIChe365CiAwDVmcPTa5nc/D8d9zf4rc78ecb2mr
-         znbw2HT1LWKm4VyZrjuHHwxPdJHRus6dvRriEECMY6MG97LR/pi/HDqqpTx4oor4BLqd
-         mp4NNqoytW6nWVj82DjuGmzep50xVzq3aMAj02Y3p+6pnHKlgpzpPqMFShL/ELA4KcDU
-         kWhwZMHQqPl2Bb17+QAqiG6jbxTSJh01+Atjq7RBNXJ7WvfHx5Dmwwk/QdwJOqEh44GE
-         6QfWzPxPfDFaaz/qHb1+77bgStoS4OIUqcOy906FlmA9G0qrYJBrb7vhPhxUcJKzv3DP
-         NuzA==
-X-Forwarded-Encrypted: i=1; AL+hErEGIftWr3FxxPYll3KoQtOjlfWtMCms1bsKWyzlqIwpfIS5x9SiLjToGmu9Ke36g9AQHp69OYca6lg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBUU3lslLTX/DPIPzwp93u7UZ6kKgTT25Gdl95yKnld/prDns+
-	h6C3UYBNBO9KZuovdUJWXUvG0NPwdIyE0SxIhZDR7WBF8z0qHMyw8duc
-X-Gm-Gg: AZFdTZcxFP3dZZPI44Sth2SPIbuz8LLiL08+KcSSTTvSED2rP65sAJAPwwghOBHhrAN
-	2BsW6SU/acTHs0wl2kFvHkKhh0yfLuk9lUhhrUWUcGhzElcEuE7H/2aFo9o9h+9HWpT2WqvSEbu
-	1uGbyE8eBb6IXgAPVAZOT0nwFoUd9P1vZCxzGL/QnavHV3ryKXLx9kBkGmIhJgdGuhtMtjiTTbA
-	7/Rto2ppkWzFJsPHIkqsFznnSMiEgum3qfbEG03vuRXiYbAu/04H4u8t8X/iuhxki8tYIY0y5dF
-	85fbmJoGFMDQMB1nvYr7HzJClrYPvQfat7jbyNrlu2glDvxbOuXASAIqk2pew6W0KuW8GvnpOcp
-	PadTn4ktQVdSo2v4UIITsivBwvjFj/zIbctP/OvAMBjXnspg8GlWY7m4lzlG0Dw98zW21ZPEmB5
-	sYxPGdKRgK2lME3/QltGFMrKklIA288arx8jN4mTjQpdXZ8grW0qd2rkRTDEJ+lDRK24qFBDm9f
-	DE8OLogDzYO4YQtfrAUbPPnJ+4rl0CPuu5rlabXo2sjvqoswKHaKkC6wz6cz6ZXcAxkhSxlFu/g
-	chrbL/dDDoH4zQqHOB1KAZEjX82hOAmJ3bEs6D5IfUBDtn+TE1/nfX4ld8cq
-X-Received: by 2002:a05:620a:28ce:b0:93c:7040:bf7b with SMTP id af79cd13be357-94f0f3280f8mr729531985a.9.1797559105571;
-        Thu, 17 Dec 2026 17:58:25 -0800 (PST)
-Received: from shan-YTG-XXX.. ([191.40.27.22])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e64f7bfsm555271985a.23.2026.12.17.17.58.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 17:58:25 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: bigeasy@linutronix.de
-Cc: ulfh@kernel.org,
-	neil.armstrong@linaro.org,
-	khilman@baylibre.com,
-	martin.blumenstingl@googlemail.com,
-	linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	jbrunet@baylibre.com,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH v2] mmc: meson-mx-sdio: Use raw locking for IRQ context
-Date: Fri, 18 Dec 2026 09:58:17 +0800
-Message-ID: <20261218015817.473074-1-shanshanzhang711@gmail.com>
-In-Reply-To: <20261216095906.F5Gj0r-y@linutronix.de>
-References: <20261212055706.33695-1-shanshanzhang711@gmail.com> <CAFBinCAO+3t2DkNV8qXNybfcG-uQarLW=y32e_+a2jmg0AKCFw@mail.gmail.com> <20261213123222.218791-1-shanshanzhang711@gmail.com> <20261216095906.F5Gj0r-y@linutronix.de>
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=T174W8nv
+Received: from [172.16.12.48] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 715ed598f;
+	Fri, 18 Dec 2026 10:32:37 +0800 (GMT+08:00)
+Message-ID: <7598fbf4-8e86-4e74-8549-fa04b780cb19@rock-chips.com>
+Date: Fri, 18 Dec 2026 10:32:34 +0800
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -106,27 +48,87 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, Ivan Semenov <ivan@semenov.dev>,
+ Alex Hu <alexyh@google.com>, linux-mmc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>
+Subject: Re: [PATCH] mmc: core: Gate HS200 on 4/8-bit hosts and reject 1-bit
+ fallback
+To: Mo Elbadry <elbadrym@google.com>
+References: <1797533676.series_3_mmc_hs200.00.elbadrym@google.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <1797533676.series_3_mmc_hs200.00.elbadrym@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa286fe885f03a4kunmb41156d3505b1
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGk0eSVZLQx5OH09JSU
+	9MT0JWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUpLSEpKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=T174W8nvQOPdNV1KAXRrzd9V7jusIwDcFRCUPWbObVwnCJW1xHT6FmTaVmLJsd3SzaPbGrvmXwHBpRHsUbOSGKckbmlprbGUd5YdRDFgiRAT6FDlxUrvjV8lL0Bqjux1wwhBZonswB9hm152FwAo0IoASnV8frVw0Oh23W+XOeg=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=EvmbWw/Hg2WmqONQ85PBMKWCg2O5cHPOXbRZoMxo8sc=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Sebastian,
 
-> Would you mind merging the two irq handler as previously?
 
-Yes, I've merged them locally and dropped both raw lock changes.
+在 2026/12/18 星期五 2:54, Mo Elbadry 写道:
+> JEDEC eMMC HS200 requires a 4-bit or 8-bit data bus, but
+> mmc_select_timing() invokes mmc_select_hs200() even on 1-bit-only hosts,
+> and mmc_select_hs200() treats a 0 return from mmc_select_bus_width()
+> (1-bit fallback after 8-bit and 4-bit tests fail) as success. When that
+> happens, mmc_select_hs200() returns 0 without restoring the previous
+> signal voltage, and mmc_select_timing() skips clearing
+> EXT_CSD_CARD_TYPE_HS200 and skips falling back to mmc_select_hs().
+> 
+> Gate HS200 selection in mmc_select_timing() on MMC_CAP_4_BIT_DATA or
+> MMC_CAP_8_BIT_DATA so 1-bit-only hosts skip HS200 cleanly without
+> logging spurious errors, and convert a 0 return from
+> mmc_select_bus_width() inside mmc_select_hs200() to -EBADMSG so
+> mmc_select_hs200() restores the prior signal voltage and
+> mmc_select_timing() clears EXT_CSD_CARD_TYPE_HS200 and falls back to
+> High Speed or legacy mode.
+> 
 
-While doing that, I noticed a possible race in the existing driver.
-The IRQ thread saves host->cmd before calling timer_delete_sync().
-If the timeout callback is already running, it can complete the
-request while the IRQ thread waits. The thread then goes on to use
-the saved cmd pointer.
+Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
 
-I changed both paths to take and clear host->cmd under irq_lock.
-Only the one that gets the command handles it. I also arm the timer
-before releasing irq_lock so a fast completion can't cancel the
-timer before it's armed.
+> Fixes: ff3206d2186d ("mmc: core: Fix eMMC initialization with 1-bit bus connection")
+> Signed-off-by: Mo Elbadry <elbadrym@google.com>
+> ---
+> Testing: compile-tested only on mainline v7.4-rc7 (ARM64 and ARM32,
+> W=1 with -Werror, CONFIG_PM=y + CONFIG_UBSAN_BOUNDS=y and CONFIG_PM=n).
+> Runtime testing on a 1-bit-only eMMC host has not been performed yet.
+> 
+> Disclosure: An AI coding assistant (Gemini) assisted with drafting and
+> compile verification; the patch was reviewed by the author.
+> 
+>   drivers/mmc/core/mmc.c | 5 ++++-
+>   1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/mmc/core/mmc.c b/drivers/mmc/core/mmc.c
+> index a02b04938..3d82e1e4e 100644
+> --- a/drivers/mmc/core/mmc.c
+> +++ b/drivers/mmc/core/mmc.c
+> @@ -1502,6 +1502,8 @@ static int mmc_select_hs200(struct mmc_card *card)
+>   	 * switch to HS200 mode if bus width is set successfully.
+>   	 */
+>   	err = mmc_select_bus_width(card);
+> +	if (err == 0)
+> +		err = -EBADMSG;
+>   	if (err > 0) {
+>   		val = EXT_CSD_TIMING_HS200 |
+>   		      card->drive_strength << EXT_CSD_DRV_STR_SHIFT;
+> @@ -1566,7 +1568,8 @@ static int mmc_select_timing(struct mmc_card *card)
+>   		goto out;
+>   	}
+>   
+> -	if (card->mmc_avail_type & EXT_CSD_CARD_TYPE_HS200) {
+> +	if ((card->mmc_avail_type & EXT_CSD_CARD_TYPE_HS200) &&
+> +	    (card->host->caps & (MMC_CAP_4_BIT_DATA | MMC_CAP_8_BIT_DATA))) {
+>   		err = mmc_select_hs200(card);
+>   		if (err == -EBADMSG)
+>   			card->mmc_avail_type &= ~EXT_CSD_CARD_TYPE_HS200;
+> 
+> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
 
-I'm planning to send the timeout fix first and the IRQ handler
-merge as a second patch. Does that split make sense to you?
-
-Thanks,
-ShanShanZhang
