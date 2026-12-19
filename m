@@ -1,66 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797628308;
-	b=YWgqBVxHl8wCMN0gc26g8OjEMG+xc4AgAvgKYxIAfU2W/EFgig0A0qeVjHj61XLNCXvq
-	 xFiHn48yIN6YG3RCUngxAAiIJ/mpxVd0z0ZQ1yo8K0EQL9dldLHlfv56Yx02N+/8U2u86
-	 lGOPuHC6QWMQXY/kITb63yhWlJHiumIPWyVr3kp/80i59wVCmjfvEjj7jbV6p9gIkGsX7
-	 moZOwQKa5byD5aShautRm+B/mSd2gCPd1jy/AjFJOQCFs9a36r7+8O9HmOrfjnijN1cBF
-	 ct99si05wUE+4KofOLw+A274nmDmsKTi+05cphtebBSjEdTwayaSvSFetuPhMaiWsVg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797628308;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5B9I8RkI0cfJHmXoRnmBxOJbYB+emdFZAdXLqIlNeKU=;
-	b=xokp1tNybifDQzl111nAdYle0mXFoSeHqgwWipPKXRk5sByjgb8fsvicMlY99B2sZlGQ
-	 FFYD7hFvVI6iPxOvDjDB4LF5QeDIukRTbSMelpvaf/zINxbcoGyh1RZUHl8ws2iE6x2Eg
-	 QZOkp7cRM0OaojHE7ly0qK6Q3cchqhpMtCpmozxY9IzocFX6bhd35ATxPdFa/1y1VZdHi
-	 Uy7gNMJ7bva2fEQX4NDvR2PTvHmwY7Gf6+rE42pnz6Y78h9Kki9yLf0Ue7+u3RElKfXwq
-	 ppQPkOF+lUozFQ1xR17yLUbaNB8aJFJWsd61GxpJjhJsGafha1rxVs0XwLZIbu/LwsA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=tCcq6Cwc;
-	arc=none smtp.remote-ip=199.89.1.14
-Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797662008;
+	b=2Az6vrD/x3Dot69VJmJ7z+W9L3X8him7pb+GbpVmYtEhDbO4coqMtEnZ0mlCqErMAvDL
+	 Nt7HG78425UvvyqD02ncMRUAga9i60afQP6Q3x5MDuSSijkjg0L918I7vKOYRSl3vxo3D
+	 Yi/d9speTncypjvT755+CwHvQVhp3VCXz875bRcnMGs7DxjHzis17enZ0s1R6j3IJiAQ1
+	 7nJevSPTmRlolAWAwfA95ybesK0Pquj5KGvutZ5qX20ni0383WUYJrujCnw8VJykNvjuC
+	 qyW0VFXa54UzK700wLcaMpOQ9TOLFxO0MALw/bTXtZLepVVvxpe+VJSkK0De8Bnmu8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662008;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rvEmqlH43rvFJNmhvUV2OSg3Tqu6RkGNoLBjwn/4L4k=;
+	b=Z4lUCYuqf/llgYc3JPOm6KjVh8O8Zlg4ANahTyoAJzW444r8yyg5GNCtxyIDBL/APrnD
+	 jcy3zEHeiltUJFrvV2d/2tJvGE61LjyeTiDcFzrurjKl0277fqpFm+FIaJK2tUVUuWvt8
+	 T24OatFHGGh1JgjpfJp8MR6pddcApJM5trNijTFxITcIMErU4SOVK/8V1i4CIQH5SzV2d
+	 FWxloF4Wuk8QXVAqx3tlTrnB1FtiaVXjf75SmPmEwqLKfAKlD73xxdDpmrsZNK0Cc1KYm
+	 fQ5K68aZZVk6Kyq5jes1AhUPAaZBR0oI6GYkWxxsxXWepaC8/6cTCK/nuNRvGWFb+ig==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlxyHwC6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784E3606A332;
+	Sat, 19 Dec 2026 06:33:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlxyHwC6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797662008;
+	b=R7onrOqa7yLJvNCDxC3BcBo+v4B7gFAvz0s7HvIoaxvUIkEBxaz1bRB543mijwKjf7MN
+	 4Vq6Owr6va8KM7ED+v8TBRO3b4ovm8WPF1Tswk08TgtaEtLRvj5nOoZoa3C/ItgbRFXTc
+	 tJbLSDEE9xnFBL4ikCyzuPiF/cI1uTvvN9uC7U/rcQA9+nFqeYBVnKvX/vEp+WZcQ0F6z
+	 T4Fm3XFTrVJr5D8odl7jkzv9viDvZ8gjWPI64qBK907HtImXDvAWhO9LXwGuzkf39CS2/
+	 H4RZGftVdKmXYPs9ximHs7mgV7lEWOuAYZ9KVt28+CIqyoHqveRbORMCGlIfao9AgAw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797662008;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rvEmqlH43rvFJNmhvUV2OSg3Tqu6RkGNoLBjwn/4L4k=;
+	b=bFV0eYE1/CDLbPeBNnqidRnOx+CFK4B2C6W1/gw3xrSzKlAo7rpRWgJELrP5/ZBGaMDk
+	 DVO3I03OwSI+BydRxZxUT747jxL2++Uzwn3uPBB3xxkYjXcfTh69goAQpzSipuWX1MJ3y
+	 XkYtQ6XmqRCDvX6htf/1cY+oBJu8oeEXwh/TBMCBGaYgVzxacrH0MQe6ASbNRQeC/l8Xz
+	 boZqU5ZIO+1KHW+QI2csLo9PR2cPyYQ7Qs4Vpr9hORCVFrmEni6QCb9tl5urQVTAlMFl+
+	 aw5lMqiAZ4uSlyXxl4i/h8p+jEoWW2Zj2sHwEDq6Xbu1o/QxXGglG9RF5FZHC5IlwTg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D66606A683;
-	Fri, 18 Dec 2026 21:11:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50D66606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=tCcq6Cwc
-Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jrgM74fpcz1XLwXT;
-	Fri, 18 Dec 2026 21:11:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797628305; x=1800220306; bh=5B9I8RkI0cfJHmXoRnmBxOJb
-	YB+emdFZAdXLqIlNeKU=; b=tCcq6Cwckm0t4ysvanUAGYdZKnuApkCImP0CZ8y0
-	bppLmbRJmlhxbAWkdRgfHZRclXY+rSlcMW7kYOjR2Aa+Qq1JzW7lvAO92vf6vq0Z
-	PsMYMKHH2Ub7oTA4sjhb4l6bQN6AfZfvpr/dkUUgtCWg9zWwnMPm5rXlH1dII+fV
-	sON+qm4GBTqEuRzU22SY2VQmBRCeRJhCvqVtP66ZcHHNHlMdjbrazFO4mtOmWLGw
-	iZ1m2a0lDoEuRwAAkUUcO411K+JZhSyWub5xxsomcbEyyWhThjNT/nRx6/Qv5Bjc
-	acPv3jAwBSabALXnXZBHj89LxYBGPqQlwTQQBNyvUfebCA==
-X-Virus-Scanned: by MailRoute
-Received: from 011.lax.mailroute.net ([127.0.0.1])
- by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id 02V-OBwGaq0O; Fri, 18 Dec 2026 21:11:45 +0000 (UTC)
-Received: from [100.80.227.187] (unknown [104.135.182.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jrgM52Wjsz1XM30n;
-	Fri, 18 Dec 2026 21:11:45 +0000 (UTC)
-Message-ID: <d2ae4e77-edc4-4232-bb23-098443e5f6e1@acm.org>
-Date: Fri, 18 Dec 2026 13:11:44 -0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 5F32C1F000DB;
+	Sat, 19 Dec 2026 06:33:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797662008;
+	bh=rvEmqlH43rvFJNmhvUV2OSg3Tqu6RkGNoLBjwn/4L4k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=PlxyHwC6CJZRzASVruQWIpMDIRiJ8ON2ce3Q6EED4yR1LaGcWEAa+Vq+DVfd5uKh6
+	 xFLPqTw06oFgx7fRO1f+2ZRfYxJGPa+yRDqdRJLT8vxRBnW2PO9XFaBTGdae0QzCh4
+	 BYiyLCZKBOoGJ1OLCSDYQWgQY3m8fujKDV1NGznElSUVNyUVv7LvtcPF4x+NFl2n7y
+	 K2mcLr32xIa8bDtC35Vyg/cKM8OAGh7eu1F9YDHa7h4HLyHNofIF28XQPVXDyp0u18
+	 zUf3TgXcl0cxufwerfdzlDs5BMULP/4dysiXKOp6V3IqRHfZ/feEDxkc+NhpLiue9j
+	 iMhn1hi1oPAJg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DC5D85571C;
+	Sat, 19 Dec 2026 06:33:26 +0000 (UTC)
+From: Athira Palliprath via B4 Relay <devnull+palliprath.chromium.org@kernel.org>
+Date: Sat, 19 Dec 2026 06:33:19 +0000
+Subject: [PATCH v3 2/3] mmc: cqe: Propagate error from
+ cqe_recovery_finish()
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -70,41 +83,186 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mmc: core: Reject 1-bit bus-width fallback in
- mmc_select_hs200()
-To: Mo Elbadry <elbadrym@google.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: Shawn Lin <shawn.lin@rock-chips.com>, Ivan Semenov <ivan@semenov.dev>,
- Alex Hu <alexyh@google.com>, linux-mmc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <1797533676.series_3_mmc_hs200.00.elbadrym@google.com>
- <1797627069.series_3_mmc_hs200.v2.elbadrym@google.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <1797627069.series_3_mmc_hs200.v2.elbadrym@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-cqe-recovery-fix-v3-2-936ad520277c@chromium.org>
+References: <20261219-cqe-recovery-fix-v3-0-936ad520277c@chromium.org>
+In-Reply-To: <20261219-cqe-recovery-fix-v3-0-936ad520277c@chromium.org>
+To: Adrian Hunter <adrian.hunter@intel.com>, 
+ Ritesh Harjani <ritesh.list@gmail.com>, Ulf Hansson <ulfh@kernel.org>
+Cc: linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Athira Palliprath <palliprath@chromium.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797662005; l=5475;
+ i=palliprath@chromium.org; h=from:subject:message-id;
+ bh=lsYSQlk1G+gh83VpHg0d3azd2s/7WBnyV3ewKcsmpNI=;
+ b=Zz7A1xGYVbbAfQqC/wytT0v4U44GR7VwfedsXXuDSvzgplxAORMLaje177vKUiGjc0mQJYvwK
+ secfNL2SGBSDnzudr9stslUhuyPusJBu75xZfLcwA8e48Q9KuLZ8CRZ
+X-Developer-Key: i=palliprath@chromium.org; a=ed25519;
+ pk=tumKET4w5oWCmHTf0TugEzwRThbeZ+jP/wMfBOM/w9U=
+X-Endpoint-Received: by B4 Relay for palliprath@chromium.org/default with
+ auth_id=1651
+X-Original-From: Athira Palliprath <palliprath@chromium.org>
+Reply-To: palliprath@chromium.org
 Content-Transfer-Encoding: 7bit
 
-On 12/18/26 12:51 PM, Mo Elbadry wrote:
-> diff --git a/drivers/mmc/core/mmc.c b/drivers/mmc/core/mmc.c
-> index a02b04938..f7d432059 100644
-> --- a/drivers/mmc/core/mmc.c
-> +++ b/drivers/mmc/core/mmc.c
-> @@ -1538,6 +1538,13 @@ static int mmc_select_hs200(struct mmc_card *card)
->   			mmc_set_clock(host, old_clock);
->   			mmc_set_timing(host, old_timing);
->   		}
-> +	} else if (err == MMC_BUS_WIDTH_1) {
-> +		/*
-> +		 * HS200 requires a 4- or 8-bit bus. Reuse -EBADMSG so
-> +		 * mmc_select_timing() clears EXT_CSD_CARD_TYPE_HS200 and
-> +		 * falls back to High Speed / legacy mode.
-> +		 */
-> +		err = -EBADMSG;
->   	}
->   err:
->   	if (err) {
+From: Athira Palliprath <palliprath@chromium.org>
 
-Thanks!
+cqhci_recovery_finish() currently returns void and discards failures
+from cqhci_halt() ("Failed to halt") and cqhci_clear_all_tasks()
+("Failed to clear tasks") after CMD12/CMD48 and the CQHCI enable toggle.
+If CMD48 succeeds, mmc_cqe_recovery() returns 0 and
+mmc_blk_cqe_recovery() skips mmc_blk_reset(), leaving CQHCI wedged.
 
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Change struct mmc_cqe_ops::cqe_recovery_finish() to return int so
+cqhci_recovery_finish() propagates -EIO to mmc_cqe_recovery() when its
+final halt or task-clear fails, triggering mmc_blk_reset() in
+mmc_blk_cqe_recovery().
+
+When returning -EIO, also call __cqhci_disable() (clearing CQHCI_ENABLE
+and cq_host->activated), clear CQHCI_IS, and keep CQHCI interrupts
+masked. Otherwise, legacy commands issued by _mmc_hw_reset() and
+mmc_init_card() would run against an enabled, unhalted CQHCI (because
+mmc->cqe_on is false so __mmc_start_request() skips cqe_off()), and on
+MMC_CAP_HW_RESET hosts that pulse RST_n without MMC_POWER_OFF,
+cq_host->activated would remain true and cqhci_request() would never
+re-enable CQHCI.
+
+Signed-off-by: Athira Palliprath <palliprath@chromium.org>
+---
+ drivers/mmc/core/core.c       |  8 ++++----
+ drivers/mmc/host/cqhci-core.c | 24 +++++++++++++++++-------
+ drivers/mmc/host/mmc_hsq.c    |  4 +++-
+ include/linux/mmc/host.h      |  2 +-
+ 4 files changed, 25 insertions(+), 13 deletions(-)
+
+diff --git a/drivers/mmc/core/core.c b/drivers/mmc/core/core.c
+index 677e445dc..af7a381f5 100644
+--- a/drivers/mmc/core/core.c
++++ b/drivers/mmc/core/core.c
+@@ -538,12 +538,12 @@ EXPORT_SYMBOL(mmc_cqe_post_req);
+  * Recovery consists of stopping CQE, stopping eMMC, discarding the queue
+  * in eMMC, and discarding the queue in CQE. CQE must call
+  * mmc_cqe_request_done() on all requests. An error is returned if the eMMC
+- * fails to discard its queue.
++ * fails to discard its queue or CQE fails to finish recovery.
+  */
+ int mmc_cqe_recovery(struct mmc_host *host)
+ {
+ 	struct mmc_command cmd;
+-	int err;
++	int err, finish_err;
+ 
+ 	mmc_retune_hold_now(host);
+ 
+@@ -570,14 +570,14 @@ int mmc_cqe_recovery(struct mmc_host *host)
+ 	cmd.busy_timeout = MMC_CQE_RECOVERY_TIMEOUT;
+ 	err = mmc_wait_for_cmd(host, &cmd, MMC_CMD_RETRIES);
+ 
+-	host->cqe_ops->cqe_recovery_finish(host);
++	finish_err = host->cqe_ops->cqe_recovery_finish(host);
+ 
+ 	if (err)
+ 		err = mmc_wait_for_cmd(host, &cmd, MMC_CMD_RETRIES);
+ 
+ 	mmc_retune_release(host);
+ 
+-	return err;
++	return err ?: finish_err;
+ }
+ EXPORT_SYMBOL(mmc_cqe_recovery);
+ 
+diff --git a/drivers/mmc/host/cqhci-core.c b/drivers/mmc/host/cqhci-core.c
+index a5baee900..263bf0c95 100644
+--- a/drivers/mmc/host/cqhci-core.c
++++ b/drivers/mmc/host/cqhci-core.c
+@@ -1068,10 +1068,11 @@ static void cqhci_recover_mrqs(struct cqhci_host *cq_host)
+ /* CQHCI could be expected to clear it's internal state pretty quickly */
+ #define CQHCI_CLEAR_TIMEOUT		20
+ 
+-static void cqhci_recovery_finish(struct mmc_host *mmc)
++static int cqhci_recovery_finish(struct mmc_host *mmc)
+ {
+ 	struct cqhci_host *cq_host = mmc->cqe_private;
+ 	unsigned long flags;
++	int ret = 0;
+ 	u32 cqcfg;
+ 	bool ok;
+ 
+@@ -1099,10 +1100,16 @@ static void cqhci_recovery_finish(struct mmc_host *mmc)
+ 	cqcfg |= CQHCI_ENABLE;
+ 	cqhci_writel(cq_host, cqcfg, CQHCI_CFG);
+ 
+-	cqhci_halt(mmc, CQHCI_FINISH_HALT_TIMEOUT);
++	if (!cqhci_halt(mmc, CQHCI_FINISH_HALT_TIMEOUT))
++		ret = -EIO;
+ 
+-	if (!ok)
+-		cqhci_clear_all_tasks(mmc, CQHCI_CLEAR_TIMEOUT);
++	if (!ok && !cqhci_clear_all_tasks(mmc, CQHCI_CLEAR_TIMEOUT))
++		ret = -EIO;
++
++	if (ret) {
++		__cqhci_disable(cq_host);
++		cqhci_writel(cq_host, CQHCI_IS_MASK, CQHCI_IS);
++	}
+ 
+ 	cqhci_recover_mrqs(cq_host);
+ 
+@@ -1117,11 +1124,14 @@ static void cqhci_recovery_finish(struct mmc_host *mmc)
+ 	/* Ensure all writes are done before interrupts are re-enabled */
+ 	wmb();
+ 
+-	cqhci_writel(cq_host, CQHCI_IS_HAC | CQHCI_IS_TCL, CQHCI_IS);
+-
+-	cqhci_set_irqs(cq_host, CQHCI_IS_MASK);
++	if (!ret) {
++		cqhci_writel(cq_host, CQHCI_IS_HAC | CQHCI_IS_TCL, CQHCI_IS);
++		cqhci_set_irqs(cq_host, CQHCI_IS_MASK);
++	}
+ 
+ 	pr_debug("%s: cqhci: recovery done\n", mmc_hostname(mmc));
++
++	return ret;
+ }
+ 
+ static const struct mmc_cqe_ops cqhci_cqe_ops = {
+diff --git a/drivers/mmc/host/mmc_hsq.c b/drivers/mmc/host/mmc_hsq.c
+index 57e172bd3..3e99317f7 100644
+--- a/drivers/mmc/host/mmc_hsq.c
++++ b/drivers/mmc/host/mmc_hsq.c
+@@ -190,7 +190,7 @@ static void mmc_hsq_recovery_start(struct mmc_host *mmc)
+ 	spin_unlock_irqrestore(&hsq->lock, flags);
+ }
+ 
+-static void mmc_hsq_recovery_finish(struct mmc_host *mmc)
++static int mmc_hsq_recovery_finish(struct mmc_host *mmc)
+ {
+ 	struct mmc_hsq *hsq = mmc->cqe_private;
+ 	int remains;
+@@ -208,6 +208,8 @@ static void mmc_hsq_recovery_finish(struct mmc_host *mmc)
+ 	 */
+ 	if (remains > 0)
+ 		mmc_hsq_pump_requests(hsq);
++
++	return 0;
+ }
+ 
+ static int mmc_hsq_request(struct mmc_host *mmc, struct mmc_request *mrq)
+diff --git a/include/linux/mmc/host.h b/include/linux/mmc/host.h
+index 032c01865..a744aa237 100644
+--- a/include/linux/mmc/host.h
++++ b/include/linux/mmc/host.h
+@@ -316,7 +316,7 @@ struct mmc_cqe_ops {
+ 	 * (data->error or cmd->error for DCMD).  Requests that did not error
+ 	 * will have zero data bytes transferred.
+ 	 */
+-	void	(*cqe_recovery_finish)(struct mmc_host *host);
++	int	(*cqe_recovery_finish)(struct mmc_host *host);
+ };
+ 
+ /**
+
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
+
