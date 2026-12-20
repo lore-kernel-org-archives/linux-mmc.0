@@ -1,96 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797756351;
-	b=5HDwDK27lHXu3mDuoDZEDV1P3SCWfbPnrSjmKEHQIqbwvMieJlLcMN9vj95VVwnYmmtx
-	 kCmHm6c6tUPDYBrU+6bU63diB3f6yrBty9IATPyLddXDQoNvrDwoEQnBxKLPDmyutIhqz
-	 RVophUHOwqfKU8uFWPoD2F8vQaYwbeDNlQzBPhMphUKsfUCU3m2NEB084nJVRQggembwi
-	 ZmbJI0tLtu+8omMvzXD8sBZV05MqwpJvuwYyYlqf2w8WJa2c2Kbl2dSZmB6aDuz2HTCws
-	 wqKrGteGDz1g4B4+P5ndolFoKdQ1mm9wYSA388PwYCYgWtSbRr0jFCCM8dQpGoTin7A==
+	t=1797756492;
+	b=DePigy9s5Exn1GkLSnnUvhPIPNxRMO61pQ9c9eQfCZWnEm6XeDE+ippD1pEKBfyat55I
+	 q8ss7RQ0mV3OS0dhubg+zJX1lpYIxiMFihoChenOWY9YSZZAiXITVnZShM1qjEx3ExxUu
+	 iN4Qz1f6LEXvbrxu97UsV6SooXlyrRsomq5nSj1BK4lBTPm7yq915MHyZc/sUk8d1WwEj
+	 iGiLClyZMF8KkY1EHOnuojFh1tZ6XcStsBPKEdKmDd6/lMz15+Gsuf7LvWhJWANd884yN
+	 ZUVntBTaQFWfC4quXeFK3iqTeE2MCN5PBLA/fC0EPg0Gudilo54kD+nTW0Pf4TbwBNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797756351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797756492;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=M3m3IIVGKS7usW2ym2ne137rvHdEHN9FO8XZSXAmqeM=;
-	b=Pw5WnYN1kSD1mLtm2ENMmsUQ87x9mhUt39Ns/pdyqWVeBfQGZ9u8J9QYDseTk67CzKhQ
-	 1sGcn7SLhLShU1dmnkG+KrKhYU8aXIUiDppthXNc/ISrt0oRqdDlGaBeLGtBu0+nSMQse
-	 /6/haknOV3T178uTBy4CtB88hA/z0lw2E5WBwe/7LvdQpgsTNxOwKpk7giwfxaamuiJHA
-	 CquPUJAR2g1qrB7axWy8tpG+gdhOd7/9A1e544j1YxPPI+CQGrd2YasqNWdKtnyzgRZK4
-	 DYEBzRH32AzNAnhTbPXofP4zKqSFJW6tmhrfjczfgrLuP9YegyW63HlJ4X2ktwXtxyQ==
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+3qxHVuJ8m2okWrdXEMLFB8gVgHVCxjJyQzMp1Ay0SU=;
+	b=fnKQQxyTvcsdoc8W511+9qHYWAXYT9p+E5fzFWrsIoVAqJkb+I813hhoTbNFLY7e/yIS
+	 J1S+8Mhg11cwAYfpxZPeDTO/DN6gCstSy+gTbAhbnUrPu9W+zW+T5Uvtda2chi7w9U3qU
+	 2uCOsg4a+N5Uco8ox4+2sBETiaYoKBST7TsZEw0mnGivwL2L3GcQwtCvIiDI4yaQPFJMC
+	 OS3KbpIbRGA/hi8+3/cjhJsxoK72sjUl10p4C1gxD++szqbIXnigWnZzOL986BHU2Kpw/
+	 r49x8M2KJAYFSnuyZ2xvHKkjnGLGh1z33zFeYn01xPE3r7FRxwB+C6fcEgAOS45hvDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ziNFkwqu;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cbeoYIlQ;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C081606A325
-	for <linux-mmc@vger.kernel.org>; Sun, 20 Dec 2026 08:45:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C081606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B9C606A325
+	for <linux-mmc@vger.kernel.org>; Sun, 20 Dec 2026 08:48:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4B9C606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ziNFkwqu
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so8471801eec.0
-        for <linux-mmc@vger.kernel.org>; Sun, 20 Dec 2026 00:45:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cbeoYIlQ
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38ab58f2d41so400308eec.0
+        for <linux-mmc@vger.kernel.org>; Sun, 20 Dec 2026 00:48:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797756350; x=1798361150; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M3m3IIVGKS7usW2ym2ne137rvHdEHN9FO8XZSXAmqeM=;
-        b=ziNFkwquXdqMRUuRzcNRk40MS4TzM16MPc+Ywpm2oUdZoNaBL1mA35j8SbHqTZeU0g
-         P5GGWNLcKH8VFbD3Tasc9g6JJ1Ephbf4aW3Y2qxMPbRYmLhl/KAJgctI4y7UQc7mQ1OL
-         YR1fKA1E9HTkA9/5AHQ/YG1x8weqKyhsL8HgRFMaLccD84DeF+96sYaRlChYQ2LedENI
-         qKTbEjs+rJqpRm7bHJEaIcz0Q1ZydrcOz2ow1Ne48TST3IFNm7ax7PKaSfCWq0al9in7
-         UV5Y556e3IqbkyAofTcSTvwXe5YSFTAyyf2T9nlszC5ri0Xtbip626KZZDDcSUUidFE0
-         yU7Q==
+        d=gmail.com; s=20260707; t=1797756491; x=1798361291; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+3qxHVuJ8m2okWrdXEMLFB8gVgHVCxjJyQzMp1Ay0SU=;
+        b=cbeoYIlQd2TqnIq21aucHaypQwZaOqivySKRLmDwIAPHsF4/EzxjATKVTpDn8YigHk
+         cEInsYFVxlDqTvi565e0nUBCRWhp6IwP7RrVQczlpU/ArH3EVrOnrQUiRG5HN2NREtsB
+         6bJ6KYd1bMlwGxPxt7RImfemMdpibtkucP/WegvxqVNrg0Ked3k1DNHYSylNF4Rqq6gY
+         oaMi8BzwCHh3DbHAaqtZ3jvr8nuGxEU8jIQCcv7Y6HLKofSjKzgeQqwfcIajb5vVGAtg
+         szYj31D+QONfCt0wdkSFeye7Yo7Zh1HEJ7JCbp617UC9u7IN5jQjfSjIQMAfErGo50yu
+         QkPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797756350; x=1798361150;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M3m3IIVGKS7usW2ym2ne137rvHdEHN9FO8XZSXAmqeM=;
-        b=Img5zS6+PNEe7qfHe8glS94DX1fEU8xo6eMnGC7m/P2YaQ+WcQGm7XtQgUNu4zeUzh
-         21+IR5R4MSndLtmlR/MzwVuvYkXb2git8KneMzUI9FJWHXXLusRh5aDy9JrPpT9QcDIg
-         ah2IIospVnYrx7C8BRGCOf4Z4uVOyMKjD7jsciml0CkLnq+K8CXWJSbPGEIAIXvYuW6j
-         PFtXKu5GCfmynutBXswGq1tKEXVwQWwvYce5EV/Hj54K2rU6j3nt4d9jvIt6fq2xzX5b
-         mfuqvpe+8LPgN6uT9MBxpoDQdkY22ZIBDjjftBG6kSju9AO8T9Pvwvulu/U+4iTMK9lz
-         23PA==
-X-Gm-Message-State: AB4q+uEoalhSRYI3x9dLkAvy7TTxw95XfluMy0/AJFYVxjQOysxpXvTi
-	JNeR9KwIBIe3ILXRG34UKRYXM6LRThoc5iO87vU3aDxW62K0z1cl3FjO
-X-Gm-Gg: AZFdTZcADlpFWryIZBMgCHIaN2dylmulwOq3Mri0cGJMPJnZCUquwgLLHJokJC+mwLC
-	dIMFYOBrFmio3VJJ2lNUAAPSAb/Pa25tccVxwj0XB/WCVzs9aYj2JjX5tK7o52Q5OLFEs2x8+/F
-	ReAnueJ2hqQ58wwHV/l2KXJby2fSPcXWryBgoAeDrIWjNUrNBzoZskCzeJGXmtxMjxT+gbZxav9
-	Mgk+YDJ4HFu2Ns+RlblNwkp+fOHJGSCEtY7G0WAdnT+BMZAjzdWzfSdYNZ/TppLMfNWrcZnStTD
-	1S/YkdjPf9R9kaYapvzTNiBHfhlaeh8KtFuCBKqsyF5M4TXI1OWOYK2dFo2iH8ANHZYZxpp/tvU
-	cvr0CcOUxSBYkUl7tGWZeuWf1X2+BmoAI99h5EkUNyoL+l/lKRIHmXYqtBPFaaKvKZiVXtXgeMe
-	aP4s2VZPE+KM9a0Yllg3j4zFbE5la9OfCyPdnSEO9mVHzvuA+4yw29zSwY9mdHdu0ZrANm6nBl1
-	qOnC0EbmkxdHwbylZ04OcxLUvwcNWxJlvCd4H+x4zGMl5UztV3Xip/cdZo3qyfL45UfosK2SuZm
-	Se62uApZuvv7im3pvZlXahu9aruWvY4HBVUKpZT8a8WGkRMeGg7cDIezS4WH4bRLZDDqURGMcmk
-	dhcI=
-X-Received: by 2002:a05:7300:1496:b0:387:6822:49c with SMTP id 5a478bee46e88-38a9a4c7798mr6228995eec.31.1797756349581;
-        Sun, 20 Dec 2026 00:45:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797756491; x=1798361291;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+3qxHVuJ8m2okWrdXEMLFB8gVgHVCxjJyQzMp1Ay0SU=;
+        b=KWYLsGyap1KqgmgHEhcHYAEFc+UVnWuUSmojYDwxEIo3kcHWk+Lioq+9uyELIoKhp+
+         RoCTg+NKuJu1XeJmjXibsnDbo6EPs8Y353ktN5aroy5Ad+qnUFoDcMxpQopexCFakfuS
+         qYFH96Pz5By00se5k6R6aIVb6HitRin/YuvRPDF+JWq84Fea4cF6VTnOCSiNIBHKu2Xn
+         +u3e7np+3qquIn/Mn22tt31DHCS+cqfS2KpV/Dsjm/Eaok1YeJt8UMdwJL6ytZKeF/AN
+         21Ap/fG1gkzVrHbn2qDmc7JDMn9ia3xm3VCOTsbw5/G+d50YXnMiXh8kPgcKiTje8E5Z
+         MX1A==
+X-Gm-Message-State: AB4q+uGNZj2lkhRHwSdy2HEx0WvnrrtTGjusK8wRst/gJn+tdEjR7eSl
+	GvdttEQT8QDy/vZuO6XGWJh1kSmNw/rpBNOcIVI8AxhqcVf0NuH4T+vC
+X-Gm-Gg: AZFdTZdoPAHnbXNF5iWdNTtKFvqu/sRwut+pW4UMmjLHWSn10//PmjG3p1VqMCp23ED
+	7EZQ0B6BXmonNOwC9dC8A8+Qr2A4xiZKplSwL9zTdUnlAPt7qO3j06YG9payMGoJcUGwzwle+Jy
+	FDkqgugwE2erKfVGyQuYwMhHFCbNHquhDN/UNKVpke3d+x9TCNnICoeT9uU1K9lHYbh8nUPfRhm
+	ICRm/8yR0WnepsHhL4bUVm5qUCM4dxWJclTdf7TjpPu4Bepegr8dvtYUPw8wEBt3FdaTe4NVqQK
+	RS4BHbCVkyn28ffKBIMNjIdIII680Wstd9X+9iKiIogAzI/LolwsMOJiP+mCnV1AqPQ+zOH7rXE
+	u1UriYEzZ69hz5N53d7TfkHJIGQvGunrR6YpfzWjhLLyr5Q6kmo4zrCnX9RpuK/BfRXRpLB/abS
+	gJEuqNKfmU38AEbSBA+Cee5Fr+NpLO1poPMkAfgBdGw6zjkrGecu9j18K+XWXAnzmyloufaxGHk
+	0baGBLTnLlFwcAkK6mu+n4fnKqDoTNYcJnVl04tegC6n7aQZHFKVfJu6BOgI4Of5ongWtRRHiIF
+	p9cmyK3fkIN9SlR3kU2ykNMpUNAFTZOjNfhRSwD8ucntX6ALNtB/r84hHhkgzmE+lZcbgFMychG
+	RSPw=
+X-Received: by 2002:a05:7300:6d08:b0:38a:b962:e631 with SMTP id 5a478bee46e88-38ab962e82bmr257650eec.28.1797756490964;
+        Sun, 20 Dec 2026 00:48:10 -0800 (PST)
 Received: from DESKTOP-0MCCH07.localdomain ([103.250.137.32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm13944976eec.13.2026.12.20.00.45.47
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fe9dfesm12778306eec.2.2026.12.20.00.48.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 00:45:49 -0800 (PST)
+        Sun, 20 Dec 2026 00:48:10 -0800 (PST)
 From: Prachoday Sutar <prachodaysutar7@gmail.com>
-To: shawn.lin@rock-chips.com
+To: shawn.lin@rock-chips.com,
+	jh80.chung@samsung.com,
+	ulfh@kernel.org
 Cc: linux-mmc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Jaehoon Chung <jh80.chung@samsung.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: Re: [PATCH] mmc: dw_mmc: don't send CMD0 when no stop/abort command is prepared
-Date: Sun, 20 Dec 2026 14:15:32 +0530
-Message-Id: <20261220084532.5637-1-prachodaysutar7@gmail.com>
+	stable@vger.kernel.org
+Subject: [PATCH v2] mmc: dw_mmc: Always prepare a stop/abort command for data commands
+Date: Sun, 20 Dec 2026 14:17:53 +0530
+Message-Id: <20261220084753.5727-1-prachodaysutar7@gmail.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <14aa66ff-4301-4e0e-bfc4-7e835f8bea09@rock-chips.com>
-References: <20261219092008.18685-1-prachodaysutar7@gmail.com> <14aa66ff-4301-4e0e-bfc4-7e835f8bea09@rock-chips.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -102,41 +98,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Shawn,
+dw_mci_prep_stop_abort() prepares a stop/abort command only for block
+read/write, tuning, GEN_CMD and SDIO CMD53 transfers. For any other data
+command, such as CMD8 (SEND_EXT_CSD), SD CMD6 (SWITCH_FUNC), ACMD13
+(SD_STATUS) or ACMD51 (SEND_SCR), it zeroes host->stop_abort and returns
+0.
 
-On 12/19/26 18:13, Shawn Lin wrote:
-> The reason dw_mci_prep_stop_abort() prepares a stop command even for
-> non-multiple-block data commands (single-block read/write, tuning,
-> GEN_CMD, etc.) is a controller workaround, not a strict SD/eMMC protocol
-> requirement.  On the dw mmc IP, after a data error the controller
-> may not generate the Data Transfer Over (DTO) interrupt if there is data
-> left in the FIFO/data path; issuing a stop/abort command with
-> SDMMC_CMD_STOP flushes the data path and guarantees the transfer can be
-> completed and cleaned up.
->
-> Given that this is already a controller-level workaround rather than
-> protocol-mandated behavior, why not prepare a CMD12 stop for all
-> non-CMD53 data commands in dw_mci_prep_stop_abort()?  That keeps
-> stop_cmdr non-zero for every data command (so we never send CMD0),
-> leaves the state machine in dw_mci_work_func() untouched, and only
-> requires changing dw_mci_prep_stop_abort() to default to CMD12 instead
-> of returning 0.  It is also consistent with the existing handling of
-> single-block READ/WRITE, tuning and MMC_GEN_CMD.
->
-> What do you think about it?
+send_stop_abort() still sends host->stop_abort with host->stop_cmdr as
+the command register value. That writes CMD = START with opcode 0, so
+the controller sends CMD0 (GO_IDLE_STATE) to the card, without the
+stop/abort flag and without waiting for the data transfer. The card
+drops back to the idle state and loses its RCA, bus width and timing,
+and every following command fails until the card is re-initialized.
 
-Thanks for the review and the explanation. I agree, that is the better
-fix: it is smaller, it leaves the state machine alone, and it still
-flushes the data path after a data error, which my version skipped for
-these commands.
+This happens on a data error in one of these commands, for example a
+data CRC error while reading EXT_CSD, and on a command error such as a
+response timeout. A single failed EXT_CSD read during initialization
+thus turns into a card reset in the middle of the init sequence.
+
+The stop command sent after a data error is a controller workaround
+rather than something the protocol requires: the controller may not
+raise DTO while data is left in the FIFO, and a command with
+SDMMC_CMD_STOP set flushes the data path. That is why single-block
+reads and writes, tuning and GEN_CMD already get CMD12. Do the same for
+every data command other than SDIO CMD53, which keeps its CCCR abort.
+host->stop_cmdr is then never 0 for a data command, and the error
+handling in dw_mci_work_func() stays as it is.
 
 If the card has already gone back to the transfer state, it may reject
-the CMD12, but that can already happen after a failed single-block read,
-and the stop command's error is not reported there, so I don't see a
-problem with it.
+CMD12, as it already may after a failed single-block read. The response
+error is ignored there, as before.
 
-I'll send a v2 that makes CMD12 the default in dw_mci_prep_stop_abort(),
-with a Suggested-by tag for you.
+Fixes: 90c2143a8f6d ("mmc: dw_mmc: guarantee stop-abort cmd in data errors")
+Cc: stable@vger.kernel.org
+Suggested-by: Shawn Lin <shawn.lin@rock-chips.com>
+Signed-off-by: Prachoday Sutar <prachodaysutar7@gmail.com>
+---
+Changes in v2:
+- Use the approach suggested by Shawn Lin: make CMD12 the default stop
+  command in dw_mci_prep_stop_abort() instead of skipping the stop
+  command, so the error handling in dw_mci_work_func() is unchanged and
+  the data path is still flushed after a data error.
+- New subject, since the fix is now different.
+- Link to v1: https://lore.kernel.org/r/20261219092008.18685-1-prachodaysutar7@gmail.com
 
-Thanks,
-Prachoday
+Found on a board with a vendor DesignWare MMC controller running a vendor
+4.9 kernel: a data CRC error on the EXT_CSD read sent CMD0 and reset the
+eMMC. The same code is still in mainline. This patch is build-tested only
+(x86_64 COMPILE_TEST, W=1); I don't have a mainline-supported dw_mmc board
+to test it on.
+
+ drivers/mmc/host/dw_mmc.c | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/mmc/host/dw_mmc.c b/drivers/mmc/host/dw_mmc.c
+index 24caae7e830..319761c946e 100644
+--- a/drivers/mmc/host/dw_mmc.c
++++ b/drivers/mmc/host/dw_mmc.c
+@@ -453,22 +453,23 @@ static u32 dw_mci_prep_stop_abort(struct dw_mci *host, struct mmc_command *cmd)
+ 	cmdr = cmd->opcode;
+ 	memset(stop, 0, sizeof(struct mmc_command));
+ 
+-	if (cmdr == MMC_READ_SINGLE_BLOCK ||
+-	    cmdr == MMC_READ_MULTIPLE_BLOCK ||
+-	    cmdr == MMC_WRITE_BLOCK ||
+-	    cmdr == MMC_WRITE_MULTIPLE_BLOCK ||
+-	    mmc_op_tuning(cmdr) ||
+-	    cmdr == MMC_GEN_CMD) {
+-		stop->opcode = MMC_STOP_TRANSMISSION;
+-		stop->arg = 0;
+-		stop->flags = MMC_RSP_R1B | MMC_CMD_AC;
+-	} else if (cmdr == SD_IO_RW_EXTENDED) {
++	/*
++	 * Send a stop/abort command for every data command, not only for
++	 * those that strictly need one. After a data error the controller
++	 * may not raise DTO while data is left in the FIFO; a command with
++	 * SDMMC_CMD_STOP set flushes the data path. It also keeps the command
++	 * register value non-zero: a zero value would send CMD0 and reset
++	 * the card.
++	 */
++	if (cmdr == SD_IO_RW_EXTENDED) {
+ 		stop->opcode = SD_IO_RW_DIRECT;
+ 		stop->arg |= (1 << 31) | (0 << 28) | (SDIO_CCCR_ABORT << 9) |
+ 			     ((cmd->arg >> 28) & 0x7);
+ 		stop->flags = MMC_RSP_SPI_R5 | MMC_RSP_R5 | MMC_CMD_AC;
+ 	} else {
+-		return 0;
++		stop->opcode = MMC_STOP_TRANSMISSION;
++		stop->arg = 0;
++		stop->flags = MMC_RSP_R1B | MMC_CMD_AC;
+ 	}
+ 
+ 	cmdr = stop->opcode | SDMMC_CMD_STOP |
+
+base-commit: 7cc687aec9c3ea7a341d9e3f691266c67ac5c2f3
+-- 
+2.25.1
+
