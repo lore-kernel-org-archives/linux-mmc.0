@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797750161;
-	b=U4qo0LPm9cH8iD5l2i4f4YHZU1b/mthhxmChXXXm62ba8NY/qCv943kgxMnJh2j2xv8E
-	 qdSp1+yN7alGiQyycbDpt8jwcgy07V5jUcjURnGgGhCGBn71+9aCIOn9h/uUOxDkVh8Ms
-	 fqJSWaRPVIWFUX1Wt/DKaRUWPgLTX5Nusn19ddpaYFBNuNIRQLWk8yKp2YF0akjSGP2Gl
-	 Q3MTFBlD2/Tx+C2f1D2AqvBigJUc2WSmXEgVEV4e4tlxlzsqs2LKtNELn/p393M18H8l/
-	 tv4jy+MO/s+uHGwixJKqxwNGzSEyT4RBbADbfSLVvcMHNFhqNAAZPzaOvA9URqW7jCg==
+	t=1797750168;
+	b=BjhZ304jKShngTSa9c9MOUD34xyxJLti95X96OwL3lmHo/1hxFjal9WZXuyhgmoazGK6
+	 wQeYL6JycAu2tqs3NDtwcYJCvK/N1bmAZNDiLIm6Ndf0oCls7EPorX+vZBCD0fwnrHbkl
+	 yM/K/5zJ8vKJDDFyCpU44TiJkvdRk3seoMIAgomfzajOGpTIbnhX/tLqBSdR7tL8QqUen
+	 3mR8jyUPmFDydGAvpJYVmXQVwW1wI1E0ptxYg03MH/sNZICuUuZVLVCIfzRKWbIjRebPj
+	 byAb6HqaI53MCI1dSIWKLNp0DGiHENHiXqFOpSiOYlwXVj8uIwY+ScnOB4PngIB88Wg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797750161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797750168;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Dno6YdXon0jNsrWO52jr41oaAToDX2QCmdvC+fBV8no=;
-	b=dRevumfIaRi2EhXMa56mBeFxPvDwdH6pw/Vbed9xjL/bDC9PY2uXSwW36umQzQHu/EGf
-	 ViZ+1Eoome/GP1vyZIItwym4Wq8Z0v7aRlLwQlYA1koGLWL2xSAuj4Q4Oips3jhEI8twR
-	 eWO+57fDw9ERKtlnFigejdrsBOPXobP5DjvLXqVQdVYDjpF4tvZCJLyMVeqcEjV26AWgI
-	 F7DnLQ6JGA3T/Kn53ZPmheLX43yAavsZA3tttpI+JvicrGWG5XpLhQLu/A+e0aoEoqfjo
-	 Kr7J29yxidXvlrj7qPBKU38VeiAUSCuj9dUaanZz1l9SWec3SwCS/TnWjQo3Jy7eCxg==
+	bh=EDoGPKELBrjjXmAt5YhWl1KjRqEHm9HW5lJDRGwefDk=;
+	b=0/MDfY9Kw3rT8QTjWRBdb5ceEjbCcF/g0TRE+CdJTJ4izjvlzrVhoYxlMJKPvcPQ2S2n
+	 374jH3jq88Z3BdKCKWFD5OnuURvwjpEnniPZc2rSn8rVBH72tKdScJp0IC7x7FojU7ZTo
+	 3MDT6MCgNDaUKyFC7XQEsgQgO5nHscm09et3oXEIeq1UxpK9V1EFyUscgJ84FG81tfjkq
+	 5UqMbpkc9PFLRQg5pl9Rc5M8KuZrkFYSN0PV9Ah8Fq4lQTC/1iniflN/4S8jVE8rDWb9R
+	 xaeHB5aRpPp7b/yYPZrs72Y3kC3tWrHK1XbjQW4S1yW6rxV624EWaKpRFV68f5kyExQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKcZgd05;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUluj8tQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FDB606A686;
-	Sun, 20 Dec 2026 07:02:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452A660A3822;
+	Sun, 20 Dec 2026 07:02:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKcZgd05
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUluj8tQ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797750161;
-	b=ItWmxPxmgoMQ8tVo8dPtE9ICWDMf+v7LIwHUxmJMZmFdlNlB6J0oBbFB5ScElGzxee79
-	 9yQvUA7eWgeuYliq9WeJe+fAlg4TFnaxo5ik4WdipISAkRRRi2XOx/t7ngqW9I1EmZy2V
-	 E4o793utomWEwtRehnjl6Khen5D6P8lWUxsNsQTB4LjoJl74vbWZ1194PVBUT2OyWScIi
-	 lGTPKMfwJxP6EiWQgN1m66Gaqnw4Uxe4XBF3IjupxpylOgiqFaES4qVbQgIFRUlKkPd5R
-	 RF7SIA0jeDuQx8luPhpqapzyVO6ylGF9UdL7uF74kd5PLqlasFP0/sDz01t7v0ZigQg==
+	t=1797750167;
+	b=1EMlafYN4xbEtl4DGkjFrb7Bkn7Lbv6jk5FWAiuMaEZzH2/hzgskSaXFvqUpQmIOxV4k
+	 Oec0qvoRFkyRFjLswQ4ir8d3NqCSzEMU0gAgFpoahTjQd0Hgq7PppD60Kptdi06HlMVfn
+	 SmHioyYKrXdVzsDcUujWqvYAFLxIqLk6jFM1qOq8CPSJh5utEPYuej3traqHcmnBfodoR
+	 2jkMw3QcBHCCbNteaNyXnzjs2XSxVKxm87/z8L1ntxC0KmpI7MQcZFNIfkgojHOdKi00f
+	 dJq3Pdu+AWU3feewMFaFoQh4Ab1I8tt7urlAue9sGzX9kyghO6lEpCHnYaWNwqz3b8A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797750161;
+	c=relaxed/relaxed; t=1797750167;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Dno6YdXon0jNsrWO52jr41oaAToDX2QCmdvC+fBV8no=;
-	b=Kb3o4D9TZMz/bmsJC8lGDf3O4d1E/jS6ezyKVK2m0bY9TVO3aCN7EJXOD9hZyz+a916U
-	 gQDvAd7WkFPRjWFo+H4A4PuULx5RM8+ZdG6cEb5WPg0T81Xwj58BnV9pwriPUiBsOtQMr
-	 GdRFtzj6OTT9iqyf1rBO9TDQd9GqOH62p25+J3QFqBPrMQN+XoNoIgnFyuc28hL+rekG5
-	 1ZM+oi+G02dE2ASnQZvXX2vJYyXSoZB6/aRz5lKC/BW/yBspDdW6M5Upi22h8LZh6iySa
-	 vWBguOqzPJ4DNDWKpkSe/xrEb2cm9H380Kxnkwfe9Dhq9W6emxxzN3fGTrcPL6HW6kQ==
+	bh=EDoGPKELBrjjXmAt5YhWl1KjRqEHm9HW5lJDRGwefDk=;
+	b=kMpSvqiHEahrC6Hzjr+L9HcWUPLB19yqcm96Wn92US0e+DCKtHBSaa5kMYZRNER44xY2
+	 Wq+WhCmMn3Fb6y7EpHDK0kfvAc928FQeaYed4fQR4D54+evAkpcBarcg0sz9zpBRAI4v/
+	 0bsfB1pIjl92vdQ8D+niG4HodC2oOQ7Dx5VHQLOQz5rZhlA1JQuzx29ZtXOEBmqQ3ivih
+	 WPMPiz2aREjiVbnB8Cl2+MBK3rh6tIGZ+ELVut9+XwrZTML9dWUznMg5xVI/ECH18ny44
+	 BRhPeNZfKaSYWpD4gJFdCo82m63Gq3eCTUFiiISy75MbCYuJer+5Ac6C7J7GGGfNjaQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BEE461F000DB;
-	Sun, 20 Dec 2026 07:02:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DD6A61F000DB;
+	Sun, 20 Dec 2026 07:02:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797750160;
-	bh=Dno6YdXon0jNsrWO52jr41oaAToDX2QCmdvC+fBV8no=;
+	s=k20260515; t=1797750167;
+	bh=EDoGPKELBrjjXmAt5YhWl1KjRqEHm9HW5lJDRGwefDk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=IKcZgd0516bjDTqsFBhLosBdJ1y3cODmqlxZwErwA4QfS9aZMSEId2xVNQwObrwx9
-	 Z2J0QUP6xQC0I5jj6ogFwNZupTcdfZEjRRmqRt72DGNIbrshfAhelGkaH8g69wSrvO
-	 PySxylQxOW7wO4CZTJKMcbBoBRupT5rUoPD8Q6QLPz9fEDPdqADLTpH1XEJJSzYiGY
-	 MNWIgVxUBcwxH9Zu9yisazpPxG7Q0YytBtbVca/DLuFX0a0yhoNpdHezrfT6yHzFs9
-	 fg8TcJSzW/MtCTvIRWU8mSJfXe0keq09nquXur0oQiYJFaeav6nIYmaXm2pMjkv3wZ
-	 Zwj2CCndqXVMw==
+	b=bUluj8tQdDbZHCklmFinKYfU9j3/80u/7QoLC6xjgTZKTn80HxzFoxqk8AsYq4O5e
+	 7g+lnb+nw93tK1yKTLPgeTm+r6rHOGn231PQfhni8Ss8BiP+jOlHHjggUaEcABxTPt
+	 tpgv+qEBg237h4cmoDGgbeDgHIhdWmq1FHKdF0Q9lyQhbLg1ptNbxDc2pHCu4oYlVq
+	 jb3Bz/d27ynFCSxWadNgi+lEmk/iPtl0b39bWl8eDMCrY4QAhdnx8u2I5PXSfD9ypx
+	 Cmrr/WFkqL+7jipmzGiPML54CLeohD4bSlPUi6b12ow6OvR6Q0FH+TwMk7Tcl94PVk
+	 3rCGK21zc5bGQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 49B2A55B62;
-	Sun, 20 Dec 2026 07:02:39 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E38B755B8A;
+	Sun, 20 Dec 2026 07:02:41 +0000 (UTC)
 From: Yuugo Yoneda via B4 Relay <devnull+yogo.0917.sabu.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 16:02:32 +0900
-Subject: [PATCH RFC v4 02/13] dt-bindings: arm: add SiRF AT550 and Yupiteru
- YPL514si
+Date: Sun, 20 Dec 2026 16:02:43 +0900
+Subject: [PATCH RFC v4 13/13] ARM: configs: add at550_defconfig
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-at550-rfc-v1-v4-2-15a6f2a10d4e@gmail.com>
+Message-Id: <20261220-at550-rfc-v1-v4-13-15a6f2a10d4e@gmail.com>
 References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
 In-Reply-To: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
 To: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
@@ -103,11 +102,11 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev, 
  Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797750156; l=1613;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797750156; l=2043;
  i=yogo.0917.sabu@gmail.com; s=ypl514-20261117; h=from:subject:message-id;
- bh=oTWW7C8LNvrBLMu+SxYnhZaZqTkEn0NaUocQIPGH7ho=;
- b=2wFatadIo71sSELDPEDrcaU/gzGbS5S4zr8LQLqOWnkWn8rp6mspnnUHqw4vHrvxRUlhHJnFx
- 8dB6QdDZQ44Dy4YNgOPR5X1ec+N256v+vTsOgSBCnweyk1HUXYZLk1n
+ bh=pMke0imoJchV0ULfBw7Dw5Vuko1MgRapuxPRcWPCC48=;
+ b=erdiTGjaN1mTpNDmMtpJU8LQbOAduTICiD+x+EpB99S59eHbP4lpAr3ILrr4x32bN0UkpVc8w
+ mHuNlOqjMBwAoX1q2rugTXzW4nY/QeavXTUYrfexjCtIndRveX3zSXJ
 X-Developer-Key: i=yogo.0917.sabu@gmail.com; a=ed25519;
  pk=TIQ8Tk4xQrxyn8rmk3GI2f5qg/kO6g2KZm7YOOyBHeg=
 X-Endpoint-Received: by B4 Relay for
@@ -118,60 +117,70 @@ Content-Transfer-Encoding: 7bit
 
 From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 
-Add the Devicetree binding schema for the SiRF AT550 SoC and the
-Yupiteru YPL514si board, and create the SIRF AT550 PLATFORM MAINTAINERS
-entry.
+Add a minimal defconfig for the SiRF AT550 / YPL514si enabling
+ARCH_MULTI_V6, ARCH_AT550, FB_SIMPLE, TOUCHSCREEN_AT550,
+MMC_SDHCI_AT550, and VFAT/initramfs support while disabling
+ARCH_MULTI_V7 and unvalidated SUSPEND.
 
 Signed-off-by: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 ---
- .../devicetree/bindings/arm/sirf,at550.yaml        | 22 ++++++++++++++++++++++
- MAINTAINERS                                        |  5 +++++
- 2 files changed, 27 insertions(+)
+ MAINTAINERS                      |  1 +
+ arch/arm/configs/at550_defconfig | 35 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 36 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/sirf,at550.yaml b/Documentation/devicetree/bindings/arm/sirf,at550.yaml
-new file mode 100644
-index 000000000..0234324e2
---- /dev/null
-+++ b/Documentation/devicetree/bindings/arm/sirf,at550.yaml
-@@ -0,0 +1,22 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/arm/sirf,at550.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: SiRF AT550 platforms
-+
-+maintainers:
-+  - Yuugo Yoneda <yogo.0917.sabu@gmail.com>
-+
-+properties:
-+  $nodename:
-+    const: '/'
-+  compatible:
-+    items:
-+      - const: yupiteru,ypl514si
-+      - const: sirf,at550
-+
-+additionalProperties: true
-+
-+...
 diff --git a/MAINTAINERS b/MAINTAINERS
-index d73899016..a825b3bae 100644
+index c6f0f3fb6..d5a7e78ff 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -25847,6 +25847,11 @@ F:	drivers/gpio/gpio-siox.c
- F:	drivers/siox/*
- F:	include/trace/events/siox.h
- 
-+SIRF AT550 PLATFORM
-+M:	Yuugo Yoneda <yogo.0917.sabu@gmail.com>
-+S:	Odd Fixes
-+F:	Documentation/devicetree/bindings/arm/sirf,at550.yaml
-+
- SIS 190 ETHERNET DRIVER
- M:	Francois Romieu <romieu@fr.zoreil.com>
- L:	netdev@vger.kernel.org
+@@ -25857,6 +25857,7 @@ F:	Documentation/devicetree/bindings/interrupt-controller/sirf,at550-intc.yaml
+ F:	Documentation/devicetree/bindings/mmc/sirf,at550-sdhci.yaml
+ F:	Documentation/devicetree/bindings/timer/sirf,at550-timer.yaml
+ F:	arch/arm/boot/dts/sirf/at550*
++F:	arch/arm/configs/at550_defconfig
+ F:	arch/arm/mach-at550/
+ F:	drivers/clocksource/timer-at550.c
+ F:	drivers/input/touchscreen/at550-ts.c
+diff --git a/arch/arm/configs/at550_defconfig b/arch/arm/configs/at550_defconfig
+new file mode 100644
+index 000000000..95d32f2c9
+--- /dev/null
++++ b/arch/arm/configs/at550_defconfig
+@@ -0,0 +1,35 @@
++# CONFIG_LOCALVERSION_AUTO is not set
++CONFIG_SYSVIPC=y
++CONFIG_NO_HZ_IDLE=y
++CONFIG_HIGH_RES_TIMERS=y
++CONFIG_BLK_DEV_INITRD=y
++CONFIG_ARCH_MULTI_V6=y
++# CONFIG_ARCH_MULTI_V7 is not set
++CONFIG_ARCH_AT550=y
++# CONFIG_SUSPEND is not set
++CONFIG_MODULES=y
++CONFIG_MODULE_UNLOAD=y
++CONFIG_PARTITION_ADVANCED=y
++CONFIG_NET=y
++CONFIG_UNIX=y
++CONFIG_DEVTMPFS=y
++CONFIG_DEVTMPFS_MOUNT=y
++CONFIG_INPUT_EVDEV=y
++# CONFIG_INPUT_KEYBOARD is not set
++# CONFIG_INPUT_MOUSE is not set
++CONFIG_INPUT_TOUCHSCREEN=y
++CONFIG_TOUCHSCREEN_AT550=y
++CONFIG_FB=y
++CONFIG_FB_SIMPLE=y
++CONFIG_FRAMEBUFFER_CONSOLE=y
++CONFIG_MMC=y
++CONFIG_MMC_SDHCI=y
++CONFIG_MMC_SDHCI_PLTFM=y
++CONFIG_MMC_SDHCI_AT550=y
++CONFIG_VFAT_FS=y
++CONFIG_TMPFS=y
++CONFIG_NLS_CODEPAGE_437=y
++CONFIG_NLS_ISO8859_1=y
++CONFIG_NLS_UTF8=y
++CONFIG_FONTS=y
++CONFIG_FONT_8x8=y
 
 -- 
 2.56.1
