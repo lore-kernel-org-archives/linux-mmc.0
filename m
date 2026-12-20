@@ -1,96 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787404;
-	b=iU5Bify8s1XXen160akvXXCSnc1HHSb+yf4IeJTCtDzonZE8S5P/gtVkgUrTjs1s1tJ8
-	 EAChx+oeFrjkqy+ZClYYnYCQir7THeF2+02aAW42PQmn5oHS6bzDtR1/ppYcc65X2Ky/R
-	 KLagZjIu7F9xzqnL4c18L2vdj56DnGCIlhbSv4G7Ic95kaxUPLJZbZQNb+3m7KPi3jhgU
-	 uWjHNfK5JqFlKJcbEyLcW+wvlw0dfAI9NmCYKc77UXWdQfGq9DWhwoS1kyIm9XLi3lz7h
-	 cRV1+ht4chpKP+xg3iWMRBDxVIAngusGYItd9O5g5p1N8pP3gLJS4Y0oYSisIca1tRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787404;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+upy54kHHYbeCTw6A6O5TIv6jEloCghsDr0TGiGa+0U=;
-	b=giNv+dCDpBHdw4gDgHC1YdaQEplrcCO3M4ajAicWGwBnEsw3fbt4Po0inP7mKcvyHkY4
-	 Pq856I5wtI3PH6boj4t2WaE4C9BICX6qTO1+rxcdL5lazQpNpp2uIxX1fQPbbOSw5bfr/
-	 R+Zguawf/nmrF3nZ6xOB7gKemabToxuO6JQrZ/Tp73eCBYW17JRbZ+BBmemRDSQhNOAQn
-	 DZS0fvdED7O1te6xl3Q/Gb5YmYbV9uAIESrNfdF7telJ2xHph8EclZ7c7KgLxOojVfzwe
-	 yweGYvsRl8Zg1k2XZkagve8mZdHZVT+3M6uVUfO/gGKQiIN2LFN50HtjYy17zAUDDTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pCdmsr3K;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797788171;
+	b=M3m/gTTIU4qNV/s9yGtKUXToYrIMm0IcncUY34mOlE6F4N0e1xdYUq8iKXq7KeNEoIed
+	 JFv7IM7U5Z9elkEJTwYXC77xq+wJ1fQI1Z28PjnYVK4ehGi0x5bC1oYW/1Xf2pQ8EK1Lb
+	 kiTZCOdYW5TscGpcqhm2lxy7ov0eUnv8+Tt8MM42/3GdYWduhY83AwPG2jfQAcKrqldNJ
+	 AT4v3Tkz6Kd6wjpxAzBWu7bsjjpmI+JOr8OURAOomdTGhH3QcYilX0L1ZFA5BAvJ7fIg/
+	 qZGhRUqdVuJgjR3xfXokGXMIlFCehE5biAGNUZIBqKHFtUeR3A/0/XK8yDgk37yAFAg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797788171;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=;
+	b=yKgP6Y/o7b9go4HjxD21972kMsMedbzruxrdBeBqNsSoQIqTVVDMmF/InEV95KoT7iFX
+	 VVvwGc3ferTIXo6tzdPd127AUQpXKbWd7EWoxOPsryRkbKsmFWKx5uyGbsQArRK9d1n85
+	 L4rYzAkV77FK+kkAByt+vMtrHZjWSceJqCPtNZkQNDeeIz5Npmb63maNVtk2GmGltA6zS
+	 /MfYWjMVwFr5Q12XkYUqXGSZItQVm2SSMODng+R1oOXzTozTHn19JftPImj6Wmpkyr8my
+	 jyGGt5f5ZIRVTv8bQ8G+V2anot4qdmIX9HLDec61rPJrxtTIc3A7W9h8uRzkN2RINXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=O0S0nvy7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4CC606A32F
-	for <linux-mmc@vger.kernel.org>; Sun, 20 Dec 2026 17:23:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D4CC606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71D8606A31A;
+	Sun, 20 Dec 2026 17:36:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D71D8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pCdmsr3K
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a456f1491so11009628eec.1
-        for <linux-mmc@vger.kernel.org>; Sun, 20 Dec 2026 09:23:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797787403; x=1798392203; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+upy54kHHYbeCTw6A6O5TIv6jEloCghsDr0TGiGa+0U=;
-        b=pCdmsr3Kx3E9/bjNoqD/x+PjB5BBQM+5zR73ts5wYjLcisMesspRf3mRiMLpUN/GR3
-         ymWAc9yr1KFjpuCnuSOk5ksyudjI5A9t9WUGAxo8Eu5FhOUv27k0DnVVCe/jB1BOU6fq
-         vzA8BYe66nTy/BoxHs4/iWcbmCbx9SMfHmSQuNefc5YbB5zSUIppCPg/BvDGOGpe+J6U
-         e2nnjuX/agz+FCoQFaU+jRLOQ/h2kMN3ncMaLydDHbPy2FS+0TD0YXnXTQSnQBQWGErT
-         eJ6KYPLSy7Jl/FjeYoxunuNI/B0Fxo8Df4x5SbupHuV0R3ZnD7Ciuund5lH5sRspJUFy
-         5PpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797787403; x=1798392203;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+upy54kHHYbeCTw6A6O5TIv6jEloCghsDr0TGiGa+0U=;
-        b=zQUZ7RXwnR7Kg1i7C5w3tLkLJ0Sgsq0eUhfJnBkhguIAi579C8MPQXxRW2FPpg9/UG
-         rvcmizFUg3FF4KT4zNu5lAMaN83H5QhfX8j47YiW1uAmrMFIT0a/1iNj+0wTvwMrb+/N
-         2nVJqYAh5kU/Tb6+fJ2KCNWdup+Py3bG/9axVYALKzdQFh+dhoMgrWgVCrWHtB8pgkQe
-         0SimWfUBKhI/Vy47ZYPMC2dCTdDMaa2+cSO5f6yuCV+oeIo5dsb9903H0JMGVTVFzPU7
-         V5pAfnE4ppnXo3RMwNDsl44rI04YXh+fLUZq+tN67rXEw8ATirMI7Rk3JodjIAppPk8i
-         OccQ==
-X-Forwarded-Encrypted: i=1; AL+hErHQ15J1XxyyG0JFmq/ghflirvTpKHytREzpbbRT/fgMgOkyYGrfXUU3vscQ+OrmopNY0uwYkPpeWSk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPWsDkLV/ppOiN/ldfK8h2pbj28i0Vnn86fNwpdnVT4RHl4UNg
-	5uaQDdZ6/re+8gcp7R4B5hKN8uQdssbYX6DzFROlK/JewoPp2LcRoCw6
-X-Gm-Gg: AZFdTZeMQSsvMSIzC0+l5ksc7mm7kV4vPybKC9cxTORcauvEbwT1XFQ2G45kmYMR0w4
-	kI/V5t727OMLwn6+/Cq4t75NjPhNXal+X1/5chJzRc3azPptZpucr0hBg1H+9Z4L7b/WYmoqsiF
-	OxRRIx3apQ4vIyB1KiFAXCUnQqzv5T8+cujLVEimqdxQwHqckCX0UDCqJHaX8uvxC4i6CEzcwUm
-	J8XymkS6rhrktkYkJnB2ZdIZF+nrPGrPMOSuLuYSwoC+J9sUx0ivEb6LBzyzUF6zQfSr3aQz4oX
-	EIADQDK95kp45JiFikULPlpko4BMaFfAE/e3i3oKHMt3k2hXVBmg2s6VXKO/q9UK9au0iHoLnTt
-	wTdI9hC4G3ixRWZbGGGW7T4+0s/5Y0F7vNAZsxoneCCiC0MID8HmghXHleakwkizmZZCbJrEvY7
-	xTZWfSZvtNpkl2TpAyCT1sBSB8SbHbyRlSaf1Y0kE8EubaEonAoaYgLV/SQOTGueZli0Mkqo73I
-	zU7dZzIPWsdZ5pCl8Cbf7wam6UxzmxQcHKGpV0DjozmzejV1ByUvLXLK/hbhL1ieyCFjWgaBPWw
-	bE/J2bbi+Je9VK2uVW1rjKCejm9U3AU6vRD/q+Fg7yzkv8WKUyi+NhPBTS+A2yU3wer7SuIMdh/
-	Sx/cGqDEs+tUN/nZmaqYCKG0ygmvPGbmXJOCkGIXmkhn8Bp2ec27vIjAAu3dJeVuXb84uJSmcC6
-	/RNh8aKTvAXpKF0xrcV1g1+a2O6JD0/QKzF9dCUCWBvu1dvhI=
-X-Received: by 2002:a05:693c:a797:20b0:38a:b324:3aac with SMTP id 5a478bee46e88-38ab3243d9fmr1784417eec.20.1797787403407;
-        Sun, 20 Dec 2026 09:23:23 -0800 (PST)
-Received: from suraj-HP-Laptop-15s-fq2xxx.tailee6f87.ts.net ([2402:a00:163:3509:b232:720c:7b04:9d59])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm7540243eec.4.2026.12.20.09.23.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 09:23:22 -0800 (PST)
-From: Suraj Sonawane <surajsonawane0215@gmail.com>
-To: linux-wireless@vger.kernel.org
-Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=O0S0nvy7
+ARC-Seal: i=1; a=rsa-sha256; t=1797788059; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=PSyImfMwp4tkwpV13N8luFFxLgcnNLBWv6iM0Lj2n+yB7iTcyAjtfu0kfN+55pmBcGPo4sEKPL8ImSkf3/8C6ahy0rM2/lKgrsH3fejqLy366Gq4jxSxPNFZ4bIOnZD7Cm3+6daKw5HHTdmmyNMxCTEKYLnfUJ3x/N+nTjtSjdY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797788059; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=; 
+	b=SZGbCO6RDzIBQ0XlVTeVI6Pqa422+jP6EtpBzUIJ2V11aCSsMYaoeL5P6b+HpdM+Bqca2qTrHlNxs4/gNoDYyus8srP38EsNTwP1SWjiOpBYmGxPUVnIYEugMHLC/pesbn4bnqQS6Rh0CwP2qHmU9fFSp3P5tKdmI4lsM10wt5Q=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=O0S0nvy70JFu5A/UyZ9XSDbmRgf847IgbBEBc56xT7DAYRRfaMM5EccHpCED0+lNeyfyBsebjTmnhn0N8oYzxSQZD4ckf+YnTyUsAiigzoqYnaM4ggi9yMvqUR9CtNuGa2ZFgCZcZtP7m/FSFkSj72qcebOoTvQA9gOqT3COozU=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797788056371235.60378177604912;
+	Sun, 20 Dec 2026 23:04:16 +0530 (IST)
+Date: Sun, 20 Dec 2026 17:34:06 +0000
+From: Aditya Choudhury <mail@inferno0230.in>
+To: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Wesley Cheng <quic_wcheng@quicinc.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
 	linux-mmc@vger.kernel.org,
-	Suraj Sonawane <surajsonawane0215@gmail.com>
-Subject: [PATCH wireless-next] wifi: brcmfmac: add BCM43756 SDIO support
-Date: Sun, 20 Dec 2026 22:45:39 +0530
-Message-Id: <20261220171539.53547-1-surajsonawane0215@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH v3 00/23] arm64: dts: qcom: Add initial support for
+ Camano and the OnePlus Nord CE 4
+Message-ID: <aygRjl37-fwrckck@inferno0230.in>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -100,129 +102,79 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.758.65
+X-ZohoMailClient: External
 
-The Ampak AP6276S Wi-Fi/BT module is based on the Broadcom BCM43756
-(SDIO device ID 0x02d0:0xaaec). brcmfmac does not know this device ID,
-so the SDIO card enumerates but no driver binds and no wlan interface
-is created.
+On Sun, Dec 20, 2026 at 06:05:56PM +0200, Andrei-Lucian Bogza wrote:
+> Hi Aditya,
+> 
+> I tested v3 on a second SM7550 phone, the Motorola Edge 50 Pro, with a
+> board file on top of camano.dtsi (not posted yet) and your clk v2,
+> pinctrl v4, rpmhpd, interconnect v2, remoteproc v2 and UFS binding v3
+> series, on next-20261210.
+> 
+> It boots to a full userspace from UFS. GCC, RPMh clocks, TCSR, TLMM, PDC,
+> SMMU, IPCC, AOSS, SPMI, SCM, GPI DMA, both BWMONs, cpufreq-hw and both
+> TSENS blocks probe, all eight CPUs come up, USB 2.0 works in peripheral
+> mode, the four remoteprocs boot, and suspend to RAM with an RTC wake-up
+> after 30 s resumes cleanly. I did not test perf, QCE or ICE.
+> 
+> Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
+> 
+> Two things I ran into on this phone. Neither is a bug on the OnePlus:
+> 
+> 1. Node labels. The Motorola bootloader applies a Gunyah device tree
+>    overlay at boot that targets the labels "firmware" and "arch_timer",
+>    and it refuses to start the kernel if they are missing. camano.dtsi
+>    has both nodes without a label. Could you add them?
+> 
+> 	firmware: firmware {
+> 	arch_timer: timer {
+> 
+Nothing in camano.dtsi or the benz dts uses these labels, so I'd
+rather not add them to the SoC dtsi. You can add them from your board
+file instead, that's what qcs8550-ayntec-common.dtsi does for its
+bootloader:
 
-Add support for it on SDIO. The chip is handled like the
-BCM43751/BCM43752 family:
+	/* The arch_timer label is unused here, but is required by ABL to apply a dtbo */
+	arch_timer: timer { };
 
-- add the BRCM_CC_43756_CHIP_ID chip ID and the SDIO device ID 0xaaec
-  (WCC firmware vendor)
-- use RAM base 0x170000, as for the 43751/43752
-- treat it as save/restore capable and set the F2 watermark as for
-  the 43751/43752
-- apply the AOS no-decode workaround used by the 43751/43752
-- load brcm/brcmfmac43756-sdio firmware and the matching CLM blob
+>    The overlay also expects the SCM node to be named "qcom_scm"; I keep
+>    that part in my board file.
+> 
+> 2. Reserved memory. The stock Motorola memory map differs from
+>    camano.dtsi in three places:
+>      - ADSP: 0x2400000 in size on Motorola, 0x2900000 in camano.dtsi
+>      - camera: at 0x9e600000 on Motorola, 0xa1b00000 in camano.dtsi
+>      - rmtfs: allocated dynamically on Motorola, fixed at 0xd4a80000 in
+>        camano.dtsi
+>    I override adsp_mem from the board file and that works, so nothing
+>    needs to change for me. I mention it because these three look like
+>    vendor choices rather than SoC properties.
+> 
+I took these from the downstream sources OnePlus released [1], and made
+a few guesses along the way. I couldn't find a crow devicetree on CLO,
+and OnePlus keeps it in a proprietary/ folder, so I guess Qualcomm never
+made it public. That means I don't have anything to check these values
+against, and your Motorola values are just as valid as the OnePlus ones.
 
-Tested on a Vicharak Axon Mini (QCS6490) with an AP6276S module
-(BCM43756 rev 4), using firmware version 18.36.89 (g82208936),
-FWID 01-f6b86f6c.
+rmtfs isn't in crow-reserved-memory.dtsi at all, downstream just
+allocates it at runtime. I used SM8550 as my reference for most of the
+bring-up, since kalama and crow share the same code downstream, and
+SM8550 gives rmtfs a fixed address instead, so I did the same.
 
-Signed-off-by: Suraj Sonawane <surajsonawane0215@gmail.com>
----
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c     | 1 +
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c       | 2 ++
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c       | 4 ++++
- drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h | 1 +
- include/linux/mmc/sdio_ids.h                                  | 1 +
- 5 files changed, 9 insertions(+)
+If someone from Qualcomm can share the right ADSP and camera values for
+Camano, I'll happily switch to those.
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c
-index c6dd4148a..b87deb2c0 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c
-@@ -1001,6 +1001,7 @@ static const struct sdio_device_id brcmf_sdmmc_ids[] = {
- 	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_4359, WCC),
- 	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_43751, WCC),
- 	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_43752, WCC),
-+	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_43756, WCC),
- 	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_CYPRESS_4373, CYW),
- 	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_CYPRESS_43012, CYW),
- 	BRCMF_SDIO_DEVICE(SDIO_DEVICE_ID_BROADCOM_CYPRESS_89359, CYW),
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c
-index 411188010..01585acbf 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c
-@@ -761,6 +761,7 @@ static u32 brcmf_chip_tcm_rambase(struct brcmf_chip_priv *ci)
- 		return 0x160000;
- 	case BRCM_CC_43751_CHIP_ID:
- 	case BRCM_CC_43752_CHIP_ID:
-+	case BRCM_CC_43756_CHIP_ID:
- 	case BRCM_CC_4377_CHIP_ID:
- 		return 0x170000;
- 	case BRCM_CC_4378_CHIP_ID:
-@@ -1490,6 +1491,7 @@ bool brcmf_chip_sr_capable(struct brcmf_chip *pub)
- 	case BRCM_CC_4359_CHIP_ID:
- 	case BRCM_CC_43751_CHIP_ID:
- 	case BRCM_CC_43752_CHIP_ID:
-+	case BRCM_CC_43756_CHIP_ID:
- 	case CY_CC_43012_CHIP_ID:
- 		addr = CORE_CC_REG(pmu->base, retention_ctl);
- 		reg = chip->ops->read32(chip->ctx, addr);
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-index 72dd43b6f..fdbdcbc83 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-@@ -625,6 +625,7 @@ BRCMF_FW_DEF(4359, "brcmfmac4359-sdio");
- BRCMF_FW_CLM_DEF(4373, "brcmfmac4373-sdio");
- BRCMF_FW_CLM_DEF(43012, "brcmfmac43012-sdio");
- BRCMF_FW_CLM_DEF(43752, "brcmfmac43752-sdio");
-+BRCMF_FW_CLM_DEF(43756, "brcmfmac43756-sdio");
- 
- /* firmware config files */
- MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-sdio.*.txt");
-@@ -657,6 +658,7 @@ static const struct brcmf_firmware_mapping brcmf_sdio_fwnames[] = {
- 	BRCMF_FW_ENTRY(BRCM_CC_4359_CHIP_ID, 0xFFFFFFFF, 4359),
- 	BRCMF_FW_ENTRY(BRCM_CC_43751_CHIP_ID, 0xFFFFFFFF, 43752),
- 	BRCMF_FW_ENTRY(BRCM_CC_43752_CHIP_ID, 0xFFFFFFFF, 43752),
-+	BRCMF_FW_ENTRY(BRCM_CC_43756_CHIP_ID, 0xFFFFFFFF, 43756),
- 	BRCMF_FW_ENTRY(CY_CC_4373_CHIP_ID, 0xFFFFFFFF, 4373),
- 	BRCMF_FW_ENTRY(CY_CC_43012_CHIP_ID, 0xFFFFFFFF, 43012),
- 	BRCMF_FW_ENTRY(CY_CC_43439_CHIP_ID, 0xFFFFFFFF, 43439),
-@@ -3440,6 +3442,7 @@ static bool brcmf_sdio_aos_no_decode(struct brcmf_sdio *bus)
- {
- 	if (bus->ci->chip == BRCM_CC_43751_CHIP_ID ||
- 	    bus->ci->chip == BRCM_CC_43752_CHIP_ID ||
-+	    bus->ci->chip == BRCM_CC_43756_CHIP_ID ||
- 	    bus->ci->chip == CY_CC_43012_CHIP_ID)
- 		return true;
- 	else
-@@ -4292,6 +4295,7 @@ static void brcmf_sdio_firmware_callback(struct device *dev, int err,
- 		switch (sdiod->func1->device) {
- 		case SDIO_DEVICE_ID_BROADCOM_43751:
- 		case SDIO_DEVICE_ID_BROADCOM_43752:
-+		case SDIO_DEVICE_ID_BROADCOM_43756:
- 		case SDIO_DEVICE_ID_BROADCOM_CYPRESS_4373:
- 			brcmf_dbg(INFO, "set F2 watermark to 0x%x*4 bytes\n",
- 				  CY_4373_F2_WATERMARK);
-diff --git a/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h b/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h
-index f749337a0..14d826ffb 100644
---- a/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h
-@@ -54,6 +54,7 @@
- #define BRCM_CC_4371_CHIP_ID		0x4371
- #define BRCM_CC_43751_CHIP_ID		43751
- #define BRCM_CC_43752_CHIP_ID		43752
-+#define BRCM_CC_43756_CHIP_ID		43756
- #define BRCM_CC_4377_CHIP_ID		0x4377
- #define BRCM_CC_4378_CHIP_ID		0x4378
- #define BRCM_CC_4387_CHIP_ID		0x4387
-diff --git a/include/linux/mmc/sdio_ids.h b/include/linux/mmc/sdio_ids.h
-index dfffda3d8..b9f3f2a7c 100644
---- a/include/linux/mmc/sdio_ids.h
-+++ b/include/linux/mmc/sdio_ids.h
-@@ -78,6 +78,7 @@
- #define SDIO_DEVICE_ID_BROADCOM_43455		0xa9bf
- #define SDIO_DEVICE_ID_BROADCOM_43751		0xaae7
- #define SDIO_DEVICE_ID_BROADCOM_43752		0xaae8
-+#define SDIO_DEVICE_ID_BROADCOM_43756		0xaaec
- 
- #define SDIO_VENDOR_ID_CYPRESS			0x04b4
- #define SDIO_DEVICE_ID_BROADCOM_CYPRESS_43439	0xbd3d
--- 
-2.43.0
+[1] https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm7550/blob/4a199997150d767b67508107a2d7490888ceda5e/kernel_platform/qcom/proprietary/devicetree/qcom/crow-reserved-memory.dtsi
+
+> The test setup and this report were prepared with the help of an AI
+> coding assistant (Claude); the results are from the device.
+
+Best Regards,
+Aditya Choudhury
 
