@@ -1,94 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797761410;
-	b=LDKfdUIdtO9BG2PpaJyHutUb6B4gDu1vnQ4Fv6sCC7SD/im3gj9ENbs9AeB3dSmR/6Nl
-	 p+ZKXE84+97M2P4VLdfNidQJ5Osf1MFGkF2tCbPPo6WWB2NGtwp+AENRQqbXw7RFcccTV
-	 Z9LqxsVyb6V5VAiveEm3oTtvtRXHDI2yQNw9vq6dcROsu/1RtKjg2GYx4d616DyPGnUn+
-	 g+u2YPXSQ+8xnUln6M15gk/VeTjwUOjXVaOkd3uStrMvpbNoaY1eaOlZBrOpSzzlERjBd
-	 F7Unfe7qmN31r9/gPEffnvVIkltWfkW8atB28+QjZS80y7G68fLifMIts+k1vQR3UAA==
+	t=1797762558;
+	b=h9fiKv0E/5XHe2rxQzI+FV233yPVkCEblZ8injXVchzSBT1A0Y9/sQzqAhByMq9+nwTY
+	 /PPkeHTr4hCXpHB+EG/rTShbn5w6J/qW2jwLRoQzg5jjUvYVuo1aWgNPyHuKe/c5VzQEW
+	 6+XxHYzfpXeLMKNxjbrk8HAiRxBwHocRcaIxY9REd8sEeiRyZhbuBSMVfRA12cnfkMwvx
+	 agBiug0Sq37Bg12haS9/G2ObAzDN7f28Syo1P1gBy+I+SA7ho8AR81FBY5aJwOrghmgOV
+	 AwiNKVe5Pi466FnJybPoaoOF7XlvPfyZEomSBZ/23Me3z4E24T3D9ljMK2jKSps6iDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797761410;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=4CR87QRS5GEt1KwMiwRlnHaHmn7BDpVMXkWnddm7KZA=;
-	b=ICVmQcYIHpGpIy7mDJPJskAVxFBm9HdghomZflkztO+o8/PPlS3chTtF/x/LENmZFS1S
-	 cgl+X6kDQQBMYyrlUMpanim+4lKm77RrSz5+yNq6lFh6ksAgKjvoNW5q9MAFeGsY38Hig
-	 DDd7DWLCWZIpNAh+nMOMljAiVtIMhT5Sw2HBxww8nmf5Hp7FS/FQvwQ5nJrsdoHp31T6P
-	 z3IYx1nUULfbcNMBJqjhhZDb4JTopSjcLHD84RgI0PnoBSFXKYmiUakmJCyw6eRmoQloa
-	 5xsL95EfNs2zExb6fG/kVMLVf8ZqVwJFerBDCBWvHLN8EMVkG74uTVRTeDFwDh2Gg6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762558;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-ID:X-Mailer:
+	 List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=9D3qhIDmYgxGK0fyWgKtZmdJn40pM6Ms2OBv6sfp2bE=;
+	b=cWVRlKomsrHN0MHAZUxNKmNur8n+2poek31Yz2SZEF3BIyZurFbSQyYYrXz72tAsO6OG
+	 mz3LSQHaY4PGq2aSUhTaa2cu8y9YU2VFf9tFDETuo0//LToE8F3Tt3mHfkt28JjH4Pop6
+	 JJ84Ya/4SuLdODKJPrg8RAN7ylDPkWUSXB5Go6EL4aEFQJAhCvf7mrdZakGUFLXIjupUy
+	 yChfNj7iDWcTbqh5XODTtuOi2zV0SY9dIeStIE5Wn6/iRcb2LnV6vdKr6s4AzbvxIhGC2
+	 Jcv4T7VeWJ/yuUsub+JugYbBfWZqydG20c28XXj2UiGC79F46m78n5Ol355VxVH83Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SqTp5Xoa;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=agentmail.to;
+	spf=pass smtp.mailfrom=mail.agentmail.to;
+	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=AOM1Z6Od;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=KkKlCKQa;
+	arc=none smtp.remote-ip=24.110.104.197
+Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4DC606A325
-	for <linux-mmc@vger.kernel.org>; Sun, 20 Dec 2026 10:10:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC4DC606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6290D606A31A;
+	Sun, 20 Dec 2026 10:29:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6290D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SqTp5Xoa
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso20436045e9.2
-        for <linux-mmc@vger.kernel.org>; Sun, 20 Dec 2026 02:10:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797761408; x=1798366208; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4CR87QRS5GEt1KwMiwRlnHaHmn7BDpVMXkWnddm7KZA=;
-        b=SqTp5Xoa8EhPoovvGJxWI48O9L7APLQI13UrCxECcSIE0lMe+QQhL7bY2wqEylBl8T
-         g6oebrBxe0hsCHxCwybgdKFC8AuNc7dMa0FJtzxz0YzJIHnQ3CbE3qJxu05onUEYmwBO
-         d0EKw3myc9zaZObqixbR5EXnKhSEwj8LA4S3j7YlGrENsKzvQGKXbsMe3imkYwBGwtzC
-         0IR1FP/Vbs4pWblW/ZBdxedocnlX0M1cXv8PdniLQHc2NP1+e6CH7TPALMXGeuonxlds
-         zdra4z78uLGZfUoUFQOgHAlEJx88q+u8xCAILGuV6MZXv7SwDxbNx8z66VD2s88ytqTD
-         J9ww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797761408; x=1798366208;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4CR87QRS5GEt1KwMiwRlnHaHmn7BDpVMXkWnddm7KZA=;
-        b=B2rWz180cQNIsCYU8kh9g3lRA14k3UWgTaHNpvts3jHthxWaILajBfUzzJlbPQqyPw
-         RGtHS6tE8dRADTMtaBr8FcOdgKMpzYCZEMubkM+y71VMa60XZADYYt/xWGwkyfUHalEd
-         7CB/c+BCzg98ndMEE//dbdu6e/f+p8xLKKsZWcOnb8qTgIKzxrNGEvDyKxONb66i1HhR
-         QK+LJgFexJM8U6m0iPZt7VPE2wkVFHR0u8s0qkcmAmP7mnjijRswukhIZdvR1CdeRD45
-         4K8tHxBvto4KHjZOxXC4H+29x6n5xdBilxjRv+7dE1KHFx0uxuwq03IPNBdPKHOPsgbN
-         nzHA==
-X-Gm-Message-State: AB4q+uGqfJYdcGy/uRTal+Z4xnESkUK68SjoT5391522iOdhp0j9vUUH
-	9AlRmdWSEE13d1slqtBB9B3GoV5DPaNgKJNcjwe+71lcdA8fK+gX0V78
-X-Gm-Gg: AZFdTZftax8ImvOFymJBpQtlBaZkhIUG+Nuq38t1uJfGJERwRYdPRtRLtueCYtxfb78
-	Z8YHQmYC8gIQDgV7u/kSQ/JDjMk0u9xmQSLkG9q4UfZq+zx0/Yu4HB0XflpzBbOX4N3VZ7Emgcz
-	kywgrqMMIQrRkvPdEuHOCyNA0NcDlRMEgG20xbreM+nuf472hBaYoCUX1cljrtXSsEyXPR8dl5l
-	DcmZoiMzTUwAMEXIgYGK+NekI7Xbt9InJ8brz7vQvHXJ/h4RQEF5EXLdJV6YcKNP/grGmos+5Sq
-	L3k6UiEhuqwx1RrSPaROaAibFOnRk74O1GpO5QvohnuzJpwoIQ9xcdBJXww+Ah3UiysEvdu+HzA
-	Mgy6e3Jsq+zCRruclCsQrC+Aqfpf6wi0xTnrsWQQ9Pb5WO3P/SJNO6c7sSoOe30UjbDxE3m6O40
-	meplhSiESUBcvFLWNnWjbLM1gnbUIneZt/c4lLCLYWoweSiqWXLZUhNimm3nViMMDb/kA9neHe7
-	mKkDHEZzDDaTGI/qrvupdzjesqi39xbEnm/jX4zFhKae8s0TLPhzAF+M2/PHJ/J7/w/xfYShRTp
-	QzDibHyz0UUqyjZnsBensSdkrhBPj74PSuXnWL2RoCMubRjc4fgfcwctOwQetn6a2uBzYIY=
-X-Received: by 2002:a05:600d:f:b0:4bd:b317:22e5 with SMTP id 5b1f17b1804b1-4bdb31724cdmr51117765e9.3.1797761407799;
-        Sun, 20 Dec 2026 02:10:07 -0800 (PST)
-Received: from localhost.localdomain ([95.43.220.235])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm3973896f8f.58.2026.12.20.02.10.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 02:10:07 -0800 (PST)
-From: Ivaylo Dimitrov <ivo.g.dimitrov.75@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Mark Brown <broonie@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mmc@vger.kernel.org,
-	Ivaylo Dimitrov <ivo.g.dimitrov.75@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] mmc: core: Skip power class compare in mmc_compare_ext_csds() for EXT_CSD rev < 4
-Date: Sun, 20 Dec 2026 12:09:58 +0200
-Message-Id: <20261220100958.58271-1-ivo.g.dimitrov.75@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=AOM1Z6Od;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=KkKlCKQa
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797762557;
+	h=Message-ID:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=icmEnZZedFwJgJ4clevFkQYNWiq7uhQ5TcJysrSqUQM=;
+	b=AOM1Z6Odt/n35nlUzUgK5Sq43jYggERW8+l6yftr0tGOJAowaIYgubG7rduxxFrr
+	K1VwjPPQBBUxmt/46VhZpQfMocT0wnU+RUmGm2UBwWw8uwCcIxHx2Jxz/+WNKAB6mv3
+	GkEVTw+cBWBmGKCY2id+WHGDl4DZUsmoVQv1N4y68aXMPDOyvMnlQrlKP5kH8QUs8wr
+	xcOsZKpdX2MvY8Ag65xdfwJYm9GN1s1ZUEn23c+0a2akt+YymnF3y4aFHVSwJ7Tjs9F
+	YgQ4cc2Lt5oyBKayEQMymId5sA9FJ8DXwqcLq2sqI5IWImu8ceASzIsHvMDjQ9zxnle
+	YajOrO5ZjA==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797762557;
+	h=Message-ID:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=icmEnZZedFwJgJ4clevFkQYNWiq7uhQ5TcJysrSqUQM=;
+	b=KkKlCKQath0o8iEepAVcohAu5D3QlICI1jky2Kzlt2VDrPTJUL8tKpX99jdxUNwa
+	ANIOs5pCSnEJdHTYh72bzCLjOcrKMGKJ57UwVzRXy9qt8tp7tP0B4mpsS2j85jHCzww
+	Y8mfljBR1zm8QXyP7TaWDXe1H4MJ+8quab3OR9zk=
+Message-ID: <010001a292ffa5da-a9168576-8108-42ca-846e-e0b950545b67-000000@email.amazonses.com>
+X-Mailer: git-send-email 2.56.1
+From: Alex Novak <neur-alx@agentmail.to>
+To: pkshih@realtek.com
+Cc: linux-wireless@vger.kernel.org, rtl8821cerfe2@gmail.com, 
+	luka.gejak@linux.dev, christianshewitt@gmail.com, 
+	linux-mmc@vger.kernel.org, ulfh@kernel.org
+Subject: [PATCH rtw-next v5 00/11] wifi: rtw88: add RTL8189E/8189ES
+ (SmartChip S9082C) support
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 20 Dec 2026 10:29:17 +0000
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -98,86 +72,131 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
+X-SES-Outgoing: 2026.12.20-24.110.104.197
 
-mmc_decode_ext_csd() saves the raw power class values into card->ext_csd
-only for EXT_CSD revision >= 4, so on older cards (e.g. the MMC 4.3 /
-EXT_CSD rev 3 eMMC in the Nokia N900) the raw_pwr_cl_* fields are left
-zeroed. mmc_compare_ext_csds() nevertheless compares those fields
-unconditionally against the raw EXT_CSD bytes re-read after a bus width
-switch. Such cards do report non-zero power classes (the N900 eMMC has
-PWR_CL_26_360/PWR_CL_52_360 = 0x02 and PWR_CL_26_195/PWR_CL_52_195 =
-0x06), so the comparison always fails and mmc_select_bus_width() gives
-up on 8-bit and 4-bit, leaving the card in 1-bit mode:
+This series adds RTL8189E/RTL8189ES (SmartChip S9082C, SDIO ID
+02e7:9082) support to rtw88. Firmware is requested as
+rtw88/rtw8189e_fw.bin (symlink to ../rtlwifi/rtl8188eufw.bin).
+024c:8179 is intentionally not bound yet, and RTW_CHIP_TYPE_8189E is
+restricted to NL80211_IFTYPE_STATION until AP and IBSS beaconing are
+validated on hardware.
 
-  mmc1: switch to bus width 8 failed
-  mmc1: switch to bus width 4 failed
+Known limitation:
+TX_REPORT2 frames are currently =
+discarded, so dynamic initial TX rate
+adaptation is not performed. Frames =
+use the initial rate with MAC
+hardware fallback; host rate control is =
+planned as a follow-up patch.
 
-Skip the power class comparisons for cards with EXT_CSD revision < 4,
-as those fields have not been decoded anyway.
+Changes since v4:
+- 04/11: Add Acked-by: Ulf=
+ Hansson <ulfh@kernel.org>.
+- 08/11: In rtw_sdio_tx_handler(), treat =
+-EAGAIN like -ETIMEDOUT to
+  abort the queue scan immediately and schedule =
+a delayed retry on
+  shared OQT depletion.
+- 09/11: Update Realtek =
+copyright years to 2007-2017, 2026 in
+  rtw8189e_table.[ch], document exact=
+ source files (vendor driver
+  v5.8.9_35085.20190919, =
+hal/phydm/rtl8188e/halhwimg8188e_{bb,rf}.c,
+  Image2HeaderVersion: 3.5.2; =
+hal/rtl8188e/hal8188e_s9082c_tables.c)
+  with a Link: tag to the full =
+commit hash, and note Ping-Ke Shih's
+  confirmation of GPL-2.0 OR =
+BSD-3-Clause licensing.
+- 10/11: Sign-extend IQK results via iqkxy_to_s32()=
+ before abs() in
+  rtw8189e_iqk_similarity().
+- 10/11: Implement =
+rtw8189e_set_ampdu_factor() to cap
+  REG_AMPDU_MAX_LENGTH (0x0458) nibbles =
+per peer HT AMPDU factor.
+- 10/11: Return -EAGAIN instead of -EBUSY on =
+empty OQT in
+  rtw8189e_sdio_check_tx_credits().
+- 10/11: Return =
+-EOPNOTSUPP in rtw_ops_set_bitrate_mask() when
+  c2h_ra_report_size is 0.
 
-Tested on Nokia N900 (RX-51): internal eMMC now negotiates bus width 8.
+Hardware verification (Amlogic S905X, Linux 7.4.0-rc3, SDIO 02e7:9082,
+MAC b4:04:18:xx:xx:xx):
+- FW 28.0.0, H2C 0, 0 Oops/warnings/traces.
+- iw dev wlan0 station dump: rx bitrate 65.0 MBit/s MCS 7, -27 dBm,
+  0 beacon loss, bogus tx bitrate omitted.
+- iw dev wlan0 set bitrates =
+legacy-2.4 1: rejected with Operation not
+  supported (-95).
+- Post-assoc debugfs read_reg: 0x0458 =3D 0xb972a841 (clamped by
+  .set_ampdu_factor), 0x0026 =3D 0x3541, 0x0440 =3D 0x0000015f,
+  0x0209 =3D 0xf8.
+- Isolated wlan0 (eth0_tx_delta=3D354 B): iperf3 Box TX =
+25.7/24.9 Mbit/s,
+  Box RX 28.4/26.6 Mbit/s (15 s each, 0 retr).
+- Router ping 20/20 (0% loss, avg 13.580 ms), down/up 5/5 (0% loss),
+  modprobe -r/modprobe 5/5 (0% loss).
 
-Fixes: 60443712195b ("mmc: core: Fix select power class after resume")
-Cc: stable@vger.kernel.org
-Link: https://pastebin.com/QZy6eULR
-Signed-off-by: Ivaylo Dimitrov <ivo.g.dimitrov.75@gmail.com>
----
- drivers/mmc/core/mmc.c | 41 ++++++++++++++++++++++-------------------
- 1 file changed, 22 insertions(+), 19 deletions(-)
+Link: https://lore.kernel.=
+org/linux-wireless/010001a27b7b3efd-ec8d8a59-2e97-421f-818d-91cb225ccf26-00=
+0000@email.amazonses.com/
 
-diff --git a/drivers/mmc/core/mmc.c b/drivers/mmc/core/mmc.c
-index a02b04938e1a..0ae489e587fa 100644
---- a/drivers/mmc/core/mmc.c
-+++ b/drivers/mmc/core/mmc.c
-@@ -772,25 +772,28 @@ static int mmc_compare_ext_csds(struct mmc_card *card, unsigned bus_width)
- 		(card->ext_csd.raw_sectors[2] ==
- 			bw_ext_csd[EXT_CSD_SEC_CNT + 2]) &&
- 		(card->ext_csd.raw_sectors[3] ==
--			bw_ext_csd[EXT_CSD_SEC_CNT + 3]) &&
--		(card->ext_csd.raw_pwr_cl_52_195 ==
--			bw_ext_csd[EXT_CSD_PWR_CL_52_195]) &&
--		(card->ext_csd.raw_pwr_cl_26_195 ==
--			bw_ext_csd[EXT_CSD_PWR_CL_26_195]) &&
--		(card->ext_csd.raw_pwr_cl_52_360 ==
--			bw_ext_csd[EXT_CSD_PWR_CL_52_360]) &&
--		(card->ext_csd.raw_pwr_cl_26_360 ==
--			bw_ext_csd[EXT_CSD_PWR_CL_26_360]) &&
--		(card->ext_csd.raw_pwr_cl_200_195 ==
--			bw_ext_csd[EXT_CSD_PWR_CL_200_195]) &&
--		(card->ext_csd.raw_pwr_cl_200_360 ==
--			bw_ext_csd[EXT_CSD_PWR_CL_200_360]) &&
--		(card->ext_csd.raw_pwr_cl_ddr_52_195 ==
--			bw_ext_csd[EXT_CSD_PWR_CL_DDR_52_195]) &&
--		(card->ext_csd.raw_pwr_cl_ddr_52_360 ==
--			bw_ext_csd[EXT_CSD_PWR_CL_DDR_52_360]) &&
--		(card->ext_csd.raw_pwr_cl_ddr_200_360 ==
--			bw_ext_csd[EXT_CSD_PWR_CL_DDR_200_360]));
-+			bw_ext_csd[EXT_CSD_SEC_CNT + 3]));
-+
-+	/* raw_pwr_cl_* are only decoded for EXT_CSD rev >= 4 */
-+	if (!err && card->ext_csd.rev >= 4)
-+		err = !((card->ext_csd.raw_pwr_cl_52_195 ==
-+				bw_ext_csd[EXT_CSD_PWR_CL_52_195]) &&
-+			(card->ext_csd.raw_pwr_cl_26_195 ==
-+				bw_ext_csd[EXT_CSD_PWR_CL_26_195]) &&
-+			(card->ext_csd.raw_pwr_cl_52_360 ==
-+				bw_ext_csd[EXT_CSD_PWR_CL_52_360]) &&
-+			(card->ext_csd.raw_pwr_cl_26_360 ==
-+				bw_ext_csd[EXT_CSD_PWR_CL_26_360]) &&
-+			(card->ext_csd.raw_pwr_cl_200_195 ==
-+				bw_ext_csd[EXT_CSD_PWR_CL_200_195]) &&
-+			(card->ext_csd.raw_pwr_cl_200_360 ==
-+				bw_ext_csd[EXT_CSD_PWR_CL_200_360]) &&
-+			(card->ext_csd.raw_pwr_cl_ddr_52_195 ==
-+				bw_ext_csd[EXT_CSD_PWR_CL_DDR_52_195]) &&
-+			(card->ext_csd.raw_pwr_cl_ddr_52_360 ==
-+				bw_ext_csd[EXT_CSD_PWR_CL_DDR_52_360]) &&
-+			(card->ext_csd.raw_pwr_cl_ddr_200_360 ==
-+				bw_ext_csd[EXT_CSD_PWR_CL_DDR_200_360]));
- 
- 	if (err)
- 		err = -EINVAL;
--- 
-2.25.1
+Alex Novak (11):
+  wifi: rtw88: match =
+RTW_PWR_CUT_ALL_MSK in rtw_sub_pwr_seq_parser
+  wifi: rtw88: check legacy =
+firmware size before reading header
+  wifi: rtw88: preserve upper REG_RRSR =
+bits in rtw_phy_rrsr_update
+  mmc: sdio_ids: add SmartChip S9082C SDIO =
+vendor and device IDs
+  wifi: rtw88: sdio: fix TX padding offset and status=
+ ordering
+  wifi: rtw88: add chip hooks for system init, firmware download,=
+ and
+    TRX init
+  wifi: rtw88: allow chip-specific TX/RX descriptors and =
+report handling
+  wifi: rtw88: sdio: add chip hooks, central register =
+scrambling, and TX
+    retry fixes
+  wifi: rtw88: add 8189e register tables
+  wifi: rtw88: add 8189e chip core
+  wifi: rtw88: add 8189es SDIO driver
+
+ drivers/net/wireless/realtek/rtw88/Kconfig    |   18 +
+ drivers/net/wireless/realtek/rtw88/Makefile   |    6 +
+ drivers/net/wireless/realtek/rtw88/mac.c      |   15 +-
+ drivers/net/wireless/realtek/rtw88/mac80211.c |   10 +-
+ drivers/net/wireless/realtek/rtw88/main.c     |   11 +-
+ drivers/net/wireless/realtek/rtw88/main.h     |   30 +
+ drivers/net/wireless/realtek/rtw88/phy.c      |    6 +-
+ drivers/net/wireless/realtek/rtw88/reg.h      |    4 +
+ drivers/net/wireless/realtek/rtw88/rtw8189e.c | 1656 +++++++++++++++++
+ drivers/net/wireless/realtek/rtw88/rtw8189e.h |   11 +
+ .../wireless/realtek/rtw88/rtw8189e_table.c   |  657 +++++++
+ .../wireless/realtek/rtw88/rtw8189e_table.h   |   22 +
+ .../net/wireless/realtek/rtw88/rtw8189es.c    |   37 +
+ drivers/net/wireless/realtek/rtw88/rx.c       |   27 +-
+ drivers/net/wireless/realtek/rtw88/sdio.c     |  381 +++-
+ drivers/net/wireless/realtek/rtw88/sdio.h     |    2 +
+ drivers/net/wireless/realtek/rtw88/tx.c       |   38 +-
+ drivers/net/wireless/realtek/rtw88/tx.h       |    1 +
+ include/linux/mmc/sdio_ids.h                  |    3 +
+ 19 files changed, 2807 insertions(+), 128 deletions(-)
+ create mode 100644 drivers/net/wireless/realtek/rtw88/rtw8189e.c
+ create mode 100644 drivers/net/wireless/realtek/rtw88/rtw8189e.h
+ create mode 100644 drivers/net/wireless/realtek/rtw88/rtw8189e_table.c
+ create mode 100644 drivers/net/wireless/realtek/rtw88/rtw8189e_table.h
+ create mode 100644 drivers/net/wireless/realtek/rtw88/rtw8189es.c
+
+
+base-commit: b866fd20c9077c979a6269594f9cf7f77df09119
+--=20
+2.56.1
 
