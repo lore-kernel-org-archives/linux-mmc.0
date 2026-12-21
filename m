@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857537;
-	b=t/2li0WT76rS4+OZ2tBnkfLk3c8Blm69aMNTp7rDMnjtSl0fo/YoP6XqnSxP/wEG2Rgh
-	 /MwvUnQ08FuDppMfDFW/okCU5ZP7TiDFmNS1JvUHRSZsPgVXmJblub9ra5njvsPXIad7G
-	 XsgoUkKKSPlOORCCxBrGIYApcmtA4UdEAN1FUWlvVlvE/5hdmA4KT/ik9SlIHHyVCYCM+
-	 rhX9432MyaUCg+aSAnT3UH5U8zVaG6lny3gI53s5+Om/coyNe0XHmLgvwyJelj8upEjgp
-	 Ilp9i6gwVXE17mcWZg/o2YZ53CqdwG64aP6Lo/mz217METe/T/mX/fkwpPCl6zEoF/g==
+	t=1797858402;
+	b=s6Fijb7GLdRDSLMk5l5JP6qEgaPeOPXYa7QyyxIt4KE0WD/k7LW3IY2EZNf41PuGAJHa
+	 VvyoFObDRdR3AQHPx5f3B7O29TJQPyIA5rkdr4NKpMwWQIH2L0XRyMOrBGusIYA79i0vk
+	 gWtIjj3S70Tgc5zptdkMNlF1dbld6M8QyZW/VdfARfp2OBpsPI8TI0javFT61SBhIswcl
+	 IRP9ZeGF7GLlq+VyACSq3LP45WlPFamqK0ZmJRZZSRu+gSixagfR8wFIxpDCilUKH6JHn
+	 5/UPwjq3g8NncA4dc7oYtGZvXoXw9dgQe/OyCIjKmkn1E/Jc7objZ+Kx5n61GDRHBpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857537;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QK7XTkIZFkUdqalcUHfDr6bmrk5cxvOC/naEL0hBxto=;
-	b=ntNH44zaJeOUQ6J1DIfUKQ3nrVj9IIyIj9efmbAl8gLCTqgBqR2AI5CR1ZdZiRcdHP28
-	 VARKJolkCwWCTJHMTPMjP9sfRFHw7s+cUMJ4YS4frlr05vFk3KhiPiT/13U2o35TZeoqN
-	 GMuUTgOUVfEqsBTvbfPa2vfuaSkWv727yxk/PfxYBU2cCFXOPbiDLMcSqUhc1eWyNbqGu
-	 2GuIs0OSnHeqjme3OMpD+auywyqPJOD6V4B1AaChda7qYWhkk6NSmLAowKjyWe/D7sA2i
-	 evamUG8pDEI9JJW23ZL9Ft2McRbekqUfcmJfQWJsSHEGSDwXRSzSm69ogY5Qeqz+nuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858402;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+Thu82PIi54+qhnxrYGv8qMJaOxk2Z+rSd9l1sMd9Pw=;
+	b=1pFTyDnvfQQqqIO73t1LOGzHe0RQbuF9ZOz65HR0wcT5Ai3glHW8xrsoVS1TyVd1sD5L
+	 rw1BKH3dTbIKgr2rdezwT8lVjLxw5L7ugZCrN33YRgNkzJ30fUWSADRGtCOGLA+6H8Y99
+	 r9Y+bXnG0L5JFiRJ+4qYlI08EFgfzpAFiO6RqgxDXZIq01NShUaLZHGCGX5tvNssbSprO
+	 qgk8WF2/ZusB+HEBgBiHBWeyfYvwpdKn9w6btu6RYtQMsdCLVBhMoOPwLZegYx/mCjxut
+	 A67s4awhtynuywsA5i9RWttLQnwS+GFPOZnLtpZa+Ff6PoA0KLBZdzgNaKEabAXQvWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VpDv92BO;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31EE8606A31A;
-	Mon, 21 Dec 2026 12:52:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31EE8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VpDv92BO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797857535;
-	bh=+rVVz+cizpHp+IG4g8+Bksmd4VKW6GGdjWQlGtRZPFU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=VpDv92BOCbNc5zs8oKHo5rTDnyNaIPyp+xeuxVBgbU4BMwSjd58vUYkw5MnyM57CW
-	 E9q6re+I/TqjeWc2K0V4j09+pWmznUM3iWEU3ujdagWh42AVhBF/6O7T5IXCh9xzci
-	 LrW+UgtQwQhmMsr1lTk7xGy+TSH9wJUf6r0XUdOb/DZRLdnhf2JctI3MMAN3dZoZLj
-	 NJZAUcUxW24DEhv+fEw0aHt73C2xZMZ3ycc8q0YeE80i5qljNjT8efJo1DCqMUA5Tu
-	 7Pmb0ZDh8stBnQSZBY7mmn2zkhhe3b7BszZHpo9V07tGuDCtVqzOuax2aMvP8BH0+k
-	 WLVqEO99Sab5A==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=szbdd2Pf;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 162C317E0DBE;
-	Mon, 21 Dec 2026 13:52:15 +0100 (CET)
-Message-ID: <718d063d-9eb3-42f6-8a47-57b1a5d6f69c@collabora.com>
-Date: Mon, 21 Dec 2026 13:52:14 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC976606A31A
+	for <linux-mmc@vger.kernel.org>; Mon, 21 Dec 2026 13:06:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC976606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=szbdd2Pf
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ec69f21c42so2981995f8f.2
+        for <linux-mmc@vger.kernel.org>; Mon, 21 Dec 2026 05:06:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797858400; x=1798463200; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+Thu82PIi54+qhnxrYGv8qMJaOxk2Z+rSd9l1sMd9Pw=;
+        b=szbdd2PfDUXvKFMGQa2eqEOCRyp7Q36hA5gwgsfMgMn+igPHd51BkiLT1ptYDVdlCW
+         3+IhxRaTAzRIS0mfX1j/j+U0SNjSsjUR2zVSK3eF+OHbaldY7ks2BmarBwe++3BQn+EM
+         QvbMLbH46DgIlf9VeQ13HBZQuvo+EwPg3tbevbNBuyCFYtsNQ54/QzoFanpzxdOeyPHf
+         jGAiaNugvjABjwg66+TlLcVPPpJYF9PCdHUg8u0j0C6uggB1AcvhtPBIPxy63MkJ4KGO
+         7Zxk5C2PkX4b0BL8uiQ8TUp8mwaaNFjxYRSd6y4fRrt2MOkuat/gs5kjW7PQOcLKlbxp
+         mezg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797858400; x=1798463200;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+Thu82PIi54+qhnxrYGv8qMJaOxk2Z+rSd9l1sMd9Pw=;
+        b=qGNxS1pJ4AAEWnu4s+8EIiOk9orK0C8zv6HRLvKO8hsU4BB2Ch1moCjbfPZsVACLFH
+         m6a/gwMEJaNBpru7gmxQx9WOLtdZ6ZBlygroZCxWemP9tk9HOYe5c1qkO+jeevkZdLhb
+         /AEpzsEaAswJBMa2/Yf4l+N3ui/MI9TBfz2NSWl5GqtK+rmTkZ4MA/URV+d9uQmuhCaU
+         vZQFn8aZfTzouJNQxO5MEnV0yTf+4zwqu8x5bJqwTwZeHZfi0snxppffHh+CVP/k0Mx+
+         g+Co2/p78E1k5ePTIyyx+Q8cipN+rg42OjNskFcktS6/j1SGjAdG0LC6P5sC3nMkaADX
+         70pg==
+X-Forwarded-Encrypted: i=1; AL+hErGZPAKzg8oFkGNbfqvPFMQGGVXG7odVxPR4PwOim7noonwq+p4DSRvnMnLQBbG8m29JYQeAlrc34Dg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKbwQGixQyBH3TKe5Ocd8DbC3GYmtunswMaSc/QmhArdyGF6sL
+	nfZAfWKvqd02/MyuL5BBangzsQrXqIa82akyzn4x70DCx0Mo3T7ODZ3/
+X-Gm-Gg: AZFdTZe2Ko2K7A71gVfScLIODxIAV99nXP7nPFGiDAXe1FNpLsDwVHPaOWQlLyRNh2t
+	M5jfDHPXk8DE0hxmOgtBkysRBmwG42HWLc3NTRHa6zDVTw7g8jc0g1N058YCQCrkWjJi8Bcr6Jp
+	Uyli+64w+ew8FMxdOr3hkYwDdkOKIMY1GmLsutundLXrfOS6C62sFS4BgjgkewN52JJyoiCUI+I
+	Af4RMxQ3EN9OwMARzRVqV1+OW55EAOpzqg7ChTT7eu5fDuZUgGsiNygo4rJX9Dcmo2oFmL4cgn3
+	FBNtwbKCrs82yY+M7E7PWnHRQV1qX1cleOc4YPOW0F9AgFYOFmTsXCncfrOITBzs9Tsld7Vm1ZJ
+	rEZ89MnOj5LJJVhff2l7O89zKE/+SNp1YHlQkaEn7vkHNB9lXc4V9pWksPpnzvwCZvXV8NzNEN0
+	EP4tfvXsGF2cEtmHNkO/tnwnJfSrAoctfnjaJoPFHX444lBfD2eM7mOwqx280sF12zdbMyadgpE
+	OY/L2lYPY+wIF6zcDwlAYSsqvwEIwkaVmksk2UPbTxu0OdfJDtckrR0CSlKx5XFH7/6xYOR/KGi
+	5XvVWDHSzELcvFO/1wArA2516a2pq1D2n55Wbx1UmWdji+GqBTtyk+FLottZYQ==
+X-Received: by 2002:a05:600c:3b86:b0:4bd:c422:c8aa with SMTP id 5b1f17b1804b1-4bdc422cadfmr37264425e9.31.1797858400052;
+        Mon, 21 Dec 2026 05:06:40 -0800 (PST)
+Received: from [192.168.1.10] ([95.43.220.235])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm10278555e9.1.2026.12.21.05.06.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 05:06:39 -0800 (PST)
+Message-ID: <3e758368-87d6-4afa-9f70-48f602ded88f@gmail.com>
+Date: Mon, 21 Dec 2026 15:06:37 +0200
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -62,50 +93,47 @@ List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: mmc: mtk-sd: add mt6572
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Chaotian Jing <chaotian.jing@mediatek.com>, Ulf Hansson
- <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- Wenbin Mei <wenbin.mei@mediatek.com>, linux-mmc@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-References: <20261215-6572-mmc-v1-1-70bebd084917@protonmail.com>
- <54d000a0-8d5b-4b79-8c67-3310b59767bc@collabora.com>
- <z8H_7NNeeshPlh2dI_gORI8dGCSOq3YlBWwlNF7VGMEfz1OWFFzUAP95USwKzye8xPK53kA1k8Z59cLuqEfgOP58v9s4m4jKshEc-reDUcY=@protonmail.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <z8H_7NNeeshPlh2dI_gORI8dGCSOq3YlBWwlNF7VGMEfz1OWFFzUAP95USwKzye8xPK53kA1k8Z59cLuqEfgOP58v9s4m4jKshEc-reDUcY=@protonmail.com>
+Subject: Re: [PATCH] mmc: core: Skip power class compare in
+ mmc_compare_ext_csds() for EXT_CSD rev < 4
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Ulf Hansson <ulfh@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Alex Deucher <alexander.deucher@amd.com>, Mark Brown <broonie@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, linux-mmc@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261220100958.58271-1-ivo.g.dimitrov.75@gmail.com>
+ <2026122125-aftermath-rummage-9de8@gregkh>
+Content-Language: en-GB
+From: Ivaylo Dimitrov <ivo.g.dimitrov.75@gmail.com>
+In-Reply-To: <2026122125-aftermath-rummage-9de8@gregkh>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/21/26 13:04, Roman Vivchar wrote:
-> Hi Angelo,
-> 
-> On Monday, December 21st, 2026 at 1:57 PM, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com> wrote:
-> 
->> On 12/15/26 20:54, Roman Vivchar via B4 Relay wrote:
->>> From: Roman Vivchar <rva333@protonmail.com>
->>>
->>> Add compatible string for the mt6572 MMC that is compatible with the
->>> mt8135 IP, but doesn't have a source_cg clock input.
+
+
+On 21.12.26 г. 12:43 ч., Greg Kroah-Hartman wrote:
+> On Sun, Dec 20, 2026 at 12:09:58PM +0200, Ivaylo Dimitrov wrote:
+>> mmc_decode_ext_csd() saves the raw power class values into card->ext_csd
+>> only for EXT_CSD revision >= 4, so on older cards (e.g. the MMC 4.3 /
+>> EXT_CSD rev 3 eMMC in the Nokia N900) the raw_pwr_cl_* fields are left
+>> zeroed. mmc_compare_ext_csds() nevertheless compares those fields
+>> unconditionally against the raw EXT_CSD bytes re-read after a bus width
+>> switch. Such cards do report non-zero power classes (the N900 eMMC has
+>> PWR_CL_26_360/PWR_CL_52_360 = 0x02 and PWR_CL_26_195/PWR_CL_52_195 =
+>> 0x06), so the comparison always fails and mmc_select_bus_width() gives
+>> up on 8-bit and 4-bit, leaving the card in 1-bit mode:
 >>
->> I bet (and I'm 95% sure) that it does have one and that you did not find it yet :-)
+>>    mmc1: switch to bus width 8 failed
+>>    mmc1: switch to bus width 4 failed
+>>
+>> Skip the power class comparisons for cards with EXT_CSD revision < 4,
+>> as those fields have not been decoded anyway.
+>>
+>> Tested on Nokia N900 (RX-51): internal eMMC now negotiates bus width 8.
+>>
+>> Fixes: 60443712195b ("mmc: core: Fix select power class after resume")
+>> Cc: stable@vger.kernel.org
+>> Link: https://pastebin.com/QZy6eULR
 > 
-> I'm pretty sure it's correct and this SoC has no source_cg. Unlike
-> newer SoCs, topckgen muxes are pure muxes without gate. I have checked
-> a lot of downstream code, but I wasn't able to find any topckgen mux
-> with gate bit.
-> 
->> Please add it along with the other ones that have it as optional - you can thank
->> me later for that :-P
-> 
-> Do you mean add other SoCs in the same series instead of per-SoC patch?
+> Please don't link to unknown things that can change at any point in time.
 
-No, I mean that there's a big section containing lots of SoCs down there, and
-that has source_cg optional (as it has minItems: 2) - add it there.
-
-Cheers,
-Angelo
-
+Shall I re-send with Link: dropped?
