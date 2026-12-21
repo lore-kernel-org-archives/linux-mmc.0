@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873640;
-	b=Df+T7fH6ajP6kdA+oMEw+dG9TSxKTNSwBO+5QDkjpz/lHFQKUIHoR3qrBD76ZgvVzWpu
-	 7kpq1mcDlOznH9huO5UHupB+RtOVbnyQqsVo9jwyVjpEVti8LKdtyxSxXbzXZPkXcxWRL
-	 RnsMj6NYvhgd4w4Dk6L6oocd6vo1B+kXvfnG2GBW3sw90E/kMMnw70D5Jf8Lwg1D4Hh4k
-	 NieTg+fIm7p0+A0miPDE2QbcgFIcdPYL7yKYMMXRETQ5fSEIMai1BzvFGDCahvQAjDgCI
-	 sgJUypJT+6fwWhlSUixtYdoWQAXURlMOItT0o02qa3zuysrycNiiT/bCeZVG5TFTYIg==
+	t=1797873708;
+	b=qOpiRe65y5sgPpe2jaOMKy4jxxh7j0vwrsC/2nVhijvuFmuz3sDXZgLvG2MfnPutExBN
+	 UaITSOOtBu6WSgD5nWfg0digTNeNSpw99A6WU3rXFcsJ/4gKH46ppJbNsSA6AVQEsQ2ZV
+	 XYNfd7CITH5FgsddLIn0LvDeQ5rx7QbfsgUlYCUUGbnxdaUhQ0McW/1x6hsZcdEsdBV7x
+	 Tn64I0afCyMMZs3toBzCm3B9CLAAnMci64yNeuBT0nw+0UHSpQj1WbEn2OOk5wu3lCQx0
+	 azlI3q3u/MDFHA5hchimFQE1Iu8IvP74uEHMZD6xHOeLz6W6bZ+0eBRjhEuynD2m4CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873708;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=L77loDlRFGVgSNjARhZ7kMnzYPnAJdtsq7KOVSnHFec=;
-	b=geG+LsqRmod9QkWKN/HnHytlojPa4+dCKXM+xT9vIPIm5w85iV7AXcot3rpbU0h0Yy8K
-	 BTLqOVGgv39YX8nQN6ZsTPP9Jd23idqIVcCof/yuuJUxMvqZTR4uV4tT7/ahe1rmax2No
-	 V2uKD7BhTXW0z/MQWVamK358nyWy/k1HFDuKoHZrMXYMuSIf1SAji9fhsLV8g7YdE98AY
-	 /LnH159sG6dybrF8PW5E+wPDoGrDIRKJbQTtnj3SaafXbEKh0QY2n3lB4AsSHNnG7H/K9
-	 Tl2GTuZEyedGuK/XxAuc886eosw8b06p+3eVK8rDYLhH56lDkToa+qJzsg4mK0O0W6w==
+	bh=noxK7hxhpd/9+hnencMuxD49KMfOwZjoir3PmbkJKQg=;
+	b=JiilY9X4jDaTg/Q9a4xIGJ4vtUgw/z81XIjQVK/sRas6dcG8n5XXe/PN26okvmcQyZ6t
+	 udq3FIxLWUpmeLD5uNtgllQtxaqgaKw+iE1a/q4IQ0Du5w2QosjK9VuDHvS9wo/Cms59m
+	 uPZC7MkSXOQsz1Dz7F6gKy80mhrGpbAF+GVHgMrTKkGSY/h6Vzng9QuRt9Saip2CWLPTF
+	 ObLXr00GcxMSyxZ0CY26g0xt9aD/Itwx0gwQgFrG+dgOY2onBVetDlaW0Zvc1C69QH08N
+	 Zjb5PLgdfVK/iUC+5Nzc8GGYIn1IYiXJCqmvIf6rVeMO8Wp9UI/OlXWnnzFnZY7KwPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="atQ/LVPd";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sp6fbSDC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ADBD609BFF2;
-	Mon, 21 Dec 2026 17:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBC0607EA9F;
+	Mon, 21 Dec 2026 17:21:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atQ/LVPd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99B121F00AEC;
-	Mon, 21 Dec 2026 17:20:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sp6fbSDC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE71B1F00ACA;
+	Mon, 21 Dec 2026 17:21:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873640;
-	bh=L77loDlRFGVgSNjARhZ7kMnzYPnAJdtsq7KOVSnHFec=;
+	s=k20260515; t=1797873707;
+	bh=noxK7hxhpd/9+hnencMuxD49KMfOwZjoir3PmbkJKQg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=atQ/LVPdodQJKIFyxxNRDVHvbyzl/Ji7g758Pdw2f98gtmr9k5N0JCVke0hLzyjg7
-	 ovQMLaoWX+V/LGr6NNN5hTWrOLAKDkIiYBH5OGr2Tn1tD7HymHY2fOMsXdoUFUkSAu
-	 ukGbeweyYpfM/Mw1hy7slNc6z8YYc6nNUfv5dXKVYh9yBLhTD/YGrrnICmVBoWZd6M
-	 C3oB6+sig6OwlFUz/Um6eW56Ml35yZYX2GAHarSQEEkuYWuPf+QpRcBNXeCht4oGlg
-	 F4q/5zRplLbvo0Ujo2p6+awW8ssVa23O23tjFx+0dtMUYLG4AnWXrgJuvMrCQDPMPB
-	 krhyA3Mfrr5XA==
+	b=Sp6fbSDC5MOybhGlcIHZkNj6cFobKt9PKylaeSxutGDC7bEoSXS4VnEhxQC5GcGu0
+	 YoMwOFs9270PW1QFRhYyuEOgi4kq9w8Gx8oLgwk4RIy3cRyMmpmR8pbu802jvCJ6ut
+	 zJQUcwfsp+haEitAz//26kHIinPFUI5EsrV3nm+lg27dQiSXk/EN/06+LquopG3kTg
+	 cu5dKWs4IeEuAc66T2qngFy4TbP2MOgTpta0dnLQ2rGLDtu2EPqbnfgDYRpko1UFJ2
+	 GZxBm66AQ1N5VHAtAmrAgJBy8RpAA7u1bjPg0NC4il2GMQP7Nna7+65zvvwKV0HeQt
+	 zbVHHfVuc/N0w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Andrew Gaylard <ag@ffroot.co.za>,
+Cc: Sean Rhodes <sean@starlabs.systems>,
 	Ulf Hansson <ulfh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	ulf.hansson@linaro.org,
 	linux-mmc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] mmc: sunplus: initialise rd_crc_dly=1 for DDR modes
-Date: Mon, 21 Dec 2026 11:52:36 -0500
-Message-ID: <20261221171316.1184659-241-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] mmc: rtsx_usb_sdmmc: start card power-up at 3.3V
+Date: Mon, 21 Dec 2026 11:53:12 -0500
+Message-ID: <20261221171316.1184659-277-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,275 +70,362 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Andrew Gaylard <ag@ffroot.co.za>
+From: Sean Rhodes <sean@starlabs.systems>
 
-[ Upstream commit e16268a118e75cde4eda6bc5a95d8e959aec582c ]
+[ Upstream commit ddbf084a77740dcb8f46fcd3625d9310d47e197a ]
 
-After spmmc_controller_init() resets the controller, all timing
-fields are zero.  The hs_en path initialises the write timing
-delays (wr_cmd_dly, wr_dat_dly) but leaves the read side at zero.
+A UHS session can leave the SD pads and SD18 regulator configured for
+1.8V. The power-off path disables card power and suspends the regulator,
+but does not restore their voltage selection.
 
-In DDR52 mode, rd_crc_dly=0 causes the first write to fail with
-CRC_TOKEN_CHECK_ERROR, triggering the auto-tuning retry loop and
-causing a multi-second delay on the first cold-boot write.
+On the next power-up, this stale state remains until after the MMC core
+requests its initial signal voltage. Restore the SD pads and SD18 regulator
+to 3.3V before enabling card power, as the old rts5139 driver did.
 
-Set rd_crc_dly=1 when enabling DDR mode to avoid this.
+Tested: StarLite ADL with an RTS5129 tray reader; repeated 1.8V UHS
+        sessions, power cycles, and tray removal/reinsertion.
+Tested: StarFighter MTL with an RTS5129 trayless reader; repeated 1.8V
+        UHS sessions, power cycles, and card removal/reinsertion.
+Tested: Both systems re-enumerated the card after every cycle.
 
-Tested on a LTPP3G2, booting via eMMC in DDR52 mode,
-on linux-next-20260915.
-
-Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
+Signed-off-by: Sean Rhodes <sean@starlabs.systems>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: backport to 7.3.y (YES). It's a small, low-risk hardware
-timing fix for one SoC. The bug costs a multi-second stall on the first
-eMMC write after a cold boot in DDR52 mode, but the auto-tuning retry
-recovers and no data is lost.
+**Backport `ddbf084a7774` to the checked-out Linux v7.3.6 tree.** After
+a 1.8 V UHS session, this driver can power the card up again while the
+SD pads and SD18 regulator still select 1.8 V. The MMC core requests 3.3
+V only after the driver has enabled card power. The author reported
+probe timeouts from this sequence and successful re-enumeration after
+every tested cycle on two RTS5129 systems. The five-line patch applies
+cleanly, and the patched driver object compiled against this checkout.
+[Local power sequence](/home/sasha/linux-
+cve/drivers/mmc/host/rtsx_usb_sdmmc.c:972) · [MMC core
+ordering](/home/sasha/linux-cve/drivers/mmc/core/core.c:1338) · [Timeout
+report](https://lore.kernel.org/linux-
+mmc/20260305194052.5120-3-sean@starlabs.systems/) · [Final hardware test
+report](https://lore.kernel.org/linux-mmc/50fc5e8a29e3a5e9a64c64c5f775d7
+58dce39b71.1787603965.git.sean@starlabs.systems/)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Subsystem `mmc: sunplus:`. The verb is "initialise",
-  which is a hidden-fix verb. The stated intent is to program the read
-  CRC delay to 1 when DDR mode is enabled.
-- **1.2 Tags.**
-  - Author SoB: Andrew Gaylard. Committer SoB: Ulf Hansson, the MMC
-    maintainer.
-  - There are no Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link:
-    or Cc: stable tags.
-  - The body has an in-text "Tested on a LTPP3G2, booting via eMMC in
-    DDR52 mode".
-- **1.3 Body.**
-  - After the controller reset every timing field is zero. The `hs_en`
-    path sets the write delays but not the read delays.
-  - In DDR52, `rd_crc_dly=0` makes the first write fail with
-    CRC_TOKEN_CHECK_ERROR. That enters the auto-tuning retry loop and
-    stalls the first cold-boot write for several seconds.
-  - The author tested on real hardware (a Tibbo LTPP3G2 board, which
-    uses the SP7021).
-- **1.4 Hidden fix?** Yes. The patch sets a hardware timing register
-  that was left at a value that does not work for DDR52 on the tested
-  board.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `mmc: rtsx_usb_sdmmc`. Action verb `start`.
+The intent is to establish 3.3 V before applying card power. |
+| 1.2 Tags | `Signed-off-by: Sean Rhodes <sean@starlabs.systems>` and
+`Signed-off-by: Ulf Hansson <ulfh@kernel.org>`. Three `Tested:` entries
+in the body describe the StarLite ADL RTS5129 tray reader, the
+StarFighter MTL RTS5129 trayless reader, and successful re-enumeration
+after every tested cycle. The commit has no `Fixes:`, `Reported-by:`,
+`Tested-by:`, `Reviewed-by:`, `Acked-by:`, `Link:`, or `Cc:` trailer. |
+| 1.3 Body | The author identifies retained voltage selection across
+power-off as the cause. The final message records repeated UHS sessions,
+power cycles, and removal/reinsertion on both systems. It gives no
+affected kernel version, numerical cycle count, or pre-fix failure rate.
+|
+| 1.4 Hidden fix | The subject describes the desired startup sequence.
+The body and earlier submission establish its corrective purpose: an
+actual probe can time out when the reader inherits 1.8 V. [Earlier
+submission](https://lore.kernel.org/linux-
+mmc/20260305194052.5120-3-sean@starlabs.systems/) |
 
-Record: hardware timing fix for DDR modes; the symptom is CRC errors
-plus a multi-second I/O stall on cold boot.
+### Phase 2 — Diff analysis
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/mmc/host/rtsx_usb_sdmmc.c`,
+**+5/−0**. One hunk in `sd_power_on()` adds a comment and two masked
+register writes. |
+| 2.2 Before and after | The first command batch previously selected the
+SD interface, set sharing mode, and enabled its clock. The patch
+prepends writes to `SD_PAD_CTL` and `LDO_POWER_CFG`. The driver sends
+that batch and checks the result before enabling pulls and issuing
+`PARTIAL_POWER_ON`. [Power-up sequence](/home/sasha/linux-
+cve/drivers/mmc/host/rtsx_usb_sdmmc.c:982) |
+| 2.3 Mechanism | Hardware initialization ordering.
+`sdmmc_switch_voltage()` sets both selectors to 1.8 V during UHS
+operation. `sd_power_off()` disables the clock and outputs, cuts card
+power, and suspends the regulator. Its writes leave the two voltage-
+selection fields untouched. [Voltage switch](/home/sasha/linux-
+cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1220) · [Power-off
+sequence](/home/sasha/linux-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1031)
+|
+| 2.4 Quality | The patch uses the exact register masks and values
+already used by this driver for 3.3 V. The batch grows from three
+commands to five, within its 254-command capacity. The overcurrent check
+still precedes the writes, and a batch-transfer error still returns from
+`sd_power_on()` before partial power is enabled. Regression risk is low.
+[Command encoding and transfer](/home/sasha/linux-
+cve/drivers/misc/cardreader/rtsx_usb.c:212) |
 
-- **2.1 Inventory.** One file, `drivers/mmc/host/sunplus-mmc.c`, +5/-0,
-  in `spmmc_set_bus_timing()` inside the `if (ddr_enabled)` branch. It
-  is a surgical, single-function change.
-- **2.2 Before and after.** Before, DDR mode set only
-  `SPMMC_SD_DDR_MODE` and `SPMMC_SD_READ_CRC_DELAY` (bits 22:20 of
-  TIMING_CONFIG0) stayed at its reset value of 0. After, the patch does
-  a read-modify-write that sets that field to 1. Non-DDR paths are
-  unchanged.
-- **2.3 Mechanism.** Hardware timing workaround (category h). I verified
-  the auto-tuning path in `spmmc_check_error()` (lines 516-602 here):
-  - A CRC_TOKEN_CHECK_ERROR whose token is not 0x5 does `rd_crc_dly++`.
-  - On the first error, if tuning is enabled, it sets `cmd->retries =
-    SPMMC_MAX_RETRIES` (64).
-  - It soft-resets the controller and writes the incremented delays
-    back.
-  - So 0 turns into 1 only after a failed transfer and a retry. That is
-    the stall the commit describes.
-- **2.4 Quality.** The change uses the same read-modify-write pattern as
-  the neighbouring `hs_en` hunk and `spmmc_execute_tuning()`, and
-  `SPMMC_SD_READ_CRC_DELAY` already exists (line 137).
-  - Side effect: `set_ios` in DDR mode now resets `rd_crc_dly` to 1 and
-    drops any value tuning had learned. The `hs_en` path already does
-    the same to the write delays, and the auto-tuning still adjusts
-    afterwards.
-  - Worst case for a board that really needs 0: `rd_crc_dly` is a 3-bit
-    bitfield (line 152), so it wraps 7→0, and tuning reaches 0 within
-    the 64 retries. That gives that board the same kind of recoverable
-    delay this board has today, not a hard failure.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The power-on sequence, power-off writes, and voltage-
+switch writes trace to `c7f6558d84afe`, Roger Tseng’s original Realtek
+USB SD/MMC host driver. It entered mainline in the v3.16 merge window.
+The MMC core in that release also invoked the power-up callback before
+selecting the initial signal voltage. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. Independently
+verified that `c7f6558d84afe` is an ancestor of local `HEAD`. |
+| 3.3 Related history | `9939ac6ca0f5d` added initial clocks,
+`d2e6fb2c31a07` added overcurrent handling, and `7185b6d33b170`
+addressed false card detection following an initialization timeout. The
+last change suppresses a misleading card-present signal. It does not
+program the voltage selectors. |
+| 3.4 Author | Sean Rhodes also authored `7185b6d33b170` for this
+driver. The checkout names Ulf Hansson, the candidate’s committer and
+second signatory, as the MMC maintainer.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:18673) |
+| 3.5 Prerequisites | No prerequisite identified. Every helper,
+register, mask, and value is already in v7.3.6. The entire local driver
+file is byte-identical to the candidate’s parent version. |
 
-- **3.1 Blame.** All 50 lines of `spmmc_set_bus_timing()` come from
-  4e268fed8b186 ("mmc: Add mmc driver for Sunplus SP7021"), which
-  entered in the v6.2 merge window. The bug has existed since the driver
-  was added.
-- **3.2 Fixes: tag.** None to follow. The implicit origin is
-  4e268fed8b186, which is in this tree.
-- **3.3 File history.** The only later changes are cleanups and probe
-  fixes (117d73b184416, cf3f15b8c6601, dce6d8f985fa1, renames). No
-  earlier fix touched these timing fields. The patch is standalone.
-- **3.4 Author.** No other commits by Andrew Gaylard under drivers/mmc.
-  He is a board user, not the driver maintainer. Ulf Hansson applied the
-  patch.
-- **3.5 Dependencies.** None. It uses only existing macros and the
-  existing register.
+### Phase 4 — Mailing-list investigation
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` found the August 24 standalone
+submission by exact patch ID. Earlier postings were March 5 v2 2/6,
+March 12 v2 RESEND 2/6, and May 13 RFC 2/2. All four voltage patches
+have the same patch ID. In March, Ulf asked about using the voltage-
+switch callback and identified the core ordering constraint. In
+September, he explicitly asked whether to tag the patch for stable. Sean
+confirmed it was a fix. The final thread contains no NAK, and August was
+the latest matching submission found. [March
+review](https://lore.kernel.org/linux-
+mmc/CAPDyKFq35KvzVSNJwY=JsjWKXFTt6dX4hSdMMF6QkWAW1TkSdA@mail.gmail.com/)
+· [September maintainer reply](https://lore.kernel.org/linux-
+mmc/CAPx+jO-TodBfjkJ6SV39LHWyTKDRj=P-Fq-VnfT=kin4VBKkvw@mail.gmail.com/)
+· [Author’s reply](https://lore.kernel.org/linux-
+mmc/CABtds-2y94frC+4T9nsDzO8oSBE7CjrW20=MrgiTGUoFqZFwaQ@mail.gmail.com/)
+|
+| 4.2 Recipients | `b4 dig -w` and the message headers identify Ulf
+Hansson as the addressee, with Sean Rhodes, Greg Kroah-Hartman, `linux-
+mmc`, and `linux-kernel` copied. Ulf replied. The commit records no
+formal `Reviewed-by:`. |
+| 4.3 Bug evidence | The March submission identifies spurious probe
+timeouts after a prior 1.8 V session and names an RTS5129 with a Lexar 2
+TB SDXC card. The final submission reports successful repeated re-
+enumeration on the tray and trayless systems. Two tested systems are
+documented. The number of affected users and the pre-fix failure
+frequency are unknown. [March report](https://lore.kernel.org/linux-
+mmc/20260305194052.5120-3-sean@starlabs.systems/) · [August
+tests](https://lore.kernel.org/linux-mmc/50fc5e8a29e3a5e9a64c64c5f775d75
+8dce39b71.1787603965.git.sean@starlabs.systems/) |
+| 4.4 Series context | The March series also covered tray detection, UHS
+capabilities and timing, and runtime PM. The May RFC paired voltage
+setup with tray detection. The August submission isolated the same
+voltage change and documented testing with a trayless reader as well.
+The local code and clean-apply check establish that it stands alone.
+[March series](https://lore.kernel.org/linux-
+mmc/20260305194052.5120-1-sean@starlabs.systems/) · [May
+RFC](https://lore.kernel.org/linux-
+mmc/cover.1778672403.git.sean@starlabs.systems/) |
+| 4.5 Stable discussion | Ulf’s question about stable tagging is
+verified in the MMC thread. Separate stable-list searches returned HTTP
+errors, so any additional nomination, objection, or rationale on that
+list remains unverified. |
 
-- **4.1** `b4 dig` found a single v1 at
-  https://patch.msgid.link/20260917104959.662433-1-ag@ffroot.co.za. The
-  thread has two messages: the patch, and Ulf's reply on 2026-09-29,
-  "Applied for next, thanks!". There were no review comments, NAKs or
-  stable nomination. He applied it to the next branch, not the fixes
-  branch.
-- **4.2** Recipients were linux-mmc, Ulf, and the original SP7021 driver
-  authors (tonyhuang.sunplus, lhjeff911). Neither driver author replied.
-- **4.3** No separate bug report. The author is the reporter.
-- **4.4** It is a standalone single patch, not part of a series.
-- **4.5** A `lei` search of 2026 postings that touch the file found only
-  this thread. I found no stable discussion.
+### Phase 5 — Code semantics and reachability
 
-## Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `sd_power_on()` is the sole modified function.
+|
+| 5.2 Callers | Its sole direct caller in this driver is
+`sd_set_power_mode()` in the `MMC_POWER_UP` case. `sdmmc_set_ios()`
+invokes it with `ucr->dev_mutex` held. The host registers
+`sdmmc_set_ios` as its `.set_ios` callback. [Direct
+caller](/home/sasha/linux-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1066) ·
+[Locking](/home/sasha/linux-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1151)
+· [Host callbacks](/home/sasha/linux-
+cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1300) |
+| 5.3 Callees | `sd_power_on()` builds and sends the register batch,
+enables the package-specific pulls, applies partial power, then proceeds
+to full power and output enable. Both new writes use the existing batch
+and its existing USB transfer. [Driver
+implementation](/home/sasha/linux-
+cve/drivers/mmc/host/rtsx_usb_sdmmc.c:972) |
+| 5.4 Reachability | Card-detection work runs `mmc_rescan()` →
+`mmc_rescan_try_freq()` → `mmc_power_up()` → `mmc_set_initial_state()` →
+`.set_ios` → `sd_set_power_mode()` → `sd_power_on()`. Only after this
+does `mmc_power_up()` call `mmc_set_initial_signal_voltage()`, which
+tries 3.3 V first. Physical card reinsertion reaches this path through
+normal detection without a privileged command.
+[Rescan](/home/sasha/linux-cve/drivers/mmc/core/core.c:2099) · [Power-up
+ordering](/home/sasha/linux-cve/drivers/mmc/core/core.c:1346) · [Initial
+voltage selection](/home/sasha/linux-cve/drivers/mmc/core/core.c:1177) |
+| 5.5 Similar patterns | The local driver’s 3.3 V callback provides an
+exact match for both masked writes. Historical `rts5139` also selected
+3.3 V during `sd_init_power()` before card power-on. Its SD18 regulator
+write was conditional on `asic_code`, a detail that limits the
+historical analogy. The current driver’s own callback uses both writes.
+[Local 3.3 V implementation](/home/sasha/linux-
+cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1220) |
 
-- **5.1** The changed function is `spmmc_set_bus_timing()`.
-- **5.2** Its only caller is `spmmc_set_ios()` (line 777). The MMC core
-  calls that on card init, timing switches (`mmc_select_hs_ddr`), power
-  cycles and resume.
-- **5.3** It only does register reads and writes. There are no locks or
-  allocations.
-- **5.4** The path is reached on every boot of an SP7021 board with eMMC
-  in DDR52 (or SD in UHS DDR50). The first write after init triggers the
-  error and retry. It needs no userspace action, so it hits every such
-  boot.
-- **5.5** The `hs_en` branch already initialises the write delays the
-  same way. The new code is the missing read-side counterpart.
+### Phase 6 — Applicability to the checkout
 
-## Phase 6: This tree
+| Step | Record: |
+|---|---|
+| 6.1 Local bug | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138e`. The Makefile confirms `7.3.6`. Local `sd_power_on()`
+goes directly from command initialization to `CARD_SELECT`, leaving the
+inherited voltage in place. [Version](/home/sasha/linux-cve/Makefile:2)
+· [Affected code](/home/sasha/linux-
+cve/drivers/mmc/host/rtsx_usb_sdmmc.c:982) |
+| 6.2 Backport difficulty | **Clean apply.** Local `HEAD` and the
+candidate parent both contain driver blob `bf37fab233cf0`. `git apply
+--check --index --verbose` passed, and a temporary copy of the patched
+driver compiled to an x86-64 object against the checkout’s v7.3.6 build
+headers. No adjustments are needed. |
+| 6.3 Equivalent fixes | Inspection of the local power sequence and
+path-limited history found no equivalent early voltage reset. The
+existing 3.3 V callback runs too late to set the voltage at initial
+power application. |
 
-- **6.1** The tree is v7.3.6 (Makefile 7.3.6). The buggy code is
-  identical to the pre-patch upstream code, and the driver has been here
-  since v6.2.
-- **6.2** `git apply --check` of the upstream patch applies cleanly.
-- **6.3** No related fix is present. The commit is in v7.4-rc1, and I
-  found no upstream follow-ups or reverts (checked origin/master and
-  linux-next).
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects the
+Realtek USB SD/MMC host driver. The shared MMC core establishes the call
+order but requires no modification. |
+| 7.2 Activity | The latest 20 local `drivers/mmc/` history entries
+include active host-driver and core fixes. The Realtek driver has
+received power-sequencing and detection work, while the affected
+initialization lines still blame to the original driver. |
 
-- **7.1** MMC host driver for a single ARM SoC (Sunplus SP7021). This is
-  peripheral.
-  - The in-tree `sunplus-sp7021.dtsi` has eMMC pinmux but no MMC
-    controller node, so users rely on vendor or out-of-tree DTs such as
-    the LTPP3G2's.
-- **7.2** The driver gets low, maintenance-only activity.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of supported Realtek USB readers with
+`CONFIG_MMC_REALTEK_USB` and its `MISC_RTSX_USB` dependency. RTS5129 is
+the hardware directly covered by the final tests. The workspace’s
+current `.config` disables MMC, so runtime evidence comes from the
+author’s machines. [Driver configuration](/home/sasha/linux-
+cve/drivers/mmc/host/Kconfig:990) |
+| 8.2 Trigger | A card runs a 1.8 V UHS session and subsequently
+undergoes another power-up while the reader retains the selectors. The
+author exercised ordinary power cycles and physical removal/reinsertion.
+No timing race or privileged software operation is required for that
+sequence. Its frequency in the field is unknown. |
+| 8.3 Severity | **MEDIUM.** An affected card can time out during
+initialization and fail to enumerate on that attempt, preventing access
+to the card. The evidence establishes a device-availability issue.
+[Probe timeout report](https://lore.kernel.org/linux-
+mmc/20260312121559.19197-3-sean@starlabs.systems/) |
+| 8.4 Risk versus benefit | **High benefit for affected users, low
+regression risk.** The patch restores the known starting voltage before
+card power and preserves later UHS negotiation. The principal
+uncertainty is hardware coverage: the driver-wide change applies beyond
+the two RTS5129 systems in the final report. |
 
-- **8.1 Who is affected.** SP7021 users running eMMC in DDR52 (or SD in
-  DDR50).
-- **8.2 Trigger.** Every cold boot, on the first write. It needs no
-  privileges.
-- **8.3 Severity.** MEDIUM. Each cold boot logs CRC errors and stalls
-  I/O for several seconds. Per the author, the tuning loop then
-  recovers, so the write does complete. There is no crash and no
-  corruption.
-- **8.4 Benefit and risk.** The benefit is moderate for the affected
-  boards. The risk is very low: 5 lines, confined to the DDR branch of
-  one driver for one SoC, and the worst case is recoverable by the
-  existing tuning.
+### Phase 9 — Synthesis
 
-## Phase 9: Synthesis
+**9.1 Record:** The case for backporting rests on the local register
+ordering, the reported probe symptom, repeat testing on two reader
+configurations, and an exact source match. The limits are the breadth of
+hardware testing and the absence of a quantified pre-fix failure rate.
+Neither is needed to establish the ordering error in v7.3.6.
 
-**For:**
-- Real, hardware-tested fix for a problem users see on every cold boot.
-- The bug dates back to driver introduction (v6.2), so it is present
-  here.
-- Tiny and self-contained, with no dependencies, and it applies cleanly.
-- Accepted by the MMC maintainer and in mainline since v7.4-rc1 with no
-  follow-ups.
+**9.2 Record:** The six requested stable criteria all pass. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10)
 
-**Against:**
-- Not crash, corruption or security class; it is latency plus logged
-  errors.
-- The maintainer routed it via next rather than fixes.
-- Niche hardware.
-- Tested on one board only.
-
-**Unresolved:**
-- Whether `rd_crc_dly=1` suits every SP7021 board and eMMC combination.
-  Tuning makes a mismatch recoverable.
-- The exact block-layer recovery path behind the "multi-second" stall.
-
-**Stable rules:**
-
-| # | Criterion | Result |
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1 | Correct and tested | PASS (tested on LTPP3G2, obvious read-modify-
-write) |
-| 2 | Real bug | PASS (CRC error on every cold boot in DDR52) |
-| 3 | Important | PASS, weak: hardware timing workaround for a user-
-visible boot stall, not a crash |
-| 4 | Small | PASS (+5 lines) |
-| 5 | No new features | PASS |
-| 6 | Applies to this tree | PASS (clean apply on v7.3.6) |
+| Obviously correct and tested | PASS | Existing 3.3 V writes placed
+before card power. The author tested two systems, and the patched object
+compiled locally. |
+| Fixes a real user-visible bug | PASS | Earlier posting identifies
+probe timeouts, and the final posting records successful re-enumeration.
+|
+| Important issue | PASS | A failed probe prevents use of inserted
+media. This qualifies as a hardware correctness fix under the local
+rules. |
+| Small and contained | PASS | Five added lines in one driver function.
+|
+| No new feature or API | PASS | The change only initializes two
+existing hardware fields earlier. |
+| Applies to the local tree | PASS | Identical preimage and successful
+indexed apply check. |
 
-**Exception category:** hardware timing workaround for existing
-hardware.
+**9.3 Record:** The applicable exception is a hardware-specific power-
+sequencing fix for an existing driver.
 
-**Decision:** the fix misconfigures nothing new, cannot fail worse than
-the current behaviour on any board, and removes a stall plus CRC errors
-on every cold boot for DDR52 eMMC users. On this tree the tiny, well-
-contained risk outweighs the modest severity, so it should be
-backported.
+**9.4 Record:** Take the standalone patch as written for v7.3.6.
 
-## Verification
-- [Phase 1] `git show e16268a118e75`: author Andrew Gaylard, committer
-  Ulf Hansson, no Fixes/Reported-by/Cc stable tags, tested on LTPP3G2 in
-  DDR52.
-- [Phase 2] Read `spmmc_set_bus_timing()` (lines 251-298): DDR branch
-  sets only `SPMMC_SD_DDR_MODE`; DDR timings keep `hs_en=1` from the
-  initializer, so write delays are set and read delays are not.
-- [Phase 2] Read `spmmc_check_error()`: CRC_TOKEN_CHECK_ERROR (token not
-  0x5) does `rd_crc_dly++`, sets `cmd->retries=64`, soft-resets and
-  writes the delays back.
-- [Phase 2] `rd_crc_dly` is `u32 :3` (line 152), so increments wrap 7→0.
-- [Phase 3] `git blame -L 251,300`: all 50 lines from 4e268fed8b186;
-  `git describe --contains` gives `block-6.2-2022-12-19~24^2~29` (v6.2
-  merge window).
-- [Phase 3] `git log -- drivers/mmc/host/sunplus-mmc.c`: no prior change
-  to these timing fields.
-- [Phase 4] `b4 dig -c`, `-a` and `-w`: single v1, recipients linux-mmc,
-  Ulf and the two driver authors. Thread mbox has 2 messages; Ulf
-  replied "Applied for next, thanks!" with no review comments.
-- [Phase 4] `lei q` on the file for 2026: only this thread, no stable
-  discussion.
-- [Phase 5] Only caller is `spmmc_set_ios()` (line 777);
-  `spmmc_controller_init()` runs from probe (line 923) and resets the
-  controller.
-- [Phase 6] Makefile shows 7.3.6 / `git describe` gives v7.3.6; `git
-  apply --check` succeeds; the commit is in v7.4-rc1 and rc2; no later
-  commits to the file in origin/master or linux-next.
-- [Phase 7] `git grep` of arch/arm/boot/dts/sunplus: eMMC pinmux only,
-  no in-tree `sp7021-mmc` node.
-- UNVERIFIED: the exact source of the multi-second delay (block-layer
-  recovery versus retries), and whether the writes always complete in
-  the end. This relies on the author's description.
-- UNVERIFIED: whether `rd_crc_dly=1` is a controller-wide DDR
-  requirement (for example, set in the vendor BSP) or specific to this
-  board.
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject with path-limited Git history and read
+the complete upstream commit. Its subject, body, test entries, and sign-
+offs match the supplied candidate. |
+| 2 | Inspected the Git diff, full power-on/off functions, voltage
+callback, register definitions, and command encoder. Verified +5/−0,
+both masks, batch capacity, the existing error check, and ordering
+relative to `PARTIAL_POWER_ON`. |
+| 3 | Ran line-limited `git blame`, inspected the original driver and
+historical core, and checked ancestry against `HEAD` and release
+boundaries. The introducing commit is absent from v3.15 and present by
+v3.16-rc1. Reviewed the last 20 file commits, path-limited author and
+function searches, related commit messages and diffs, and `MAINTAINERS`.
+|
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the original messages
+and replies from the downloaded mailboxes. Recomputed patch IDs for all
+four voltage submissions, each matching `18b42a80e488`. Direct web
+access failed, but `b4` retrieved the MMC threads. Stable-specific HTTP
+and archive queries returned 403/404, leaving separate stable-list
+correspondence unverified. |
+| 5 | Used `git grep` and source inspection because semcode was
+unavailable. Verified callback registration, mutex scope, delayed rescan
+work, the UHS switch to 1.8 V, and the later initial-voltage callback.
+Compared the current driver with historical `rts5139` source. |
+| 6 | Checked `git describe HEAD`, the Makefile, driver blob IDs, and
+the indexed dry-run apply. Built the patched translation unit in `/tmp`
+and verified the resulting ELF object. This was a compile check. No
+local hardware run or full kernel build was performed. |
+| 7 | Read the MMC maintainer entry and the latest 20 path-limited MMC
+history entries to assess ownership and activity. |
+| 8 | Checked Kconfig, the host’s advertised UHS capabilities, USB
+device matching, the local `.config`, and both hardware test reports.
+Severity and risk are assessments of that evidence. Independent runtime
+testing, pre-fix failure frequency, and behavior across every supported
+reader remain unverified. |
+| 9 | Compared the findings with the checked-out stable rules and
+confirmed the candidate is in the inspected mainline history. The
+recommendation rests on the technical fix and its applicability to
+v7.3.6. |
 
 **YES**
 
- drivers/mmc/host/sunplus-mmc.c | 5 +++++
+ drivers/mmc/host/rtsx_usb_sdmmc.c | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/drivers/mmc/host/sunplus-mmc.c b/drivers/mmc/host/sunplus-mmc.c
-index 63279760239cd..e947c84eef943 100644
---- a/drivers/mmc/host/sunplus-mmc.c
-+++ b/drivers/mmc/host/sunplus-mmc.c
-@@ -294,6 +294,11 @@ static void spmmc_set_bus_timing(struct spmmc_host *host, unsigned int timing)
- 		value = readl(host->base + SPMMC_SD_CONFIG0_REG);
- 		value |= SPMMC_SD_DDR_MODE;
- 		writel(value, host->base + SPMMC_SD_CONFIG0_REG);
-+		/* DDR mode needs rd_crc_dly=1 */
-+		value = readl(host->base + SPMMC_SD_TIMING_CONFIG0_REG);
-+		value &= ~SPMMC_SD_READ_CRC_DELAY;
-+		value |= FIELD_PREP(SPMMC_SD_READ_CRC_DELAY, 1);
-+		writel(value, host->base + SPMMC_SD_TIMING_CONFIG0_REG);
- 	} else {
- 		value = readl(host->base + SPMMC_SD_CONFIG0_REG);
- 		value &= ~SPMMC_SD_DDR_MODE;
+diff --git a/drivers/mmc/host/rtsx_usb_sdmmc.c b/drivers/mmc/host/rtsx_usb_sdmmc.c
+index 55fb83f29328f..b77c1ee8618ad 100644
+--- a/drivers/mmc/host/rtsx_usb_sdmmc.c
++++ b/drivers/mmc/host/rtsx_usb_sdmmc.c
+@@ -982,6 +982,11 @@ static int sd_power_on(struct rtsx_usb_sdmmc *host)
+ 	}
+ 	dev_dbg(sdmmc_dev(host), "%s\n", __func__);
+ 	rtsx_usb_init_cmd(ucr);
++	/* Start SD init at 3.3V, like the old rts5139 driver. */
++	rtsx_usb_add_cmd(ucr, WRITE_REG_CMD, SD_PAD_CTL,
++			 SD_IO_USING_1V8, SD_IO_USING_3V3);
++	rtsx_usb_add_cmd(ucr, WRITE_REG_CMD, LDO_POWER_CFG,
++			 TUNE_SD18_MASK, TUNE_SD18_3V3);
+ 	rtsx_usb_add_cmd(ucr, WRITE_REG_CMD, CARD_SELECT, 0x07, SD_MOD_SEL);
+ 	rtsx_usb_add_cmd(ucr, WRITE_REG_CMD, CARD_SHARE_MODE,
+ 			CARD_SHARE_MASK, CARD_SHARE_SD);
 -- 
 2.53.0
 
