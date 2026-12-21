@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873708;
-	b=qOpiRe65y5sgPpe2jaOMKy4jxxh7j0vwrsC/2nVhijvuFmuz3sDXZgLvG2MfnPutExBN
-	 UaITSOOtBu6WSgD5nWfg0digTNeNSpw99A6WU3rXFcsJ/4gKH46ppJbNsSA6AVQEsQ2ZV
-	 XYNfd7CITH5FgsddLIn0LvDeQ5rx7QbfsgUlYCUUGbnxdaUhQ0McW/1x6hsZcdEsdBV7x
-	 Tn64I0afCyMMZs3toBzCm3B9CLAAnMci64yNeuBT0nw+0UHSpQj1WbEn2OOk5wu3lCQx0
-	 azlI3q3u/MDFHA5hchimFQE1Iu8IvP74uEHMZD6xHOeLz6W6bZ+0eBRjhEuynD2m4CQ==
+	t=1797874829;
+	b=W8AMWlJ1xI7I9njSzD9GzQwXK6F17tc0JW6ywjj+JOp1DA4LYqWblMl1oWDrL2XZ3q2j
+	 CjZmKyqE7E+rikqGsU3KEamL7NuzuSfeFW6mVvFi0PvF0af2Sjxx+wzyxIlyczj0bosvZ
+	 ZWMoo1o9D0wmvpj1mUaUE8yMLsKBCRZYN2KIxvOORplVvjfuPThGphhGMQm3KgxPVgDQ8
+	 sbasZtdD7VtKl9Y7maI7BxUUmDDVVfK7gWhJYcTHOGvc04r9QnFYRACPLyqdiidE/xhmu
+	 soLdSuklc4jZ5YxjSG8URoN+cXeleWrt26tzoWtUayBhbah4P1YdW1fayhvFzDNUMzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874829;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=noxK7hxhpd/9+hnencMuxD49KMfOwZjoir3PmbkJKQg=;
-	b=JiilY9X4jDaTg/Q9a4xIGJ4vtUgw/z81XIjQVK/sRas6dcG8n5XXe/PN26okvmcQyZ6t
-	 udq3FIxLWUpmeLD5uNtgllQtxaqgaKw+iE1a/q4IQ0Du5w2QosjK9VuDHvS9wo/Cms59m
-	 uPZC7MkSXOQsz1Dz7F6gKy80mhrGpbAF+GVHgMrTKkGSY/h6Vzng9QuRt9Saip2CWLPTF
-	 ObLXr00GcxMSyxZ0CY26g0xt9aD/Itwx0gwQgFrG+dgOY2onBVetDlaW0Zvc1C69QH08N
-	 Zjb5PLgdfVK/iUC+5Nzc8GGYIn1IYiXJCqmvIf6rVeMO8Wp9UI/OlXWnnzFnZY7KwPQ==
+	bh=NTQXfbjvIwWbB+Jpajt+M6yHoQYj5xFOE4v3ohAwy1k=;
+	b=3Hu+YWtg1AoZBKKR5t2V/eO8fwTIn+0gE+4OxqkuaEyc5NnFWOOvPqUETgGwpgGAEb24
+	 tQuCXy8hrpQa01fxpdPzynE9w0ix8tn//xDi0JVJAO8lvzV9eVH2nh46lrmqlnsppgUPp
+	 nbrzdOjXq7LUt6mQF4QEPzsrX+uUk2862zm5FVKqhhvJmfD06VSGy0iapkT5NQ0n4H1Db
+	 bGo9TAlmYNRI/MJIPuGe7K8LOkksbSpMRIqB8j+Ynh0xPBnvpleJhO4dx93dN8uz31rlu
+	 miNiJGd+u9DiS7ZaN0qEosSTXwhVgUzi6F8x56wR3ncwHXriJcIowVEitz6shtvhfXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sp6fbSDC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQLM9l0g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBC0607EA9F;
-	Mon, 21 Dec 2026 17:21:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7E5608427D;
+	Mon, 21 Dec 2026 17:40:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sp6fbSDC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE71B1F00ACA;
-	Mon, 21 Dec 2026 17:21:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQLM9l0g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26E621F000DD;
+	Mon, 21 Dec 2026 17:40:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873707;
-	bh=noxK7hxhpd/9+hnencMuxD49KMfOwZjoir3PmbkJKQg=;
+	s=k20260515; t=1797874829;
+	bh=NTQXfbjvIwWbB+Jpajt+M6yHoQYj5xFOE4v3ohAwy1k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sp6fbSDC5MOybhGlcIHZkNj6cFobKt9PKylaeSxutGDC7bEoSXS4VnEhxQC5GcGu0
-	 YoMwOFs9270PW1QFRhYyuEOgi4kq9w8Gx8oLgwk4RIy3cRyMmpmR8pbu802jvCJ6ut
-	 zJQUcwfsp+haEitAz//26kHIinPFUI5EsrV3nm+lg27dQiSXk/EN/06+LquopG3kTg
-	 cu5dKWs4IeEuAc66T2qngFy4TbP2MOgTpta0dnLQ2rGLDtu2EPqbnfgDYRpko1UFJ2
-	 GZxBm66AQ1N5VHAtAmrAgJBy8RpAA7u1bjPg0NC4il2GMQP7Nna7+65zvvwKV0HeQt
-	 zbVHHfVuc/N0w==
+	b=PQLM9l0gl/Bx7Rcam1p4K60MSW3Fv8EdcpuJgmM4jQBPtuQafYx6S/wh3ZgUwsteS
+	 /ZBckT3sYZe9Iq3zAUzGMQiLH6Q16Ba65JEb6lc6p6xHHVtSuur+MCNqAHSqEW9JoT
+	 Kk0oMZ6djaOo3aFi44ZVV7ReT98TiNz610Y7B0BBUAuny7ieuvpUATdrdOZCahr3c3
+	 9WHyDTmMW7DT3pPflqkREsI3Y3IUfRjGjQ1yvHoHGE9YnZfOsBxZm0BQFOZPwIjyuB
+	 5/kxQbVkf1uGQ3q2XXcr12MqYNBPLjxxN33XVxk8gOO5POyh2uv4Mj7GwnHl1eQ3oa
+	 dORfR6UVgkT8g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sean Rhodes <sean@starlabs.systems>,
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
 	Ulf Hansson <ulfh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	ulf.hansson@linaro.org,
 	linux-mmc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] mmc: rtsx_usb_sdmmc: start card power-up at 3.3V
-Date: Mon, 21 Dec 2026 11:53:12 -0500
-Message-ID: <20261221171316.1184659-277-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] mmc: sdhci-pxav3: disable clock inversion for SD HS cards
+Date: Mon, 21 Dec 2026 12:03:19 -0500
+Message-ID: <20261221171316.1184659-884-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,362 +71,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sean Rhodes <sean@starlabs.systems>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit ddbf084a77740dcb8f46fcd3625d9310d47e197a ]
+[ Upstream commit e2ecc51b2756efb5b6ef46e52281e5b89a632f1b ]
 
-A UHS session can leave the SD pads and SD18 regulator configured for
-1.8V. The power-off path disables card power and suspends the regulator,
-but does not restore their voltage selection.
+The SDIO3 Configuration register branch of pxav3_set_uhs_signaling()
+only clears the clock-inversion and feedback-clock bits for
+MMC_TIMING_MMC_HS.  As a result, MMC_TIMING_SD_HS (ordinary SD High
+Speed) falls through to the default case, which sets SDIO3_CONF_CLK_INV
+and leaves the feedback clock cleared.
 
-On the next power-up, this stale state remains until after the MMC core
-requests its initial signal voltage. Restore the SD pads and SD18 regulator
-to 3.3V before enabling card power, as the old rts5139 driver did.
+According to erratum FE-2946959, clock inversion is only needed for
+slow frequencies when the card hold-time requirement is high and is not
+required nor desirable for high-speed modes.  SD High Speed runs at 50
+MHz, so the same timing argument that applies to MMC High Speed holds.
+Treat MMC_TIMING_SD_HS the same as MMC_TIMING_MMC_HS and clear the
+clock-inversion and feedback-clock bits for both.
 
-Tested: StarLite ADL with an RTS5129 tray reader; repeated 1.8V UHS
-        sessions, power cycles, and tray removal/reinsertion.
-Tested: StarFighter MTL with an RTS5129 trayless reader; repeated 1.8V
-        UHS sessions, power cycles, and card removal/reinsertion.
-Tested: Both systems re-enumerated the card after every cycle.
-
-Signed-off-by: Sean Rhodes <sean@starlabs.systems>
+Assisted-by: opencode:big-pickle
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Acked-by: Adrian Hunter <adrian.hunter@intel.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ddbf084a7774` to the checked-out Linux v7.3.6 tree.** After
-a 1.8 V UHS session, this driver can power the card up again while the
-SD pads and SD18 regulator still select 1.8 V. The MMC core requests 3.3
-V only after the driver has enabled card power. The author reported
-probe timeouts from this sequence and successful re-enumeration after
-every tested cycle on two RTS5129 systems. The five-line patch applies
-cleanly, and the patched driver object compiled against this checkout.
-[Local power sequence](/home/sasha/linux-
-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:972) · [MMC core
-ordering](/home/sasha/linux-cve/drivers/mmc/core/core.c:1338) · [Timeout
-report](https://lore.kernel.org/linux-
-mmc/20260305194052.5120-3-sean@starlabs.systems/) · [Final hardware test
-report](https://lore.kernel.org/linux-mmc/50fc5e8a29e3a5e9a64c64c5f775d7
-58dce39b71.1787603965.git.sean@starlabs.systems/)
+**Backport `e2ecc51b2756e` to the checked-out v7.3.6 tree.** On Armada
+38x, this tree enables clock inversion when a card switches to ordinary
+SD High Speed. The patch corrects that register setting with a one-
+condition change. It applies cleanly, the patched driver object builds,
+and 8,704 before-and-after software comparisons found exactly the
+intended behavior change. Physical-card testing and the frequency of
+field failures remain unverified.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `mmc: rtsx_usb_sdmmc`. Action verb `start`.
-The intent is to establish 3.3 V before applying card power. |
-| 1.2 Tags | `Signed-off-by: Sean Rhodes <sean@starlabs.systems>` and
-`Signed-off-by: Ulf Hansson <ulfh@kernel.org>`. Three `Tested:` entries
-in the body describe the StarLite ADL RTS5129 tray reader, the
-StarFighter MTL RTS5129 trayless reader, and successful re-enumeration
-after every tested cycle. The commit has no `Fixes:`, `Reported-by:`,
-`Tested-by:`, `Reviewed-by:`, `Acked-by:`, `Link:`, or `Cc:` trailer. |
-| 1.3 Body | The author identifies retained voltage selection across
-power-off as the cause. The final message records repeated UHS sessions,
-power cycles, and removal/reinsertion on both systems. It gives no
-affected kernel version, numerical cycle count, or pre-fix failure rate.
-|
-| 1.4 Hidden fix | The subject describes the desired startup sequence.
-The body and earlier submission establish its corrective purpose: an
-actual probe can time out when the reader inherits 1.8 V. [Earlier
-submission](https://lore.kernel.org/linux-
-mmc/20260305194052.5120-3-sean@starlabs.systems/) |
+| 1.1 Subject | Subsystem `mmc: sdhci-pxav3`. Action `disable`. The
+intent is to disable clock inversion for SD High Speed. |
+| 1.2 Tags | `Assisted-by: opencode:big-pickle` · `Signed-off-by: Rosen
+Penev <rosenp@gmail.com>` · `Acked-by: Adrian Hunter
+<adrian.hunter@intel.com>` · `Signed-off-by: Ulf Hansson
+<ulfh@kernel.org>`. These are all four trailers. |
+| 1.3 Body | The author explains that erratum FE-2946959 calls for
+inversion at slow frequencies when the card needs additional hold time.
+SD High Speed falls into the driver's default inversion branch despite
+its nominal 50 MHz rate. The message identifies the incorrect register
+value. It gives no affected kernel version, failing card, error log, or
+reproducer. [Original submission](https://lore.kernel.org/linux-
+mmc/20260901003816.48460-1-rosenp@gmail.com/) |
+| 1.4 Hidden fix | This is an explicit hardware-timing correction. The
+subject names the setting, and the body identifies the mode the existing
+condition missed. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/mmc/host/rtsx_usb_sdmmc.c`,
-**+5/−0**. One hunk in `sd_power_on()` adds a comment and two masked
-register writes. |
-| 2.2 Before and after | The first command batch previously selected the
-SD interface, set sharing mode, and enabled its clock. The patch
-prepends writes to `SD_PAD_CTL` and `LDO_POWER_CFG`. The driver sends
-that batch and checks the result before enabling pulls and issuing
-`PARTIAL_POWER_ON`. [Power-up sequence](/home/sasha/linux-
-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:982) |
-| 2.3 Mechanism | Hardware initialization ordering.
-`sdmmc_switch_voltage()` sets both selectors to 1.8 V during UHS
-operation. `sd_power_off()` disables the clock and outputs, cuts card
-power, and suspends the regulator. Its writes leave the two voltage-
-selection fields untouched. [Voltage switch](/home/sasha/linux-
-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1220) · [Power-off
-sequence](/home/sasha/linux-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1031)
-|
-| 2.4 Quality | The patch uses the exact register masks and values
-already used by this driver for 3.3 V. The batch grows from three
-commands to five, within its 254-command capacity. The overcurrent check
-still precedes the writes, and a batch-transfer error still returns from
-`sd_power_on()` before partial power is enabled. Regression risk is low.
-[Command encoding and transfer](/home/sasha/linux-
-cve/drivers/misc/cardreader/rtsx_usb.c:212) |
+| 2.1 Inventory | One file, one function, one hunk, **2 insertions and 1
+deletion** in `pxav3_set_uhs_signaling()`. [Local driver](
+/home/sasha/linux-cve/drivers/mmc/host/sdhci-pxav3.c:280) |
+| 2.2 Before and after | With `sdio3_conf_reg` mapped and `uhs ==
+MMC_TIMING_SD_HS`, the old code writes clock inversion **1** and
+feedback clock **0**. The patch writes **0** and **0**. It adds SD High
+Speed to the existing MMC High Speed branch during normal timing
+configuration. |
+| 2.3 Mechanism | A missing timing-mode comparison selects the wrong
+clock polarity. Only bit 0 changes in the resulting register byte. Bit
+2, the feedback-clock bit, was already cleared for SD High Speed. |
+| 2.4 Quality | The patch reuses the existing masks and register access
+sequence. The comparison test confirmed identical results for every
+other defined timing mode and for hosts without the register. Residual
+risk is the electrical behavior of real cards and boards. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | The power-on sequence, power-off writes, and voltage-
-switch writes trace to `c7f6558d84afe`, Roger Tseng’s original Realtek
-USB SD/MMC host driver. It entered mainline in the v3.16 merge window.
-The MMC core in that release also invoked the power-up callback before
-selecting the initial signal voltage. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. Independently
-verified that `c7f6558d84afe` is an ancestor of local `HEAD`. |
-| 3.3 Related history | `9939ac6ca0f5d` added initial clocks,
-`d2e6fb2c31a07` added overcurrent handling, and `7185b6d33b170`
-addressed false card detection following an initialization timeout. The
-last change suppresses a misleading card-present signal. It does not
-program the voltage selectors. |
-| 3.4 Author | Sean Rhodes also authored `7185b6d33b170` for this
-driver. The checkout names Ulf Hansson, the candidate’s committer and
-second signatory, as the MMC maintainer.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:18673) |
-| 3.5 Prerequisites | No prerequisite identified. Every helper,
-register, mask, and value is already in v7.3.6. The entire local driver
-file is byte-identical to the candidate’s parent version. |
+| 3.1 Blame | `1140011ee9d9` introduced the default that enables
+inversion, first in mainline **v4.0**. `fa7964147da5`, first in mainline
+**v4.3**, corrected MMC High Speed alone. Both are ancestors of local
+`HEAD`. [Original workaround](https://git.kernel.org/linus/1140011ee9d9c
+a34a2d3e4950c2e6c388188c5e6) · [MMC High Speed correction](https://git.k
+ernel.org/linus/fa7964147da57b2d40c2db2b6ed98fb7dc934bff) |
+| 3.2 `Fixes:` target | The candidate has no `Fixes:` trailer. Reading
+the two blamed commits established the origin independently. The MMC
+correction specifically documents the risk of a high-speed timing
+violation. |
+| 3.3 File history | Recent local changes include PM macro conversion
+(`4129dbbb53d7`) and pinctrl support (`9674f9e325e4`). An earlier fix,
+`0ca33b4ad9cf`, corrected SDR50/DDR50 capability discovery. The SD High
+Speed comparison is independent of those changes. |
+| 3.4 Author | Rosen Penev has other MMC contributions, including an
+`mtk-sd` clock-handling fix. `MAINTAINERS` lists Adrian Hunter for SDHCI
+and Ulf Hansson for MMC. Hunter acknowledged this patch and Hansson
+committed it. |
+| 3.5 Prerequisites | The local driver already has both register masks,
+the register mapping, and the MMC High Speed branch. The timing constant
+also exists. No prerequisite backport is needed. |
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing list and external evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` found the August 24 standalone
-submission by exact patch ID. Earlier postings were March 5 v2 2/6,
-March 12 v2 RESEND 2/6, and May 13 RFC 2/2. All four voltage patches
-have the same patch ID. In March, Ulf asked about using the voltage-
-switch callback and identified the core ordering constraint. In
-September, he explicitly asked whether to tag the patch for stable. Sean
-confirmed it was a fix. The final thread contains no NAK, and August was
-the latest matching submission found. [March
-review](https://lore.kernel.org/linux-
-mmc/CAPDyKFq35KvzVSNJwY=JsjWKXFTt6dX4hSdMMF6QkWAW1TkSdA@mail.gmail.com/)
-· [September maintainer reply](https://lore.kernel.org/linux-
-mmc/CAPx+jO-TodBfjkJ6SV39LHWyTKDRj=P-Fq-VnfT=kin4VBKkvw@mail.gmail.com/)
-· [Author’s reply](https://lore.kernel.org/linux-
-mmc/CABtds-2y94frC+4T9nsDzO8oSBE7CjrW20=MrgiTGUoFqZFwaQ@mail.gmail.com/)
-|
-| 4.2 Recipients | `b4 dig -w` and the message headers identify Ulf
-Hansson as the addressee, with Sean Rhodes, Greg Kroah-Hartman, `linux-
-mmc`, and `linux-kernel` copied. Ulf replied. The commit records no
-formal `Reviewed-by:`. |
-| 4.3 Bug evidence | The March submission identifies spurious probe
-timeouts after a prior 1.8 V session and names an RTS5129 with a Lexar 2
-TB SDXC card. The final submission reports successful repeated re-
-enumeration on the tray and trayless systems. Two tested systems are
-documented. The number of affected users and the pre-fix failure
-frequency are unknown. [March report](https://lore.kernel.org/linux-
-mmc/20260305194052.5120-3-sean@starlabs.systems/) · [August
-tests](https://lore.kernel.org/linux-mmc/50fc5e8a29e3a5e9a64c64c5f775d75
-8dce39b71.1787603965.git.sean@starlabs.systems/) |
-| 4.4 Series context | The March series also covered tray detection, UHS
-capabilities and timing, and runtime PM. The May RFC paired voltage
-setup with tray detection. The August submission isolated the same
-voltage change and documented testing with a trayless reader as well.
-The local code and clean-apply check establish that it stands alone.
-[March series](https://lore.kernel.org/linux-
-mmc/20260305194052.5120-1-sean@starlabs.systems/) · [May
-RFC](https://lore.kernel.org/linux-
-mmc/cover.1778672403.git.sean@starlabs.systems/) |
-| 4.5 Stable discussion | Ulf’s question about stable tagging is
-verified in the MMC thread. Separate stable-list searches returned HTTP
-errors, so any additional nomination, objection, or rationale on that
-list remains unverified. |
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID and
+found one standalone v1. The three-message thread contains Rosen Penev's
+submission, Adrian Hunter's acknowledgment, and Ulf Hansson's acceptance
+for his next tree. Neither reply raised an objection, requested changes,
+or nominated it for stable. [Review
+thread](https://lore.kernel.org/linux-
+mmc/20260901003816.48460-1-rosenp@gmail.com/T/#u) |
+| 4.2 Recipients | `b4 dig -w` identified `linux-mmc`, `linux-kernel`,
+Hunter, Hansson, and Penev. Both responsible maintainers were included.
+[Original submission headers](https://lists.openwall.net/linux-
+kernel/2026/09/01/109) |
+| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer.
+Searches for the erratum and SD High Speed found the patch discussion. I
+found no separate SD-card failure report, affected-user count, or
+hardware test result. |
+| 4.4 Series | The author separately submitted a PXAv3 managed-clock
+enablement change. It has a different message ID and subject. The
+candidate was submitted on its own and applies on its own. [Separate
+clock-management submission](https://lore.kernel.org/linux-
+mmc/20260901004243.50052-1-rosenp@gmail.com/) |
+| 4.5 Stable discussion | Stable-archive searches for the candidate
+subject and for the erratum in 2026 returned no matches. A control
+search found the historical MMC-only discussion. I found no stable-
+specific objection to the SD correction. |
 
 ### Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified function | `sd_power_on()` is the sole modified function.
-|
-| 5.2 Callers | Its sole direct caller in this driver is
-`sd_set_power_mode()` in the `MMC_POWER_UP` case. `sdmmc_set_ios()`
-invokes it with `ucr->dev_mutex` held. The host registers
-`sdmmc_set_ios` as its `.set_ios` callback. [Direct
-caller](/home/sasha/linux-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1066) ·
-[Locking](/home/sasha/linux-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1151)
-· [Host callbacks](/home/sasha/linux-
-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1300) |
-| 5.3 Callees | `sd_power_on()` builds and sends the register batch,
-enables the package-specific pulls, applies partial power, then proceeds
-to full power and output enable. Both new writes use the existing batch
-and its existing USB transfer. [Driver
-implementation](/home/sasha/linux-
-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:972) |
+| 5.1 Function | `pxav3_set_uhs_signaling()` is the only modified
+function. |
+| 5.2 Caller | `pxav3_sdhci_ops.set_uhs_signaling` registers the
+callback. `sdhci_set_ios()` invokes it with `ios->timing` in its SDHCI
+v3-or-later branch. [SDHCI dispatch]( /home/sasha/linux-
+cve/drivers/mmc/host/sdhci.c:2493) |
+| 5.3 Callees | `readb()` and `writeb()` access the optional SDIO3
+configuration byte. `sdhci_readw()` and `sdhci_writew()` access
+`SDHCI_HOST_CONTROL2`. The patch changes only the value calculated for
+the former register. |
 | 5.4 Reachability | Card-detection work runs `mmc_rescan()` →
-`mmc_rescan_try_freq()` → `mmc_power_up()` → `mmc_set_initial_state()` →
-`.set_ios` → `sd_set_power_mode()` → `sd_power_on()`. Only after this
-does `mmc_power_up()` call `mmc_set_initial_signal_voltage()`, which
-tries 3.3 V first. Physical card reinsertion reaches this path through
-normal detection without a privileged command.
-[Rescan](/home/sasha/linux-cve/drivers/mmc/core/core.c:2099) · [Power-up
-ordering](/home/sasha/linux-cve/drivers/mmc/core/core.c:1346) · [Initial
-voltage selection](/home/sasha/linux-cve/drivers/mmc/core/core.c:1177) |
-| 5.5 Similar patterns | The local driver’s 3.3 V callback provides an
-exact match for both masked writes. Historical `rts5139` also selected
-3.3 V during `sd_init_power()` before card power-on. Its SD18 regulator
-write was conditional on `asic_code`, a detail that limits the
-historical analogy. The current driver’s own callback uses both writes.
-[Local 3.3 V implementation](/home/sasha/linux-
-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:1220) |
+`mmc_rescan_try_freq()` → `mmc_attach_sd()` → `mmc_sd_init_card()`. A
+successful `mmc_sd_switch_hs()` selects `MMC_TIMING_SD_HS` via
+`mmc_set_timing()` → `mmc_set_ios()` → `sdhci_set_ios()` → the PXAv3
+callback. SDIO High Speed initialization also uses this timing value.
+[SD initialization]( /home/sasha/linux-cve/drivers/mmc/core/sd.c:1525) ·
+[SDIO initialization]( /home/sasha/linux-
+cve/drivers/mmc/core/sdio.c:876) |
+| 5.5 Similar patterns | Generic SDHCI code already groups SD and MMC
+High Speed when setting `SDHCI_CTRL_HISPD`. The two Armada-specific
+register masks occur only in this host driver. [Generic high-speed
+handling]( /home/sasha/linux-cve/drivers/mmc/host/sdhci.c:2436) |
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Applicability to this checkout
 
 | Step | Record: |
 |---|---|
-| 6.1 Local bug | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. The Makefile confirms `7.3.6`. Local `sd_power_on()`
-goes directly from command initialization to `CARD_SELECT`, leaving the
-inherited voltage in place. [Version](/home/sasha/linux-cve/Makefile:2)
-· [Affected code](/home/sasha/linux-
-cve/drivers/mmc/host/rtsx_usb_sdmmc.c:982) |
-| 6.2 Backport difficulty | **Clean apply.** Local `HEAD` and the
-candidate parent both contain driver blob `bf37fab233cf0`. `git apply
---check --index --verbose` passed, and a temporary copy of the patched
-driver compiled to an x86-64 object against the checkout’s v7.3.6 build
-headers. No adjustments are needed. |
-| 6.3 Equivalent fixes | Inspection of the local power sequence and
-path-limited history found no equivalent early voltage reset. The
-existing 3.3 V callback runs too late to set the voltage at initial
-power application. |
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The local condition at line 287 matches only
+`MMC_TIMING_MMC_HS`, so SD High Speed still takes the inversion branch.
+[Local condition](/home/sasha/linux-cve/drivers/mmc/host/sdhci-
+pxav3.c:287) |
+| 6.2 Backport difficulty | **Clean apply.** The local driver blob and
+the upstream patch's parent blob are identical (`d082c4e21aa9`). `git
+apply --check --index` succeeded. No adjustments are needed. |
+| 6.3 Existing fixes | The local tree contains the earlier MMC-only
+correction. Inspection of the current code and file history found no
+equivalent correction for SD High Speed. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects the
-Realtek USB SD/MMC host driver. The shared MMC core establishes the call
-order but requires no modification. |
-| 7.2 Activity | The latest 20 local `drivers/mmc/` history entries
-include active host-driver and core fixes. The Realtek driver has
-received power-sequencing and detection work, while the affected
-initialization lines still blame to the original driver. |
+| 7.1 Criticality | **PERIPHERAL** by scope. This is a platform-specific
+MMC host-driver quirk. The driver maps `conf-sdio3` in the Armada 38x
+setup path for `marvell,armada-380-sdhci`. [Resource
+mapping](/home/sasha/linux-cve/drivers/mmc/host/sdhci-pxav3.c:135) |
+| 7.2 Activity | The last 20 local MMC host commits include active
+driver fixes in 2026. The most recent local PXAv3 file changes date to
+2025, and blame dates the affected logic to 2015. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users of supported Realtek USB readers with
-`CONFIG_MMC_REALTEK_USB` and its `MISC_RTSX_USB` dependency. RTS5129 is
-the hardware directly covered by the final tests. The workspace’s
-current `.config` disables MMC, so runtime evidence comes from the
-author’s machines. [Driver configuration](/home/sasha/linux-
-cve/drivers/mmc/host/Kconfig:990) |
-| 8.2 Trigger | A card runs a 1.8 V UHS session and subsequently
-undergoes another power-up while the reader retains the selectors. The
-author exercised ordinary power cycles and physical removal/reinsertion.
-No timing race or privileged software operation is required for that
-sequence. Its frequency in the field is unknown. |
-| 8.3 Severity | **MEDIUM.** An affected card can time out during
-initialization and fail to enumerate on that attempt, preventing access
-to the card. The evidence establishes a device-availability issue.
-[Probe timeout report](https://lore.kernel.org/linux-
-mmc/20260312121559.19197-3-sean@starlabs.systems/) |
-| 8.4 Risk versus benefit | **High benefit for affected users, low
-regression risk.** The patch restores the known starting voltage before
-card power and preserves later UHS negotiation. The principal
-uncertainty is hardware coverage: the driver-wide change applies beyond
-the two RTS5129 systems in the final report. |
+| 8.1 Population | Armada 38x systems using `CONFIG_MMC_SDHCI_PXAV3`, a
+mapped `conf-sdio3` resource, and a card operating in
+`MMC_TIMING_SD_HS`. The local Armada 38x device tree defines the
+resource, and the ClearFog board description enables the slot.
+[Controller resource](/home/sasha/linux-
+cve/arch/arm/boot/dts/marvell/armada-38x.dtsi:622) · [ClearFog
+slot](/home/sasha/linux-
+cve/arch/arm/boot/dts/marvell/armada-388-clearfog.dtsi:43) |
+| 8.2 Trigger | Selecting SD High Speed during ordinary card
+initialization deterministically reaches the affected setting on a
+qualifying host. The default SD High Speed maximum is 50 MHz, subject to
+host limits. Physical insertion can initiate detection without a
+privileged userspace operation. A software-only unprivileged trigger was
+not established. |
+| 8.3 Severity | **MEDIUM.** The verified failure is incorrect clock
+polarity during normal high-speed operation. The historical Marvell-
+authored fix explains the timing concern. An SD-card I/O failure, data
+corruption, or system crash was not demonstrated in the evidence
+reviewed. |
+| 8.4 Trade-off | **Moderate benefit on affected hardware, low
+regression risk.** The benefit is correcting the timing configuration
+every time this mode is selected. The limited register change, existing
+MMC precedent, and unchanged results for the other modes favor
+backporting. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable rules and decision
 
-**9.1 Record:** The case for backporting rests on the local register
-ordering, the reported probe symptom, repeat testing on two reader
-configurations, and an exact source match. The limits are the breadth of
-hardware testing and the absence of a quantified pre-fix failure rate.
-Neither is needed to establish the ordering error in v7.3.6.
+**9.1 Record:** Evidence for backporting includes the reachable local
+defect, the documented high-speed timing rationale, the SDHCI
+maintainer's acknowledgment, the exact source match, and the software
+test. The principal limitation is the lack of a reported physical-card
+test. The original vendor erratum text, failure frequency, and specific
+affected card models remain unverified.
 
-**9.2 Record:** The six requested stable criteria all pass. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10)
+**9.2 Record:**
 
-| Criterion | Result | Evidence |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Existing 3.3 V writes placed
-before card power. The author tested two systems, and the patched object
-compiled locally. |
-| Fixes a real user-visible bug | PASS | Earlier posting identifies
-probe timeouts, and the final posting records successful re-enumeration.
-|
-| Important issue | PASS | A failed probe prevents use of inserted
-media. This qualifies as a hardware correctness fix under the local
-rules. |
-| Small and contained | PASS | Five added lines in one driver function.
-|
-| No new feature or API | PASS | The change only initializes two
-existing hardware fields earlier. |
+| Obviously correct and tested | PASS | The branch implements the stated
+register setting. The patched object compiled and the callback
+comparison passed. Testing covered software behavior only. |
+| Fixes a real bug | PASS | Normal SD High Speed negotiation selects the
+incorrect inversion setting in this checkout. |
+| Important issue | PASS | The local stable rules explicitly include
+hardware quirks. Correct clock polarity on an active storage interface
+qualifies. |
+| Small and contained | PASS | One condition in one driver function,
++2/−1. |
+| No new features or APIs | PASS | The change uses an existing timing
+mode and register operation. |
 | Applies to the local tree | PASS | Identical preimage and successful
 indexed apply check. |
 
-**9.3 Record:** The applicable exception is a hardware-specific power-
-sequencing fix for an existing driver.
+**9.3 Record:** The applicable exception is a **hardware erratum
+workaround**. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
 
-**9.4 Record:** Take the standalone patch as written for v7.3.6.
+**9.4 Record:** Include the candidate in the checked-out tree. The
+verified register correction and narrow scope justify the backport
+without relying on a claim of observed data loss.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject with path-limited Git history and read
-the complete upstream commit. Its subject, body, test entries, and sign-
-offs match the supplied candidate. |
-| 2 | Inspected the Git diff, full power-on/off functions, voltage
-callback, register definitions, and command encoder. Verified +5/−0,
-both masks, batch capacity, the existing error check, and ordering
-relative to `PARTIAL_POWER_ON`. |
-| 3 | Ran line-limited `git blame`, inspected the original driver and
-historical core, and checked ancestry against `HEAD` and release
-boundaries. The introducing commit is absent from v3.15 and present by
-v3.16-rc1. Reviewed the last 20 file commits, path-limited author and
-function searches, related commit messages and diffs, and `MAINTAINERS`.
-|
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the original messages
-and replies from the downloaded mailboxes. Recomputed patch IDs for all
-four voltage submissions, each matching `18b42a80e488`. Direct web
-access failed, but `b4` retrieved the MMC threads. Stable-specific HTTP
-and archive queries returned 403/404, leaving separate stable-list
-correspondence unverified. |
-| 5 | Used `git grep` and source inspection because semcode was
-unavailable. Verified callback registration, mutex scope, delayed rescan
-work, the UHS switch to 1.8 V, and the later initial-voltage callback.
-Compared the current driver with historical `rts5139` source. |
-| 6 | Checked `git describe HEAD`, the Makefile, driver blob IDs, and
-the indexed dry-run apply. Built the patched translation unit in `/tmp`
-and verified the resulting ELF object. This was a compile check. No
-local hardware run or full kernel build was performed. |
-| 7 | Read the MMC maintainer entry and the latest 20 path-limited MMC
-history entries to assess ownership and activity. |
-| 8 | Checked Kconfig, the host’s advertised UHS capabilities, USB
-device matching, the local `.config`, and both hardware test reports.
-Severity and risk are assessments of that evidence. Independent runtime
-testing, pre-fix failure frequency, and behavior across every supported
-reader remain unverified. |
-| 9 | Compared the findings with the checked-out stable rules and
-confirmed the candidate is in the inspected mainline history. The
-recommendation rests on the technical fix and its applicability to
-v7.3.6. |
+- **Phase 1:** Located the candidate with a file-limited `git log` on
+  `origin/master`. `git show` confirmed the subject, author, body, and
+  four trailers.
+- **Phase 2:** Compared the upstream diff with the local function and
+  mask definitions. Bit 0 controls inversion and bit 2 controls
+  feedback. The hunk changes one comparison.
+- **Phase 3:** Ran line-limited `git blame`, read the originating and
+  MMC-only commits, and checked release boundaries and local ancestry
+  with `git merge-base --is-ancestor`. Path-limited file, subject, and
+  author histories identified the related changes. Checked maintainer
+  roles in `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig -c e2ecc51b2756e`, `-a`, `-w`, and `-m`, and
+  read all three archived messages. Direct archive GETs failed, but
+  public-inbox POST searches returned the MMC thread and author results.
+  Stable queries returned no matches, and the historical MMC control
+  query succeeded. The public functional specification search did not
+  verify the original erratum text.
+- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
+  source inspection to verify callback registration, SDHCI dispatch, SD
+  and SDIO timing selection, delayed rescan work, register accessors,
+  and sibling high-speed handling.
+- **Phase 6:** Checked `git describe HEAD`, Makefile version fields,
+  generated release, driver blob hashes, recent file history, and `git
+  apply --check --index`. The working driver file remained clean.
+- **Phase 7:** Read the Kconfig entry, Armada probe and mapping code,
+  device trees, and the last 20 local MMC host changes.
+- **Phase 8:** Traced the mode switch and clock limits. Compiled the
+  original and patched callback bodies with mocked register access, then
+  compared **17 timing modes × 256 starting register bytes × 2 mapping
+  states**. All 8,704 comparisons passed. Exactly the 256 mapped SD High
+  Speed cases changed, each by the inversion bit alone.
+- **Phase 9:** Built the complete patched driver object with the
+  checkout's v7.3.6 x86-64 Kbuild configuration, verified its source
+  hash against the candidate, confirmed mainline ancestry, and checked
+  the local stable rules. Armada electrical behavior and field failure
+  rates remain unverified.
 
 **YES**
 
- drivers/mmc/host/rtsx_usb_sdmmc.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/mmc/host/sdhci-pxav3.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/mmc/host/rtsx_usb_sdmmc.c b/drivers/mmc/host/rtsx_usb_sdmmc.c
-index 55fb83f29328f..b77c1ee8618ad 100644
---- a/drivers/mmc/host/rtsx_usb_sdmmc.c
-+++ b/drivers/mmc/host/rtsx_usb_sdmmc.c
-@@ -982,6 +982,11 @@ static int sd_power_on(struct rtsx_usb_sdmmc *host)
- 	}
- 	dev_dbg(sdmmc_dev(host), "%s\n", __func__);
- 	rtsx_usb_init_cmd(ucr);
-+	/* Start SD init at 3.3V, like the old rts5139 driver. */
-+	rtsx_usb_add_cmd(ucr, WRITE_REG_CMD, SD_PAD_CTL,
-+			 SD_IO_USING_1V8, SD_IO_USING_3V3);
-+	rtsx_usb_add_cmd(ucr, WRITE_REG_CMD, LDO_POWER_CFG,
-+			 TUNE_SD18_MASK, TUNE_SD18_3V3);
- 	rtsx_usb_add_cmd(ucr, WRITE_REG_CMD, CARD_SELECT, 0x07, SD_MOD_SEL);
- 	rtsx_usb_add_cmd(ucr, WRITE_REG_CMD, CARD_SHARE_MODE,
- 			CARD_SHARE_MASK, CARD_SHARE_SD);
+diff --git a/drivers/mmc/host/sdhci-pxav3.c b/drivers/mmc/host/sdhci-pxav3.c
+index d082c4e21aa9e..181b4989c74d6 100644
+--- a/drivers/mmc/host/sdhci-pxav3.c
++++ b/drivers/mmc/host/sdhci-pxav3.c
+@@ -284,7 +284,8 @@ static void pxav3_set_uhs_signaling(struct sdhci_host *host, unsigned int uhs)
+ 		    uhs == MMC_TIMING_UHS_DDR50) {
+ 			reg_val &= ~SDIO3_CONF_CLK_INV;
+ 			reg_val |= SDIO3_CONF_SD_FB_CLK;
+-		} else if (uhs == MMC_TIMING_MMC_HS) {
++		} else if (uhs == MMC_TIMING_MMC_HS ||
++			   uhs == MMC_TIMING_SD_HS) {
+ 			reg_val &= ~SDIO3_CONF_CLK_INV;
+ 			reg_val &= ~SDIO3_CONF_SD_FB_CLK;
+ 		} else {
 -- 
 2.53.0
 
