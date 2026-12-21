@@ -1,82 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797835594;
-	b=HpTV0RBJsVd60yYmhV4v/bUr2nvzuYDUz6ZHmU+fRJ79q9a5eGf4k4UL92LRPL9AQT/H
-	 8KWJ/Y74HRpAjJnnd/KchOxZECgNdWbHtps9/QtIEQCdnlsX5ds8KNzZzTV0C4PLnaTO6
-	 Nc+URYU+AxAPlBSOJVyvKEwIXVob8OpbNadp4/kKaFdFTT1dDrOjgmlfvJsczjG5I1Rwe
-	 oaCTrXOJ57fyq5p5aWJJqzoTfucjVl3EMjQXb7liE3XVjASHx3+mEe7vALPDuTserclBp
-	 60D47gHkQyselR+l7qEwT1LJre2V38yHB9i7GE83pDJMi1Dw2MwkDaOTPM9Zm5OpCHg==
+	t=1797835601;
+	b=GLrsS+aQTQLSJqqZs0iJ31aLAai6ES+k41Tw432QW9I657mybIjkk+Dc6NuNtUr41ahS
+	 nUDZBhFuzXc6l4bAl1QgopqQYWycJWqAh7Q0TgQgrktWbA7zRyMpFuHCgu6WA+HVmeM0P
+	 B8XnJTntVb69b7OG3lnSKB6fHFXWpBBufT+x14KNn9pseDDB8C6jIwZBTvUPkistXFtZS
+	 bDc8Vq1Jg4M2eEuaP2Jfdy92Jwe5AolPHne8kXgruaeTbjA//EFfwaxijlQI5KPGWw1wy
+	 ZMmufNNjforf9xbgZiZmQtzx4u15N0I5I1ElSBv0wWpVXQg7E7RSa+VnxExRkbNtYmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835601;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OJ746mEOfbXupqU3BhkCa0iPkCxKFQyPpHu/fxKa6ig=;
-	b=v2iZoEaN06v8XLZVzFHKmPL7YDU36l/bSdURIFHUyS/G2EUmWoq2NaznHQAb2G4ttmp7
-	 8Tii4d+0myNtHpVjWtpVFcYqFLkpqGHoHe7L57S5KYZaE7MImgIOUyyPImU6F+MMw14lR
-	 H1lVkO/+WFXKChs/8UAnLR7uMBWW9vo7igBM9anu5rkpOUpPK5MfNjqQ1QnpCKfwqT0L3
-	 ij2+dvF1YsH0Un3N4oRiVCqHM8SrAzVDUBe3rX9KxnIbcWjFyF/hD0rSAj06IyIjuVC/o
-	 f/mVCXXws9640bv4DQLJ60aBMia4tVWZL8+7sv4u2UpIrolhNh9KY5tyZZxRAI1JxsQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=41I7+FwRaevIki8WN58yzbvMK3E0QAms8HeDBI/bKr4=;
+	b=NUh/RHow5mjTWXdMPqm6GImua2KxAW8etMrjAnKjAcdkkhclQELKNXRrckm/35b2Vg3B
+	 Y0E/8Y9qQRV6Wc62p+D9EyyJbP/orLWfxIYlJOjKmByo+3DibDI5xYfTcIXbRNp6qiCDB
+	 02kFgjwJAVvGXASOYQw1i15/z79MkJyJQA5/vgBBZneMYIdqJ7XWlZ+vqzmqx9VPbDeF2
+	 zQ/txAxXyWgcBbNlZMOUOqANjDuGcGu4O/qkh/gF5fa+lI/b8qrD0t9tf4nUnRPAMj9aL
+	 rwVzRMsyXjXKrOA5WLtU5GjtNv0zp7n8uli/ax2JuWzFHVZ/HNq6sRj4AonuY6KDz0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0F9cvStH;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UCcTxn/t";
 	arc=none smtp.remote-ip=74.125.229.8
 Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB55A606A33B
-	for <linux-mmc@vger.kernel.org>; Mon, 21 Dec 2026 06:46:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB55A606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B0F4606A31A
+	for <linux-mmc@vger.kernel.org>; Mon, 21 Dec 2026 06:46:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B0F4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0F9cvStH
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38a822cad67so2510389eec.0
-        for <linux-mmc@vger.kernel.org>; Sun, 20 Dec 2026 22:46:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UCcTxn/t
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38741546de9so1270741eec.0
+        for <linux-mmc@vger.kernel.org>; Sun, 20 Dec 2026 22:46:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797835593; x=1798440393; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OJ746mEOfbXupqU3BhkCa0iPkCxKFQyPpHu/fxKa6ig=;
-        b=0F9cvStHWmSw1Vmc/iZlTKOLRFbNlPwRWOSJ7+aZg3DuT3l85YOmHdES/DHyV04aLt
-         mN2LZHUi/eKdvD1tmFx1+yT9GdsTbi9Myayz8mLA+SZiFuSt9GFCTiAPwNMs/MZTptNu
-         4++1jBJ6jaCffXNjhXaHAfF17PEdG8ORew2TfgPBXpUtXWO+psHrpk0TZbBm8QOx5ZtN
-         x5h1I2/ojy8RPpdWgePpLPUsuW39uI+f5hq9gdo5Z1Be62ECaoqAc2fnXCfXLIvRct5T
-         +gQUyjPYvGHPETS+p+hpKsEg2WFMYQSMy+wnQTm3Oly3SDtUi5M0Th0Tq5rrt0pPcHID
-         ccJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797835593; x=1798440393;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797835600; x=1798440400; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OJ746mEOfbXupqU3BhkCa0iPkCxKFQyPpHu/fxKa6ig=;
-        b=KXoIkU5yCXSqwjrMM3EvMdcci+blqMcbgzERctwSjiII0LFpxVV2g7vIK14Z0rNpLj
-         1eBqkTUVUMHkfx7SxxvmQoyoYpXNwxuy1KKrCUh2YpzuDDmw7zeSKcbCJnPbr0iFhxjH
-         r1/a+xZFAMWmzCHieCU8xCajmbwCMrtgX3MhOSM4eNECGiOFx9G1Mr4AwYZlC62QQudo
-         iGw1wSBp14DN4ll5WVLnlCaVNj3yJh9Oy+efPYrVZMy0rxJWMNAiLY/+7D4L67imrhcf
-         dLJVMUPt2nc+JCpEWewu9UsH9Pcli36w0B9fo9ZAhn6Nje/FmdjZpebD3pALcuMANdFT
-         cIJA==
-X-Forwarded-Encrypted: i=1; AL+hErHSw9tUrVVs26RryF8yzy4jq3Mct4iLptr2BecqkomHbkWgGHksdL5mOleBRRVJqCynlVPJ3g+l+Bc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfHQl1yk9TkegKiZUDQ/RoFfblCKe0quAJIAIUtE/k5TrT9fpV
-	vuxV3TuauRvsE199nQ5dhlDg7QJkDC0tkIfAUSZ7ck61K/0hhdaV+GbI
-X-Gm-Gg: AZFdTZcNxR+USGQp/nV/vLWg7VvANnqw6IynYJOCZUVQZoqbV47/ldrH8mx+D+F/Ww/
-	J9y1f8pp9fbHcTNm0Xofpz9v1EgIWMl8m13G/+4wUbk4FGcnBItjI2MVgKOIrleRelCIvHo6tZY
-	TOrQ6pZzP44n72DieUi0TwZXE9p5LCqBNNewQO7bjR/UneMzHjHwjGaDm5q2gm9D9MT98J2A7y3
-	kKjp2DRB+ZTYLaktCPEeOKMOo0M5QECYg/vo0o40K1kUZTn+Z/H9JpkMVOMl2R2mloVlo9tjY+c
-	znP8jliSfGzJowIDm2ofxX0kclERrkKa2LwQ61P4vDtBSGC+DH4+S9RZuwLlutVs/v0o+KJtqcf
-	L3KdvK8EgMDU2WQaLxNqlOHGTjQyxwhHdXVHiG9NKNL5+o2FECXNK3xxMRMVvE2c1th4xXNObgC
-	AlTni92Jgx0g9VIpon8YQqDUL376cNTuof2ksrnpo88Cbq3cScihawntPyjfr07CCDdvoUtHshm
-	HiuDu+HPEsmeY+PtePujgxnJOe0kXtIgSiKNWNloQjOvwjtIwGOL2hVwKGZt4tG3Op8vH+Ui0FA
-	NCy2EqehLkVym7J7AujJr9hdMY3dkuiQ8qoH8sACq3JZwYR+YePSIXmz/mp5XHPk2m8=
-X-Received: by 2002:a05:7301:9c83:b0:387:464a:9778 with SMTP id 5a478bee46e88-38a9a371244mr9732113eec.13.1797835592608;
-        Sun, 20 Dec 2026 22:46:32 -0800 (PST)
+        bh=41I7+FwRaevIki8WN58yzbvMK3E0QAms8HeDBI/bKr4=;
+        b=UCcTxn/t0B34wlLSrqcq0gci+Q2efoHHkWz5VszjBmmQuCtZCEZUbcMQrXutvckA6R
+         Hv+iouqZubaKTa5j4ERkg3zxURpHqg4/zN1A1OIkNyCrDkLvNzJUaer1U8cTQlV1K6yY
+         4SexatSksWnwaO8lQ4TBQLVWdf4K/bsE1tURFZsMUA9sHOhMVkyA0vfCpWC9VEFWfxiu
+         7VXFkLl1aJ/EnqqZGd1x36fZgdVAobZkpi1TzRXIM1J6yn89zm8Wa6BttOVbsLvgljwL
+         p6LixsnN1zPsXtvv6kSV7DhVs16fu+j2kfvh9Ev3/j80YjBHfkJmJ8K1NHtiaahVvJ4p
+         g6Sw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797835600; x=1798440400;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=41I7+FwRaevIki8WN58yzbvMK3E0QAms8HeDBI/bKr4=;
+        b=fcyubJZUPymuFJPoDACQvycog92eqQkmANnJZck1H4l+7GZ2c8V/tshUSfxHX+Ikj0
+         grOybD0GTDjboyj9uxxzzM8dBNk1/JfRqOg0Kx+WyFll4hOZR1Jy8vyMOzB3RxTIyzvn
+         5rLZ+9LMKNKHoS5ybfpXJHllSoSz4AzbEHc3zko4U0L/GR4rOyum6ZEqMKVaCvzPck44
+         /8ckeq7G3jJ1guBPqj12bk9ZbMCswDkWowqrz6vT50C6QSWzr9B4LB/I9FXMCThUR8OU
+         vvOYoZ0zYh/rRXgA0rTReJ+qyBfnh0C1c4dqixTylprCBBPHK+zGLw7juphmjp91sgEW
+         hSWQ==
+X-Forwarded-Encrypted: i=1; AL+hErHNoPx147OGfMMgfrmo8iwMe9JiUqzCYZtl6ms7Lo2cGTBAZuya1c3pXbElkz0v2Ucfz9SV8lvDlgM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAl/HbWuS+M6mkghjDhThQst99j7Aunb22s6JEZ5xL25YU6AFP
+	NcTVyeSFwi6TNcimGp0RIBWmlwEvkljI1A3GFWzcPEw1CG3C5z49BzVk
+X-Gm-Gg: AZFdTZe74MyTALrnh538xzaWA2nQ2WH7ijHSLhTA1Ib/fVoPstsF+blsbW3wIt+PwbJ
+	1tYCGAtxaRR5or3kwTqb8B2PEwXy/6S0Y+a4O8DKJhnSZHyyOtSnJCxxd++4UxHB9cxYezlxkDa
+	JpmJcZvrn5aJ49gcS+N7O4KOXpuqV6v+VYCo6M61ss4SArRZc36awwREtDyF9nk42hqTaiu7Gty
+	P537EoqpKifEvr4mIF/9wbCfTg9zTtcWIAKAYM46yMbzaHQd3zTfk2AOngyRGM6ChmUKPS8URav
+	livqhYkb2eK8aokoj9mkIA+9N6DxJ6sqOrSk/41ggugEEPqNp1r4iUc5uW0juF6cnwbBtimiVLT
+	gHtt3aoAFcSxeq6me0gic03bVGMX8f7UvWfkZQUj499ABy8ooghSn5tR2YqvDZmZdFA3bXhBWEe
+	2tmv9WD5bL6GuBOpuGDL/j/s6mMWFXtRJ0vmYHTs9oACk4aJ+8fKmNIsN/dwYzafccsJUPb+MbO
+	i/VFJsB9xjvzdigS3j5xl5wO+gJs8cmnxdsZRZtKhiyrlMCV7px3l4xJ8oskwpmDJzkzQDZti21
+	yORFGB27t6WI4LNYtyexcjMsV/jwo39vYZHb7RcjqozHEQ==
+X-Received: by 2002:a05:7300:f692:b0:384:3123:a0cb with SMTP id 5a478bee46e88-38a9a362dc8mr9703257eec.27.1797835600259;
+        Sun, 20 Dec 2026 22:46:40 -0800 (PST)
 Received: from MS-A2.. ([38.71.27.225])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3c46ccsm21401365eec.28.2026.12.20.22.46.29
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3c46ccsm21401365eec.28.2026.12.20.22.46.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 22:46:32 -0800 (PST)
+        Sun, 20 Dec 2026 22:46:39 -0800 (PST)
 From: Li Ruijian <li.richking@gmail.com>
 To: Adrian Hunter <adrian.hunter@intel.com>,
 	Ulf Hansson <ulfh@kernel.org>
@@ -87,10 +88,12 @@ Cc: Heiko Stuebner <heiko@sntech.de>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] mmc: sdhci-of-dwcmshc: Fix Rockchip minimum and reported clock rates
-Date: Mon, 21 Dec 2026 14:46:15 +0800
-Message-ID: <20261221064624.129757-1-li.richking@gmail.com>
+Subject: [PATCH 1/2] mmc: sdhci-of-dwcmshc: Fix the minimum clock on Rockchip
+Date: Mon, 21 Dec 2026 14:46:16 +0800
+Message-ID: <20261221064624.129757-2-li.richking@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221064624.129757-1-li.richking@gmail.com>
+References: <20261221064624.129757-1-li.richking@gmail.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -102,29 +105,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Rockchip DWCMSHC bypasses the SDHCI internal clock divider and drives
-the card clock from an external clock provider:
+The Rockchip driver reports the maximum rate of the external core
+clock. Without a get_min_clock callback, SDHCI divides that rate by
+2046 to derive the minimum. On RK3588 the maximum can be 1.5 GHz,
+giving a minimum of 733137 Hz.
 
-1. rk35xx_get_max_clock() reports up to 1.5 GHz on RK3588 without a
-   matching .get_min_clock callback, so SDHCI derives f_min = 733137 Hz
-   (1.5 GHz / 2046) and skips the 375 kHz identification path during
-   CMD0..CMD3. Report 375 kHz via .get_min_clock so identification stays
-   within the 400 kHz limit.
-2. sdhci_set_clock() populates mmc->actual_clock from the unused SDHCI
-   divider (reporting 187.5 MHz instead of 198 MHz in HS400ES mode on
-   RK3588). Read back clk_get_rate() after enabling the clock.
+The MMC core then raises the initial request to 733137 Hz, bypassing
+the driver's special handling for identification at up to 400 kHz.
+On a TL3588-EVM this selects the 24 MHz oscillator divided by 33
+during CMD0 through CMD3, well above the 400 kHz limit.
 
-Both patches were tested on a Rockchip RK3588 TL3588-EVM booting from
-on-board HS400ES eMMC with CQE enabled. OpenAI Codex assisted with the
-clock-path analysis, patch preparation and test automation.
+Report the 375 kHz identification rate already used by the driver
+as the minimum. This lets the core request 400 kHz and the driver
+select the 24 MHz oscillator divided by 64.
 
-Li Ruijian (2):
-  mmc: sdhci-of-dwcmshc: Fix the minimum clock on Rockchip
-  mmc: sdhci-of-dwcmshc: Report the core clock rate on Rockchip
+Fixes: 49502408007b ("mmc: sdhci-of-dwcmshc: properly determine max clock on Rockchip")
+Signed-off-by: Li Ruijian <li.richking@gmail.com>
+---
+Tested on a TL3588-EVM with RK3588 and eMMC as the root device.
+With the same DTB and temporary logging at the point of issuing
+CMD0 through CMD3, CRU_CLKSEL_CON77 changed from 0xa090 to 0xbf90.
+The mux selected xin24m in both cases. The divisor changed from
+33 to 64, and the clock framework reported 727273 Hz and 375000 Hz,
+respectively. The card enumerated in HS400 enhanced strobe mode
+with CQE enabled in both boots. No scope measurements were taken.
 
- drivers/mmc/host/sdhci-of-dwcmshc.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+I used OpenAI Codex to help analyze the clock path, prepare this
+patch and run the tests.
 
+ drivers/mmc/host/sdhci-of-dwcmshc.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/mmc/host/sdhci-of-dwcmshc.c b/drivers/mmc/host/sdhci-of-dwcmshc.c
+index 1ec3256e2db1..66ce9d049ef0 100644
+--- a/drivers/mmc/host/sdhci-of-dwcmshc.c
++++ b/drivers/mmc/host/sdhci-of-dwcmshc.c
+@@ -439,6 +439,12 @@ static unsigned int rk35xx_get_max_clock(struct sdhci_host *host)
+ 	return clk_round_rate(pltfm_host->clk, ULONG_MAX);
+ }
+ 
++static unsigned int rk35xx_get_min_clock(struct sdhci_host *host)
++{
++	/* The external clock provider supplies 375 kHz for identification. */
++	return 375000;
++}
++
+ static void dwcmshc_check_auto_cmd23(struct mmc_host *mmc,
+ 				     struct mmc_request *mrq)
+ {
+@@ -790,9 +796,8 @@ static void dwcmshc_rk3568_set_clock(struct sdhci_host *host, unsigned int clock
+ 		return;
+ 	}
+ 
+-	/* Rockchip platform only support 375KHz for identify mode */
+ 	if (clock <= 400000)
+-		clock = 375000;
++		clock = rk35xx_get_min_clock(host);
+ 
+ 	err = clk_set_rate(pltfm_host->clk, clock);
+ 	if (err)
+@@ -2060,6 +2065,7 @@ static const struct sdhci_ops sdhci_dwcmshc_rk35xx_ops = {
+ 	.set_bus_width		= sdhci_set_bus_width,
+ 	.set_uhs_signaling	= dwcmshc_set_uhs_signaling,
+ 	.get_max_clock		= rk35xx_get_max_clock,
++	.get_min_clock		= rk35xx_get_min_clock,
+ 	.reset			= rk35xx_sdhci_reset,
+ 	.adma_write_desc	= dwcmshc_adma_write_desc,
+ 	.irq			= dwcmshc_cqe_irq_handler,
 -- 
 2.43.0
 
