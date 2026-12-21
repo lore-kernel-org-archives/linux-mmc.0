@@ -1,89 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871416;
-	b=joDJwiZVH88yVEC+snckqrqDOdhoLcigy4f11XvR5FCXhiPCooFtW4j612VFrtdw/WWL
-	 msTyTPSf3SL1pK4A6L3h0dugAcenlc+HuXKfhkA0rpTMDQE/XRP0rsXOUqZ3DXgxkTee2
-	 a0Q59d8vTvYpPLqUXUTVlMAyv95k/J2A8+jCzWBXx8ko19rDdQb4h/2LHmuVT18k2Xsqk
-	 mEVtRj39rsAKjCaGPXcKTgyWSLe592Di/GGq4immGtwvsLlSVLWlRGQeXrcOt8OU5dECN
-	 JnIPNTmiQwJABNX75pRJ5O+DrKi5k1OVK1dgksSkTet9JAcGYCJ0Xf2lnATSdX9inMw==
+	t=1797873640;
+	b=Df+T7fH6ajP6kdA+oMEw+dG9TSxKTNSwBO+5QDkjpz/lHFQKUIHoR3qrBD76ZgvVzWpu
+	 7kpq1mcDlOznH9huO5UHupB+RtOVbnyQqsVo9jwyVjpEVti8LKdtyxSxXbzXZPkXcxWRL
+	 RnsMj6NYvhgd4w4Dk6L6oocd6vo1B+kXvfnG2GBW3sw90E/kMMnw70D5Jf8Lwg1D4Hh4k
+	 NieTg+fIm7p0+A0miPDE2QbcgFIcdPYL7yKYMMXRETQ5fSEIMai1BzvFGDCahvQAjDgCI
+	 sgJUypJT+6fwWhlSUixtYdoWQAXURlMOItT0o02qa3zuysrycNiiT/bCeZVG5TFTYIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871416;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Da6w58gg3yyQ0Pq0WUyPqWhVrbCbyDmCgeqs2+SpHTE=;
-	b=QUCbEblPVd2dkZ1pkcVAzkPD0FxC4+U/+FGlpmYgcF2K4ahibJ5r9CNh3IN+Qw7Sny+a
-	 vS9jbo3ZKlSh1Vl05PlNPvn576d1BdVRm0NQ0soHpwH3YPGwQjljOGikvPszMHlOOTTHp
-	 7JmgkBAUN/wFU6C0TB6Mi8tCZF6x33wg2Wrc4KWhl0asu8uySg4eKmbZEPmyHCmsieyEK
-	 BLxHyrAggdoezoBAENldnb6njoLpjezwMGEBNTwnkpKu+//q7KZSjvowJl8Hx95DGhyZP
-	 8HaTcj8FPRLKVUuWhTpp7OZDUtk7sUoeistgUXasvMiAUxXBAm4wDHVmj8EZBdHzcQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873640;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=L77loDlRFGVgSNjARhZ7kMnzYPnAJdtsq7KOVSnHFec=;
+	b=geG+LsqRmod9QkWKN/HnHytlojPa4+dCKXM+xT9vIPIm5w85iV7AXcot3rpbU0h0Yy8K
+	 BTLqOVGgv39YX8nQN6ZsTPP9Jd23idqIVcCof/yuuJUxMvqZTR4uV4tT7/ahe1rmax2No
+	 V2uKD7BhTXW0z/MQWVamK358nyWy/k1HFDuKoHZrMXYMuSIf1SAji9fhsLV8g7YdE98AY
+	 /LnH159sG6dybrF8PW5E+wPDoGrDIRKJbQTtnj3SaafXbEKh0QY2n3lB4AsSHNnG7H/K9
+	 Tl2GTuZEyedGuK/XxAuc886eosw8b06p+3eVK8rDYLhH56lDkToa+qJzsg4mK0O0W6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="atQ/LVPd";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4146606A31A
-	for <linux-mmc@vger.kernel.org>; Mon, 21 Dec 2026 16:43:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4146606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so10572015e9.0
-        for <linux-mmc@vger.kernel.org>; Mon, 21 Dec 2026 08:43:35 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797871414; x=1798476214;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Da6w58gg3yyQ0Pq0WUyPqWhVrbCbyDmCgeqs2+SpHTE=;
-        b=y22TrQowgcJnWjDlrSECuRKgB1GCE1nqfF/E3asktD20JR2Y0jGISHeBRUDwR2ZHlg
-         Z9ADqjB+FpbkJtpo9g0WaMETQl1fy27cyzi4cw+m0q1ECUunIWSg9dRyx+fM6XJrd0mP
-         aA3aKw2m9tHsuYJpmVHWIK/iZXjE9bkrX5vALVL2Co9Ka8o6v9oQZckAulwXG19x29tW
-         8EVZfbg3F/+9DgYmmv5u4tqvgjDrfsI81tJMBnSKj+TVMkkqKeC4JjW3tA1W2JxRP0fL
-         brf5U13+N3l79XfkTTlVM3NEfGA+Th4j3yVsT9WCIqe0SlhBfdpq3M4HLoyA9HXEaPsf
-         rI3A==
-X-Forwarded-Encrypted: i=1; AL+hErFs/b64HxlpO5AvqYIX/cDlmat+QMnLFFWVxgEcnZ8WVID814IxJT9+CqUyA4D9TX+C5KKwTtdiMBA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvVVfmUkbSb5uXLudLRySWb/qYj0mnmQcS1VaCBRpGrVgdjN8S
-	oKraZj7Sg7ONZWLTyG2qxm+ixR/awpvJeQHOUNNVR8qoyM1+bcC0Qenw
-X-Gm-Gg: AZFdTZfQJ+fab86rKVW89LguygDIexzyspdG7rhkB1pPwcNnzkEYqLCs8wNYoYeBpQB
-	nDn/4WL+P5vqlNjXXet7/aCGB0hhfAbf2DuBfeTs1qJRy7o6tbEldqeWOG1KMx9xMwfyh93utjo
-	NuJu6enN777kR4zBwVtkqiWqnVmd2AJ8Fjp1mNQSvgAhn/QtEPmgCZUcVGHqCY+sY2us7NWi6Yk
-	YmgvAhdo/EKSjXJ7pnDnbgh8YmCnvlTCI2nLibGBSJiHqsw9C343SMaZ+uY0//IYMSOiAmKy0Tl
-	dORcmcEpMvYv2SbxCvgbGqFN0UfaLOI7PtE7yoOoX0EQUlCEYYLtttCRk28ewJvhHUUIj0LH5vH
-	vnmSJH37txGvnwC/bm0dBOngDYFh8/WCfVve/i4e6QiwKpUpQ1twVR7a6a0/LAF8BYpLcJrWG1R
-	F0cDZTHPe+sIpRJx5C4NS59F3Sd4LkK7+HziiqU1lt6xkrHU0OqgqhL0vNOxz+7VNgzXXFdiq1R
-	Sie+ysKt7n7hwc3zNjoAeyJB+lPp3l9ULo4p4xCbQaPV2Dj/5OGzbWZNE6QTqcsZxgF3ijUAGli
-	WRfg9P/3L0wN+6ceKCzLUuIDEyBqaweNtd/i/9OFn0QQl6Iw4LJ4tpmVdgToAnoaRE+9KoaNQzY
-	TAuUZJF3voYHFDsnL9wMxPqeuVFYmiXbVbD+YyNLEdI6unQ==
-X-Received: by 2002:a05:600d:13:b0:4bd:ca55:7187 with SMTP id 5b1f17b1804b1-4bdca557379mr33516425e9.5.1797871413922;
-        Mon, 21 Dec 2026 08:43:33 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm268177705e9.2.2026.12.21.08.43.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:43:33 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Jerome Brunet <jbrunet@baylibre.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-mmc@vger.kernel.org
-Subject: Re: [PATCH 0/5] mmc: meson-gx: HS400 on the T7
-Date: Mon, 21 Dec 2026 16:43:30 +0000
-Message-ID: <20261221164330.335061-1-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <1jik0n3j4o.fsf@starbuckisacylon.baylibre.com>
-References: <20261215224031.292008-1-tanure@linux.com> <1jik0n3j4o.fsf@starbuckisacylon.baylibre.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ADBD609BFF2;
+	Mon, 21 Dec 2026 17:20:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atQ/LVPd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99B121F00AEC;
+	Mon, 21 Dec 2026 17:20:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873640;
+	bh=L77loDlRFGVgSNjARhZ7kMnzYPnAJdtsq7KOVSnHFec=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=atQ/LVPdodQJKIFyxxNRDVHvbyzl/Ji7g758Pdw2f98gtmr9k5N0JCVke0hLzyjg7
+	 ovQMLaoWX+V/LGr6NNN5hTWrOLAKDkIiYBH5OGr2Tn1tD7HymHY2fOMsXdoUFUkSAu
+	 ukGbeweyYpfM/Mw1hy7slNc6z8YYc6nNUfv5dXKVYh9yBLhTD/YGrrnICmVBoWZd6M
+	 C3oB6+sig6OwlFUz/Um6eW56Ml35yZYX2GAHarSQEEkuYWuPf+QpRcBNXeCht4oGlg
+	 F4q/5zRplLbvo0Ujo2p6+awW8ssVa23O23tjFx+0dtMUYLG4AnWXrgJuvMrCQDPMPB
+	 krhyA3Mfrr5XA==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Andrew Gaylard <ag@ffroot.co.za>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	ulf.hansson@linaro.org,
+	linux-mmc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.6] mmc: sunplus: initialise rd_crc_dly=1 for DDR modes
+Date: Mon, 21 Dec 2026 11:52:36 -0500
+Message-ID: <20261221171316.1184659-241-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -93,76 +64,281 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Jerome,
+From: Andrew Gaylard <ag@ffroot.co.za>
 
-On 20/12/26 18:24, Jerome Brunet wrote:
-> A setting as close to the edge as what you propose here can cause
-> occasional write or command errors in the field.
+[ Upstream commit e16268a118e75cde4eda6bc5a95d8e959aec582c ]
 
-You are right, it is too close to the edge. On the T7 it is the upper
-edge, and the default phases do not work there at all.
+After spmmc_controller_init() resets the controller, all timing
+fields are zero.  The hs_en path initialises the write timing
+delays (wr_cmd_dly, wr_dat_dly) but leaves the read side at zero.
 
-Ulf, Neil, please do not apply patches 2 to 5. Patch 5 enables HS400 in
-the VIM4 DT, so it must wait for a driver that writes correctly on the
-T7. Patch 1 does not depend on the rest and is still good to apply.
+In DDR52 mode, rd_crc_dly=0 causes the first write to fail with
+CRC_TOKEN_CHECK_ERROR, triggering the auto-tuning retry loop and
+causing a multi-second delay on the first cold-boot write.
 
-> Can you try the default phases at divider 2, without the
-> tx_delay override, on the VIM4? A sweep of tx_delay against core phase
-> would also tell us a lot. The sweep must separate data-write failures
-> from CMD-response failures, because tx_delay moves both.
+Set rd_crc_dly=1 when enabling DDR mode to avoid this.
 
-Setup: one Khadas VIM4, HS400 at 200 MHz (800 MHz / 2), tx phase 0. At
-each point I first look for a CMD input delay where CMD13 works. Then I
-send up to 64 single block writes (CMD24, no retry) to the boot1
-partition, and read every block back at the driver settings.
+Tested on a LTPP3G2, booting via eMMC in DDR52 mode,
+on linux-next-20260915.
 
-One column is 2 steps of tx_delay, from 0 to 62:
+Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-  core   0   DDDXXXXXXXDDDDDDDDDDDDDMMDDDDDDD
-  core  90   DDDDDDDDDDDDMMMDDDDDDDDDDDDDDDDD
-  core 180   DDDDDDDDDDDDMMMDDDDDDDDDDDDDDDDD
-  core 270   DDDXXXXXXXDDDDDDDDDDDDDMMDDDDDDD
+LLM Generated explanations, may be completely bogus:
 
-  X  all writes are good
-  D  CMD13 is good, but some or all data writes fail with a CRC error,
-     and the readback shows wrong data in those blocks
-  M  CMD13 fails or is not stable at any CMD input delay
+Recommendation: backport to 7.3.y (YES). It's a small, low-risk hardware
+timing fix for one SoC. The bug costs a multi-second stall on the first
+eMMC write after a cold boot in DDR52 mode, but the auto-tuning retry
+recovers and no data is lost.
 
-So with the default phases (core 180, tx_delay 0), CMD13 works but every
-data write fails. No tx_delay fixes it.
+## Phase 1: Commit message
 
-With core 0, I also ran 4 MiB writes with random data and compared them.
-tx_delay 6, 8, 12, 16 and 17 had no error. 18 fails sometimes, 5 most of
-the time, 3, 4 and 19 always. The middle is about 12, not 16.
+- **1.1 Subject.** Subsystem `mmc: sunplus:`. The verb is "initialise",
+  which is a hidden-fix verb. The stated intent is to program the read
+  CRC delay to 1 when DDR mode is enabled.
+- **1.2 Tags.**
+  - Author SoB: Andrew Gaylard. Committer SoB: Ulf Hansson, the MMC
+    maintainer.
+  - There are no Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link:
+    or Cc: stable tags.
+  - The body has an in-text "Tested on a LTPP3G2, booting via eMMC in
+    DDR52 mode".
+- **1.3 Body.**
+  - After the controller reset every timing field is zero. The `hs_en`
+    path sets the write delays but not the read delays.
+  - In DDR52, `rd_crc_dly=0` makes the first write fail with
+    CRC_TOKEN_CHECK_ERROR. That enters the auto-tuning retry loop and
+    stalls the first cold-boot write for several seconds.
+  - The author tested on real hardware (a Tibbo LTPP3G2 board, which
+    uses the SP7021).
+- **1.4 Hidden fix?** Yes. The patch sets a hardware timing register
+  that was left at a value that does not work for DDR52 on the tested
+  board.
 
-The CMD failures move by about 21 steps between core 0 and core 180. If
-that is 1.25 ns, one step is about 60 ps on this board.
+Record: hardware timing fix for DDR modes; the symptom is CRC errors
+plus a multi-second I/O stall on cold boot.
 
-> It would be great if you could test it on the VIM4.
+## Phase 2: Diff
 
-I took meson-gx-mmc.c from your branch (c041b02d49a9) and used it on
-next-20261215 with my other T7 patches:
+- **2.1 Inventory.** One file, `drivers/mmc/host/sunplus-mmc.c`, +5/-0,
+  in `spmmc_set_bus_timing()` inside the `if (ddr_enabled)` branch. It
+  is a surgical, single-function change.
+- **2.2 Before and after.** Before, DDR mode set only
+  `SPMMC_SD_DDR_MODE` and `SPMMC_SD_READ_CRC_DELAY` (bits 22:20 of
+  TIMING_CONFIG0) stayed at its reset value of 0. After, the patch does
+  a read-modify-write that sets that field to 1. Non-DDR paths are
+  unchanged.
+- **2.3 Mechanism.** Hardware timing workaround (category h). I verified
+  the auto-tuning path in `spmmc_check_error()` (lines 516-602 here):
+  - A CRC_TOKEN_CHECK_ERROR whose token is not 0x5 does `rd_crc_dly++`.
+  - On the first error, if tuning is enabled, it sets `cmd->retries =
+    SPMMC_MAX_RETRIES` (64).
+  - It soft-resets the controller and writes the incremented delays
+    back.
+  - So 0 turns into 1 only after a failed transfer and a retry. That is
+    the stall the commit describes.
+- **2.4 Quality.** The change uses the same read-modify-write pattern as
+  the neighbouring `hs_en` hunk and `spmmc_execute_tuning()`, and
+  `SPMMC_SD_READ_CRC_DELAY` already exists (line 137).
+  - Side effect: `set_ios` in DDR mode now resets `rd_crc_dly` to 1 and
+    drops any value tuning had learned. The `hs_en` path already does
+    the same to the write delays, and the auto-tuning still adjusts
+    afterwards.
+  - Worst case for a board that really needs 0: `rd_crc_dly` is a 3-bit
+    bitfield (line 152), so it wraps 7→0, and tuning reaches 0 within
+    the 64 retries. That gives that board the same kind of recoverable
+    delay this board has today, not a hard failure.
 
- - eMMC: HS400 comes up with core 180 and tx_delay 0, but writes fail. A
-   64 KiB write of random data gives an I/O error. On the same boot,
-   writes work after I change the clock register to core 0 and tx_delay
-   12 or 16.
- - SD card, SDR104: reads work, but writes fail, so the root file system
-   does not mount. The same card works in SDR104 with the current driver.
- - SD card, high speed at 50 MHz (no sd-uhs-* in the DT): it boots, but I
-   got 6 read I/O errors in one boot. I did not test the current driver
-   at this speed, so I cannot compare.
+## Phase 3: Git history
 
-So the T7 does not seem to place the data launch like the G12B does. I
-do not know why. This is only one board, one eMMC and one SD card.
+- **3.1 Blame.** All 50 lines of `spmmc_set_bus_timing()` come from
+  4e268fed8b186 ("mmc: Add mmc driver for Sunplus SP7021"), which
+  entered in the v6.2 merge window. The bug has existed since the driver
+  was added.
+- **3.2 Fixes: tag.** None to follow. The implicit origin is
+  4e268fed8b186, which is in this tree.
+- **3.3 File history.** The only later changes are cleanups and probe
+  fixes (117d73b184416, cf3f15b8c6601, dce6d8f985fa1, renames). No
+  earlier fix touched these timing fields. The patch is standalone.
+- **3.4 Author.** No other commits by Andrew Gaylard under drivers/mmc.
+  He is a board user, not the driver maintainer. Ulf Hansson applied the
+  patch.
+- **3.5 Dependencies.** None. It uses only existing macros and the
+  existing register.
 
-I will wait for your series before I send a v2 of patches 2 to 5. If you
-prefer, I can send one with core 0 and tx_delay 12. I can also run the
-same sweep at other dividers, or test a new version of your branch.
-Which one helps you more?
+## Phase 4: Mailing list
 
-Thanks,
-Lucas
+- **4.1** `b4 dig` found a single v1 at
+  https://patch.msgid.link/20260917104959.662433-1-ag@ffroot.co.za. The
+  thread has two messages: the patch, and Ulf's reply on 2026-09-29,
+  "Applied for next, thanks!". There were no review comments, NAKs or
+  stable nomination. He applied it to the next branch, not the fixes
+  branch.
+- **4.2** Recipients were linux-mmc, Ulf, and the original SP7021 driver
+  authors (tonyhuang.sunplus, lhjeff911). Neither driver author replied.
+- **4.3** No separate bug report. The author is the reporter.
+- **4.4** It is a standalone single patch, not part of a series.
+- **4.5** A `lei` search of 2026 postings that touch the file found only
+  this thread. I found no stable discussion.
+
+## Phase 5: Code semantics
+
+- **5.1** The changed function is `spmmc_set_bus_timing()`.
+- **5.2** Its only caller is `spmmc_set_ios()` (line 777). The MMC core
+  calls that on card init, timing switches (`mmc_select_hs_ddr`), power
+  cycles and resume.
+- **5.3** It only does register reads and writes. There are no locks or
+  allocations.
+- **5.4** The path is reached on every boot of an SP7021 board with eMMC
+  in DDR52 (or SD in UHS DDR50). The first write after init triggers the
+  error and retry. It needs no userspace action, so it hits every such
+  boot.
+- **5.5** The `hs_en` branch already initialises the write delays the
+  same way. The new code is the missing read-side counterpart.
+
+## Phase 6: This tree
+
+- **6.1** The tree is v7.3.6 (Makefile 7.3.6). The buggy code is
+  identical to the pre-patch upstream code, and the driver has been here
+  since v6.2.
+- **6.2** `git apply --check` of the upstream patch applies cleanly.
+- **6.3** No related fix is present. The commit is in v7.4-rc1, and I
+  found no upstream follow-ups or reverts (checked origin/master and
+  linux-next).
+
+## Phase 7: Subsystem
+
+- **7.1** MMC host driver for a single ARM SoC (Sunplus SP7021). This is
+  peripheral.
+  - The in-tree `sunplus-sp7021.dtsi` has eMMC pinmux but no MMC
+    controller node, so users rely on vendor or out-of-tree DTs such as
+    the LTPP3G2's.
+- **7.2** The driver gets low, maintenance-only activity.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected.** SP7021 users running eMMC in DDR52 (or SD in
+  DDR50).
+- **8.2 Trigger.** Every cold boot, on the first write. It needs no
+  privileges.
+- **8.3 Severity.** MEDIUM. Each cold boot logs CRC errors and stalls
+  I/O for several seconds. Per the author, the tuning loop then
+  recovers, so the write does complete. There is no crash and no
+  corruption.
+- **8.4 Benefit and risk.** The benefit is moderate for the affected
+  boards. The risk is very low: 5 lines, confined to the DDR branch of
+  one driver for one SoC, and the worst case is recoverable by the
+  existing tuning.
+
+## Phase 9: Synthesis
+
+**For:**
+- Real, hardware-tested fix for a problem users see on every cold boot.
+- The bug dates back to driver introduction (v6.2), so it is present
+  here.
+- Tiny and self-contained, with no dependencies, and it applies cleanly.
+- Accepted by the MMC maintainer and in mainline since v7.4-rc1 with no
+  follow-ups.
+
+**Against:**
+- Not crash, corruption or security class; it is latency plus logged
+  errors.
+- The maintainer routed it via next rather than fixes.
+- Niche hardware.
+- Tested on one board only.
+
+**Unresolved:**
+- Whether `rd_crc_dly=1` suits every SP7021 board and eMMC combination.
+  Tuning makes a mismatch recoverable.
+- The exact block-layer recovery path behind the "multi-second" stall.
+
+**Stable rules:**
+
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Correct and tested | PASS (tested on LTPP3G2, obvious read-modify-
+write) |
+| 2 | Real bug | PASS (CRC error on every cold boot in DDR52) |
+| 3 | Important | PASS, weak: hardware timing workaround for a user-
+visible boot stall, not a crash |
+| 4 | Small | PASS (+5 lines) |
+| 5 | No new features | PASS |
+| 6 | Applies to this tree | PASS (clean apply on v7.3.6) |
+
+**Exception category:** hardware timing workaround for existing
+hardware.
+
+**Decision:** the fix misconfigures nothing new, cannot fail worse than
+the current behaviour on any board, and removes a stall plus CRC errors
+on every cold boot for DDR52 eMMC users. On this tree the tiny, well-
+contained risk outweighs the modest severity, so it should be
+backported.
+
+## Verification
+- [Phase 1] `git show e16268a118e75`: author Andrew Gaylard, committer
+  Ulf Hansson, no Fixes/Reported-by/Cc stable tags, tested on LTPP3G2 in
+  DDR52.
+- [Phase 2] Read `spmmc_set_bus_timing()` (lines 251-298): DDR branch
+  sets only `SPMMC_SD_DDR_MODE`; DDR timings keep `hs_en=1` from the
+  initializer, so write delays are set and read delays are not.
+- [Phase 2] Read `spmmc_check_error()`: CRC_TOKEN_CHECK_ERROR (token not
+  0x5) does `rd_crc_dly++`, sets `cmd->retries=64`, soft-resets and
+  writes the delays back.
+- [Phase 2] `rd_crc_dly` is `u32 :3` (line 152), so increments wrap 7→0.
+- [Phase 3] `git blame -L 251,300`: all 50 lines from 4e268fed8b186;
+  `git describe --contains` gives `block-6.2-2022-12-19~24^2~29` (v6.2
+  merge window).
+- [Phase 3] `git log -- drivers/mmc/host/sunplus-mmc.c`: no prior change
+  to these timing fields.
+- [Phase 4] `b4 dig -c`, `-a` and `-w`: single v1, recipients linux-mmc,
+  Ulf and the two driver authors. Thread mbox has 2 messages; Ulf
+  replied "Applied for next, thanks!" with no review comments.
+- [Phase 4] `lei q` on the file for 2026: only this thread, no stable
+  discussion.
+- [Phase 5] Only caller is `spmmc_set_ios()` (line 777);
+  `spmmc_controller_init()` runs from probe (line 923) and resets the
+  controller.
+- [Phase 6] Makefile shows 7.3.6 / `git describe` gives v7.3.6; `git
+  apply --check` succeeds; the commit is in v7.4-rc1 and rc2; no later
+  commits to the file in origin/master or linux-next.
+- [Phase 7] `git grep` of arch/arm/boot/dts/sunplus: eMMC pinmux only,
+  no in-tree `sp7021-mmc` node.
+- UNVERIFIED: the exact source of the multi-second delay (block-layer
+  recovery versus retries), and whether the writes always complete in
+  the end. This relies on the author's description.
+- UNVERIFIED: whether `rd_crc_dly=1` is a controller-wide DDR
+  requirement (for example, set in the vendor BSP) or specific to this
+  board.
+
+**YES**
+
+ drivers/mmc/host/sunplus-mmc.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/mmc/host/sunplus-mmc.c b/drivers/mmc/host/sunplus-mmc.c
+index 63279760239cd..e947c84eef943 100644
+--- a/drivers/mmc/host/sunplus-mmc.c
++++ b/drivers/mmc/host/sunplus-mmc.c
+@@ -294,6 +294,11 @@ static void spmmc_set_bus_timing(struct spmmc_host *host, unsigned int timing)
+ 		value = readl(host->base + SPMMC_SD_CONFIG0_REG);
+ 		value |= SPMMC_SD_DDR_MODE;
+ 		writel(value, host->base + SPMMC_SD_CONFIG0_REG);
++		/* DDR mode needs rd_crc_dly=1 */
++		value = readl(host->base + SPMMC_SD_TIMING_CONFIG0_REG);
++		value &= ~SPMMC_SD_READ_CRC_DELAY;
++		value |= FIELD_PREP(SPMMC_SD_READ_CRC_DELAY, 1);
++		writel(value, host->base + SPMMC_SD_TIMING_CONFIG0_REG);
+ 	} else {
+ 		value = readl(host->base + SPMMC_SD_CONFIG0_REG);
+ 		value &= ~SPMMC_SD_DDR_MODE;
+-- 
+2.53.0
+
