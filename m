@@ -1,55 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797912151;
-	b=RII4dZpsRlcGNdXLqEzOZ6rWQliTAC8HAfagvUk7tnHJJ2flXvRuxZubjxiYLOcZE1Jf
-	 s2fGPszHvLYDJfL0KRHiiEJwDZPxzK1km1fZqdr2wNEmj2Sj7EjtKT0czseClkokD47C3
-	 40xuHw0FmqATgxHp/J+j7y8AmHtsfIoL6MtzVqwQRGX3385mfFXPgmgfMJU02et/duOCv
-	 xqUkxgJexTnqAVIW3HuQKXROq36adYWh+H6zDNjI5g/AR/DwN5Bh17yq+RkBUrhU4E3kc
-	 Hd4qgejP4ZYB1EyOUWtp0TaoIG0ytO1T+Jv9agqzw95al4Uw080/WMzeCHwnrFwyBVA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797912151;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=iXc4N+DAkKRdj18HI8ocjyBzdkPazpBVwpZFLkOg3XE=;
-	b=j2e6pqiKK54K3LI3rUOo26Ue41UnclP1MWNx4274/tZf+8l1NOD8o4MFvMH/Tt+FMfkR
-	 ev9y4ujpJm8VZy+jwIyx7Unq0XfiA7PTnqHQ2vHr6C26kqsgPks8wDndwaHLqaj/T6zRl
-	 K6Qq8qxF9NziUSWKqmwW9Y9sDjfO36dlopejny+wq+/tN490ufNKEtRZOedIpPjJiTqbT
-	 wyKnil4cvmpmtpf2lP9lPR2IYJL5M9jxDerWFPBOuqr15b9vLa4OrCcE7laFCQGkpEPMl
-	 e2Zd+DkUcB59VhxcSBNDIDhovxROdjUTU4R6M6VcvOMg+T1+mVbMEVzZswPIUuXUKrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inferno0230.in;
-	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=Rec21Ksx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
-Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.77.234
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797927677;
+	b=oKVoTt60xaDbnK1lhI79cLK8rK8UaeqBlApVlJ82/zb3DvJGyMFqk2GMYCXkK+dOMyKS
+	 5O667SH2EnMZA8tCP3Cio+45oLw5c1zixPia6SkiRRIjZpGXjFKqkgJtvj2egY+WzmUd1
+	 n9lh+IH4f0reXut3d/h5EVtFr4r3ISFfqC4zJFjpqBeKKMWVUsEJF3QT9xg3ayLHy7V/j
+	 EGBYdDwIvewX+UN35ZtkMQ3Ald6rLNPTkB3eDFFVu3BXB9HmzPs4IG8Kdn3hWSg01Iu58
+	 iFmeZFAvDC4vPLWAsyeiHybeDxryX2DtzYGyxERfC3zUqb31ghtq5zvXQFap9IOiZIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797927677;
+	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key;
+	bh=u8r2j5dUnRRV1DHlboUPmSPRioK6fuwl/uotc7xvtNI=;
+	b=KditRg8pqu6kiz/qyPUi0u9TEO3kKwMGrWj048hpA4m/agh7PP4RX0GV68dWCu5/w9Zl
+	 xPVUq2aFdNWISWcOXFBCHuzSPd4L4y4exPnaAWUNamSIZwpPt3ZJeDFJcBdu0WuEzHw/P
+	 QKn5DTliUZppekkhhWxp3bMMIVSG4S2JlguufMgFVbQ0Zdv5iLQDt/wFjxNCfA4kvAjq+
+	 lugJ7a3tM+1SkLnLBHXZVCfQ8bKnqCs0YQWpq/V60xO2grXnYbl81e//WRMWn7vsxxrdV
+	 pl0AgB0MnRx3yBn0GTpMIJr2M8HBbIDEix13mfmJXNcQ1XQiJ90enM5Nc0TifOtdxNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fris.de;
+	spf=pass smtp.mailfrom=fris.de;
+	dkim=pass header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=RK+UfFV1;
+	arc=none smtp.remote-ip=116.203.77.234
+Received: from mail.fris.de (mail.fris.de [116.203.77.234])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D49606A69A;
-	Tue, 22 Dec 2026 04:02:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93D49606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F0B9606A31A;
+	Tue, 22 Dec 2026 08:21:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F0B9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=Rec21Ksx
-ARC-Seal: i=1; a=rsa-sha256; t=1797911899; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=F7V8kaO1h1yFdC/07fZYS8FZVaTihkqseLWQ02wQmbW1F/1VHes6DBxZcAZlPUekR+AzMMG96QStctEct0tERCWPBErwCeWijQenCoj3UUQzf+zL5vT44cVsKQ4FlQ0GwH5Tc7Hv/UcJyjRuHVyisWTjrSVWxSOwubAQW5dMQ7M=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797911899; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=iXc4N+DAkKRdj18HI8ocjyBzdkPazpBVwpZFLkOg3XE=; 
-	b=NNSGkBsJzTdk84jsPEJ7OlxRuRZ0/IEai8FqKNmLSrCIcORN+rCqW9r0KebKYl71u33Q+rtOxnGm4XZqsoNn80aYfgHHb9IbXGludGy9mkYX4eSXP3BQTZy5LXP2grtSgmHsFWCmwwRH1vD87QLmDb5BkYPuF3thihn8BrhA59U=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=Rec21Ksxf9mycqRYgYFSTuojIfUCpJkv6vLi7VBaX+U+7q2cIG7vGv2C9PXOLnUvrS+8aAn+ZJtxYyvms6TRRI+xnzqOfIftfpmZOCDChlAmXE8pEYMxKE2Dr9+iXXqLy0OFYkZt5Kspxjnxm2RDg5ZMMkODuo73ZGdgyUz1smw=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=iXc4N+DAkKRdj18HI8ocjyBzdkPazpBVwpZFLkOg3XE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797911898473658.5362331844951;
-	Tue, 22 Dec 2026 09:28:18 +0530 (IST)
-From: Aditya Choudhury <mail@inferno0230.in>
-Date: Tue, 22 Dec 2026 03:58:01 +0000
-Subject: [PATCH v4 01/21] soc: qcom: socinfo: Add SoC ID for SM7550
+	dkim=pass (2048-bit key, unprotected) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=RK+UfFV1
+From: Frieder Schrempf <frieder@fris.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
+	t=1797927667;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=u8r2j5dUnRRV1DHlboUPmSPRioK6fuwl/uotc7xvtNI=;
+	b=RK+UfFV1L8BF74LU6n7J0Y2xkyv173xrmgDwya2q39oSletUUFJEOrPaHFA4v9640fnJBC
+	QSoI8PRTZ4kUA54mpVq4XMzwwFHchhAdjyUXtmXCr4IkAJ6mIZvJrQHEE0XfvjdjyQjDib
+	ewb9/ts1oJJyU6UnVuIJww7iVafJwjlA6AOWCJUgMc8LdxoCibybVN3VjdElb4BpkM0lgT
+	Jz8s+VGE6NJAUxJz6yZ+vG9in9yECHJOkHIIFS95yynuGY262z9fdJgNoLhnNRXRQMbEZy
+	q8rz78ccvOHpMtscBjpPGAcNGu55tK8d06qFwYXvbak9eTr8OA+BHC14P/RulQ==
+Date: Tue, 22 Dec 2026 09:20:41 +0100
+Subject: [PATCH] mmc: sdhci-esdhc-imx: Clear eMMC boot mode on uSDHC init
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -61,82 +58,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-sm7550-soc-id-v1-v4-1-69333fbc3230@inferno0230.in>
-References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
-In-Reply-To: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Jassi Brar <jassisinghbrar@gmail.com>, 
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
- Thara Gopinath <thara.gopinath@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
- Guru Das Srinagesh <linux@gurudas.dev>, 
- Viresh Kumar <viresh.kumar@linaro.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
- linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
- linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
- linux-mmc@vger.kernel.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Abel Vesa <abel.vesa@oss.qualcomm.com>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Andrei-Lucian Bogza <andreilucianbogza@gmail.com>, 
- Aditya Choudhury <mail@inferno0230.in>
-X-Mailer: b4 0.15.2
-X-ZohoMailClient: External
+Message-Id: <20261222-feature-esdhc-imx-clear-mmc-boot-v1-1-518f4fde4c45@kontron.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQ6CMBBG4auQWTsJtAqJVzEuSvkLQyw1bSEkh
+ Ltbdflt3jsoIQoS3auDIjZJEpaC5lKRncwygmUoJlWrtlFKsYPJawQjDZNl8TvbF0xk7y33IWT
+ uOq1bZ/QV9Y1K5h3hZP8tHs+/09rPsPnbpfP8AMyhzAaEAAAA
+X-Change-ID: 20261222-feature-esdhc-imx-clear-mmc-boot-77336fa34e05
+To: Adrian Hunter <adrian.hunter@intel.com>, 
+ Haibo Chen <haibo.chen@nxp.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Chris Ball <cjb@laptop.org>, 
+ Shawn Guo <shawn.guo@linaro.org>
+Cc: linux-mmc@vger.kernel.org, imx@lists.linux.dev, s32@nxp.com, 
+ linux-arm-kernel@lists.infradead.org, 
+ Frieder Schrempf <frieder.schrempf@kontron.com>, stable@vger.kernel.org
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2803;
+ i=frieder.schrempf@kontron.com; h=from:subject:message-id;
+ bh=f+xQa1OnZDDY5IQs6s+P7bd5Yj9NgvvJF3cHTMjZFkU=;
+ b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVvL6OWVtNWOW07/1z9e+9w5buPvt/M5j9R8nXvdVqtNe
+ MuLLV91O0pZGMS4GGTFFFmk+C1e25rF+sgfq46CmcPKBDKEgYtTACaycyrDP4UTt24yKZwUV//D
+ eXTGC6Eb/+0+cspUsL5XME2cVxZ7ZQXDX5G4rb6eZ9W73n2S5Qxy+nvdS8xxpW1l+PRV5Teer16
+ zmB0A
+X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
+ fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
 
-Add SoC ID for Qualcomm SM7550 which represents the Camano platform.
+From: Frieder Schrempf <frieder.schrempf@kontron.com>
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
-Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+When the i.MX boot ROM tries an eMMC fast boot on a uSDHC and then falls
+back to another boot device, it leaves the eMMC boot mode enabled in the
+MMC_BOOT register. In boot mode the controller does not complete any
+command, so every command ends with "Timeout waiting for hardware cmd
+interrupt" and the eMMC is never detected. The software reset does not
+clear MMC_BOOT.
+
+This happens for example on i.MX8MM boards with these boot fuses:
+
+  BT_FUSE_SEL        = 1    boot configuration from fuses
+  BOOT_CFG[14:12]    = 010  boot from MMC/eMMC
+  BOOT_CFG[11:10]    = 00   USDHC1
+  BOOT_CFG[7]        = 1    fast boot
+
+If the eMMC contains no valid boot image, the primary boot fails and the
+ROM falls back to the SD/MMC manufacture mode, which boots from the SD
+card on USDHC2. USDHC1 stays in boot mode, and unless the bootloader
+initializes the eMMC controller, Linux cannot use the eMMC. U-Boot
+clears MMC_BOOT in its uSDHC init since U-Boot commit f53225cce406
+("mmc: fsl: reset to normal boot mode when eMMC fast boot").
+
+Clear MMC_BOOT in sdhci_esdhc_imx_hwinit() together with the other
+register settings the ROM code leaves behind.
+
+Fixes: 95a2482a9baa ("mmc: sdhci-esdhc-imx: add basic imx6q usdhc support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.com>
 ---
- drivers/soc/qcom/socinfo.c       | 1 +
- include/linux/soc/qcom/socinfo.h | 1 +
- 2 files changed, 2 insertions(+)
+ drivers/mmc/host/sdhci-esdhc-imx.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/soc/qcom/socinfo.c b/drivers/soc/qcom/socinfo.c
-index f3c689905d65..e2c276d7f101 100644
---- a/drivers/soc/qcom/socinfo.c
-+++ b/drivers/soc/qcom/socinfo.c
-@@ -548,6 +548,7 @@ static const struct soc_id soc_id[] = {
- 	{ qcom_board_id(IPQ5302) },
- 	{ qcom_board_id(QCS8550) },
- 	{ qcom_board_id(QCM8550) },
-+	{ qcom_board_id(SM7550) },
- 	{ qcom_board_id(SM8750)  },
- 	{ qcom_board_id(IPQ5300) },
- 	{ qcom_board_id(SM7635) },
-diff --git a/include/linux/soc/qcom/socinfo.h b/include/linux/soc/qcom/socinfo.h
-index d1dbf2bf4ba9..101b2da9b1d8 100644
---- a/include/linux/soc/qcom/socinfo.h
-+++ b/include/linux/soc/qcom/socinfo.h
-@@ -165,6 +165,7 @@ enum qcom_socinfo_feature_code {
- #define QCOM_ID_IPQ5302			595
- #define QCOM_ID_QCS8550			603
- #define QCOM_ID_QCM8550			604
-+#define QCOM_ID_SM7550			608
- #define QCOM_ID_SM8750			618
- #define QCOM_ID_IPQ5300			624
- #define QCOM_ID_SM7635			636
+diff --git a/drivers/mmc/host/sdhci-esdhc-imx.c b/drivers/mmc/host/sdhci-esdhc-imx.c
+index e972de42b4447..83f2e0b702b8a 100644
+--- a/drivers/mmc/host/sdhci-esdhc-imx.c
++++ b/drivers/mmc/host/sdhci-esdhc-imx.c
+@@ -51,6 +51,7 @@
+ #define ESDHC_DEBUG_SEL_ADMA_STATE		5
+ #define ESDHC_DEBUG_SEL_FIFO_STATE		6
+ #define ESDHC_DEBUG_SEL_ASYNC_FIFO_STATE	7
++#define ESDHC_MMC_BOOT			0xc4
+ #define ESDHC_WTMK_LVL			0x44
+ #define  ESDHC_WTMK_DEFAULT_VAL		0x10401040
+ #define  ESDHC_WTMK_LVL_RD_WML_MASK	0x000000FF
+@@ -1612,6 +1613,15 @@ static void sdhci_esdhc_imx_hwinit(struct sdhci_host *host)
+ 		/* disable DLL_CTRL delay line settings */
+ 		writel(0x0, host->ioaddr + ESDHC_DLL_CTRL);
+ 
++		/*
++		 * ROM code leaves the eMMC boot mode enabled after an eMMC
++		 * fast boot attempt, e.g. when it falls back to another boot
++		 * device. In boot mode the controller does not complete any
++		 * command. The software reset does not clear this register,
++		 * so clear it here.
++		 */
++		writel(0x0, host->ioaddr + ESDHC_MMC_BOOT);
++
+ 		/*
+ 		 * For the case of command with busy, if set the bit
+ 		 * ESDHC_VEND_SPEC2_EN_BUSY_IRQ, USDHC will generate a
 
--- 
-2.56.1
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261222-feature-esdhc-imx-clear-mmc-boot-77336fa34e05
+
+Best regards,
+--  
+Frieder Schrempf <frieder.schrempf@kontron.com>
 
