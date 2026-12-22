@@ -1,79 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797933051;
-	b=1w2mOYm+JvYie6/MH8Ggs9bqIualBuzvMV8Xmx4/5G/VvZpQ/k9EjxWa+IIwr5MQ3QAz
-	 FgrLfRKVN1oSHOia3qcKLabqUdhqWqFIn01lKjBrq2V8NxG9e5SQi7PD2IF+5toSrCypK
-	 M+wF1D7A6qfpH3jsE3G9dHtiBvnkWxy8wZebZ7XNi+h7qbB5e2sIjozqa56aMpngQY3V3
-	 8mNV2sndbQDT7RQtLZ34nC43ggkdVZ80ujN/DjLXqxD4drkxsZZwVDd3zES/iCJ8TYkmG
-	 9Y3z8QXTzjivKxHyP2eIIGWIdU8RH5M/24NS37HCqshfaG5HUIXln9INi1xgKVNImNA==
+	t=1797967325;
+	b=tS0FtOoa2RsylrusakbIbHuCqo+fHCYLTqNUqA2ZWeOHxTd7OrmQE2uBXi1XrtKzaZth
+	 d+mBYbp0olMh5TtF/zLFI87rEG/dWgyO72v4EEhSpKhCqM5Dstaj8e+fegdqeDt6ZoLqR
+	 /eEfIA/dmrENvFqKWYmWnFk9+9H2+nki7JUliU74nx1ErFLfB17obkGtBWjdKb7/eq6vx
+	 pPqkgceHQoOsJ0k2ggU2Jq0D0/8kbAm7WDq8OreG1PCMdqTDz4VFhvLnUQ1yfAoHylVeO
+	 yElVbP+2dAAC0lNygLiOVcurwmxGAvdv88U4doPaXcTEFLjlQF9hZ8rcESGDAn5fzTQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797933051;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ozS2sWgzpik7eT7oG1tVAD/KrsvWCz2XqhgEKDXwPCA=;
-	b=l1YpFsr2ktxJXEZwuT3NoBmWk9muDUzgnR/j1BFwgUEXAEA2Vis6vDoNJ0yVYl8yo4co
-	 VR6u+sgFkf13Ai2GlCjDlDXbWbvpupqdKvX03ul1gu6uddbaFLVMVhrrr0pQqcV6du+lH
-	 tvx2gopo44Pzr4g1jIMro4b6tp76O2B+NuYdfEP+XV4YdGDZT5CtDBX6N2O3TqLWx2ljw
-	 WJU1GS2/2v7yNN7l4HDdN6rxP/P2KBeGJnbsWgvTUEbFTVN9NEBaxNvFvjtHehqosLI6K
-	 H1ezBDKKY6yCAgoSCgyfv3d6u7JmA5khWRL9DFN75qR0RbXn637PB/k41S8nSrCv3Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797967325;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=HasI8aacv0wV39Zg0AHRbWoH8dGHn+VVSkxFSNhFvr4=;
+	b=EOU/c/ObTpbScGdXgxTQstwUtZIJNLgCKqNK1GoWh1709gS6flJLGB8mqK18RU0DIv6X
+	 9NPzf1E8rd5qy/uhCmRAaCAETN5jBp88LL5ObOjBjrXGTCd0f85VRLtBKzLYkj69s790O
+	 r79JvdBXTJIkJy2edwyzDYh0vLaIkfMmTXhwIV2DNfNKwQDJVd7qXRgtpkwGnVW47+klK
+	 P77FXAJkBllfzy4H6k4g8M6zq74UrPCMBsKO11By5AiuYotrkFQSbtXVlkLH28qv4uMDc
+	 LlnmC8mFF1QnwRxyuALAuG6keoq2LvLDT0PvhHErHqewvCHE6EBg5HVnPPeU9CY3Y/w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+PsLJTd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iu7XrDYA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A87606A31A;
-	Tue, 22 Dec 2026 09:50:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C6D606A31A;
+	Tue, 22 Dec 2026 19:22:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98C6D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+PsLJTd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797933051;
-	b=1EGY5QCEphm0O+q3Z/aStad6xV/yzVOBz3grHwdLZDaIqvb56jG3y0J2gukHBUvT3G8j
-	 6m+Y211ANTD40MkryR+jgQraW/87tcizwfZPn5bt6pWypeemIsWmMiDe/Xfq/LX9xIBLE
-	 IT4OLBggZ/HAtLm73Lv4+6aa6WvwBbuXWBXeVnpYMPymdiSrosDl1RxVd7zMREcRw/2ya
-	 lxJRYa0v7v8mImdZdRfu42O5+04ShLk8wPMrXH0rIeQ0H/KFGr3Ftqmxms9tWcAmKbgWP
-	 Dk9cjFQBZDxHPOAAIH8k6VHec/m5cFQX384qCKEqd+LMHfNxD72RZkhdYM6aMZIYAKg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797933051;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ozS2sWgzpik7eT7oG1tVAD/KrsvWCz2XqhgEKDXwPCA=;
-	b=b6S7qgUpCK+SjCPNYk8ejTbLO/AhBlEZz7fM4m1Aa31oiUzTKOHFVuFxIAbr+TOMaXTE
-	 ULHF/eGlqwhfjWvDBNZL20exinJOvocy8ZUJpr53F7A9eHd0n2nnOaRa4QOZ7kGGJk41k
-	 r+UX70lhZy5wwWvi70TjIEW97Q2XPaLxCEe1r008OqhlBwT7st33ANNAKNipyGEgiQxb0
-	 NggEu3/60xDv36g8MgBPSH3+AIW05WIYTayefGJPHUdjOPydzd2hvbRdflvHD5nw+lNZ/
-	 6MGkRX1t2AWTCH6fhXjZzsR8XcSwkF+qiEcX1ok/MTwR89/ohPQKJ7NYudiXWSP8Szg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2B3E31F000DB;
-	Tue, 22 Dec 2026 09:50:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797933051;
-	bh=ozS2sWgzpik7eT7oG1tVAD/KrsvWCz2XqhgEKDXwPCA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=L+PsLJTd+6x1EHucLkrumNvQ/vNMSZuxP6bsbjvN6K9eKqaHI1ku3GB/EdIXkMiS4
-	 VxtWyWDnrCMoy051UvYAEJTmhEVDOETAjRBTAvAeslFjhCvczocURITfk2w4vZy8Kx
-	 HlKxBo7HpVTWYKFx8Lbf5mw+2rANWjC6rmidY9DW1lPwRloU1yqAMgvbbdOOlrEPp7
-	 Q7EjKGhIhwrehqXkdiaH8L1aVxBJzImYY+8lNSAxXNNMwS2a4f6dqw3NarFwfR/Ffz
-	 uQNix6eDRIqdZg1ww+uEOOKqgkMmekiu4t3RAptUuaPPOctHllKzqeLfhqj987HFWq
-	 xIa6imCZ3rpmA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7D8865671B;
-	Tue, 22 Dec 2026 09:50:50 +0000 (UTC)
-From: Rong Chen via B4 Relay <devnull+rong.chen.amlogic.com@kernel.org>
-Date: Tue, 22 Dec 2026 17:50:32 +0800
-Subject: [PATCH v2] mmc: meson-gx: Add reset for Response Mode Error Mask
- (RMEM)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iu7XrDYA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797967324; x=1829503324;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=HasI8aacv0wV39Zg0AHRbWoH8dGHn+VVSkxFSNhFvr4=;
+  b=iu7XrDYAJ6NQpkuaR1hTzadjS8Y5Qet9uhI2t3vZT6GEryhD0A2YoFvD
+   6TcBZ6oR2qXHINSZMNSmH4e590s21ohz1i+C9R3j7q5F85ZHpiZp2lRRy
+   VIyY+zsD6egLiEmNgLjzvz3tyzWe5IxfBhuj8b6aPj4EHDavQM93jowUQ
+   dRhFMG0wAHqO/kQOIUEiQUGfN9xN4p0/M7JWSum0kiXEK+KzFgrRzcOzM
+   b2+Q2QoScqZjs2G9CIZcaUzBHJ89A6wWflqX+h4YaDuPMqzkisxYmm/zK
+   a/aJst8tZfWz/Aev+2APBozSptRGkizw9AheCdecucznJWlgOErI1GD1B
+   g==;
+X-CSE-ConnectionGUID: OSGLxqfJT9Wy8OJL2KKYzw==
+X-CSE-MsgGUID: rmyVnAA/TEeb1iTt3syxtw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7085610"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7085610"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 11:22:03 -0800
+X-CSE-ConnectionGUID: fa/ppqJ/QOWKOiIssWmKnw==
+X-CSE-MsgGUID: 4yNCuopmTQWAsQmXYN3ZNw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="19667285"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 11:22:03 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 11:22:02 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 11:22:02 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.25) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 11:22:02 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=H3lN5A768bHMvOqxo0AOjzkmflQxkVQPs8Sdm4qekc4SxIP6Gl1M+GeSdLhfPBhG68TUD2zOQiOm7oxjRXzaSRBgRwma8H4b/mtbrfi7HbkwdSRs6xWWJs8SJ4DzTpBlvUb9vUpBEDeaViI9w3B0XkLnbBHcl7lWOKuyY16niLdy1wMrhGTLLMdxwih80Fk5uyHN2avEr/PHCEp/+oyipxiaDq/mFe7KLlCESrKjYbr6cPRKJAYt9DcKB3CjzVQYZcs8pA7QPW1q5U4om5FrKEeIZW6crLCL95IzCycfzgL1EAxhWUIZxpHTzT6ACyZkjrFQ7V+OHjzIxLp6DGy/3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HasI8aacv0wV39Zg0AHRbWoH8dGHn+VVSkxFSNhFvr4=;
+ b=rpPrvVzu8UvIx6J2tCt6GZ85S1iclJd539iX7DIJ+yjqRKz0tkseQkZ4qyVjTYX+DtQKZ1xMHDJh5YWfDaj/KYMuWsN/J1/Pq1+nugQ2NwJSHzLpXa5UQqH+HbX21PYDoWFInNFcCJcMc+R2rQvvcwfZRP7C1POwl4b2bVWCHlUfCvbP4LkSlv7SjALaEelPBNf2tUJNwnJRYgVrAlP9wrJMcd8La99NqBcl1723MFbbAUR8UDX0+8ERj5Lf4fsKxy71PitHcqR+C6Vtz3AQKjRvFpufUxQiK4xPB0Gwki1ha/ehq/m6k4wwUzXZFGhQ1geR38rmEheEDYa6eoDTsA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
+ by CH9PR11MB9902.namprd11.prod.outlook.com (2603:10b6:610:345::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 19:22:01 +0000
+Received: from IA1PR11MB7198.namprd11.prod.outlook.com
+ ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
+ ([fe80::2c4e:e92a:4fa:a456%4]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 19:22:00 +0000
+Message-ID: <0a7d9504-ce70-4971-9e51-11a2782fae93@intel.com>
+Date: Tue, 22 Dec 2026 21:21:56 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/4] mmc: queue: Wait for in-flight queue_rq before CQE
+ recovery
+To: <palliprath@chromium.org>, Ritesh Harjani <ritesh.list@gmail.com>, "Ulf
+ Hansson" <ulfh@kernel.org>
+CC: <linux-mmc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+References: <20261220-cqe-recovery-fix-v4-0-2515595659a4@chromium.org>
+ <20261220-cqe-recovery-fix-v4-2-2515595659a4@chromium.org>
+Content-Language: en-US
+From: Adrian Hunter <adrian.hunter@intel.com>
+Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
+ 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
+ Domiciled in Helsinki
+In-Reply-To: <20261220-cqe-recovery-fix-v4-2-2515595659a4@chromium.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: DU2PR04CA0073.eurprd04.prod.outlook.com
+ (2603:10a6:10:232::18) To IA1PR11MB7198.namprd11.prod.outlook.com
+ (2603:10b6:208:419::15)
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -83,86 +138,234 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-a4_mmc-v2-1-f0fe847ece2a@amlogic.com>
-X-B4-Tracking: v=1; b=H4sIAOdHKmsC/2XMQQ7CIBCF4as0sxYDiI268h6mMTCM7SRSGjBE0
- 3B3sVuX/8vLt0KmxJTh0q2QqHDmOLfQuw5wsvNIgn1r0FL3SmkprLmHgMJ7487u0KOTEtp5SfT
- g9wbdhtYT51dMn80t6rf+EUUJJY72ZNChR4t0teEZR8Y9xgBDrfUL1arg9J4AAAA=
-X-Change-ID: 20261120-a4_mmc-dd4b9b36cb00
-To: Ulf Hansson <ulfh@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-mmc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Rong Chen <rong.chen@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797933046; l=1820;
- i=rong.chen@amlogic.com; s=20261116; h=from:subject:message-id;
- bh=7dC81XOKrXGCyv9Nh5foFQM1eruslkR0ghYs4wKXEUI=;
- b=D+R4/LCepHRi2uq0b4zRcqQ1n/XtLWFaajaqRIIIwLM5EIQyR5vFiFEkFca0IBDiQCo/NKHH5
- WIr965V1eIyBRSPwljQsp25sPM8PmOBVKHHTCvzPK3jjPGWk5Rksq4O
-X-Developer-Key: i=rong.chen@amlogic.com; a=ed25519;
- pk=vFtPE1jHKfpAuk10u/dq9u25ZzVsUM3t2Sew8vz0YWc=
-X-Endpoint-Received: by B4 Relay for rong.chen@amlogic.com/20261116 with
- auth_id=1539
-X-Original-From: Rong Chen <rong.chen@amlogic.com>
-Reply-To: rong.chen@amlogic.com
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|CH9PR11MB9902:EE_
+X-MS-Office365-Filtering-Correlation-Id: 99a9a710-0fc5-4d63-6b46-08df6060da68
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|18002099003|22082099003|10067099003|261026140227099003|261021121427099003|261022105027099003|261102123227099003|261009223027099003|261021123027099003|261022075727099003|261028144727099003|261026121527099003|6133799003|56012099006|4143699003|5023799004|11063799006;
+X-Microsoft-Antispam-Message-Info: LX+wZ6F6yIXefwPBDd4RGvdeYULwqLs+H3YtXevlFsw4xsIYwR+3g6XDYgyD0q7EQr3RqcZnTjIlU3a0MdqsdsloH+CzdTV6ZzFAWBnz3P2gA9djZMwYZnJ/LDT5eFNSbTQiuOmNHUOUEjAh5sihKncT/KsPeMr+iIvfksU8z/FdR656p+5Psec1Fn8Ij22ECBe11RI/galaL64Rn2qy5EpjqKG/6DbpsIv4Zo3/ZZmfCn+z09RlqDcBl9c+2NDDbkjtlNiLzcRcz8ap/S5Nzj27zT0uzJJ5u+H6Uhk7D5zF8jGff4MhYP7Q4sWI+i+Qhfre/YSpcsG6G2r0/2Rtori2dh7WAa/dcmIAfRMXAGzrfMeh4G1Yw6ruqx43BT/FZAVPWrdyl4sSS7y3xn9lBYABg8FjCHVwGPU6rUmu031x3Kl/0/V4naDVWwIW4iV6yYSfjCv+REbtCuZYRIcozsg1foWkXd9lyUlfXVX81U5hqHnahSjN3Lt8izNlRMTDYriRlN0Ww+swUn2BmUaDNRtaxGve8WiaVWBimljAtnm4wipi4zCbRq0xT8+LWOEPYiCqcoQlTuJVCElT9gtBd/NktIuxnHC2UkIKHB3YlABNj8ZxjgLDqg5e0vmyRh3Co1iMup8ortoqPr6vuF4QU+BfTdO/n/1liz7QzSyoTNI=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(18002099003)(22082099003)(10067099003)(261026140227099003)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003)(261021123027099003)(261022075727099003)(261028144727099003)(261026121527099003)(6133799003)(56012099006)(4143699003)(5023799004)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bGhJcERHdXQydnIvMlhsMnAvN1M1eXRoZHptNzFHN1BRRzBRL3lPUk80a1lZ?=
+ =?utf-8?B?bE5VTWhHQnJTYnVpVjNUak5GZ2RZcjdEUkl6am1jemdPN1N0RmJ6SXZVeTA3?=
+ =?utf-8?B?cWxnN0J1WTZuMjM3bFc2YXNyRENQTUVxR0NhTHNJQURiclVQU0RYL0x2R3FZ?=
+ =?utf-8?B?dWRCbzdsK2pRUEJndHZpbDdXNDE0L1Zjd1o2RndNZjlWbE95bzdWYkIvaHo5?=
+ =?utf-8?B?dUxHZlhKSFFnTzZLS0FHYmJxMlVpc3k4NlpNRnhJSjR0OHByeHVLZ25ubUM5?=
+ =?utf-8?B?MUl2MnZBOU9DYmpmUDhTMGJQdkk4RjBYdFFlOEk1Mml3c0ZaTVNyRWdkUzZs?=
+ =?utf-8?B?U1hHTTBOWjFGUnJVMWVTaTVrRjRhckNrS092OG5LUUpZd2l0T1BGSk1VclJw?=
+ =?utf-8?B?aC9SaURYVDdTQmFFdXYxbGtiZlY1UzdXTU1rKzZFS2JxVmhkaGpOdWlMdzhH?=
+ =?utf-8?B?K09FQkJvb3JGTEdFWFZiWjhrd0VBeEo5Tlo1ZGYxcE1zWEMxRThnZWdab1d0?=
+ =?utf-8?B?UkFjcExrdVlvNDFIMkxGOWp6N05neGE2Qm9pWmZMWVluT2tWVkhqRHFrcUZ3?=
+ =?utf-8?B?OXhTSG9kRGVGeEZtaHE0a3BQK0hVWXZvblUwWFFrem92ZUI0U29heFVoTndP?=
+ =?utf-8?B?eDBsZHh1NFM0dVZKTHdWZEhDN1RhQXZpVmQ5NXdsUitzWDdlKzJxdzM4N2pt?=
+ =?utf-8?B?WGRVOGhNaTg4K2wzSENtRnhYZGZoZjI0Y1djelVpdmtHdmRDWEtOUUd0VGJT?=
+ =?utf-8?B?KzUvbmtyU2hqZ1h4eE9QWk54L1pOUGxoNHZMWGZlRmtuaXIzakVwY2xhZThn?=
+ =?utf-8?B?ODJlcUxzZjFJdStvdlZGMENiR3NiRUZ6YmJqVmk0WWtwd1lrZGIvWDNacU1h?=
+ =?utf-8?B?cUVudjNlaWZBb1JTdnVRZ0JPcUhpYzd0clU2WFN6Y2s5WlR1NnpQMCtDVFY3?=
+ =?utf-8?B?R3JIUnc3RHl5WU91VWQwZ3ZGK3pOTGNHeW0vdCtYb3NNaUN5TmhxNVVlRGdv?=
+ =?utf-8?B?UWh0MzZPUnJQR05FZEVPNlFyV1ZPeEE0QnlVbDF1NkZMK2NhNzRhUDljbjdU?=
+ =?utf-8?B?ZDM5NjltRm5UUm14SDVJeVhNNWFxc3Y2OGN3WkgrMGNVUmUyQSttZy9XdWpE?=
+ =?utf-8?B?Ykx1S2RLR1Y4WDI4TnkvaGpFOExvSXF5N1VTTWExZ3dQdTZHT2piOXczd1Yz?=
+ =?utf-8?B?aW45cEpVRW1naWdYa1dsUFFCTmVTQ2c1cHJEQlBnMEd3dXZpZy9DNVQ4Zm9S?=
+ =?utf-8?B?VGhnbGwxWE41K2g4ZFdXOUV2MjZIK2N0Z0ZidTJJdmt3Z0tyVXppUjVLaXZG?=
+ =?utf-8?B?MnJ3R1pGV2d6WjMyTUdRZkpiMDQxOC9GL0UrSkd1eGMzTUlrakdrOU5yYXRs?=
+ =?utf-8?B?OUVZWXltMDl5N29vZWxGTUtZdDlMRytRTkljcW1iR1BhMC9DN0JucFo4ZXo3?=
+ =?utf-8?B?ZVRyWlBwYXRmU2pncUQzS3lOM1RLd3NOaG15dTdnNElzVGhiTUJJanVTUS9W?=
+ =?utf-8?B?VHhybHFmVFdmZFlRUzhFQ01sZEd2K0xHcmM4dVJhajZmZzMrdXZUd0ozRG1w?=
+ =?utf-8?B?TUErT0VnWDJvSTR4bFJVV291VTFUbTh2Ym5zc0VWeXNnZWF5bWFvMEYzUEhS?=
+ =?utf-8?B?NGQ0clNUSk9BQ29zMzcxT05XVWJ1L01SQUdTZ3pMclQ5VjNhVkJrQ0ZPeDhJ?=
+ =?utf-8?B?L1U4cTVjR0xHVEhVdWFsdzgzdFpUR2NTUlphUzhCbldIS05VNncyUjAzaDNn?=
+ =?utf-8?B?UWxMcnFsNG5tV3BrUUV6dFpLRDlJRS9Gam9iT0VVL0wrMENNcjl4NW9KWFU1?=
+ =?utf-8?B?YjBWZTVZVGVYNkttQTEyd2hhUEZzMm91VEF5cVgzZlFHN3F1aDdxYWtwd0R6?=
+ =?utf-8?B?Q3NPSlVBZEsvMFQwNlNaVzVRU3RpbDZtWENFelU1TEw5bkZYbGZWMkNaUkJ5?=
+ =?utf-8?B?TkgzcjRXejNOeUxwUzdXVTJCM0ovSS9HRTUrNFB3U01vaHR5UkVXa0tZZTJN?=
+ =?utf-8?B?ZEhWM1IvSUxZRG5PRXdzZ1p1RGhFSW1VMktnT0tTbVJlZ1M5VDhpNkx0YUNO?=
+ =?utf-8?B?YVpLUHZsQTBVZW5SMHlkL1VGTEVPQ2MyRkJEMlJwQ3lIRTV1R05ibDJTMndh?=
+ =?utf-8?B?YS9tR2lBclRxdHJWODlxMkhYcUNjeFJ1b1ZMR2dCSXAzOGk3S2YzbFVOSHZS?=
+ =?utf-8?B?RXJoKy9LOVJWMHhYalJCVEF0ZGRoc2lVVzBZT29CcUkzOHZORWJDYkxNOVJQ?=
+ =?utf-8?B?c24rU1g1RFBIVUxxek5sdnd2ZWQ5RzNuZHkzOU9mbG80Vi9tc0cybUVkOWZP?=
+ =?utf-8?B?MU1yYVMwRStlUUVXNnNRdy80bzRDTVNNY3VvaGJVbmg2V0c3VTZSc3RTWm1o?=
+ =?utf-8?Q?XVdB7FV67i27QnhI=3D?=
+X-Exchange-RoutingPolicyChecked: ZM3yrkXx2+tN24wz+43Cv6VE6S1BpE0yApzvPN/jFVdhxNDzuBuo9e9h+6J9y1aUO8rtx1A4hkC9owlttFFcwX5dSN9a8iciPaUa7m7taP9fsH/cRPXq4XEKuW41MNrWPiG/xMJL9QHLyKD/Wil8PscP/aRNNdMOoD802uG2IW6bCLF0QmFdM3PauQNoQaR7KOzo3BeY7TyWRsEWN9nnsgtaUJf4iFDPcXhPeNJcEzGmpixTiE5g/0CE9A4I6pbIBs5pxG54vHjgeRuRzb/QaYz+3RJIrF/3htXNoofx19tmmBin0jEUQsN6nVV4HUzSb/rXyO1RQywhBWw0nDxbTQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 99a9a710-0fc5-4d63-6b46-08df6060da68
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 19:22:00.8762
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: DhiBROCQMFiUsX+A2DjBarfFHm2RWHy3MGDlPOPbpqoDksxTO4lJicVciFXBhMHwRWn9aNJ5MXE6J/iRCNsojw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH9PR11MB9902
+X-OriginatorOrg: intel.com
 
-From: Rong Chen <rong.chen@amlogic.com>
+On 20/12/2026 05:25, Athira Palliprath via B4 Relay wrote:
+> From: Athira Palliprath <palliprath@chromium.org>
+> 
+> Because mmc_mq_queue_rq() runs in preemptible context (BLK_MQ_F_BLOCKING)
+> after releasing mq->lock with mq->busy set, and mmc_mq_recovery_handler()
+> claims the card with the shared &mq->ctx without waiting for mq->busy to
+> clear, an already-in-progress mmc_mq_queue_rq() can run concurrently with
+> mmc_blk_cqe_recovery().
+> 
+> In that window, a preempted cqhci_request() can re-enable CQHCI, unhalt
+> CQHCI_CTL, or even ring CQHCI_TDBR once cqhci_recovery_finish() clears
+> recovery_halt while mmc_cqe_recovery() or mmc_blk_reset() is still using
+> the bus.
+> 
+> Wait for mq->busy to clear in mmc_mq_recovery_handler() on the CQE path
+> before claiming the card and starting recovery, and wake mq->wait when
+> mmc_mq_queue_rq() clears mq->busy while recovery_needed is set. Any CQE
+> request or cqhci_wait_for_idle() already in flight is guaranteed to
+> return -EBUSY promptly because recovery_halt is set and wait_queue is
+> woken before recovery_work is scheduled, and mq->recovery_needed blocks
+> any new mmc_mq_queue_rq() from setting mq->busy until recovery finishes.
+> 
+> Fixes: 1e8e55b67030 ("mmc: block: Add CQE support")
+> Signed-off-by: Athira Palliprath <palliprath@chromium.org>
 
-For T7 and older SoC families, the RMEM has no effect. Starting from
-the SoC family A4, RMEM acts as an interrupt mask for the device status
-field received in R1/R1b responses.
+Thanks for the patch! It is fine, but there are some suggestions
+below to make it a bit smaller.
 
-By clearing RMEM to zero, we mask these status bits from triggering
-unwanted hardware interrupts, leaving all device status validation
-to be handled by the software stack. This prevents controller hangs
-caused by spurious IRQs under specific device states, where the
-unexpected interrupt would block the MMC controller from completing
-data transmission on the bus.
+> ---
+>  drivers/mmc/core/queue.c | 37 +++++++++++++++++++++++++++++++------
+>  1 file changed, 31 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/mmc/core/queue.c b/drivers/mmc/core/queue.c
+> index 5d187e063..451e1c701 100644
+> --- a/drivers/mmc/core/queue.c
+> +++ b/drivers/mmc/core/queue.c
+> @@ -73,7 +73,7 @@ enum mmc_issue_type mmc_issue_type(struct mmc_queue *mq, struct request *req)
+>  static void __mmc_cqe_recovery_notifier(struct mmc_queue *mq)
+>  {
+>  	if (!mq->recovery_needed) {
+> -		mq->recovery_needed = true;
+> +		WRITE_ONCE(mq->recovery_needed, true);
 
-Cc: stable@vger.kernel.org # v6.10+
-Signed-off-by: Rong Chen <rong.chen@amlogic.com>
----
-Changes in v2:
-- Clarify that this is a real bug fix with reproduced hang issue.
-- Add Cc: stable tag for backporting to stable kernels.
-- Link to v1: https://lore.kernel.org/r/20261120-a4_mmc-v1-1-5a84cbcdcace@amlogic.com
----
- drivers/mmc/host/meson-gx-mmc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Because the patch is a fix, you could leave out things like this
+that are not necessary for correctness.  There are a few more
+below.  Could follow up with a separate patch for the sake of
+KCSAN / consistency, but it is not really a priority.
 
-diff --git a/drivers/mmc/host/meson-gx-mmc.c b/drivers/mmc/host/meson-gx-mmc.c
-index 49df33bbd8e5..9d9b00b199b6 100644
---- a/drivers/mmc/host/meson-gx-mmc.c
-+++ b/drivers/mmc/host/meson-gx-mmc.c
-@@ -113,6 +113,7 @@
- #define SD_EMMC_CMD_RSP1 0x60
- #define SD_EMMC_CMD_RSP2 0x64
- #define SD_EMMC_CMD_RSP3 0x68
-+#define SD_EMMC_CMD_RMEM 0x150
- 
- #define SD_EMMC_RXD 0x94
- #define SD_EMMC_TXD 0x94
-@@ -1086,6 +1087,9 @@ static void meson_mmc_cfg_init(struct meson_host *host)
- 	cfg |= CFG_ERR_ABORT;
- 
- 	writel(cfg, host->regs + SD_EMMC_CFG);
-+
-+	/* ignore status in response */
-+	writel(0x0, host->regs + SD_EMMC_CMD_RMEM);
- }
- 
- static int meson_mmc_card_busy(struct mmc_host *mmc)
+>  		schedule_work(&mq->recovery_work);
+>  	}
+>  }
+> @@ -140,6 +140,15 @@ static void mmc_mq_recovery_handler(struct work_struct *work)
+>  	struct request_queue *q = mq->queue;
+>  	struct mmc_host *host = mq->card->host;
+>  
+> +	if (host->cqe_enabled && !host->hsq_enabled) {
+> +		/*
+> +		 * Wait for any in-progress mmc_mq_queue_rq() to finish so
+> +		 * cqe_request() cannot race with CQE recovery or card reset.
+> +		 * Pairs with smp_store_release() in mmc_mq_queue_rq().
+> +		 */
+> +		wait_event(mq->wait, !smp_load_acquire(&mq->busy));
+> +	}
 
----
-base-commit: d2616724e01132376c78872b8324f38659af9f28
-change-id: 20261120-a4_mmc-dd4b9b36cb00
+Could split the comment to make this chunk smaller:
 
-Best regards,
--- 
-Rong Chen <rong.chen@amlogic.com>
+	/* Let an in-progress mmc_mq_queue_rq() finish */
+	if (host->cqe_enabled && !host->hsq_enabled) {
+		/* Pairs with smp_store_release() in mmc_mq_queue_rq() */
+		wait_event(mq->wait, !smp_load_acquire(&mq->busy));
+	}
 
+> +
+>  	mmc_get_card(mq->card, &mq->ctx);
+>  
+>  	mq->in_recovery = true;
+> @@ -152,7 +161,7 @@ static void mmc_mq_recovery_handler(struct work_struct *work)
+>  	mq->in_recovery = false;
+>  
+>  	spin_lock_irq(&mq->lock);
+> -	mq->recovery_needed = false;
+> +	WRITE_ONCE(mq->recovery_needed, false);
+
+Not necessary for correctness.
+
+>  	spin_unlock_irq(&mq->lock);
+>  
+>  	if (host->hsq_enabled)
+> @@ -259,7 +268,7 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
+>  
+>  	spin_lock_irq(&mq->lock);
+>  
+> -	if (mq->recovery_needed || mq->busy) {
+> +	if (mq->recovery_needed || READ_ONCE(mq->busy)) {
+
+Not necessary for correctness.
+
+>  		spin_unlock_irq(&mq->lock);
+>  		return BLK_STS_RESOURCE;
+>  	}
+> @@ -291,7 +300,7 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
+>  	}
+>  
+>  	/* Parallel dispatch of requests is not supported at the moment */
+> -	mq->busy = true;
+> +	WRITE_ONCE(mq->busy, true);
+
+Not necessary for correctness.
+
+>  
+>  	mq->in_flight[issue_type] += 1;
+>  	get_card = (mmc_tot_in_flight(mq) == 1);
+> @@ -330,17 +339,33 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
+>  
+>  	if (issued != MMC_REQ_STARTED) {
+>  		bool put_card = false;
+> +		bool wake;
+>  
+>  		spin_lock_irq(&mq->lock);
+>  		mq->in_flight[issue_type] -= 1;
+>  		if (mmc_tot_in_flight(mq) == 0)
+>  			put_card = true;
+> -		mq->busy = false;
+> +		/* Pairs with smp_load_acquire() in mmc_mq_recovery_handler() */
+> +		smp_store_release(&mq->busy, false);
+> +		wake = mq->recovery_needed;
+>  		spin_unlock_irq(&mq->lock);
+> +		if (unlikely(wake) && host->cqe_enabled && !host->hsq_enabled)
+> +			wake_up_all(&mq->wait);
+
+Could move the wake-up out and share it (see below),
+then these 2 lines and 'wake' are not needed.  It costs
+an extra smp_mb() for this path, but this path is not
+the fast path, so it is not significant.
+
+>  		if (put_card)
+>  			mmc_put_card(card, &mq->ctx);
+>  	} else {
+> -		WRITE_ONCE(mq->busy, false);
+> +		/* Pairs with smp_load_acquire() in mmc_mq_recovery_handler() */
+> +		smp_store_release(&mq->busy, false);
+> +		if (host->cqe_enabled && !host->hsq_enabled) {
+> +			/*
+> +			 * Ensure mq->busy is cleared before reading
+> +			 * mq->recovery_needed, pairing with wait_event() in
+> +			 * mmc_mq_recovery_handler().
+> +			 */
+> +			smp_mb();
+> +			if (unlikely(READ_ONCE(mq->recovery_needed)))
+> +				wake_up_all(&mq->wait);
+> +		}
+>  	}
+
+The wake-up can be here, and can use wake_up()
+instead of wake_up_all() since there is only 1 waiter.
+e.g.
+
+	if (host->cqe_enabled && !host->hsq_enabled) {
+		/* Pairs with wait_event() in mmc_mq_recovery_handler() */
+		smp_mb();
+		/* Recovery may be waiting for mq->busy to clear */
+		if (unlikely(READ_ONCE(mq->recovery_needed)))
+			wake_up(&mq->wait);
+	}
+
+>  
+>  	return ret;
+> 
 
