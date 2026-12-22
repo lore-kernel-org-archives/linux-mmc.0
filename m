@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797928254;
-	b=A78VBY6uyVnut5vEPD5U7tzlncME86zQKLjiRY0Dio69oPakfeOI2I3JAJxzbCbLeT2g
-	 CXvxbJH6McW7iRb1JyvZl76X5O5lcen5Gn33gHp34tvB3f5bsBiCu3CBJJQIDYHaln15Z
-	 x2+NeR5XLTWm1XUYERJf/L7UOxmEW2cYiQ8UK+oeiMlwjJAx6Bwf834diAjMud1knpV7V
-	 CS/++TOHN7WzkDN9XBJCc1D7YXZ48hZbD4fdivLH8ayp9sM+L/7UNUi/WrZtjSkUanft2
-	 De7wUKKTjUIO1Z8aYUNPRH0Ht/qWO0WrvyeQ7vmGYvwPiPqG37CG5bk03b7665dCtWw==
+	b=bD1v9bk1Prsu4NMZoVK71p4G3d4zR8+lOr8ZEyWRgbmU6lcj1IuDhzhTXqxIwGoVKFa9
+	 GROaWfgYE4pOgAVhB+0xoz1pLsYJ8edBkNkbywKPM8zkAc843adE1iirsCCIrVT2+FXGp
+	 3YlABcNlijG5uMXSipRPLZuzeKcUk0M2/5kykFcthR1a1JOn6CDU1BmM8KIPoyhCINi1y
+	 KfT3iPRRKOvy+8olIcry3UO3ldH/j58CNQK9d5Yx4DnwFhyp9HrliShPrXO76gzPQ+pmC
+	 0X18LPxYPBdxRVW+8veG8TPCjhTQEft+oovQLE0ULesdp788S5z8Po3quIDQhwy5aZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797928254;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Bty3AlqHk0kafgU9Qf6Znb92xsjIcKcp1kw77EVbQzQ=;
-	b=zrGCVVwL0G0hAxgR7m3oCYne8mwSB2HTGdRRNgaj5KGWppDSXu3b5XoKPPHtWWhLjLGS
-	 xpoi0yu0uZNpixamz0d9ZrfExWT8yzU21lSV7MwmCezHFvj8YRLVI0kl2vHm+d4NLqGDI
-	 avpm9ygvnvpt17QUe6snRV3aLbRMtSSp1FbpDgTMGfmiIXzO+RJ5+RpPA3QdPMITad2mD
-	 uX+LyHzMSu3/foNXSKOCjkJIQrXOk4+9aW2YVV3vKtJQdRksSA89RQzfAa/8+q6jCM68H
-	 TpmG2s4BaqU3gxI/1J03JxnP92p4r6asTafrDFhjcde6XwKlUZPRU0m8vbTPg3e1yUw==
+	bh=rrP0hIZ7jRc60BXpbmACnPtYtAzDi54FrNAvXI9OGI4=;
+	b=JLSANypJENPwEC5v4eFQwhJAYiKQ7aWOhTClFvYubej8sqzMRUmvdE1h5IwMpPbRKANa
+	 ZlvZmv+B6LAPgf3+Ae83j+Tbwy1gwEhSfj7X0NAEcIbQaM6O1NMpvnTxGXBb6ZnHzkLcu
+	 t4m9ggZZ+3KLxbj8+UlNl/111Db+bFN7ISX64PkCvugutd6uloJss14Ss3fndp7MJR9Yl
+	 /rqpjenZs2msUYsjePtBtivr/Qb60TrdX0v4umOGaj71XA1+w14sbx6UIoXfw/fGQ9g6q
+	 tylyvza4OVQXPKGo951/Kp+JiitSeWPFe/g9N/V7cfZtcizI7TBdoW7jaINwYT3Om+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvPUUeI2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIqK64Wi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9872606A680;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B4C606A682;
 	Tue, 22 Dec 2026 08:30:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvPUUeI2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7083B1F000E8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIqK64Wi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C76E1F000E7;
 	Tue, 22 Dec 2026 08:30:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797928254;
-	bh=Bty3AlqHk0kafgU9Qf6Znb92xsjIcKcp1kw77EVbQzQ=;
+	bh=rrP0hIZ7jRc60BXpbmACnPtYtAzDi54FrNAvXI9OGI4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FvPUUeI2oLl+aOhCPf4PXuHGlIbSVczejA19/FMQIipbTjNsQAMBdzU5E/8IiGYRt
-	 zEA33bc8d1uPYZbc3Zczkjwem6auPkBD/17V+pEOIexpEPh9wI0F6RFF4z8FyQjpUP
-	 gyJZoeJZ7xp2JuRBueT6suv61LSYb1SHHJgpqOBzlUfNFupgLWkc/YIOZuBauJkwBQ
-	 tO/KQjbzhsO8LJrx22YCDQ+BNLxs89J7VExt1+WoaA5IsbIARrN6DRcojsP1zUPWE1
-	 A7cqvgqq78qb3tVN+2IDb5QHDu7ve4fHuTxZch98Nl8bwQtNrI1nNtepU2EKlUbfV7
-	 yuJupYAp2WeIA==
+	b=dIqK64WiAaHFwLj+KyxFeFEkdIsjDuj6cJfh4ZkaDyZI2JgV8K/QAoKAs4Eacatph
+	 nrtmpB/WtAYa2ptV/XD4loiU2IGtsAOEBTTbyvf09Fe72Hz6v+rnPpdki6J8RopxRo
+	 uTazUdnuTvv//utx3/Y+0we1QntDBXSvymkMGGaYM+Zc6phHIKaoG5Gmphk4xzwMHX
+	 e3O7JPjE7/0vmFLj1EnSXKO5YS/VuLkxXB0bugbwsDuSz5alsFgKQQay3+u8hITg7c
+	 DtDKLKY8B8hlslerlVC6r8ZxGNxoAypuR9+nWARHGvPw/oORRLi0cSFvno48R9HBj2
+	 peGTYnuPj2BSQ==
 Date: Tue, 22 Dec 2026 09:30:51 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Radu Rendec <radu@rendec.net>, Jassi Brar <jassisinghbrar@gmail.com>, 
-	linux-phy@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>, dmaengine@vger.kernel.org, 
-	iommu@lists.linux.dev, Amit Kucheria <amitk@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
-	linux-pm@vger.kernel.org, Will Deacon <will@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Georgi Djakov <djakov@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-usb@vger.kernel.org, 
-	Manivannan Sadhasivam <mani@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
-	Vinod Koul <vkoul@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Robert Marko <robimarko@gmail.com>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Lukasz Luba <lukasz.luba@arm.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
-	Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org, 
-	Guru Das Srinagesh <linux@gurudas.dev>, Robin Murphy <robin.murphy@arm.com>, 
-	Wesley Cheng <quic_wcheng@quicinc.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
-	linux-arm-msm@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, devicetree@vger.kernel.org, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Viresh Kumar <viresh.kumar@linaro.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, linux-mmc@vger.kernel.org
-Subject: Re: [PATCH v4 05/21] dt-bindings: qcom,pdc: document the Camano
- Power Domain Controller
-Message-ID: <20261222-elated-glistening-wren-fc7ac3@quoll>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Will Deacon <will@kernel.org>, Frank Li <Frank.Li@kernel.org>, devicetree@vger.kernel.org, 
+	Neil Armstrong <neil.armstrong@linaro.org>, linux-mmc@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, Thara Gopinath <thara.gopinath@gmail.com>, 
+	Amit Kucheria <amitk@kernel.org>, Radu Rendec <radu@rendec.net>, Ulf Hansson <ulfh@kernel.org>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, dmaengine@vger.kernel.org, 
+	Herbert Xu <herbert@gondor.apana.org.au>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	Vinod Koul <vkoul@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	linux-crypto@vger.kernel.org, Robert Marko <robimarko@gmail.com>, iommu@lists.linux.dev, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Wesley Cheng <quic_wcheng@quicinc.com>, 
+	Srinivas Kandagatla <srini@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	Bartosz Golaszewski <brgl@kernel.org>, linux-usb@vger.kernel.org, Georgi Djakov <djakov@kernel.org>, 
+	linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Rob Herring <robh@kernel.org>, 
+	"David S. Miller" <davem@davemloft.net>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Lukasz Luba <lukasz.luba@arm.com>, linux-phy@lists.infradead.org, 
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH v4 10/21] dt-bindings: firmware: qcom,scm: document
+ Camano SCM Firmware Interface
+Message-ID: <20261222-poetic-delightful-hippogriff-ddcbab@quoll>
 References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
- <20261222-sm7550-soc-id-v1-v4-5-69333fbc3230@inferno0230.in>
+ <20261222-sm7550-soc-id-v1-v4-10-69333fbc3230@inferno0230.in>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -79,17 +79,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261222-sm7550-soc-id-v1-v4-5-69333fbc3230@inferno0230.in>
+In-Reply-To: <20261222-sm7550-soc-id-v1-v4-10-69333fbc3230@inferno0230.in>
 
 
-On Tue, 22 Dec 2026 03:58:05 +0000, Aditya Choudhury wrote:
-> Document the Power Domain Controller on the Camano SoC.
+On Tue, 22 Dec 2026 03:58:10 +0000, Aditya Choudhury wrote:
+> Document the SCM Firmware Interface on the Camano SoC.
 > 
 > Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
->  Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml | 1 +
->  1 file changed, 1 insertion(+)
+>  Documentation/devicetree/bindings/firmware/qcom,scm.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
