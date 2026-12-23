@@ -1,89 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797983252;
-	b=IPLfSCnGVObbtfgTFokyMoLHVOKqXkTS78XYQ/S2lny7ZCkUaFvPkVqtFzYZj7KsWMdt
-	 1WfeKiAeBR8NQlQGqLweNwImHKQemF3rJILVBxmwRVtj5hEPoFTsyKF3R++DfVlYBm4gA
-	 epK4z6RsR+A9EGrB7AyQbNHpWp2yJjphHkgtSWDFmuQ+GaWuEZNoXuTAhxoiCoCHocq7a
-	 5tTznFJIOqmFUl1DM5xQggjtdt2bgUdBlSqlprMJ7HrjFe6r+gW1iyvf2X49SUcfcY14m
-	 d6dviB/G2JR/CnwoXki9Gold7ISxGivXfhXYLUuzLWZ/f+P65yaPQ4uV+GawxtWp/tA==
+	t=1797993285;
+	b=layH5l1mXQ95p4Mx/l+MLnNu66rt+t24E94Dz1PTVXkR5J8w1TI5+XOL2oAboEU3NuUZ
+	 0x52/3bVcFApFjh3ZmIbtOe1SGeueNFo27ldNa/cNCrZvsDDImo3rBrnvUzTLfqg4rp3h
+	 hrA+79sAQXr3tVEPxclO7l7e95LnNFF98joxto5zfNyGpAH5DjpqgnVlPdV5O4QlqOJMv
+	 c9q6gmxBXXuzMwZkn8SGGnfVNoL4NCecfPSZNhDLJupr06JiWbYwrSlMSyLUFzckd+UgQ
+	 UP0+yYKAgJEWlsn/wpcGFsZQCtoU03b/7D5OZ7JBd+ybMH5pcFblKHdLBIPqQ49/FiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797983252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993285;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=h04dwl49W/raH+whBFjHNc5IZhu2Y56RcDelo++7lfI=;
-	b=WLMI/nNpm1Hib7LZrlVf5JH8TzWW/qAvCYDAXy2+jQ6T7GdHaRBAstOxwIbApXcWERHV
-	 5LyRWElgdBrWjHOpybq+uzXtixoX+wvbiIYgQ1CcSpiSwSRfE7AosKUO+iJphTNzk25R2
-	 aEtfCOyRX3FquvMcreZKJBU13ny6G/4TKtPWOuBbp/Bm4GgJl9ecATRN6ahh5LvxVuvfo
-	 4Z00ZKLvMEGiD8ezNWWsxanXcagTXP6belVr41lUsFy1YCtbWdvfN1nGSwiZeQaz5n7iO
-	 NUCUpNl/0/NyCzyN8eBq+P2whRIFD/E+s0H6oH96q+2sdh9YpgeRfmKUGNI0UEutE+A==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
+	b=gGNu4kqVIBL/9l4DVcnFdqEsWSqLuo1Ji+RbBcb9T5sZk4nsjrJsYRXjVll8/77M1fsj
+	 X0+Z2Cbsw1la/YO5+3PvBB3WWxGdRhGaqXOUPUEE+XiuRr1tWKPgOty7x7eAXPYBg2mgp
+	 86c6kX/D6E+pyY/BFe/0vitCFalvFFVWitKVD8T9G7HN2O8HK5TBtjddbH5KZNaqoipZZ
+	 Fpzw4ixLxb6pAXdt7nXHBDEenXn2r8ZcIJyNbJ4FBKna/5/aRZ45uwzd91ZAPs9yKLtzr
+	 WQuCpRfQRlHMG9Q7lqDpzD/3M2VzyXMfY25WZXAHIjB3hoDsa7oW5u+eXnKoHHKcRzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZKl9Xu9i;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVcaAKUT;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 113FE606A333
-	for <linux-mmc@vger.kernel.org>; Tue, 22 Dec 2026 23:47:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 113FE606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7EAF606A337
+	for <linux-mmc@vger.kernel.org>; Wed, 23 Dec 2026 02:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7EAF606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZKl9Xu9i
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdc2ff310eso1123585e9.3
-        for <linux-mmc@vger.kernel.org>; Tue, 22 Dec 2026 15:47:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVcaAKUT
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1042895c88.1
+        for <linux-mmc@vger.kernel.org>; Tue, 22 Dec 2026 18:34:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797983249; x=1798588049; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h04dwl49W/raH+whBFjHNc5IZhu2Y56RcDelo++7lfI=;
-        b=ZKl9Xu9i0/HRCoAf3McJCowek0D7us4BYn0DI0kHUbEtnvur+RfdaClnA3KQX3FvsD
-         8aCFUDnWEPntfV5M3le7zVbj/TgZb2QYIgbvBfb7uhbdk1Nvq48wdpuX3IXyJSihKUiS
-         V5/SUj2o4SAN7iakH788575c1m1osIVq8wJ0MqHvkH9kVEgxyHurS/25nDJGpi3R/0j2
-         r2Fdyke9033NfQeyuHEQTzYq/BloNtsFkQnoyiJSTAn9Wsj5oElpnl+0caWYhh5v2v/I
-         bENRrdhzk1qlN6DPdXMWR8tjJOnb51y7W5oBIgb1SJFllgK5jeFoWOqlui4SwTGEuWAB
-         jwFg==
+        d=gmail.com; s=20260707; t=1797993284; x=1798598084; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
+        b=GVcaAKUTiZS8pr4HmpjqzjLjFvf/kotXZLoBRjWIvcydFJGo8ceBxCGvrOrc69WFaf
+         FkjmoKPMcUasKIu3HFBJCQh79zx/us1BP5QYTdpuSRwcxGnjJFYTKtsfF4a4o4UthCIp
+         iga1Aq+yxhl5tOp5z4y2lSCDhXriywnVOFh6YVsWonCFowMIaUSgATy9BSD9Uq3Q3SU4
+         AAS1G/YejCcqQuBVYOo1jHMQWF0lDm4TBmLiE/yEsrUk4TonhmOnqNTkptoiMSAiiBEb
+         Lrmq7jJPSj9YYKHRhuJLmBzaWW4XrdFbiqYbUiluSBqSU7h0f5/Rydnqrvzn9NVcZIlY
+         1J7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797983249; x=1798588049;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h04dwl49W/raH+whBFjHNc5IZhu2Y56RcDelo++7lfI=;
-        b=Bxjh0GagEND6UVaT8Dgynt6OAndStWJzAGiOW95CnaglHBIIVXkoVbEVKOfdpGi+N9
-         aB0W5XT1zHu3vcwx6N6HSNir76VR/63ZqCBDTjCaNVG3sQErI4uHa0pshRZMBDKYjBQ7
-         EpD1gcjDKbBGU6LLdV2cS3M+YgU6NUW4aTGssFK+I8keYwI52GzqXKl2ufkPiL+uS9eT
-         jCP3xZ2weHidhagDfKSxMi7LcpDlNZMoukKPv70aGRmmK6YBaBFklcUOEIIJ/J+ii6v0
-         T3YK5cY/nNgYW+16OtyE9/wp5njCotIINkqphgM+WhzS+Y1ZP5dJBBUMsvzA12JxSZLz
-         KbzQ==
-X-Forwarded-Encrypted: i=1; AL+hErHYghCJZKLJhjiPsCD5AM8fy3+1ylFLl5iZdKxSdKi/ysTfA+5sy9ntQfuD27wzRpcIjEp9F01aohI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0PNZNHFjui5zwNJNix6O1iuU2eIvbOT4gVOMnEb1rLTTHuBAg
-	QjGMW7Gghv2RamVEhRb6e1zQ49cZgEvDB1BMxtGDiA7H5rzKU2tQUtiN
-X-Gm-Gg: AZFdTZdOAuSoyZasSGfxa42eEKq4m3ZPAGItCgzBbl7gR6dQ7I6DF+nfpXZZgTTbTZH
-	RfdUgv3AA85hysB3ZidpWTn94k/VBHLS+Lvbe5beayKnJuxmgeb8emY2rpPJ09U8gr14BgcYTmU
-	JEdoC4aNMvCsUuVO6L233SLEVxxL3tUFw3qB0MDdwWVVIyK/xsXwY0xvizG7OFxVBTYoF+e1BWa
-	cNK8y3glPqoGNhisADut7jQGeZbsn6EwXfpHOGlGifQJJWZGXSRz6Yc+P/k+OvhStmwPI22NM1i
-	eOFdKMslyrcJVjwQZkDCyMEdFMEMPkxyUFEVtTxGL5AmLRLWOEHh4qvyZ/SC8EtkzyYPb8zIfIz
-	EuPgbwce+ZIkdpSCij1YZr8e1FGLtim1a1lNbxUWPIsJXjSxVj76upb86KssqU3NDIbccTuW7BQ
-	3ellQ56knTSMa68aDqOEgiHqYb1RAmAwhmmH73sBBPbd0ofc16HYEKtKstKwkdKvs2NZH/75aBk
-	98QB8cVP46Y+9Uvd9EmfrgNjniaKT9DlxcG2o61K308cgKlW/66KRRouWj292tjfAf3YlRWq8SS
-	rl9IxpfgjVEtciEnLIdDH9UeJTdWP8z0PzfsHcom3Ox9otUREtrPpI56dVXtRm7wVoPFYQcacbR
-	hP8dXuKqDQsguAzcihVcb1VCwp1+vgjtgelc=
-X-Received: by 2002:a05:600c:215a:b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bdcf8934bfmr45476535e9.1.1797983249311;
-        Tue, 22 Dec 2026 15:47:29 -0800 (PST)
-Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm327424765e9.6.2026.12.22.15.47.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 15:47:28 -0800 (PST)
-Message-ID: <ccbd5541-f262-4da5-8ff5-0907f39978f9@gmail.com>
-Date: Wed, 23 Dec 2026 01:47:24 +0200
+        d=1e100.net; s=20260707; t=1797993284; x=1798598084;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zBHGfcGZXtr+h4WW1tUXKS+TYEeac53Dmwau7qzNOq4=;
+        b=yz9mI91ixjW5fGFykMEjFS8n8zRRMknXjOKytNQq5bLAijr//Dkaj1ICZFLlWdV7IN
+         16sY33qz1lkHojbZCQFokFMXho8eTMdmWqEBigLKhjH1s8Qc+o6JNCvVEExfRfxhACE9
+         uJczwkFhQDSwnHiutK7/Awm2sby+fdY7uSqeCOM3c3wMmZmqxVAgazYd2l4boUAeG6YD
+         h3spVhVYX/vp6jWY19yit9nm1KZBBWsSHRGjLmAFQsELBqqWJ3UQMCWvr/UShOrPGftI
+         TgozzSIZ94ohmOA2dyb/qVcw/6GNCEPvko+cTYJzU3R1KY90XnU7xQO46yN7PdfRpxGz
+         5yvA==
+X-Forwarded-Encrypted: i=1; AL+hErGUjhc4SeyKYF9ljtFu7p/12a3EPaheeM2Sws7Jy6ebIqeCrpMDjohKLWYtB+qYAQEqTv1OT/t/NjU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBii/wSSKYb1Mqyey03SiCvwIf6/f9gNhO5F/Bd+kW8afw0/nP
+	OyVN6UED2u9SRMVJtkWMZSNA77gEGmE4ZUqIdje5o9TaH0MI2//IofIy
+X-Gm-Gg: AZFdTZdHtcq9zp+Nnn65/odGZJeV4Odi4aexixrhWFKUx0vNC3IYb6n2jG9j9oIOGH4
+	WljZg3J8Q7g0FhceXWlfvHkarEJcsi/4JXF3yp6PadvishIk+gCF0X4xXoAi4gleh1yUcYYxtZ3
+	RXPHSj2eCkxFnDrZFanh0Zue00rgUGdqTyIOZ/3s8RyC0+r4KJJJrYtHwl+UW6B7h84XnjF79hv
+	TZCspY6FvWVg1IxYg8WBWSu8e+xk4w8zjq5Iwe9N04FepavRjj6zQ9BmSF+u7eGUvOMivABOTsY
+	uSrDwhQK+G/SHLSNJs85Dt0UkC/wETABQatse3EBY0CH0DqAMn10KNoJ6iIVZwgWQywRl5h8ukC
+	uN+vzA/nWnwPyKvOeprQkJBwdNM5M3BJ0PlbQSYCvL3cefwGO6bwm8UnoDc3E2r7KGnGRYwhdWX
+	tNL/C9bWzZF8nqrSzET5u3quRY6sbs37nL/Oi6EGCdYihjDt/r3ly56KC2769i01xMAToZzdIkZ
+	SCW9G1dYjIn6dEuHh2rggZHz/ob+WAgB6CR2rN9da1jl9fFfZfMyO3ffqcAm6QB3rxbD8XGN1Ut
+	qOCONmOfbOlZMVhwb73XpxxVBnFsahc/s7Qw3F5YGkpN4m19hsPfR6NNv9o9yAn5O7lLjm52bP8
+	R9U7YYcXOPYYQFtQTarfVuD0guG+l3jPZtauedA==
+X-Received: by 2002:a05:701a:cbe2:10b0:1b6:195b:e76d with SMTP id a92af1059eb24-1c9b8b31cfdmr3756668c88.22.1797993283821;
+        Tue, 22 Dec 2026 18:34:43 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:805a:cc78:fd7f:8838])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm37463208c88.7.2026.12.22.18.34.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 18:34:43 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:34:40 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: yogo.0917.sabu@gmail.com
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Russell King <linux@armlinux.org.uk>, Arnd Bergmann <arnd@arndb.de>, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, Linus Walleij <linusw@kernel.org>, 
+	Drew Fustini <fustini@kernel.org>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, linux-mmc@vger.kernel.org, 
+	linux-doc@vger.kernel.org, soc@lists.linux.dev
+Subject: Re: [PATCH RFC v4 08/13] Input: add polled SiRF AT550 resistive
+ touchscreen driver
+Message-ID: <aysx1MHm8LKg3Md3@google.com>
+References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
+ <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -93,56 +108,178 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 20/21] arm64: dts: qcom: Add initial Camano dtsi
-To: Aditya Choudhury <mail@inferno0230.in>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Jassi Brar <jassisinghbrar@gmail.com>, Srinivas Kandagatla
- <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>,
- Guru Das Srinagesh <linux@gurudas.dev>,
- Viresh Kumar <viresh.kumar@linaro.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Krzysztof Kozlowski
- <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
- linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
- linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
- linux-mmc@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
- <20261222-sm7550-soc-id-v1-v4-20-69333fbc3230@inferno0230.in>
-Content-Language: en-US
-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-In-Reply-To: <20261222-sm7550-soc-id-v1-v4-20-69333fbc3230@inferno0230.in>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
 
-Retested on a Motorola Edge 50 Pro (SM7550) with this series and the
-clk v3 series on next-20261221, using a board file for this phone that
-is not posted yet.
+Hi Yuugo,
 
-Boots to the root filesystem on UFS (HS gear 3, 2 lanes), USB2 gadget
-at high speed, cpufreq, 28 thermal zones, ADSP and CDSP start at boot,
-modem and WPSS start and stop, suspend to RAM with RTC wake. No
-deferred probes. Not tested: display, GPU, audio, camera, Wi-Fi, modem
-data, UFS inline crypto.
+On Sun, Dec 20, 2026 at 04:02:38PM +0900, Yuugo Yoneda via B4 Relay wrote:
+> From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+> 
+> Add a polled input driver for the SiRF AT550 resistive touchscreen
+> controller reporting raw ABS_X, ABS_Y, and BTN_TOUCH events.
+> 
+> Preserve firmware settling configuration, explicitly stop acquisition on
+> close before clearing pending interrupts, reject streaming or AUX mode
+> at probe, and rely on standard touchscreen properties with affine
+> calibration handled in userspace.
 
-Tested-by: Andrei-Lucian Bogza <«redacted:secret-source»lucianbogza@gmail.com> # Motorola Edge 50 Pro
+This looks mostly good. Just a few nits + what Sashiko reported.
 
-My earlier tag was meant for the dtsi and the driver patches. I did not
-test the OnePlus Nord CE 4 board file (21/21)
+> @@ -119,3 +119,5 @@ obj-$(CONFIG_TOUCHSCREEN_IQS5XX)	+= iqs5xx.o
+>  obj-$(CONFIG_TOUCHSCREEN_IQS7211)	+= iqs7211.o
+>  obj-$(CONFIG_TOUCHSCREEN_ZINITIX)	+= zinitix.o
+>  obj-$(CONFIG_TOUCHSCREEN_HIMAX_HX83112B)	+= himax_hx83112b.o
+> +
+> +obj-$(CONFIG_TOUCHSCREEN_AT550) += at550-ts.o
+
+Why empty line?
+
+Also this file is supposed to be sorted alphabetically. I know we did
+not do that for the last few additions but it would be nice to move this
+driver up closer to the beginning of the list.
+
+> diff --git a/drivers/input/touchscreen/at550-ts.c b/drivers/input/touchscreen/at550-ts.c
+> new file mode 100644
+> index 000000000..80cd28047
+> --- /dev/null
+> +++ b/drivers/input/touchscreen/at550-ts.c
+> @@ -0,0 +1,123 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* SiRF AT550 coordinate acquisition. Layout cross-checked with AT551 draft. */
+> +#include <linux/bits.h>
+> +#include <linux/input.h>
+> +#include <linux/input/touchscreen.h>
+> +#include <linux/io.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +
+> +#define AT550_CTRL1 0x00
+> +#define AT550_CTRL2 0x04
+> +#define AT550_INTR 0x08
+> +#define AT550_COORD 0x0c
+> +#define AT550_STREAM 0x44
+> +#define AT550_DOWN BIT(31)
+> +#define AT550_VALID (BIT(29) | BIT(30))
+
+Please aling values with tabs.
+
+> +
+> +struct at550_ts {
+> +	void __iomem *base;
+> +	struct touchscreen_properties prop;
+> +	u32 ctrl1;
+> +	u32 ctrl2;
+> +};
+> +
+> +static void at550_ts_poll(struct input_dev *input)
+> +{
+> +	struct at550_ts *ts = input_get_drvdata(input);
+> +	u32 data = readl(ts->base + AT550_COORD);
+> +
+> +	if (!(data & AT550_DOWN)) {
+> +		input_report_key(input, BTN_TOUCH, 0);
+> +		input_sync(input);
+> +		return;
+> +	}
+> +	if ((data & AT550_VALID) != AT550_VALID)
+> +		return;
+> +	touchscreen_report_pos(input, &ts->prop, data & GENMASK(11, 0),
+> +			       (data >> 12) & GENMASK(11, 0), false);
+
+I think FIELD_GET() will work nicely here.
+
+> +	input_report_key(input, BTN_TOUCH, 1);
+> +	input_sync(input);
+> +}
+> +
+> +static int at550_ts_open(struct input_dev *input)
+> +{
+> +	struct at550_ts *ts = input_get_drvdata(input);
+> +
+> +	/* Polling keeps the interrupt sources disabled. Preserve CE settling. */
+> +	writel(ts->ctrl2 | GENMASK(15, 14), ts->base + AT550_CTRL2);
+> +	writel((ts->ctrl1 & GENMASK(7, 4)) | BIT(11) | BIT(10),
+> +	       ts->base + AT550_CTRL1);
+> +	writel(3, ts->base + AT550_INTR);
+> +
+> +	return 0;
+> +}
+> +
+> +static void at550_ts_close(struct input_dev *input)
+> +{
+> +	struct at550_ts *ts = input_get_drvdata(input);
+> +
+> +	writel(ts->ctrl1 & GENMASK(7, 4), ts->base + AT550_CTRL1);
+> +	writel(ts->ctrl2 & ~GENMASK(15, 14), ts->base + AT550_CTRL2);
+> +	writel(3, ts->base + AT550_INTR);
+> +}
+> +
+> +static int at550_ts_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct at550_ts *ts;
+> +	struct input_dev *input;
+> +	int error;
+> +
+> +	ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
+> +	if (!ts)
+> +		return -ENOMEM;
+
+Please spare a few empty lines to separate logical blocks.
+
+> +	ts->base = devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(ts->base))
+> +		return PTR_ERR(ts->base);
+> +	ts->ctrl1 = readl(ts->base + AT550_CTRL1);
+> +	ts->ctrl2 = readl(ts->base + AT550_CTRL2);
+> +	if ((ts->ctrl1 & ~0xffffU) || (ts->ctrl2 & ~0xc2ffU) ||
+> +	    readl(ts->base + AT550_STREAM))
+> +		return dev_err_probe(dev, -ENODEV, "unexpected TSC state\n");
+> +	input = devm_input_allocate_device(dev);
+> +	if (!input)
+> +		return -ENOMEM;
+> +	input->name = "SiRF AT550 touchscreen";
+> +	input->id.bustype = BUS_HOST;
+> +	input->open = at550_ts_open;
+> +	input->close = at550_ts_close;
+> +	input_set_drvdata(input, ts);
+> +	input_set_capability(input, EV_KEY, BTN_TOUCH);
+> +	input_set_abs_params(input, ABS_X, 0, 4095, 2, 0);
+> +	input_set_abs_params(input, ABS_Y, 0, 4095, 2, 0);
+> +	touchscreen_parse_properties(input, false, &ts->prop);
+> +	error = input_setup_polling(input, at550_ts_poll);
+> +	if (error)
+> +		return error;
+> +	input_set_poll_interval(input, 10);
+> +
+> +	error = input_register_device(input);
+> +	if (error)
+> +		return error;
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct of_device_id at550_ts_of_match[] = {
+> +	{ .compatible = "sirf,at550-ts" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, at550_ts_of_match);
+> +
+> +static struct platform_driver at550_ts_driver = {
+> +	.probe = at550_ts_probe,
+> +	.driver = {
+> +		.name = "at550-ts",
+> +		.of_match_table = at550_ts_of_match,
+> +	},
+> +};
+> +module_platform_driver(at550_ts_driver);
+> +
+> +MODULE_DESCRIPTION("SiRF AT550 resistive touchscreen");
+> +MODULE_LICENSE("GPL");
+
+Thanks.
+
+-- 
+Dmitry
