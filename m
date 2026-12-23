@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798051202;
-	b=lFqvwRN/stYf91EuPmMWZjVOkqiyDYiLYD8F+YcA5k+XmK/XoVhVc3TzkCdoNAvVdCcJ
-	 iRwInEVzgtJ2XGkduvleBTLc3je7Lknw0QSJJ73j5OYAGdbjYfSX3E2RqYV/8SdyJQtVP
-	 c1WFQxKhQKj57LQnWaqbb6fltGRcy9HTYKTT0/MGVIcycl1cicmOqR4mucoJ6KFHfdiy9
-	 cooVPwpN66kJsSbJ5Q8zj7m3A0HMnpyOhbO4ZIX6MYe48K+9Cf6XWdPLEZ7N6z7Yv40iA
-	 pnn2U6yGg0WEuW6WN5k9x8CvADXNjAHu0hLwFCJgarwMeztDR5yxZ2jHjsF2XAovprA==
+	t=1798051213;
+	b=nyjwptKtv+6DWNocl54XOySAE5D4Q26TuU4CKD9+Gwyy2obgNkJn0uA4AY4CvaSIPchE
+	 ryVTarS5AYFKZ8lrgqkVf7aGDQ0YN78WJGSIGl8x7m6mFqsTHJHdx6hjOpkUcV492jTRv
+	 pAfGZtEGN4YYBNe/FMn28p6B+Phoei70S1yfbKS6dAWVXz8+MELwHbjvPl+hJ879ODpfP
+	 5qzz5xqysRY6WY1f9Fh9XDjV/EgqJoXRs/GsHcnTCnN6kiNYKm8xOf1aZC5iGBrUm9VYv
+	 cFnjanMLDepmZ6SrqTrZwx2Y8QV4AG/njtCXbcXHin0sNYfJcoIBbZbf+GHwsoTu4pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798051202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798051213;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=3C12al9GI267oT6SJiEP4KJbYfDb/P3FuNj5vxV5IzI=;
-	b=uI0iLsHXMKTLjdhpJ1bM/tEWJlTprVAv6p+z+2WHR9FjtP2JxQzuVUr2+FVWJPpc60WY
-	 63lxpyCcaIIM3/1J2kPiSr6ChcLYeoBUg4FT08/R3DIVnzA4gWiHZ+AGEKed6ttBdLi67
-	 oNXLbvubLevjU6i+P8ewA0LHNXqZ/cGIchEV+AC2laI+5EQSBCdHvmVv9EroKU37VsSbs
-	 wQQIKa8ru5BJ4wTlNfOcJWeCJHdS/YbxNcT3ufd/1dI2+LtFqNmfDvCLwpbBN170z1EZ8
-	 7sNOvtvXfhQZ0c7dejtDLYYh8jpSsnXp2tfv+9zwNQ8om/lri7vtnfZnVonjzN6A0Rg==
+	bh=lJFdCdrzSVNOo3/gBQFN7vLRJ9C2/eCQOlIOmm2m+fM=;
+	b=OeuggQG1ggp3orcEqzVXAvX0OExGmKkYZRYScvwQ0kOqRFvG+R6OWkJsEUoEHkHoHUfb
+	 dW8dwR1zkf4fAlM85f7cXdckB4FDtsqx2bqzLAoHYCKZ/sE+/5Z5BKh5sNHtmvkebSder
+	 AkJW+meKFPsSQHoGbNRVGsZyIEw1mu8d9tOAnizMOGTyoeHz2PoCTEqALTmQ92YwcwA3d
+	 WlEtLM7aReyaYDoElAZZK7iEEPEz7CkGFii6ySWep2M4/wA1atRbCptYwa4cxOh9mA9JY
+	 9RjgF4VugDq28PN5UrloSWFQ2bZGcCIk8q6jKOACxMskgvoeNzNjK8fGoNe+l2K+YNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=x3Im5V3x;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=pAypDIPa;
 	arc=none smtp.remote-ip=68.232.154.123
 Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD217606A692;
-	Wed, 23 Dec 2026 18:40:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD217606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF3DF606A689;
+	Wed, 23 Dec 2026 18:40:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF3DF606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=x3Im5V3x
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=pAypDIPa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1798051200; x=1829587200;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=bR79JFSuwN12SiyNqPUYRHycxoAG/rzyEsKz5N3kkko=;
-  b=x3Im5V3x2ekDngqEBJ7Klx8xaXTDA8zdPMzDTLy8PpoNEylnbRKSpD2H
-   Je0QolDePTPoYa85llWKWclWXpSjpTQK8TVwIB4Lnub+2D+ow8/uf1ocX
-   r/fzq4pKPbBzyAIXPR/ltH6OgQol7DJrf9zp0MXhKNZALts6D6ItQr60o
-   lzEVJAx3C0IEbz1JR2yt3G7pF1+yOC6laI+P8uSunggSuwLoQk5Tb0UlC
-   KAOWB0YFx2CWvOGc12h1KGTDnHB2yN6rJ5cfdZINE1Dhs1oikJNCOxQJN
-   tBaqQe2d2HkunRPTDGswCrLwe1YZz4XnicA+hRF2zdOegSd2Dqvf9j1gs
-   Q==;
-X-CSE-ConnectionGUID: 3EWSFnsURMemkaUgWiZr8w==
-X-CSE-MsgGUID: qYyNXQ/HTxajOGcQzkZ/nQ==
+  t=1798051212; x=1829587212;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=zrCxTRoeYYOC5u4yIFSGFav8477Y0807C86xnVO6YYE=;
+  b=pAypDIPabT8YV62Db5A+2o+jzfFKIQqSTR1m5kCo6tIJwk+WFJH2MeFP
+   rZBrqZnRVo9AzC7ag6giQBiV/zeXvmeYf018FBF/yF44hSDjqht191jr+
+   WzxI1j0fth2jMz0fPEZpD5FWUCOKUSvimuJ/6iqHCDCozu0EZQjN4qMYz
+   /UYfWyDqS6Y0pTB5pIUiQ7MU6KwxApOaZi0ewAETs1G9FMBeyyv+TXSzi
+   IUH5nwOJTRACzAZotEU9HFR+yKqjInSfdYWows/DFPuqjsyktOS5xXL+5
+   XUyi2jxo4Hc8LKLknhlMeqNzJ5ed7cTn9jgOLWfFF7oR2s5fqNK6WuA86
+   g==;
+X-CSE-ConnectionGUID: nGsVssOwQGa99FJRR+Ywnw==
+X-CSE-MsgGUID: pIpxKgD8ROChXUXmpjvbdQ==
 X-IronPort-AV: E=Sophos;i="6.29,123,1794898800"; 
-   d="scan'208";a="67286730"
+   d="scan'208";a="68503753"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 23 Dec 2026 11:39:59 -0700
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 23 Dec 2026 11:40:12 -0700
 Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Wed, 23 Dec 2026 11:39:59 -0700
+ 15.1.2507.58; Wed, 23 Dec 2026 11:40:11 -0700
 Received: from ROU-LL-M51280.microchip.com (10.10.85.11) by
  chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 23 Dec 2026 11:39:57 -0700
+ 15.1.2507.58 via Frontend Transport; Wed, 23 Dec 2026 11:40:08 -0700
 From: Aubin Constans <aubin.constans@microchip.com>
 To: Robert Marko <robert.marko@sartura.hr>, Adrian Hunter
 	<adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>, Claudiu Beznea
@@ -70,11 +70,13 @@ CC: Eugen Hristev <ehristev@kernel.org>, Romain Sioen
 	Ludovic Desroches <ludovic.desroches@microchip.com>, Alexandre Belloni
 	<alexandre.belloni@bootlin.com>, Ryan Wanner <ryan.wanner@microchip.com>,
 	<linux-mmc@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>
-Subject: [PATCH v3 0/1] mmc: sdhci-of-at91: disable selectively clocks on pm runtime
-Date: Wed, 23 Dec 2026 19:39:18 +0100
-Message-ID: <20261223183920.421213-1-aubin.constans@microchip.com>
+	<linux-kernel@vger.kernel.org>, Aubin Constans <aubin.constans@microchip.com>
+Subject: [PATCH v3 1/1] mmc: sdhci-of-at91: disable selectively clocks on pm runtime
+Date: Wed, 23 Dec 2026 19:39:19 +0100
+Message-ID: <20261223183920.421213-2-aubin.constans@microchip.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223183920.421213-1-aubin.constans@microchip.com>
+References: <20261223183920.421213-1-aubin.constans@microchip.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -87,37 +89,156 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-Hi Robert,
-Per Adrian' suggestion [1], please take this patch in your series aimed at
-supporting the Microchip LAN969x SoC [2].
+From: Claudiu Beznea <claudiu.beznea@microchip.com>
 
-This patch makes the run-time clock disabling scenario conditional for
-SDMMC hosts in newer Microchip SoCs, notably SAMA7G54, SAMA7D65 and
-LAN969x.
+SDMMC run-time clock disabling is not supported in newer SoCs, including
+SAMA7G54, SAMA7D65 and LAN969x.
+Disabling the SDMMC input clocks in sdhci_at91_runtime_suspend() starts by
+disabling "multclk", also referred to as gck, and that may trigger the
+"GCLK cannot be stopped" silicon erratum [1] which leads to unpredictable
+behavior.
 
-[1] https://lore.kernel.org/r/8701b079-9195-43fb-95f6-a7604b290cd2@intel.com
-[2] https://lore.kernel.org/r/20260907132617.1198548-1-robert.marko@sartura.hr
+Make the clock disabling scenario conditional:
+- still enabled for the sama5d2 and sam9x60 compatibles (which are all
+  those implemented at present),
+- otherwise avoided by default, for subsequent SoC families.
 
+[1] Microchip document DS80001016:
+https://onlinedocs.microchip.com/oxy/GUID-CFE060D6-6076-46C0-B8FD-60B6DA382A42-en-US-11/GUID-3205B886-CA92-4E43-9495-A4B882B5DBE0.html
+
+Signed-off-by: Claudiu Beznea <claudiu.beznea@microchip.com>
+[Romain: Fix unbalanced clock activation/deactivation]
+Co-developed-by: Romain Sioen <romain.sioen@microchip.com>
+Signed-off-by: Romain Sioen <romain.sioen@microchip.com>
+[Aubin: Rebase before sama7g5 support and edit the commit msg]
+Signed-off-by: Aubin Constans <aubin.constans@microchip.com>
+Tested-by: Robert Marko <robert.marko@sartura.hr>
 ---
-Changes in v3:
-- Edit the commit msg, referring to the "GCLK cannot be stopped" silicon
-  erratum.
-- Link to v2: https://lore.kernel.org/r/20261014202619.715573-1-aubin.constans@microchip.com
-
-Changes in v2:
-- Edit the commit msg to say the patch prepares SAMA7G54/SAMA7D65/LAN969x
-  SoC support w/o immediate change.
-  Also, move and summarize Romain's own commit msg close to its sign-off.
-- Restore Claudiu's author and sign-off email to the microchip.com address
-  he had upon writing the patch.
-- Link to v1: https://lore.kernel.org/r/20260918153414.909333-1-aubin.constans@microchip.com
-
-Claudiu Beznea (1):
-  mmc: sdhci-of-at91: disable selectively clocks on pm runtime
-
  drivers/mmc/host/sdhci-of-at91.c | 48 ++++++++++++++++++++++----------
  1 file changed, 33 insertions(+), 15 deletions(-)
 
+diff --git a/drivers/mmc/host/sdhci-of-at91.c b/drivers/mmc/host/sdhci-of-at91.c
+index 8acf2ddf5885..c0e73deed3d9 100644
+--- a/drivers/mmc/host/sdhci-of-at91.c
++++ b/drivers/mmc/host/sdhci-of-at91.c
+@@ -39,6 +39,7 @@ struct sdhci_at91_soc_data {
+ 	const struct sdhci_pltfm_data *pdata;
+ 	bool baseclk_is_generated_internally;
+ 	unsigned int divider_for_baseclk;
++	bool pm_runtime_disable_clks;
+ };
+ 
+ struct sdhci_at91_priv {
+@@ -149,12 +150,14 @@ static const struct sdhci_pltfm_data sdhci_sama5d2_pdata = {
+ static const struct sdhci_at91_soc_data soc_data_sama5d2 = {
+ 	.pdata = &sdhci_sama5d2_pdata,
+ 	.baseclk_is_generated_internally = false,
++	.pm_runtime_disable_clks = true,
+ };
+ 
+ static const struct sdhci_at91_soc_data soc_data_sam9x60 = {
+ 	.pdata = &sdhci_sama5d2_pdata,
+ 	.baseclk_is_generated_internally = true,
+ 	.divider_for_baseclk = 2,
++	.pm_runtime_disable_clks = true,
+ };
+ 
+ static const struct of_device_id sdhci_at91_dt_match[] = {
+@@ -164,7 +167,7 @@ static const struct of_device_id sdhci_at91_dt_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, sdhci_at91_dt_match);
+ 
+-static int sdhci_at91_set_clks_presets(struct device *dev)
++static int sdhci_at91_set_clks_presets(struct device *dev, bool start_clks)
+ {
+ 	struct sdhci_host *host = dev_get_drvdata(dev);
+ 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+@@ -175,9 +178,16 @@ static int sdhci_at91_set_clks_presets(struct device *dev)
+ 	unsigned int			preset_div;
+ 	int				ret;
+ 
+-	ret = clk_prepare_enable(priv->hclock);
+-	if (ret)
+-		return ret;
++	/*
++	 * Manage clock prepare/enable procedure depending on if the board
++	 * support runtime clock disabling and if we come from the probing
++	 * or restoring procedure (for backup+self refresh).
++	 */
++	if (start_clks) {
++		ret = clk_prepare_enable(priv->hclock);
++		if (ret)
++			return ret;
++	}
+ 
+ 	caps0 = readl(host->ioaddr + SDHCI_CAPABILITIES);
+ 	caps1 = readl(host->ioaddr + SDHCI_CAPABILITIES_1);
+@@ -227,13 +237,16 @@ static int sdhci_at91_set_clks_presets(struct device *dev)
+ 	writew(SDHCI_AT91_PRESET_COMMON_CONF | preset_div,
+ 	       host->ioaddr + SDHCI_PRESET_FOR_DDR50);
+ 
+-	ret = clk_prepare_enable(priv->mainck);
+-	if (ret)
+-		goto err_hclock;
++	/* Same clock management as for hclock */
++	if (start_clks) {
++		ret = clk_prepare_enable(priv->mainck);
++		if (ret)
++			goto err_hclock;
+ 
+-	ret = clk_prepare_enable(priv->gck);
+-	if (ret)
+-		goto err_mainck;
++		ret = clk_prepare_enable(priv->gck);
++		if (ret)
++			goto err_mainck;
++	}
+ 
+ 	return 0;
+ 
+@@ -269,9 +282,11 @@ static int sdhci_at91_runtime_suspend(struct device *dev)
+ 	if (host->tuning_mode != SDHCI_TUNING_MODE_3)
+ 		mmc_retune_needed(host->mmc);
+ 
+-	clk_disable_unprepare(priv->gck);
+-	clk_disable_unprepare(priv->hclock);
+-	clk_disable_unprepare(priv->mainck);
++	if (priv->soc_data->pm_runtime_disable_clks) {
++		clk_disable_unprepare(priv->gck);
++		clk_disable_unprepare(priv->hclock);
++		clk_disable_unprepare(priv->mainck);
++	}
+ 
+ 	return 0;
+ }
+@@ -284,7 +299,7 @@ static int sdhci_at91_runtime_resume(struct device *dev)
+ 	int ret;
+ 
+ 	if (priv->restore_needed) {
+-		ret = sdhci_at91_set_clks_presets(dev);
++		ret = sdhci_at91_set_clks_presets(dev, priv->soc_data->pm_runtime_disable_clks);
+ 		if (ret)
+ 			return ret;
+ 
+@@ -292,6 +307,9 @@ static int sdhci_at91_runtime_resume(struct device *dev)
+ 		goto out;
+ 	}
+ 
++	if (!priv->soc_data->pm_runtime_disable_clks)
++		goto out;
++
+ 	ret = clk_prepare_enable(priv->mainck);
+ 	if (ret) {
+ 		dev_err(dev, "can't enable mainck\n");
+@@ -359,7 +377,7 @@ static int sdhci_at91_probe(struct platform_device *pdev)
+ 		return dev_err_probe(&pdev->dev, PTR_ERR(priv->gck),
+ 				     "failed to get multclk\n");
+ 
+-	ret = sdhci_at91_set_clks_presets(&pdev->dev);
++	ret = sdhci_at91_set_clks_presets(&pdev->dev, true);
+ 	if (ret)
+ 		return ret;
+ 
 -- 
 2.43.0
 
