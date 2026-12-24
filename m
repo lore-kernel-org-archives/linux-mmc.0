@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798087097;
-	b=ojNRKB6SLdd7jSDRaKIsa6LPPnMjJMHRTydr4UeOnsA0ojVktMN/mj6hTXvqcLIBGp9F
-	 uWBHn/rTr3GBw1jNzKlblvC8cstdZ+o30PJdwq7gpgXoqulxfpQy77yj2kxOoIBD/HeDc
-	 WxQJIwDGZEEX18MADCBisl/xfiOiXmqZFkd0rXGPg+Hd+/9/zZNxoF+EIMt6V4rslBYdf
-	 28xchikv+OEY3KW9AZ0yTv35rEiTGyC/00bu29O84qKUyHm4CrN3vFn7v09zn26dTJA2/
-	 +XkzfWWGW9hBouZ+IxcW+Dza7VYSZwyQZiEpOJ8aor5LO/9qoBvIz3dum7MvfIOmgdQ==
+	t=1798087098;
+	b=o3Rc4rnx+2o23CHTPxY4WK+XhCsFGTdIKfP6a7+sTOURPZShysPjHvkWf1Hp3Xuiisv4
+	 eJxYwXKVhTsAu0dKR/TU0iwas7eZTAF1fvOQ7MvCgsPDBnsMAEm9pr3Fnfd3Rp1Mt5OIl
+	 oQxaRCpC+fXpmNUNneZ2fjVRpX7gyHaD3OZGzzEyNmPcaneDhxKVC4jiHxjD6YJjQZfO2
+	 rgc28ZG4IjwvLKRpznEEtS8P4n5jTt7qw53ds7BCMS+5RPUH0G17gBUaXU8/ll5CxW7kZ
+	 WMLwuX7E3sAgyXVEIqHwo9ywBqeoEke0eBCoGkrsv5MS1yQ89tUdelR9h9QsG1LsI4A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798087097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798087098;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=i6QZSTq2dwX8aGbUJUeBBydbnyZN6RTB7n1pV7W2GPI=;
-	b=C1J5QzeJ4yrzpkFZlUUnyMK3CoruaDyZSGpN/GeV2TY8/c/aLxxBnHztvk7jAwqQ4e9v
-	 R5epp47W82YVwgVBDzob0rECfO4cGp1UXpQP4WXFlXYSo/2eZpxjdfTfRXCQu8rbDamM1
-	 njc4NKqoFtJm0Nq30bje1/O+xP9cwWHQ90Zf9h/dIcX57qRuaEPysKXJgMogduMsV/cAC
-	 uni3ocgH8SOkrSaOJB9laf7I2H7/yVKbZ0hp9MbuX7TT866qEDsWtv594tKKnlyHlfjdu
-	 YMGmHtY3CrgYnAa/ld9aTgFz05TvdrF/hbYqYrEtxEggFVKHfV4STjL78m/NnVXrPKQ==
+	bh=q0p0A8K83afelJ/RD0yX50pZMPXM52YZKhEKca9tfSs=;
+	b=H5KYGbD+EQ4OkIKKNwiRbTF/fRSUXWwfgw0I3RdQzUYF8qV1i2cKoyA1pZaQXnMfmSXT
+	 OhySMfKJm63biRb6k0q1heXy4QtzDUJxcnKtLLVGifTI11MtpIXMsimIYoNAybaJOa++C
+	 vay03SpDzgP+T3QO6ZNzT7mztzWyIGvilGdQe4PoLc1rGPJm64Q0wDvmvxkvZoossnPDJ
+	 uyQnVtalnZLC2XqV6qw4CtQwoa6/dEW9d//XJLjWQzyh4RyfhL7L45BERSbJjsk6nxnIB
+	 rMxcsUXrR/JhWCaYLibW+Kkhylg61/REiIuNMHapQNlIVS9bbiKvJ+tr2zOY8vqixQQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKJ6aUMz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMI2OHU+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D21606A336;
-	Thu, 24 Dec 2026 04:38:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26886606A686;
+	Thu, 24 Dec 2026 04:38:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKJ6aUMz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMI2OHU+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798087097;
-	b=ZTLqWQvPAEh+dFkvX0UGjUYKjKmni05jU36I4UcWyDWNvouXCIWruwlS1XiFUepapKqX
-	 jF2Q7S4qv5E3hvY+pWC8FSvWNSnJmsUbAwuKuTvCaaQRYGYNPLM9dVxFgPxJ8tT4ZxhDC
-	 cuBD3hlCxbRPuodNN35tu1WxqbQG40vhDzieZ1JjPzlk58p83++u8RXJbMADP+OFveHHm
-	 MSPkVZU80N9bPfJAdLm2JeenUvoK+drgGGcJ3sammu5vJbJ2/OlycmeP0R0z4FGJ03/VA
-	 f9q3Cl2AKMThV0v//UrTfDSoKi++Xt7kqfILtNCkSLHedPGf3qR3XCrx/b5PYi9tk4A==
+	t=1798087098;
+	b=FHG24eCLuZptdvuQQxJWd1Zgw37q+Kfi6F3igVceC0IMCf66eHs8S7Su/EqmcAH+wUa2
+	 o926tqcJgveAzP1lx9M9z1ZzOJgCnfwQX3fofgb9/qR3eu1LnGv2HhyuJc0Z99Tu853Yx
+	 Pqx38cm7+MkwckMIKdfLXKEvXBNcj3rjhU4B9XOpcu9OzYmk2N8ohR5kvapmksmXcAWda
+	 SGs5kSNBkUYgjmCg2XVF2Xpre+jyUSENnz11BpMuIJ7UvNvqkg+0YuErvoKgQJwFJsFRS
+	 bZGMrkqzJIYXPrKjMPS6OodWuwzT43N45Mb1kEW0XzQRji8kJP+weus24DMIllTV0ZQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798087097;
+	c=relaxed/relaxed; t=1798087098;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=i6QZSTq2dwX8aGbUJUeBBydbnyZN6RTB7n1pV7W2GPI=;
-	b=ScZYOB06633ugLf3HIgFxcXZ+oHf71/sgrAai+TX2Ulyud1RJ6VrC58Ry+przHG6h0vP
-	 XtUWKud/jN6+6sWk48HAtKrJuxAjJIeIjNdL+PnuvCr6daAK34hfmGdBaVsS3m9WMej0U
-	 81y8gg7ithxLzkCm2zlyXIVLLl7+JJFQcj4oH4f5UAWyqs5CmWnHQZktiJto1lXvSuO1q
-	 qXuxa3Pz8vHn+CxBXDp/rZzdjm/OOgAsLoWGvUOmEm51VUW4ielbBvYoD9idG/Kr32Qyt
-	 KeCx+EMV7+nzgDpdofnrrgUOZmm71ZfVEkMdXSkCEHceVe7CN/U1juiAb8Jm4mgZDuA==
+	bh=q0p0A8K83afelJ/RD0yX50pZMPXM52YZKhEKca9tfSs=;
+	b=gLdev6bUwKF3YJjsxIezupfb4K90oiGQ0B7rH5oCipqyNYK6lKqCPV1xfe65AcGauqGw
+	 9l8DCF3eR5NNu7GX+zLrbC7r4qM/1qHJi44RK0+5xTAF9V/0c2nG82OGilSOmJcgdJNvh
+	 c9mx+dKunq2kHpR29UxL6Ltwo4WKrwOGNEBvYWOT1DRqcJNM7ui6SS4NMvF5dgAcJt4Si
+	 3xknci3M0BHqazY7F2xiTTZ6KWOlVREyH88gxcHTZTRomvdnx4V/Xrk5vDYJi8rs68pF0
+	 /yX4So3KGVPrvVpspmdbQy+bxbKusk5OciCi2LrvV+m1acjYxKovhj0enTG5t2YnpDQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C4A131F000DB;
-	Thu, 24 Dec 2026 04:38:16 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 48DAF1F000DD;
+	Thu, 24 Dec 2026 04:38:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798087097;
-	bh=i6QZSTq2dwX8aGbUJUeBBydbnyZN6RTB7n1pV7W2GPI=;
+	s=k20260515; t=1798087098;
+	bh=q0p0A8K83afelJ/RD0yX50pZMPXM52YZKhEKca9tfSs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DKJ6aUMz/5M9OtGed0x7LS2EP7s4riKxEDlTlkE39qmLGuf4VjcH8OqGrWua9LviP
-	 lypQ2Bo4gc9XBhchiMXw5yF7iHWrNBMOS0CbSI5kbriXXHStF7Paj+/44fILp6icyX
-	 +0Fbwy4ZJc7S/zLq4S7FwoftsJT+WOrQjk+2JXaiap6WAQ2L8gN5wjFeX7PLwh75v9
-	 oX5sEQJgkb84rOLmY55D3sxaeIQ6zhE6mw9UMIpMnPvUTmG7Nf7DZ/vJKLvKOE7Wd1
-	 IlYPiqm+/MVOwEfIFi02FvRXh1VOljhWyugrUZ1kBkJ+q+0kWZEQO1guyRBHNH2Cx2
-	 0M2T7ZnngOyJw==
+	b=iMI2OHU+yIFsipMHgnLjfFvdEUNi/n4+HSNb1ryjRnDgI1FxSYpRPDv2jyTXuxvTi
+	 ZSoPMTJjWE+5/FFRKY9EZQ9vOGF4KLHs+jZLWSxk6kdvN/Kj/kA2hPPQ6oIGXrQVoE
+	 oOX9dHGQbd1Zl0vyVCUhRgynmpz9aNUsqLj621zDMj/iu2On1wrmTfgw0wTdVV/vw4
+	 LCAdJSF8nq0N+/dBe1jh6JjJB6svJLi0/C+wjzUYSMHcU8BPgmq438ucYsYo0+MaYY
+	 AYYSIX89DroNTTS0Er6me96gAAi9tSxBiuBhMYJAjtN1uw6yJGT5G5gmtbCKre+S5F
+	 lJkA8jCC+jCEA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 564725734C;
+	by lkml.kernel.org (Postfix) with ESMTP id CFAAF57354;
 	Thu, 24 Dec 2026 04:38:16 +0000 (UTC)
 From: Athira Palliprath via B4 Relay <devnull+palliprath.chromium.org@kernel.org>
-Date: Thu, 24 Dec 2026 04:38:02 +0000
-Subject: [PATCH v5 2/4] mmc: queue: Wait for in-flight queue_rq before CQE
- recovery
+Date: Thu, 24 Dec 2026 04:38:04 +0000
+Subject: [PATCH v5 4/4] mmc: block: Reset card before final CQE recovery
+ retry
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-cqe-recovery-fix-v5-2-ff13d46fb4b3@chromium.org>
+Message-Id: <20261224-cqe-recovery-fix-v5-4-ff13d46fb4b3@chromium.org>
 References: <20261224-cqe-recovery-fix-v5-0-ff13d46fb4b3@chromium.org>
 In-Reply-To: <20261224-cqe-recovery-fix-v5-0-ff13d46fb4b3@chromium.org>
 To: Adrian Hunter <adrian.hunter@intel.com>, 
@@ -92,11 +92,11 @@ To: Adrian Hunter <adrian.hunter@intel.com>,
 Cc: linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Athira Palliprath <palliprath@chromium.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798087094; l=2801;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798087094; l=7414;
  i=palliprath@chromium.org; h=from:subject:message-id;
- bh=/+OkIsk56CsGiFhVyBPvY3JSODXZElttIA1pPwIYq2o=;
- b=Ia8/pJBlFyWCsuQf/VdpwKTBR63bArjKJf6+c1hasw3vn/P5NZQLjImskBdh/yQl60bacFTMa
- /SKPnS8ZqlWCbouA0FE+PEfs9FzFDHnpsaXDNVwrBPzyhez8NhOANQh
+ bh=mF41BDLkepnYUxyv8Q2D96v1lPWN0DQ5x7JHvPKMzS8=;
+ b=IYXnPFSFOONYRL4wOeApeUnblj8BXoAoLOHuzrUQYpPO9xKNc+7QE1oDWOfmtsOOYdHk1zMiE
+ gPp//UkvKymD9HCBGSRf5sdB5eWRca+dKt+187a4h2zWjDUA1Whf54F
 X-Developer-Key: i=palliprath@chromium.org; a=ed25519;
  pk=tumKET4w5oWCmHTf0TugEzwRThbeZ+jP/wMfBOM/w9U=
 X-Endpoint-Received: by B4 Relay for palliprath@chromium.org/default with
@@ -107,73 +107,197 @@ Content-Transfer-Encoding: 7bit
 
 From: Athira Palliprath <palliprath@chromium.org>
 
-Because mmc_mq_queue_rq() runs in preemptible context (BLK_MQ_F_BLOCKING)
-after releasing mq->lock with mq->busy set, and mmc_mq_recovery_handler()
-claims the card with the shared &mq->ctx without waiting for mq->busy to
-clear, an already-in-progress mmc_mq_queue_rq() can run concurrently with
-mmc_blk_cqe_recovery().
+Unlike non-CQE mmc_blk_mq_rw_recovery(), which explicitly performs
+mmc_blk_reset() before the final retry, CQE recovery retries
+MMC_CQE_RETRIES times and ends the request with BLK_STS_IOERR without
+ever calling mmc_hw_reset() as long as CMD48 (which ignores CRC)
+succeeds.
 
-In that window, a preempted cqhci_request() can re-enable CQHCI, unhalt
-CQHCI_CTL, or even ring CQHCI_TDBR once cqhci_recovery_finish() clears
-recovery_halt while mmc_cqe_recovery() or mmc_blk_reset() is still using
-the bus.
+Mark mq->cqe_reset_needed in mmc_blk_cqe_complete_rq() when a failing
+CQE data request (mrq->data != NULL) is requeued for its final retry
+during recovery, so mmc_blk_cqe_recovery() executes mmc_blk_reset()
+before dispatching the last attempt.
 
-Wait for mq->busy to clear in mmc_mq_recovery_handler() on the CQE path
-before claiming the card and starting recovery, and wake mq->wait when
-mmc_mq_queue_rq() clears mq->busy while recovery_needed is set. Any CQE
-request or cqhci_wait_for_idle() already in flight is guaranteed to
-return -EBUSY promptly because recovery_halt is set and wait_queue is
-woken before recovery_work is scheduled, and mq->recovery_needed blocks
-any new mmc_mq_queue_rq() from setting mq->busy until recovery finishes.
+To preserve flush durability across all CQE hosts (including hosts
+without MMC_CAP2_CQE_DCMD where REQ_OP_FLUSH is MMC_ISSUE_SYNC, bounced
+flushes, and previously acknowledged writes sitting in the volatile
+cache), exclude DCMD requests (mrq->data == NULL) and call
+mmc_flush_cache(host) before a speculative retry reset, skipping the
+reset if flushing fails. Otherwise _mmc_hw_reset(), which ignores
+_mmc_flush_cache() errors, could silently discard dirty volatile write
+cache and allow a subsequent REQ_OP_FLUSH to complete with BLK_STS_OK.
 
-Fixes: 1e8e55b67030 ("mmc: block: Add CQE support")
+Pass an explicit in_recovery flag to mmc_blk_cqe_complete_rq() so
+softirq completions via mmc_blk_mq_complete() do not race with
+mq->in_recovery or mq->cqe_reset_needed toggled by recovery work.
+
+Keep mmc_blk_reset_success(mq->blkdata, MMC_BLK_CQE_RECOVERY) after
+mmc_blk_reset() so mandatory resets on mmc_cqe_recovery() errors are
+never blocked with -EEXIST and softirq completions never race with
+synchronous erase paths on md->reset_done. Throttle speculative retry
+resets separately via mq->cqe_reset_done and a generation counter
+(cqe_reset_gen, stamped onto each mmc_queue_req under mq->lock at
+dispatch and copied before ending or requeuing the request) so reset
+throttling is preserved until a post-reset CQE request succeeds, without
+stale pre-recovery softirq completions clearing it or normal completions
+dirtying md's read-mostly cacheline.
+
 Signed-off-by: Athira Palliprath <palliprath@chromium.org>
 ---
- drivers/mmc/core/queue.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ drivers/mmc/core/block.c | 40 +++++++++++++++++++++++++++++++++-------
+ drivers/mmc/core/queue.c |  1 +
+ drivers/mmc/core/queue.h |  4 ++++
+ 3 files changed, 38 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/mmc/core/queue.c b/drivers/mmc/core/queue.c
-index 5d187e063..6391af145 100644
---- a/drivers/mmc/core/queue.c
-+++ b/drivers/mmc/core/queue.c
-@@ -140,6 +140,12 @@ static void mmc_mq_recovery_handler(struct work_struct *work)
- 	struct request_queue *q = mq->queue;
+diff --git a/drivers/mmc/core/block.c b/drivers/mmc/core/block.c
+index a02bb2fee..8d5893d6d 100644
+--- a/drivers/mmc/core/block.c
++++ b/drivers/mmc/core/block.c
+@@ -1522,13 +1522,15 @@ static void mmc_blk_data_prep(struct mmc_queue *mq, struct mmc_queue_req *mqrq,
+ 
+ #define MMC_CQE_RETRIES 2
+ 
+-static void mmc_blk_cqe_complete_rq(struct mmc_queue *mq, struct request *req)
++static void mmc_blk_cqe_complete_rq(struct mmc_queue *mq, struct request *req,
++				    bool in_recovery)
+ {
+ 	struct mmc_queue_req *mqrq = req_to_mmc_queue_req(req);
+ 	struct mmc_request *mrq = &mqrq->brq.mrq;
+ 	struct request_queue *q = req->q;
+ 	struct mmc_host *host = mq->card->host;
+ 	enum mmc_issue_type issue_type = mmc_issue_type(mq, req);
++	u32 reset_gen = mqrq->cqe_reset_gen;
+ 	unsigned long flags;
+ 	bool put_card;
+ 	int err;
+@@ -1545,6 +1547,9 @@ static void mmc_blk_cqe_complete_rq(struct mmc_queue *mq, struct request *req)
+ 	if (err) {
+ 		if (mqrq->retries++ < MMC_CQE_RETRIES) {
+ 			mqrq->flags |= MQRQ_XFER_SINGLE_BLOCK;
++			if (in_recovery && !host->hsq_enabled && mrq->data &&
++			    mqrq->retries == MMC_CQE_RETRIES)
++				mq->cqe_reset_needed = true;
+ 			blk_mq_requeue_request(req, true);
+ 		} else {
+ 			blk_mq_end_request(req, BLK_STS_IOERR);
+@@ -1554,7 +1559,7 @@ static void mmc_blk_cqe_complete_rq(struct mmc_queue *mq, struct request *req)
+ 			blk_mq_requeue_request(req, true);
+ 		else
+ 			__blk_mq_end_request(req, BLK_STS_OK);
+-	} else if (mq->in_recovery) {
++	} else if (in_recovery) {
+ 		blk_mq_requeue_request(req, true);
+ 	} else {
+ 		blk_mq_end_request(req, BLK_STS_OK);
+@@ -1562,6 +1567,11 @@ static void mmc_blk_cqe_complete_rq(struct mmc_queue *mq, struct request *req)
+ 
+ 	spin_lock_irqsave(&mq->lock, flags);
+ 
++	if (unlikely(mq->cqe_reset_done) && !in_recovery && !err &&
++	    !mq->recovery_needed && !host->hsq_enabled &&
++	    reset_gen == mq->cqe_reset_gen)
++		mq->cqe_reset_done = false;
++
+ 	mq->in_flight[issue_type] -= 1;
+ 
+ 	put_card = (mmc_tot_in_flight(mq) == 0);
+@@ -1581,14 +1591,30 @@ void mmc_blk_cqe_recovery(struct mmc_queue *mq)
+ {
+ 	struct mmc_card *card = mq->card;
+ 	struct mmc_host *host = card->host;
++	bool retry_reset, reset_done;
+ 	int err;
+ 
+ 	pr_debug("%s: CQE recovery start\n", mmc_hostname(host));
+ 
++	spin_lock_irq(&mq->lock);
++	reset_done = mq->cqe_reset_done;
++	spin_unlock_irq(&mq->lock);
++
+ 	err = mmc_cqe_recovery(host);
+-	if (err)
++	retry_reset = !err && mq->cqe_reset_needed && !reset_done;
++	mq->cqe_reset_needed = false;
++
++	if (retry_reset && mmc_flush_cache(host))
++		retry_reset = false;
++
++	if (err || retry_reset) {
+ 		mmc_blk_reset(mq->blkdata, host, MMC_BLK_CQE_RECOVERY);
+-	mmc_blk_reset_success(mq->blkdata, MMC_BLK_CQE_RECOVERY);
++		mmc_blk_reset_success(mq->blkdata, MMC_BLK_CQE_RECOVERY);
++		spin_lock_irq(&mq->lock);
++		mq->cqe_reset_done = true;
++		mq->cqe_reset_gen++;
++		spin_unlock_irq(&mq->lock);
++	}
+ 
+ 	pr_debug("%s: CQE recovery done\n", mmc_hostname(host));
+ }
+@@ -1606,7 +1632,7 @@ static void mmc_blk_cqe_req_done(struct mmc_request *mrq)
+ 	 * completion path cannot be used during recovery.
+ 	 */
+ 	if (mq->in_recovery)
+-		mmc_blk_cqe_complete_rq(mq, req);
++		mmc_blk_cqe_complete_rq(mq, req, true);
+ 	else if (likely(!blk_should_fake_timeout(req->q)))
+ 		blk_mq_complete_request(req);
+ }
+@@ -2080,7 +2106,7 @@ static void mmc_blk_hsq_req_done(struct mmc_request *mrq)
+ 	 * completion path cannot be used during recovery.
+ 	 */
+ 	if (mq->in_recovery)
+-		mmc_blk_cqe_complete_rq(mq, req);
++		mmc_blk_cqe_complete_rq(mq, req, true);
+ 	else if (likely(!blk_should_fake_timeout(req->q)))
+ 		blk_mq_complete_request(req);
+ }
+@@ -2091,7 +2117,7 @@ void mmc_blk_mq_complete(struct request *req)
  	struct mmc_host *host = mq->card->host;
  
-+	/* Let an in-progress mmc_mq_queue_rq() finish */
-+	if (host->cqe_enabled && !host->hsq_enabled) {
-+		/* Pairs with smp_store_release() in mmc_mq_queue_rq() */
-+		wait_event(mq->wait, !smp_load_acquire(&mq->busy));
-+	}
-+
- 	mmc_get_card(mq->card, &mq->ctx);
+ 	if (host->cqe_enabled)
+-		mmc_blk_cqe_complete_rq(mq, req);
++		mmc_blk_cqe_complete_rq(mq, req, false);
+ 	else if (likely(!blk_should_fake_timeout(req->q)))
+ 		mmc_blk_mq_complete_rq(mq, req);
+ }
+diff --git a/drivers/mmc/core/queue.c b/drivers/mmc/core/queue.c
+index 6391af145..cca42a608 100644
+--- a/drivers/mmc/core/queue.c
++++ b/drivers/mmc/core/queue.c
+@@ -300,6 +300,7 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
+ 	mq->busy = true;
  
- 	mq->in_recovery = true;
-@@ -335,12 +341,22 @@ static blk_status_t mmc_mq_queue_rq(struct blk_mq_hw_ctx *hctx,
- 		mq->in_flight[issue_type] -= 1;
- 		if (mmc_tot_in_flight(mq) == 0)
- 			put_card = true;
--		mq->busy = false;
-+		/* Pairs with smp_load_acquire() in mmc_mq_recovery_handler() */
-+		smp_store_release(&mq->busy, false);
- 		spin_unlock_irq(&mq->lock);
- 		if (put_card)
- 			mmc_put_card(card, &mq->ctx);
- 	} else {
--		WRITE_ONCE(mq->busy, false);
-+		/* Pairs with smp_load_acquire() in mmc_mq_recovery_handler() */
-+		smp_store_release(&mq->busy, false);
-+	}
-+
-+	if (host->cqe_enabled && !host->hsq_enabled) {
-+		/* Pairs with wait_event() in mmc_mq_recovery_handler() */
-+		smp_mb();
-+		/* Recovery may be waiting for mq->busy to clear */
-+		if (unlikely(READ_ONCE(mq->recovery_needed)))
-+			wake_up(&mq->wait);
- 	}
+ 	mq->in_flight[issue_type] += 1;
++	req_to_mmc_queue_req(req)->cqe_reset_gen = mq->cqe_reset_gen;
+ 	get_card = (mmc_tot_in_flight(mq) == 1);
+ 	cqe_retune_ok = (mmc_cqe_qcnt(mq) == 1);
  
- 	return ret;
+diff --git a/drivers/mmc/core/queue.h b/drivers/mmc/core/queue.h
+index dd7211e3a..790a8123a 100644
+--- a/drivers/mmc/core/queue.h
++++ b/drivers/mmc/core/queue.h
+@@ -72,6 +72,7 @@ struct mmc_queue_req {
+ 	u8			ioc_count;
+ 	u8			retries;
+ 	u8			flags;
++	u32			cqe_reset_gen;
+ };
+ 
+ struct mmc_queue {
+@@ -84,9 +85,12 @@ struct mmc_queue {
+ 	int			in_flight[MMC_ISSUE_MAX];
+ 	unsigned int		cqe_busy;
+ #define MMC_CQE_DCMD_BUSY	BIT(0)
++	u32			cqe_reset_gen;
+ 	bool			busy;
+ 	bool			recovery_needed;
+ 	bool			in_recovery;
++	bool			cqe_reset_needed;
++	bool			cqe_reset_done;
+ 	bool			rw_wait;
+ 	bool			waiting;
+ 	struct work_struct	recovery_work;
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
