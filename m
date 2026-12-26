@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798313953;
-	b=OmvKWuUoblgyocqK8u13xhgNOcX0ChGFuDfnYEXwL50Agp3eIv9KaXiQXJeaHMf9zJWc
-	 mb77XwaSr+ZXUdlu3TO8g4rgCZsV0eQEsxxyJVQ8WrA4lWVWDGdweMPXxm5O74B4gG6N9
-	 jQnBjyI3Q+LdNTzI0Pdh/B4hVIZdgrjF1q6Ux3mKjdq1P/OVpZGQfiWasBLCtP+sBb79+
-	 11COvK6wLwtVEydj3UHcwhx8R+O+VTIXNwabpHxCTP/u9TqYfVus2PvPsjftENzjAbE6Q
-	 6Yns4hB1yM2p2opHXhjGytCjYZQNORhIIsP37CtaLC1ZZuJ+enBupf+E56xP8yU2mHg==
+	t=1798313959;
+	b=oRJx65tH0stD5r7xhSYQfyTLqqXErQcAK77AvZ758xi4T6sRRFkO3N60HomesG+F0JvS
+	 H2yzBXKiqOh3UPh8XwBKfG0b6A3nYscsO/JNx8CEqxOzcosO3J0eG8B7KW438ZSMMLfLH
+	 41943QUHfhAVczAMNg6inO3hxQaLQePtwS4x3Lad9AxC6hM+0cUGxCiMtEFARoZoSOUid
+	 uTF+8NJ7grOOAINCFKAmnXuB/I45IOxU6ufXk1SaFsDngc2r+0ZI6hrdoI2UyBYtt5isn
+	 icrf8klsR0uOHboYzqghfrDiNxVALN1gQvKyes/tbivrtPO+kBaHb8z48LqEhODeXdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798313953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798313959;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
@@ -17,97 +17,97 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=bGzWQfO6NnQD/EOxDC4FFSNCzB0yJWsTElg1r1EZPts=;
-	b=KPWy0pQxO4tk/cvMaqvuwATrP/2IiY8Y9oOYicQ9G8M6z3U+mYm/G5k7GB2LFyV0b/oB
-	 quoCuY8lJr9pxzXXDFnqdBPl/hOoF4mT1gvcS5GCLBpuONpRC9NNceHzKHX2hmaF3u/dV
-	 2f+6cu7ciCdNfoXuQpRSfEWzHJLgEsopXJG9sWd8ov0avTZYNUG/uWvc6w5pW80fuS2ys
-	 AST/t/lsTOPf1+pu8Y9pSwD+WV290etvL/HzcTsr4CSlj16vNRxQ+IS5DGXKludUVW1KH
-	 ecbWvGz79eAKuA7aSvHs5M7SLoKglzkQuwu7dAvuSmsc78rtxA6hVE3CknTvSPCokCA==
+	bh=YJXi3IQrc20dW7iB+IqRtLC6VsKyLrZ4Bb5K/+RWDx0=;
+	b=qlilhd294rwOx47uMrAUrMUULpKKHEjiqs70+hBnfGMX8Sm7MJS1HsB9XSPfAZZQOrRE
+	 KEpArrqDB94qW5FmKfNprXjaVtUZG8xQsL0f8KuBxv6xvUGNOCX8QtSMC/Lhqwe6QhAuA
+	 qSU3MQgaNJeFnOIU3SqqumoLjIcXTm1wCUhuCWZgzmp/Lix/GJE5IOjym1kmbhNV9lVIx
+	 g+34BXWotm3n/fYqpocu7Io4OfVJ4mKmC3F4wAuS2mYH/obrXxO5KTrzGCTzvRbeHxpVc
+	 k3OOfFoV7NFdWDECbPYXlpwPKJ1Ukme3m0PdFX0R/6P+lWCaLelPu+aOB4evZxOJBGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c7N0Y9Jf;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ug2Azg4Z;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UTmjJUF3;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NELtfBFo;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC607606A31F
-	for <linux-mmc@vger.kernel.org>; Sat, 26 Dec 2026 19:39:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC607606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D43606A321
+	for <linux-mmc@vger.kernel.org>; Sat, 26 Dec 2026 19:39:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2D43606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c7N0Y9Jf;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ug2Azg4Z
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UTmjJUF3;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NELtfBFo
 Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQGuScH663142
-	for <linux-mmc@vger.kernel.org>; Sat, 26 Dec 2026 19:39:12 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQGusGJ665936
+	for <linux-mmc@vger.kernel.org>; Sat, 26 Dec 2026 19:39:17 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	bGzWQfO6NnQD/EOxDC4FFSNCzB0yJWsTElg1r1EZPts=; b=c7N0Y9JfUk7TxE5S
-	WmLj/KZHCJ0mMK6/puvlD4+GDN+U0qMwvdDzkrhhe/0DCTuRA9GExZkon6Ztozu6
-	ZHWshZY7DhcyW7+4oZkAxJzLCZuQxhgigOMAByfIY0i2xM1QFzjTqKXFZj+58t2I
-	0vOLd7wshVJijV+J4uS+9ywpaWzrfodnLhWRMta+IdZdhPGc/auo4mOZNE0wSbGr
-	eiqCRY+JEHaGLDQ9HGEFTBEYZf05byWMCcFSc5KTks98LeGt9VD4hpBzroAaw8iN
-	xJNe8NqNOcB3gyzoGNKKXkOfQfPuGiuzcBVMP7MXK2PcUFWWWYKo9odWGQUjVJow
-	r9/w7g==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt6bfh68v-1
+	YJXi3IQrc20dW7iB+IqRtLC6VsKyLrZ4Bb5K/+RWDx0=; b=UTmjJUF3femYM9zo
+	ow0t1BxKM0ZwhPekrltTE7SuhxwK20E1i3Hnb0AIhWgAGiouaV4K7AjK/P4RM6Kf
+	rBHo3pZD990J3bsAmIize8p+fWGYnPfkyXkkW0NQx3ZuY9Ywg2g5sq43lMVTczo1
+	j13NKxg70ciAI99N1rF4oD2YsZtcm8a4AHKIyDmKyVHc+zSDdwN+2Cl1w103vNJD
+	CpYmPXCAeNyAVjpkrrwuBvNH/78NoN0/zMmqlySunyXSR6qrEhSOSAyhqMg5h1t7
+	9Ouc+aDRzQaq7TFqczNMKAh2lU4MLkHkprD8thb4hJu6fwJs+UXMZF8f0cr/+gJ7
+	e1XT1w==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt6bfh69a-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-mmc@vger.kernel.org>; Sat, 26 Dec 2026 19:39:12 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f77ed2aefcso42608885ad.0
-        for <linux-mmc@vger.kernel.org>; Sat, 26 Dec 2026 11:39:12 -0800 (PST)
+	for <linux-mmc@vger.kernel.org>; Sat, 26 Dec 2026 19:39:17 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f53a47041bso37177215ad.2
+        for <linux-mmc@vger.kernel.org>; Sat, 26 Dec 2026 11:39:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798313951; x=1798918751; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798313956; x=1798918756; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bGzWQfO6NnQD/EOxDC4FFSNCzB0yJWsTElg1r1EZPts=;
-        b=Ug2Azg4ZJJihI+iKiU5bZ2lH5QNdaDhs9WthQ79UFa6BtQr6i1158mKIG/h7eSIDle
-         Mmhby6pK4zq/cTDkhGd93+3X9dRhoSru8Gmq29E1O4i0qXAHsjBcSlYoC92/LWGdF32L
-         CJZh5HsuBwDgySOPlElMDm3pVv6GkwIA7XAFaxuTh8kqjecaBTWjzQlMnRYJH8Jr0qLv
-         l9Az6R04oPRKQPcyTp3OmbnR4zUuzesdketVNySVnLPcJ0ALtrlsUwG02mHWaau6TSNi
-         7+T1ylQYXHVxP7INn/BjnjicbJ5az9kK86KZLeHX6SCwq79bj4pnbldS9XH0sK4dLVC8
-         POiQ==
+        bh=YJXi3IQrc20dW7iB+IqRtLC6VsKyLrZ4Bb5K/+RWDx0=;
+        b=NELtfBFoeP8YN99CzeD9r0UDEUyIhagqiBS5oOrT6qwU2bER1a+xYxlWj/f09CiuAn
+         Bj9+ksPO2ERE7TYl6/6Z/OWjkaI58xw++prY4KwUOsDHVC2inSPidVFK7m4QznA0MMqC
+         GgR41VjsjPWKWvoCy7l4+N0dZPqn71a8+L+/qdLi0FkPBfa6kcmYPFmxKJSxm9hpVBFY
+         qpXMtXlh7R/ANDRFA6Udk/D+K5hREq0/QQfVB4jFcLl8xTWBoi5hQCrlinEN/TvG+/3D
+         zjkj/UBzAMPC7b8WDf6awwtOGlvQW88hVMaFFcWfu37ogHfip2mWOU4Z/XtsleEQJP2h
+         l0Lw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798313951; x=1798918751;
+        d=1e100.net; s=20260707; t=1798313956; x=1798918756;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bGzWQfO6NnQD/EOxDC4FFSNCzB0yJWsTElg1r1EZPts=;
-        b=cHytnS3s6wo3Hq6N7DwPKbJFv52GkQg0p70Xcm/wriiQaQX0sAnK6IPI2HtvMTa9ae
-         +vD+zyZjvmkySSTdcsQ0tkH1REnmoXWOcRXex1ShC+snTk3y+ej+GWryV0aC5azDVmhd
-         eToDbyKgdR9G4+r0E30/4KXh5xVkM83EVi6mE3xjfros7YmjzKova9rKwvaFXEFtX59K
-         e7R4Tl6tb4lNVIKA+zHA7F4FPBB55bycu6fU2P9qJ/HSVwFaXlFt3mRdArzR4QrJu/Ln
-         1m5LbeqYU8AnD3bKshwDsNCndAZGruWSNBAq+0a2EznmsdX7/Msv5YeRmw7Vz7pyP/gn
-         YRgg==
-X-Forwarded-Encrypted: i=1; AL+hErG7i/rhBdR+RW5lTFMSSJTTvdbsCxSJNXfNoDUCK9soXDAYA37be9lL0hSEAn+wb3/2j4OqmXWxZW4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhYpSlRspL3I4HN19f5Z9yXN8hNdjhp12zwhFa5yM+HOkUOd8d
-	2C6Ty0NghK9O4Nw6KDaPeyJKu0tvxftThMXuNVaeT619V8TbOYqG1ZKzfEBKO7RoTdSCJiiP6XC
-	CK+G58giD58ThL+xfSCTZociHBh/XR1kthy7zLiGmg15WnqZUUFrNBHZkjoSbrgI=
-X-Gm-Gg: AZFdTZcsJpYvMuDnrvAiv/aecoAWtKn0IyhcQg1/DntweNc2y8COLEmT7zWK1cVRa4s
-	8D+63gIAxbAnlRGoGMfp1fMw6F0qHy1fveqSCBK/FqJ/pHErZLrvGZpvKcHGYvqANKKK93ZFVmh
-	uO4tgblGedd71Gv9bBs35BgNnLHRU+mhJa1td4X4ZhcmfEHWp75n8L1q62UCFBFI9MozoVYvwL1
-	uIx/lAy/4nbBublkf9a/IE1fsDlsOcwitj7Y4PgLk/DzbjImLMP04WJVc7kw2mnUhIK5Djrlh4x
-	+rHEIvaDIX5GvqMkUVDTeK/EAV8xp9DxKk63Yk88hOndWgOkgS2bhsTKn/31MjvqbiGBS4SBPAY
-	edaP0QSckhauBZq5pmCPEM6CcURRml5Uo/VAd38y7CZSEN5YuE1vknxiN85mR+fmjfXxa1lITrQ
-	lragQT0zK6ZsH3Fg6pvfc=
-X-Received: by 2002:a17:903:3783:b0:2f7:77fc:1794 with SMTP id d9443c01a7336-2f777fc1796mr155970535ad.58.1798313951445;
-        Sat, 26 Dec 2026 11:39:11 -0800 (PST)
-X-Received: by 2002:a17:903:3783:b0:2f7:77fc:1794 with SMTP id d9443c01a7336-2f777fc1796mr155970195ad.58.1798313950638;
-        Sat, 26 Dec 2026 11:39:10 -0800 (PST)
+        bh=YJXi3IQrc20dW7iB+IqRtLC6VsKyLrZ4Bb5K/+RWDx0=;
+        b=o5S4tlNGMZI4TNBo2sXvMxbzdzEkQb83bUvEI4PsfAop3m9iG8CMrds6lBURk0Cg05
+         SMIetoMyaTBgC9jSKYxsPxWYMes9GrJ564IkNzCVPgpXYlskEBvmYaOQEeIUUeBEgvpN
+         JxucpfWm2+G7GhMUbSDAEyl5Zmq+nB2sVfgaUcGqGZeRN2NTWGafGAhMEQrQSFgMhWvl
+         VVMTdn8E8Rgsf2wzbkQNGniBojuyG5WUzEoOQswFWMV/eairz3D1BRY9K0LLnaQEMFAg
+         o96wsYMrwWh6kdk+t8KlZBEhx8OWgRM8GnAHx78DYZLtnQF9KBWZDiJrEZPE9vyaqZaC
+         OIkg==
+X-Forwarded-Encrypted: i=1; AL+hErGp+Z/ZqCnn06CebR/pbcRPzVKWi6vejcR/ED+XxAajPh9614APV/VaevSDssJwYdiHiAV6ssLBEvc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPU99+hN3E/HnD/O3DPSX7k7v4ETh77iv93Mu8OoVwO8P46EFo
+	MhAcgLAjmVtFULLXIEquUmrFM/D3ftK8VcsWLAsg60OaZlLA+uth7oehWcP5b8Dh8mumJepFrT1
+	tDihNtFfiV4MX3iKa1d6saLd5dahZt6goUYLg5JmnSZge4cWNAfC7IIGvxWVOjJMMI2rWQ+E=
+X-Gm-Gg: AZFdTZdK2svHtPdJShKQhnY7LDw72cmq3OaysWuP6+P3/qcBUjkb44G7tyHhblL79hh
+	dk9wQFFGaZzFJ0IIwLcPZFqQwZYHYaAkZLeBb6UI1ke4VDFKqlu6f2YusBcTsKZyOxpix6aHhZx
+	SYblgrzvsC77FUZs7u+CqzdZET4uRqTHeYw+VwFnZ6oKpaDX8TykC63PGJBRj6P2xgkxCNJKLOS
+	K1EF4nWKIrW+gS3A8uOPhJDtDLuT2F+ucJme8lTKwUUJTXiImQcxORLOqi3WJTwn1WlhqBuEN8B
+	SsCF0RyQVTRSZYfi7tjTOS9d3L5PgW2eJi7fLF6r7QNmvIIp5oszCXIG5yps7M1I3836kxwFRs8
+	4xuEdMSrisaQplM0pNh5LJzs2ba0yGv88DRxyOqBP+WPCfCXtb33xNYGAU8op/R7BxdTkWL6DCu
+	cfhMh3HNVa4tI93ZWMtSs=
+X-Received: by 2002:a17:903:2306:b0:2f3:c705:6b18 with SMTP id d9443c01a7336-2f7723dc383mr128340225ad.63.1798313956362;
+        Sat, 26 Dec 2026 11:39:16 -0800 (PST)
+X-Received: by 2002:a17:903:2306:b0:2f3:c705:6b18 with SMTP id d9443c01a7336-2f7723dc383mr128339995ad.63.1798313955808;
+        Sat, 26 Dec 2026 11:39:15 -0800 (PST)
 Received: from hu-mchunara-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f79964a40dsm73418445ad.47.2026.12.26.11.39.06
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f79964a40dsm73418445ad.47.2026.12.26.11.39.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 11:39:10 -0800 (PST)
+        Sat, 26 Dec 2026 11:39:15 -0800 (PST)
 From: Monish Chunara <monish.chunara@oss.qualcomm.com>
-Date: Sun, 27 Dec 2026 01:08:51 +0530
-Subject: [PATCH v7 3/5] mmc: sdhci-msm: Add Device tree parsing logic for
- DLL settings
+Date: Sun, 27 Dec 2026 01:08:52 +0530
+Subject: [PATCH v7 4/5] mmc: sdhci-msm: Rectify DLL programming sequence
+ for SDCC
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261227-sdhci_dll_presets-v7-3-d1dce62f3ddd@oss.qualcomm.com>
+Message-Id: <20261227-sdhci_dll_presets-v7-4-d1dce62f3ddd@oss.qualcomm.com>
 References: <20261227-sdhci_dll_presets-v7-0-d1dce62f3ddd@oss.qualcomm.com>
 In-Reply-To: <20261227-sdhci_dll_presets-v7-0-d1dce62f3ddd@oss.qualcomm.com>
 To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -137,32 +137,32 @@ Cc: linux-arm-msm@vger.kernel.org, linux-mmc@vger.kernel.org,
         Sachin Gupta <quic_sachgupt@quicinc.com>,
         Ram Prakash Gupta <quic_rampraka@quicinc.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798313931; l=3576;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798313931; l=11790;
  i=monish.chunara@oss.qualcomm.com; s=20261028; h=from:subject:message-id;
- bh=iWWFEnBE771QaHlnMVAhfZw1Ov9k5CfG8jTYG+0kEjc=;
- b=R7hZP9POptvkGXiuLZghsQUbivO7dOnPc9/xKUjujiW68wYtVpJR2iQxsIShu8JR63r6V3jOb
- gdP4qjdbyR/C7qlJZApIQ9ENsbm5baIJk5JSDi2mOAp4e4Ovq1UWkkZ
+ bh=GOkrp168fF0tk4VHuyfCUoDH9sOsVh8QTRbDMxyTL2k=;
+ b=mCvsmPyU81x3eB0180Hs3l8a0fRUPPIpqhaj+olSm/A4B7TKgVXpMwO5eXLHmrkdhiB5Pfqec
+ PgooEVgL2afBEeOjOlLTUEB06Gm6P+PUWnzjUlFXbr6oMKJ4vrO/Rjk
 X-Developer-Key: i=monish.chunara@oss.qualcomm.com; a=ed25519;
  pk=R2RFu13c+46gfzaTikqwEg+aoiYYnnwa2sLE2QOs+lY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA3OCBTYWx0ZWRfXwhNpoyKBSMwP
- GldsMcyB7f9Srg2FZDmHLFXltjXTMQH0/Ewr4/A/nW6Cca2YkaNLjRhSgIKT3uzLJZQmzdEfRbE
- jdR75hwj9aUjD10rlX4SloloSuTus5HLSytUdiE3JwSLSEUOS+1em2MjNumzJzlm/Kng7rRaJ9S
- evLWgRXQJjo+0rHDVh7glI8LUK9Csiehm4qPxZeGycULvmHK5xLPkae4j6RD6V4d+IahT3GtfG4
- fYm4IttLuPONg6XibZFqVTr3uQChJrvnS4BURAwDexQkCTUIf0x396frS+wPBXKIZiIrXbCJmxm
- 1uchZknbF/eST2u6EBbDtj0r3pbAiEo0IC/xbVBhfAvHB3slj1++5gLeC4jyU9vOgVFcNYk37E4
- XSPEVHhLDOp5nH6kjQXoO6Dzr+G2wNCTMIVbYWMsdjCiW6C/mKOGDCwtwQTTp+vcyLNCzdjz61H
- Qf8FCbPTx/71wgoxMzg==
-X-Authority-Analysis: v=2.4 cv=YYUodARf c=1 sm=1 tr=0 ts=6b3017e0 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA3OCBTYWx0ZWRfX6MO69hvQvVhL
+ jFfaljRyL4I1Uvz9qIjkMx7d7bLpkoJtmTqB9TPIEheHqUoAj6TW+4viqRko8YdqWJzLUxfGilA
+ ORdh5Az0Wlrekz0A4vljD6S7IoYesziAVQO2vAEdH7L3PWFuvK/9owlQoy0+6twgse0JIZ4eWDL
+ 2Lt9B2JcPL8Fhekgc10ETQiOIf5gOXvudbYZF+8EgjfxuRFRh9wJ5f8FxjiUTKczzTM6TXGfh89
+ HX/fiexfvzy2KijwymFtDZq68X+knrxRWCjQTn32+6CTXsSygGowR+IYW9lJa4rAFEefyl76/w+
+ 29rbj6qn49V90mDOihKborY2P1KklRmEcbHZ4VqO7H97ojob+dWCtB0FdRe8uvbli6AfKcmnnnt
+ joNqZUpeKt4EoEv8ErgHhKpGJ5sl8deBPdDJobAf173PUkOm2aZj66MViBUwAXY+7nOtivHLiuY
+ gNOci5EkZOIBPRdfTxw==
+X-Authority-Analysis: v=2.4 cv=YYUodARf c=1 sm=1 tr=0 ts=6b3017e5 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=COk6AnOGAAAA:8 a=EUspDBNiAAAA:8 a=at_1g-YjuaRH0cmTjh4A:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22 a=TjNXssC_j7lpFel5tvFf:22
-X-Proofpoint-GUID: SmJ4qCeXz_uuVt0Va2N3knW-3Ij-ojD6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA3OCBTYWx0ZWRfX4HDGeziMqHzF
- vdGaN/pQxZT3QajyI+a4CKBjz/pw7PqsHhlfsuQa+3wkSUszNAYhScAqZRHatAeFmKoKmprB8ho
- ZOPGwBeMQgNGPeMTrA7zTAeqkspTq/8=
-X-Proofpoint-ORIG-GUID: SmJ4qCeXz_uuVt0Va2N3knW-3Ij-ojD6
+ a=COk6AnOGAAAA:8 a=EUspDBNiAAAA:8 a=yECPhA8ybK6tUTfFxL8A:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22 a=TjNXssC_j7lpFel5tvFf:22
+X-Proofpoint-GUID: dZ6eaj4ctH_tY8NRPoentA6_0iij3KU1
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA3OCBTYWx0ZWRfX7k7hGvueOGJP
+ j2Dg6if5adYRbAawneE0QbcGnf9UTB+7SG0BgEiCY5GuBRpRZO6KU5vyUYuRXF/FwGkh+SgXloQ
+ W/HBAIkwXGvA7mQsxBZ0JxriO9urnYU=
+X-Proofpoint-ORIG-GUID: dZ6eaj4ctH_tY8NRPoentA6_0iij3KU1
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-26_04,2026-12-23_01,2025-10-01_01
@@ -174,106 +174,339 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
 
 From: Sachin Gupta <quic_sachgupt@quicinc.com>
 
-SDHC instances with the newer (artanis) DLL need five DLL related
-registers, DLL_CONFIG, DLL_CONFIG_2, DLL_CONFIG_3, DLL_USER_CTRL and
-DDR_CONFIG, to be programmed with board and instance specific values,
-separately for HS400 and HS200 modes. Programming only the single
-qcom,dll-config and qcom,ddr-config values results in non-optimal data
-sampling on such instances, and CRC errors are seen in HS200 and HS400
-modes.
+SDHC instances with the newer (artanis) DLL need a different DLL
+programming sequence than the one implemented in msm_init_cm_dll(). In
+addition to DLL_CONFIG and DDR_CONFIG, the DLL_CONFIG_3 and
+DLL_USER_CTRL registers have to be programmed, and all of them need
+board and instance specific values that differ between HS400 and HS200
+modes. With the existing sequence, data sampling on such instances is
+not optimal and CRC errors are seen during data transfers in HS400 and
+HS200 modes:
 
-There is no hardware register that identifies the DLL type, so the
-presence of the qcom,dll-presets property is used to determine it.
+  mmc0: cqhci: error IRQ status: 0x00000000 cmd error -84 data error 0
 
-Parse qcom,dll-presets during probe into per-mode DLL settings and mark
-the host as having the artanis DLL when all ten values are present. Fail
-the probe if the property is present but malformed. The parsed values are
-used to program the DLL in a follow-up patch. Hosts without the property
-keep using the existing qcom,dll-config and qcom,ddr-config values, so
-older targets are not affected.
+This is not specific to a single SoC. The artanis DLL is used by the
+SDC2 (SD card) instance on SM8650 and SM8750, and by the SDC1 instance
+on other SoCs where it is supported, and all future targets with the
+artanis DLL have to use this sequence. QDU1000 is the first target that
+is enabled with it.
+
+Add the DLL programming sequence from the latest hardware programming
+guide and use it, with the per-mode presets parsed from the
+qcom,dll-presets property, on hosts that have the artanis DLL. The
+reference clock for the DLL_CONFIG_2 MCLK frequency is taken from the XO
+clock, as done in msm_init_cm_dll(). Hosts without the property keep
+using msm_init_cm_dll(), so existing targets are not affected.
 
 Signed-off-by: Sachin Gupta <quic_sachgupt@quicinc.com>
 Signed-off-by: Ram Prakash Gupta <quic_rampraka@quicinc.com>
 Co-developed-by: Monish Chunara <monish.chunara@oss.qualcomm.com>
 Signed-off-by: Monish Chunara <monish.chunara@oss.qualcomm.com>
 ---
- drivers/mmc/host/sdhci-msm.c | 35 +++++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+ drivers/mmc/host/sdhci-msm.c | 213 +++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 205 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
-index 364786d95661..3e7bca263516 100644
+index 3e7bca263516..fa90dd3d5c99 100644
 --- a/drivers/mmc/host/sdhci-msm.c
 +++ b/drivers/mmc/host/sdhci-msm.c
-@@ -277,6 +277,15 @@ struct sdhci_msm_variant_info {
- 	const struct sdhci_msm_offset *offset;
+@@ -28,6 +28,7 @@
+ #define CORE_VERSION_MAJOR_SHIFT	28
+ #define CORE_VERSION_MAJOR_MASK		(0xf << CORE_VERSION_MAJOR_SHIFT)
+ #define CORE_VERSION_MINOR_MASK		0xff
++#define SDHCI_MSM_MIN_V_7FF		0x6e
+ 
+ #define CORE_MCI_GENERICS		0x70
+ #define SWITCHABLE_SIGNALING_VOLTAGE	BIT(29)
+@@ -119,7 +120,7 @@
+ #define CORE_PWRSAVE_DLL	BIT(3)
+ 
+ #define DDR_CONFIG_POR_VAL	0x80040873
+-
++#define DLL_CONFIG_3_POR_VAL	0x10
+ 
+ #define INVALID_TUNING_PHASE	-1
+ #define SDHCI_MSM_MIN_CLOCK	400000
+@@ -327,6 +328,11 @@ struct sdhci_msm_host {
+ 	bool artanis_dll;
  };
  
-+/* DLL registers which needs be programmed with dll-presets. */
-+struct sdhci_msm_dll {
-+	u32 dll_config;
-+	u32 dll_config_2;
-+	u32 dll_config_3;
-+	u32 dll_usr_ctl;
-+	u32 ddr_config;
++enum mode {
++	HS400_DLL_PRESET, // equivalent to SDR104 mode for DLL.
++	HS200_DLL_PRESET, // equivalent to SDR50 mode for DLL.
 +};
 +
- struct sdhci_msm_host {
- 	struct platform_device *pdev;
- 	void __iomem *core_mem;	/* MSM SDCC mapped address */
-@@ -285,6 +294,7 @@ struct sdhci_msm_host {
- 	struct clk *xo_clk;	/* TCXO clk needed for FLL feature of cm_dll*/
- 	/* core, iface, cal and sleep clocks */
- 	struct clk_bulk_data bulk_clks[4];
-+	struct sdhci_msm_dll dll[2];
- #ifdef CONFIG_MMC_CRYPTO
- 	struct qcom_ice *ice;
- #endif
-@@ -314,6 +324,7 @@ struct sdhci_msm_host {
- 	u32 ddr_config;
- 	bool vqmmc_enabled;
- 	bool non_cqe_ice_init_done;
-+	bool artanis_dll;
- };
- 
  static const struct sdhci_msm_offset *sdhci_priv_msm_offset(struct sdhci_host *host)
-@@ -2654,6 +2665,23 @@ static int sdhci_msm_gcc_reset(struct device *dev, struct sdhci_host *host)
+ {
+ 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+@@ -813,6 +819,176 @@ static int msm_init_cm_dll(struct sdhci_host *host)
+ 	return 0;
+ }
+ 
++/* Initialize the DLL (Programmable Delay Line) */
++static int sdhci_msm_dll_init(struct sdhci_host *host, enum mode index)
++{
++	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
++	struct sdhci_msm_host *msm_host = sdhci_pltfm_priv(pltfm_host);
++	const struct sdhci_msm_offset *msm_offset = msm_host->offset;
++	struct mmc_host *mmc = host->mmc;
++	u32 ddr_cfg_offset, core_vendor_spec, config;
++	void __iomem *ioaddr = host->ioaddr;
++	unsigned long flags, dll_clock, xo_clk = 0;
++	int rc = 0;
++	u32 dll_lock;
++
++	if (msm_host->use_14lpp_dll_reset && !IS_ERR_OR_NULL(msm_host->xo_clk))
++		xo_clk = clk_get_rate(msm_host->xo_clk);
++
++	dll_clock = host->mmc->actual_clock;
++	spin_lock_irqsave(&host->lock, flags);
++
++	core_vendor_spec = readl_relaxed(ioaddr + msm_offset->core_vendor_spec);
++
++	/*
++	 * Always disable PWRSAVE during the DLL power
++	 * up regardless of its current setting.
++	 */
++	core_vendor_spec &= ~CORE_CLK_PWRSAVE;
++	writel_relaxed(core_vendor_spec, ioaddr + msm_offset->core_vendor_spec);
++
++	if (msm_host->use_14lpp_dll_reset) {
++		/* Disable CK_OUT */
++		config = readl_relaxed(ioaddr + msm_offset->core_dll_config);
++		config &= ~CORE_CK_OUT_EN;
++		writel_relaxed(config, ioaddr + msm_offset->core_dll_config);
++
++		/* Disable the DLL clock */
++		config = readl_relaxed(ioaddr + msm_offset->core_dll_config_2);
++		config |= CORE_DLL_CLOCK_DISABLE;
++		writel_relaxed(config, ioaddr + msm_offset->core_dll_config_2);
++	}
++
++	/*
++	 * Write 1 to DLL_RST bit of DLL_CONFIG register
++	 * and Write 1 to DLL_PDN bit of DLL_CONFIG register.
++	 */
++	config = readl_relaxed(ioaddr + msm_offset->core_dll_config);
++	config |= (CORE_DLL_RST | CORE_DLL_PDN);
++	writel_relaxed(config, ioaddr + msm_offset->core_dll_config);
++
++	/*
++	 * Configure DLL_CONFIG_3 and USER_CTRL
++	 * (Only applicable for 7FF projects).
++	 */
++	if (msm_host->core_minor >= SDHCI_MSM_MIN_V_7FF) {
++		writel_relaxed(msm_host->dll[index].dll_config_3,
++			       ioaddr + msm_offset->core_dll_config_3);
++		writel_relaxed(msm_host->dll[index].dll_usr_ctl,
++			       ioaddr + msm_offset->core_dll_usr_ctl);
++	}
++
++	/*
++	 * Set DDR_CONFIG since step 7 is setting TEST_CTRL that can be skipped.
++	 */
++	ddr_cfg_offset = msm_host->updated_ddr_cfg ? msm_offset->core_ddr_config
++					: msm_offset->core_ddr_config_old;
++
++	config = msm_host->dll[index].ddr_config;
++	writel_relaxed(config, ioaddr + ddr_cfg_offset);
++
++	/* Set DLL_CONFIG_2 */
++	if (msm_host->use_14lpp_dll_reset && !IS_ERR_OR_NULL(msm_host->xo_clk)) {
++		u32 mclk_freq;
++		int cycle_cnt;
++
++		cycle_cnt = readl_relaxed(ioaddr +
++				msm_offset->core_dll_config_2)
++				& CORE_FLL_CYCLE_CNT ? 8 : 4;
++
++		mclk_freq = DIV_ROUND_CLOSEST_ULL(dll_clock * cycle_cnt, xo_clk);
++
++		if (dll_clock < 100000000) {
++			dev_err(mmc_dev(mmc), "Non standard clk freq =%lu\n",
++				dll_clock);
++			rc = -EINVAL;
++			goto out;
++		}
++
++		config = readl_relaxed(ioaddr + msm_offset->core_dll_config_2);
++		config = (config & ~GENMASK(17, 10)) |
++				FIELD_PREP(GENMASK(17, 10), mclk_freq);
++		writel_relaxed(config, ioaddr + msm_offset->core_dll_config_2);
++
++		/* wait for 5us before enabling DLL clock */
++		udelay(5);
++	}
++
++	config = msm_host->dll[index].dll_config;
++	writel_relaxed(config, ioaddr + msm_offset->core_dll_config);
++
++	/* Wait for 52us */
++	spin_unlock_irqrestore(&host->lock, flags);
++	usleep_range(60, 70);
++	spin_lock_irqsave(&host->lock, flags);
++
++	/*
++	 * Write 0 to DLL_RST bit of DLL_CONFIG register
++	 * and Write 0 to DLL_PDN bit of DLL_CONFIG register.
++	 */
++	config &= ~CORE_DLL_RST;
++	writel_relaxed(config, ioaddr + msm_offset->core_dll_config);
++
++	config &= ~CORE_DLL_PDN;
++	writel_relaxed(config, ioaddr + msm_offset->core_dll_config);
++	/* Write 1 to DLL_RST bit of DLL_CONFIG register */
++	config |= CORE_DLL_RST;
++	writel_relaxed(config, ioaddr + msm_offset->core_dll_config);
++
++	/* Write 0 to DLL_RST bit of DLL_CONFIG register */
++	config &= ~CORE_DLL_RST;
++	writel_relaxed(config, ioaddr + msm_offset->core_dll_config);
++
++	/* Set CORE_DLL_CLOCK_DISABLE to 0 */
++	if (msm_host->use_14lpp_dll_reset) {
++		config = readl_relaxed(ioaddr + msm_offset->core_dll_config_2);
++		config &= ~CORE_DLL_CLOCK_DISABLE;
++		writel_relaxed(config, ioaddr + msm_offset->core_dll_config_2);
++	}
++
++	/* Set DLL_EN bit to 1. */
++	config = readl_relaxed(ioaddr + msm_offset->core_dll_config);
++	config |= CORE_DLL_EN;
++	writel_relaxed(config, ioaddr + msm_offset->core_dll_config);
++
++	/*
++	 * Wait for 8000 input clock. Here we calculate the
++	 * delay from fixed clock freq 192MHz, which turns out 42us.
++	 */
++	spin_unlock_irqrestore(&host->lock, flags);
++	usleep_range(50, 60);
++	spin_lock_irqsave(&host->lock, flags);
++
++	/* Set CK_OUT_EN bit to 1. */
++	config |= CORE_CK_OUT_EN;
++	writel_relaxed(config, ioaddr + msm_offset->core_dll_config);
++
++	/*
++	 * Wait until DLL_LOCK bit of DLL_STATUS register
++	 * becomes '1'.
++	 */
++	rc = readl_relaxed_poll_timeout(ioaddr +
++					msm_offset->core_dll_status,
++					dll_lock,
++					dll_lock & CORE_DLL_LOCK,
++					10,
++					100);
++	if (rc == -ETIMEDOUT)
++		dev_err(mmc_dev(mmc), "Unable to get DLL_LOCK, dll_status: 0x%08x\n",
++			dll_lock);
++
++out:
++	if (core_vendor_spec & CORE_CLK_PWRSAVE) {
++		/* Reenable PWRSAVE as needed */
++		config = readl_relaxed(ioaddr + msm_offset->core_vendor_spec);
++		config |= CORE_CLK_PWRSAVE;
++		writel_relaxed(config, ioaddr + msm_offset->core_vendor_spec);
++	}
++
++	spin_unlock_irqrestore(&host->lock, flags);
++	return rc;
++}
++
+ static void msm_hc_select_default(struct sdhci_host *host)
+ {
+ 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+@@ -935,6 +1111,21 @@ static void sdhci_msm_hc_select_mode(struct sdhci_host *host)
+ 		msm_hc_select_default(host);
+ }
+ 
++static int sdhci_msm_initialize_dll(struct sdhci_host *host)
++{
++	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
++	struct sdhci_msm_host *msm_host = sdhci_pltfm_priv(pltfm_host);
++
++	if (!msm_host->artanis_dll)
++		return msm_init_cm_dll(host);
++
++	if (host->mmc->ios.timing == MMC_TIMING_UHS_SDR104 ||
++	    host->mmc->ios.timing == MMC_TIMING_MMC_HS400)
++		return sdhci_msm_dll_init(host, HS400_DLL_PRESET);
++
++	return sdhci_msm_dll_init(host, HS200_DLL_PRESET);
++}
++
+ static int sdhci_msm_cdclp533_calibration(struct sdhci_host *host)
+ {
+ 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+@@ -950,7 +1141,7 @@ static int sdhci_msm_cdclp533_calibration(struct sdhci_host *host)
+ 	 * Retuning in HS400 (DDR mode) will fail, just reset the
+ 	 * tuning block and restore the saved tuning phase.
+ 	 */
+-	ret = msm_init_cm_dll(host);
++	ret = sdhci_msm_initialize_dll(host);
+ 	if (ret)
+ 		goto out;
+ 
+@@ -1038,7 +1229,7 @@ static int sdhci_msm_cdclp533_calibration(struct sdhci_host *host)
  	return ret;
  }
  
-+#define DLL_SIZE 10
-+static int sdhci_msm_dt_parse_dll_info(struct device *dev, struct sdhci_msm_host *msm_host)
-+{
-+	u32 *dll_table = &msm_host->dll[0].dll_config;
-+	int ret;
-+
-+	msm_host->artanis_dll = false;
-+
-+	ret = of_property_read_variable_u32_array(dev->of_node,
-+						  "qcom,dll-presets",
-+						  dll_table, DLL_SIZE, DLL_SIZE);
-+	if (ret == DLL_SIZE)
-+		msm_host->artanis_dll = true;
-+
-+	return ret;
-+}
-+
- static int sdhci_msm_probe(struct platform_device *pdev)
+-static int sdhci_msm_cm_dll_sdc4_calibration(struct sdhci_host *host)
++static int sdhci_msm_cm_dll_sdc4_calibration(struct sdhci_host *host, enum mode index)
  {
- 	struct sdhci_host *host;
-@@ -2700,6 +2728,13 @@ static int sdhci_msm_probe(struct platform_device *pdev)
- 
- 	msm_host->saved_tuning_phase = INVALID_TUNING_PHASE;
- 
-+	/* Parse optional DLL presets from DT */
-+	ret = sdhci_msm_dt_parse_dll_info(&pdev->dev, msm_host);
-+	if (ret == -ENODATA || ret == -EOVERFLOW) {
-+		dev_err(&pdev->dev, "Bad DLL in dt (%d)\n", ret);
-+		return ret;
-+	}
+ 	struct mmc_host *mmc = host->mmc;
+ 	u32 dll_status, config, ddr_cfg_offset;
+@@ -1061,7 +1252,11 @@ static int sdhci_msm_cm_dll_sdc4_calibration(struct sdhci_host *host)
+ 		ddr_cfg_offset = msm_offset->core_ddr_config;
+ 	else
+ 		ddr_cfg_offset = msm_offset->core_ddr_config_old;
+-	writel_relaxed(msm_host->ddr_config, host->ioaddr + ddr_cfg_offset);
 +
- 	ret = sdhci_msm_gcc_reset(&pdev->dev, host);
++	if (msm_host->artanis_dll)
++		writel_relaxed(msm_host->dll[index].ddr_config, host->ioaddr + ddr_cfg_offset);
++	else
++		writel_relaxed(msm_host->ddr_config, host->ioaddr + ddr_cfg_offset);
+ 
+ 	if (mmc->ios.enhanced_strobe) {
+ 		config = readl_relaxed(host->ioaddr +
+@@ -1130,7 +1325,8 @@ static int sdhci_msm_hs400_dll_calibration(struct sdhci_host *host)
+ 	 * Retuning in HS400 (DDR mode) will fail, just reset the
+ 	 * tuning block and restore the saved tuning phase.
+ 	 */
+-	ret = msm_init_cm_dll(host);
++	ret = sdhci_msm_initialize_dll(host);
++
+ 	if (ret)
+ 		goto out;
+ 
+@@ -1150,7 +1346,7 @@ static int sdhci_msm_hs400_dll_calibration(struct sdhci_host *host)
+ 	if (msm_host->use_cdclp533)
+ 		ret = sdhci_msm_cdclp533_calibration(host);
+ 	else
+-		ret = sdhci_msm_cm_dll_sdc4_calibration(host);
++		ret = sdhci_msm_cm_dll_sdc4_calibration(host, HS400_DLL_PRESET);
+ out:
+ 	pr_debug("%s: %s: Exit, ret %d\n", mmc_hostname(host->mmc),
+ 		 __func__, ret);
+@@ -1193,7 +1389,8 @@ static int sdhci_msm_restore_sdr_dll_config(struct sdhci_host *host)
+ 		return 0;
+ 
+ 	/* Reset the tuning block */
+-	ret = msm_init_cm_dll(host);
++	ret = sdhci_msm_initialize_dll(host);
++
  	if (ret)
  		return ret;
+ 
+@@ -1272,7 +1469,7 @@ static int sdhci_msm_execute_tuning(struct mmc_host *mmc, u32 opcode)
+ 
+ retry:
+ 	/* First of all reset the tuning block */
+-	rc = msm_init_cm_dll(host);
++	rc = sdhci_msm_initialize_dll(host);
+ 	if (rc)
+ 		return rc;
+ 
 
 -- 
 2.34.1
