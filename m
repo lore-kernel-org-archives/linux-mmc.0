@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798406512;
-	b=2jta+xAcd7Z/LooKHjIKgsrKQKxmSpk/hb03G735VQHb5N5du85ZR2q8+93jQN734v2B
-	 T9WGh3Xe6XQeUYiOt1+wQIkemALxdjGjASbFPhFSuv9MwM6acB9YHXlrjlqXnbYvyuyYh
-	 PLQUNZ1c/XXL1bb4wTCc/6P6ofM39d365iXsxH6/RuJGKcZ32aGxbaOiBYpu9wNrksTVr
-	 pdQ0YiOf88M4W/1BUe3vswgIGT/fCY7RFVDl8BrTmq6OxO+FARWkwUGwFWIb8XDdJuNcq
-	 efqD36wEolyJCn4O95Vg8ZHftAQ5IUmAnZNZ1vDoHI8McwDQLngOzeggAe+c8L4bR0Q==
+	t=1798406557;
+	b=OVN00lOrMsBPYmE/TrlT20M6ZCE4GQFNrLvX/rykc7q0PU3LrBVu3bzEzci+b8fu1Vha
+	 X7s1uArW754FngBuaYcII2WuHPstJ08Qzo492C1tzJ0D/Td3wOc7+P/ukS7Gu4Z203o+7
+	 +4fcAwFoMAPCAqoDJwyEcvx5N1bjBXHrhfpELHsG0DfxPJXywjsqQTFxCZHVFimYpU/Qh
+	 WhrF5pLEQLkVzaQ4duZzLDPgd3OXFCFZqWnmIyv6wiRLBmwrNgjb31MK99jjRMF/uArVL
+	 PmomXUx6r5Vat1zit22X2M0f8I/0ju/xNvmR2Ux5whYkK/5mgoqZAfVleizsA/qb5jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798406512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798406557;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=xC8N8x3CqjQj75n43V+6p6eeX4ccmMVC+/isyZ5tczs=;
-	b=aYB0OPHgDczZe8AR647BoLeUbSJKR8RP2t4bFRa0Z4TDoIgz3ZpGA+ZAJtiZPm0gE+MX
-	 EihT9+PvBeM8TGDyZQOMhGGDE8ucp0A7xhOXDyiPZJgfwSPSFW0pKkA64kd7m+7AdIDf9
-	 I2pne4MiI8uKbbctLnSoopZ2ewcV+HprmV98In9mcuhWoQJtBPcDE/+gERG+Gu/+mnq5z
-	 SC07ve4vEHQ7yg+zGjymr18CQ/xqA1etiFtViH5nybBRKOBfAsM1td2OIil2HkF7a0bTJ
-	 X7HF+Klyk6+cDUZQa3xgOLO/NeRiYQtSznQC5SdRO5XdrI/5D+uHkUU3BcdBexDSwLg==
+	bh=r1rPtuI0erkD/zB2YowbA+lMX+tNDCU1UQ/Ip7MtSDE=;
+	b=uf5p6cql5YdmZxd6+5hwRh1+3lsiQOLW/xCBSyoc+V7uesEoXL6/TsIDbx5TKg7baE+i
+	 D6ee0dcwjbzq2RXcNBHXr9EsbUW1Os28zdB+2z9xPvyNXrk2amLpJrJNQsuXSPKVcs0oJ
+	 /bXL/UWuJnKbPV0+AWfxNRjZBpjPIb0ff+meYeSi2EPfQA8wRwCqoH1o+8o5SwTK8ilTU
+	 G7Opko0dWFgTA/YDo3xdtGz5ra36oFFaG7FoXZtdmkIYh/IT2pPLpEX18D6DqpD1Xrbk8
+	 E1jkb6D+trUmT0l3p1SdLQoXmTiGPItHg6e04miHgOCNQafmDdhfmI6YvedN0sZhOAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Ng3eCIXI;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Qxv05BRR;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55BCE606A31F
-	for <linux-mmc@vger.kernel.org>; Sun, 27 Dec 2026 21:21:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55BCE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2E0606A31F
+	for <linux-mmc@vger.kernel.org>; Sun, 27 Dec 2026 21:22:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE2E0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Ng3eCIXI
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Qxv05BRR
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jyC8b5K4Fzlfl5k;
-	Sun, 27 Dec 2026 21:21:51 +0000 (UTC)
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jyC9S2dBdz1XM6Hv;
+	Sun, 27 Dec 2026 21:22:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:content-type:content-type:in-reply-to
 	:from:from:content-language:references:subject:subject
 	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1798406509; x=1800998510; bh=xC8N8x3CqjQj75n43V+6p6ee
-	X4ccmMVC+/isyZ5tczs=; b=Ng3eCIXICXCyC5g5KQVl6v3YSYQD84i2C0cRWMho
-	GHSIiI5//CPmlb8pOY7Tpau8SL8lnWX/Pv0WG5YnU3jRmnZWLJ3A70tIjWTkVGUI
-	lCu+FTuuoBuLneoh0FWKnWtx6U/6Dd2LUlhQIddMTIugZk332EONOh6yr8hitlIb
-	ND6sTILwKdqYDBGqjKcaEbY0Ewu6Y4+tEkLYp7wxxW43byZ+Cz3/ISsQKIyF/Pv2
-	XPAF3XMbkjwKgAe51KTlwdNF6XbpCQdY7xUB+ABwknDeqHAdyplrW/Sguk156cWW
-	6LJg27bPH+sHtHm49ta8uXnh6OJZrQH3xnwg4ascJ8uuJw==
+	 s=mr01; t=1798406553; x=1800998554; bh=r1rPtuI0erkD/zB2YowbA+lM
+	X+tNDCU1UQ/Ip7MtSDE=; b=Qxv05BRRfDYxM8FvC/Z9ZCxBcC9vIGmfscWGIlyM
+	ZEV0aBTAVciz9koS11fKgkxg4H9J+KQLMPo5PJCAmygElEayJ4qi1nzCqPhfrO3c
+	l85uVLkcOguFB83DnI1hfue2j/4QAoKsKjpavBdMIbLXz4o/lbXttHEWUczsx9Ip
+	j6h29McifjwbwgGywqMDxoqV2qkWl7Jl1HZHCWZtS5xGlf9MemmtO0IoPrQYlotj
+	UfWX51yw8wEcfZNIKiwQMVnY/Qucxwk/P7MKGYsocMRDjBXWPdhSqh0aNMMfaOTZ
+	QzKWUhJVN7/KKG2+VGfVA7FGMg+K/yKp7amPsPopErvI1A==
 X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id AQO0rfsAXcpT; Sun, 27 Dec 2026 21:21:49 +0000 (UTC)
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id bn9rNx7YUxuO; Sun, 27 Dec 2026 21:22:33 +0000 (UTC)
 Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jyC8X6z5YzlfvpH;
-	Sun, 27 Dec 2026 21:21:48 +0000 (UTC)
-Message-ID: <b8f77bb0-81ed-4599-9af7-45d416d27c6f@acm.org>
-Date: Sun, 27 Dec 2026 13:21:48 -0800
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jyC9P3KTZz1XM30r;
+	Sun, 27 Dec 2026 21:22:33 +0000 (UTC)
+Message-ID: <04773e5e-9610-42ad-b06b-67f42f1b0536@acm.org>
+Date: Sun, 27 Dec 2026 13:22:32 -0800
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -71,86 +71,58 @@ List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] mmc: core: Stop card detection before devices are
- shut down
+Subject: Re: [PATCH v2 2/2] mmc: core: Don't shut down a card that is being
+ removed
 To: =?UTF-8?Q?Paris_S=C3=B6zbilir?= <paris.oss@icloud.com>, ulfh@kernel.org
 Cc: linux-mmc@vger.kernel.org, adrian.hunter@intel.com,
  michael@allwinnertech.com
 References: <20261227210328.774104-1-paris.oss@icloud.com>
- <20261227210328.774104-2-paris.oss@icloud.com>
+ <20261227210328.774104-3-paris.oss@icloud.com>
 Content-Language: en-US
 From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261227210328.774104-2-paris.oss@icloud.com>
+In-Reply-To: <20261227210328.774104-3-paris.oss@icloud.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 28, 2026 at 00:03:27 +0300, Paris S=C3=B6zbilir wrote:
- > @@ -2355,13 +2355,32 @@ void mmc_rescan(struct work_struct *work)
- >  		mmc_schedule_delayed_work(&host->detect, HZ);
- >  }
- >
- > +/* Serializes starting and stopping card detection, for all hosts */
- > +static DEFINE_MUTEX(mmc_detect_lock);
- > +static bool mmc_shutting_down;
+On Mon, Dec 28, 2026 at 00:03:28 +0300, Paris S=C3=B6zbilir wrote:
+ > @@ -417,6 +421,11 @@ void mmc_remove_card(struct mmc_card *card)
+ >  			pr_info("%s: card %04x removed\n",
+ >  				mmc_hostname(card->host), card->rca);
+ >  		}
  > +
- > +/* From now on, mmc_start_host() leaves card detection disabled */
- > +void mmc_block_host_start(void)
- > +{
- > +	mutex_lock(&mmc_detect_lock);
- > +	mmc_shutting_down =3D true;
- > +	mutex_unlock(&mmc_detect_lock);
- > +}
- > +
- >  void mmc_start_host(struct mmc_host *host)
- >  {
- >  	bool power_up =3D !(host->caps2 &
- >  			 (MMC_CAP2_NO_PRESCAN_POWERUP | MMC_CAP2_SD_UHS2));
- >
- >  	host->f_init =3D max(min(freqs[0], host->f_max), host->f_min);
- > +
- > +	mutex_lock(&mmc_detect_lock);
- > +	if (mmc_shutting_down) {
- > +		mutex_unlock(&mmc_detect_lock);
- > +		return;
- > +	}
- >  	host->rescan_disable =3D 0;
- > +	mutex_unlock(&mmc_detect_lock);
- >
- >  	if (power_up) {
- >  		mmc_claim_host(host);
- >  		mmc_power_up(host, host->ocr_avail);
- >  		mmc_release_host(host);
+ > +		/* Keep mmc_bus_shutdown() away from a card that is going away */
+ > +		device_lock(&card->dev);
+ > +		mmc_card_clr_present(card);
+ > +		device_unlock(&card->dev);
+ >  		device_del(&card->dev);
  >  	}
- >
- >  	mmc_gpiod_request_cd_irq(host);
- >  	_mmc_detect_change(host, 0, false);
- >  }
+ >  	of_node_put(card->dev.of_node);
 
-There is still a race window here if mmc_host_reboot_notify() runs
-after mmc_start_host() drops mmc_detect_lock and while mmc_power_up()
-is sleeping:
+Clearing MMC_STATE_PRESENT in card->state under device_lock(&card->dev)
+races with other non-atomic read-modify-write updates to card->state
+that do not hold device_lock(&card->dev):
 
-1. __mmc_stop_host() runs before mmc_gpiod_request_cd_irq(), so
-    host->slot.cd_irq is still negative and is never disabled (nor will
-    mmc_host_classdev_shutdown() disable it later, since
-    host->rescan_disable is already 1).
-2. mmc_start_host() then continues to power up the slot, request
-    cd_irq, and call _mmc_detect_change().
-3. Because cancel_delayed_work_sync(&host->detect) in __mmc_stop_host()
-    can return before mmc_start_host() queues host->detect, the worker
-    that subsequently runs mmc_rescan() has no synchronization edge with
-    __mmc_stop_host()'s write to host->rescan_disable.
+- Before device_del() reaches mmc_blk_remove() -> del_gendisk(), an
+   in-flight block request can error out (e.g. due to host unplug) and
+   call mmc_detect_card_removed() -> _mmc_detect_card_removed() ->
+   mmc_card_set_removed(card) under mmc_claim_host().
+- mmc_handle_undervoltage() -> _mmc_handle_undervoltage() sets
+   MMC_STATE_SUSPENDED and MMC_CARD_REMOVED on card->state without
+   holding device_lock(&card->dev).
 
-More generally, mmc_rescan() reads host->rescan_disable without
-mmc_detect_lock or READ_ONCE()/WRITE_ONCE(), which is a data race with
-__mmc_stop_host() and mmc_start_host().
+Because these paths update card->state non-atomically under different
+locks, mmc_card_set_removed() can overwrite mmc_card_clr_present() and
+restore MMC_STATE_PRESENT, or mmc_card_clr_present() can drop
+MMC_CARD_REMOVED.
 
-Reading host->rescan_disable under mmc_detect_lock in mmc_rescan()
-(safe since __mmc_stop_host() releases mmc_detect_lock before calling
-cancel_delayed_work_sync()) and re-checking mmc_shutting_down under
-mmc_detect_lock in mmc_start_host() before calling
-mmc_gpiod_request_cd_irq() and _mmc_detect_change() (powering off if
-shutting down) would close this window.
+Also, in mmc_add_card(), mmc_card_set_present() is called after
+device_add(&card->dev). In the fallback case where mmc_rescan() was not
+stopped prior to device_shutdown(), mmc_bus_shutdown() could see
+!mmc_card_present(card) for a card that was just added.
+
+Using a dedicated bool in struct mmc_card (e.g. removing =3D true)
+read and written only under device_lock(&card->dev) would avoid both
+issues.
 
 Thanks,
 
