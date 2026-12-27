@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.74.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.74.164
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798405426;
-	b=PKraRccdf840R25oMTc7Ei7ToPIhtVzXCWHWzsMeHYsYNuv2XIEhcxFN+KuBL4SDP8CY
-	 MCDGELKSRRlLEVTam1yn0ytlvhJiitZZ2Co/nuTmO/IKv30uKU7HL/i3clfilJmFTQC5M
-	 ljLghC+xqaMaJwL8BJkKHZdAPt0V+v7rgwHTqbLqXSgM0hfTtX6NxuNU1m4AqTZmjQIhb
-	 zCWzjOqj0y5LcihEqnP9xiXzTkJH82qMD4wIg6zFCuYCJFc90uABF1D+AVkKpXdPN+Jsj
-	 hB6q36t2HYWyJznX3L5fiIJ1bOJZ8/2ov40vO9FIkLJzyRphuaagXMaOXB6vdP3RDpw==
+	t=1798405430;
+	b=sa7DxWYMoymR789/XtpBtxilyTj8gZ5xgNZkv4EhIe+N+W7ZXa0QewK8LhS0Oji2K9OF
+	 BSxwwl/dZXfefOXEWrIjmNLGna2P/bTHqrHQVzLdym+li26yjPiSfdxMJvvMiGAVoauB/
+	 1MIZpoOPYDPKFqEj4jAB9nK2Mz6sivXheDsBLLJkHUfk+Rh3pVOUiwO6rZbFjMxx2qMqM
+	 A58j7UDcul3gscYrZ/kV9DZNnSl+pSWxqJujFUPnpkvy3/4FNvRycmOEal6rg+m57QRV4
+	 e3Zf3ViV71Wx1pfJ0nkv7nvy2OvfLRS6VJlJdVC20YqmGae4SxlqoCiAK1Yt/ZrL8Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798405426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798405430;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
 	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:X-JNJ;
-	bh=Db4wPdmjLgn4NEOAJuGvJrTI5rJVcs5u7NxfOb2q05k=;
-	b=G/7+1KWVvf3B/VLNWivsuv1PDokNeBYALDTyUME2CCbhLTSjfZjJ04HgHy21VFgQWTnw
-	 vvChH0y9ZWTij/fsVU5YI9HrqABIDFj+E3tZIRdkW9k377wOkdRy/FtoKahI/tRwXubu/
-	 hcFxFc2X+hZJit6STvDIjldFhgYVXlH361ngC0cT/Qzxk2RDguvtsZey6uYL4zNKMq+rM
-	 H/mzZ8gNgOTFz5zwvcBEcfa4z6tLGnBOUow2xCLqZBaKorW1yCUoopT5G/z2M3jaadoHk
-	 wL5k1T2cPaRYhb0NBq4atkyBl+fOsoppr8pvGiLGod+SrvPIiE0uecsy+CR//lYbt6Q==
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-JNJ;
+	bh=IUgEQeI9Ko6xEN6rQhBBIA7QZh/D1AgLobXV/APMxFo=;
+	b=fAmzrOga+rCcfBScCn4NKO3pLGeue41tbp5TMHGz9rDp+1H7P0R8H/kHuZaOMX9VAcCW
+	 YQLaTCacEHrZIWsAHkR7LLwmjag4B3lfszpUEMwhjzox48m3pfyh15HM0hn8lDYBuXrqu
+	 sfkKRWWQGgy+VTqLMdhatczULqcApAI/l3SuoRssJ3ocMrGLkTaf1wAy1bDI6OqiF5vLs
+	 fiRdfm0+juTR9QXPL2elDVZQBriwRpuSl/A5EZYgWqO1r/1m/eYnHUNzF7Mq9tEKhI7/i
+	 cl25RrFX8duaXVvNLU0u0DbZlgmRaqyldQtVgwgeaN/nU9U+QzLF8sNnwSGeEnzbxuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=icloud.com;
 	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=DIOyCwq3;
-	arc=none smtp.remote-ip=57.103.74.166
-Received: from outbound.ms.icloud.com (ms-2004d-snip4-5.eps.apple.com [57.103.74.166])
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=b822g9qO;
+	arc=none smtp.remote-ip=57.103.74.164
+Received: from outbound.ms.icloud.com (ms-2004d-snip4-3.eps.apple.com [57.103.74.164])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B567D606A31F
-	for <linux-mmc@vger.kernel.org>; Sun, 27 Dec 2026 21:03:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B567D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A9A606A31F
+	for <linux-mmc@vger.kernel.org>; Sun, 27 Dec 2026 21:03:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88A9A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=DIOyCwq3
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=b822g9qO
 Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-3a-100-percent-2 (Postfix) with ESMTPS id 20EA41800153;
-	Sun, 27 Dec 2026 21:03:42 +0000 (UTC)
-X-ICL-RepId: 01a2b950-ffce-7360-a4da-8ecd1fa6fdc1
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798405425; x=1829941425; bh=Db4wPdmjLgn4NEOAJuGvJrTI5rJVcs5u7NxfOb2q05k=; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:x-icloud-hme; b=DIOyCwq3zy7uyBYP/eIt5VShnoCkt7sCfwCqS4t5oxbeiCHHYfcX46nXpD/I2XPQdCvSBBemsoyJk3h3B6RiSWE5wNZm+zGz0IApheePao4ZGuZgDedZKierBnBA+2JUCQzEPH21AXc5r+Fsku9Yple5BTDJTCwP8HJjwGtuUfy7KB6TtCOYns1RVRdHdLCConHAAZIyXVDBXxDd3lhJhJyJlojTtZFynF9JzwGgt/HSJV13cqP9RE5vDtxb6Pcrz0X2XBhMiqMOZyhrZMH1X0zF+lC4amJHuATXfTz6qjxHc2OBQz5NrWkBWEVsUMmt6Otxqo//0Xiy1Sjg+vlAfQ==
+	by p00-icloudmta-asmtp-us-west-3a-100-percent-2 (Postfix) with ESMTPS id 5345B1800161;
+	Sun, 27 Dec 2026 21:03:47 +0000 (UTC)
+X-ICL-RepId: 01a2b951-104d-72ae-85dd-8f451c92a9ea
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798405428; x=1829941428; bh=IUgEQeI9Ko6xEN6rQhBBIA7QZh/D1AgLobXV/APMxFo=; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:x-icloud-hme; b=b822g9qOCdZ5IffZiW2dlr8f8buxLFjL8I7Pz4qgnmir/+Oo+O8zHVOo7hwDQ91zz12yFfmRl0p9J+IJ2LzqF8AFJEb9bkJBn14bussW+gmILzRbdiOz2DmPTGtqQGM+in4XRj0sFB0BMJcbV+LPaJMhY2zQ7SLe1RPI4Jq95xJttG+J+2Qulbh2BDVQu+dWehlfBC87/hSQJSLPcOikIDwrOukz3SlazKvvNnMNP+rAG3bP8cWKU5wPra6QY6Yfk/D9XXkqHkVlT9fcpd5ndnpeKYYGss+3U0jPMFHpXlyqeXNOwTo9pjoLIcdAHfSgkXXtU+qAsEe6/lDB3Aw33g==
 mail-alias-created-date: 1798386034529
 Received: from localhost (unknown [17.156.208.39])
-	by p00-icloudmta-asmtp-us-west-3a-100-percent-2 (Postfix) with ESMTPSA id 1025A1800130;
-	Sun, 27 Dec 2026 21:03:40 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-west-3a-100-percent-2 (Postfix) with ESMTPSA id 72B9A1800120;
+	Sun, 27 Dec 2026 21:03:45 +0000 (UTC)
 From: =?UTF-8?q?Paris=20S=C3=B6zbilir?= <paris.oss@icloud.com>
 To: ulfh@kernel.org
 Cc: linux-mmc@vger.kernel.org,
 	bvanassche@acm.org,
 	adrian.hunter@intel.com,
 	michael@allwinnertech.com
-Subject: [PATCH v2 0/2] mmc: core: Fix shutdown racing with card removal
-Date: Mon, 28 Dec 2026 00:03:26 +0300
-Message-ID: <20261227210328.774104-1-paris.oss@icloud.com>
+Subject: [PATCH v2 1/2] mmc: core: Stop card detection before devices are shut down
+Date: Mon, 28 Dec 2026 00:03:27 +0300
+Message-ID: <20261227210328.774104-2-paris.oss@icloud.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261227210328.774104-1-paris.oss@icloud.com>
+References: <20261227210328.774104-1-paris.oss@icloud.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -65,87 +68,268 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA4MyBTYWx0ZWRfX22Yy05HQL3NL
- SfQafj9EngE7ZFSvIEmfhvKx+a5j+TqXcEzYXHMO/3ZtiCmgQu5z+/MmnGFO/ZIe39dU/2GlIqi
- lZHm5x4gCu5VHOzZWj+lGaqCwUlU6qxz0ZfseC7TrtQdrrZmR14f04X46SnaSeOaN8BWW6nPfep
- SxKRgyjY2hTd8nnp2ip7T3WAWUaEhVmBP25EQ0c8x/VbZxpV/Ij4xCrXdMZoBhYZW77bNVHUKzD
- SzEY54AdCpoRSehYL40i0nhnmlQkVNUUa/PAOcNiPBX/orYPRrpb2DEl/o8L1g7NK7U3keXGApX
- SooLEIEQRhWxlM3h96K3i88rr8GmdH3YhnMvKim/DKX5L4SHothmgBqSF6AnE0=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA4MyBTYWx0ZWRfX+aoBGNgZ0/QK
- 4eKwkFQ3nJorv8Q11jndFToj2ikWX5kUIFeAm/2L9zniKIo80A2nPrx3AZnYnhJq4oa8gdHPQxL
- 3ltWrBHH7zPGs+XIU5Omm9HQ6hQFd64=
-X-Proofpoint-GUID: G1EzeidxPX-iVUvsDIia_Vd_trGUSYrh
-X-Authority-Info-Out: v=2.4 cv=a8KlZkSF c=1 sm=1 tr=0 ts=6b317d2f
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA4MyBTYWx0ZWRfX1KBXwiiRDos9
+ ZAxoucEp3QZ0dGsC/RrqoiNiE22nNigq5oq3lQbS+h+3002D18W7/dzSewiJAIE89pRxXBF4lXH
+ zgV3tAh9nKrweUWGUd3rr1Nr98QZOcc=
+X-Authority-Info-Out: v=2.4 cv=HKNWhYtv c=1 sm=1 tr=0 ts=6b317d33
  cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
  a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=M51BFTxLslgA:10 a=x7bEGLp0ZPQA:10 a=F800Xm4j85IA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Lz8lNifEoAKVmCoaIBl5:22 a=zs9ObhwayD7W8QVrTWI6:22
- a=NEAV23lmAAAA:8 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8 a=T7tmho0YLtOYOlekcIwA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: G1EzeidxPX-iVUvsDIia_Vd_trGUSYrh
-X-JNJ: AAAAAAABVhXVAMjxaaH4FvNlswk/BMMcoeBD8gqqNz1c2axNvF828Vvwv4yF3/Zsl3hlwp
- 4xVLVgD243JsbS6xKYQvJ0Hn1PRXXqoiKvng04mAbxmUByvGxUbRk+EDkwLr9YQRmcumIk
- R28QJcNACYeErtZ8AeW6VHGiOe6ZeDRbGBPS+Cvu79LMEhJCEMEpouhdrzfwDlCY5e/Po6
- EjtuB5CGCu08M+FNJS+IGz6DMTTN74CD6Hn9XEr6msBxtkxiPtFSPrQod3eBNZXjN+9STo
- 2bWiEFDar/sHzpJiFbDh2s6FF7mop83N0y2AqBYk6C+E2TLCvuZ8nP2CmoANYCoC5f5MVL
- QixaH49uxRQeihfg5IrtuBzepcs7CO6O0hv8r56ZoDi3rCBSEgNoY5Ak1lIlmT8yyLMXd1
- 7IzEcsQb73kiDILJN/tGJUSazop7Nfus6YclKPTsezPXZzpn65qMOVHd+wR81W6NUlr615
- kliiQ9XbmU7zaqcCKuZjPHI4F8If0bFrGcVRWAfD6WaqTz3BnIjItXwtywbiAiY1D9K1jj
- sTvH2MCZqETZkRxV4cGxSlknOFzpzzyMA95dXz5RgW2Sxvp0QFPujoE3fbdvTNqKdrCTqB
- XCU6yUAB4Qk+Qx3t6ansBmREwy2Tk5EtyelOGYS7SbV9fl/NvgQu/0osI2FwDgOYqpOFRz
- MYgX1S1g8oRm7h8Mp/xTtrAO7/3RnIDnIM81TwitDRxdGs1BliVxSHJbu1oIWdn+Z4H1ep
- SadB5EzBynbsJ804BoDdcvnSamvaskiIimhpqmA/VcvpLgT8hSpJeLAOW1P9U9A1js3fzx
- L6CVUWGxwy372BysEhXMchKYrA9DHosrqMhWJVeAN9VKBpvDRuQwL0I927gOqgMDIfACx9
- P47VE/OAB1x2k52xmBmeGxPVB9j1tfxsD6AxYaQiKeIritFYmVifILUJS11gCcFhFrf92M
- TXc47l4RwJmhl96IWHZL6QvP5xExKexSMoWBj8b8vdUnnjXcxZHHHb/6ZMoCIOX2qgSizm
- O2i9F7Te+/pdkLi2smsvSGPob7twcAhxyQtoklJFXI1SSfI9GfhO6hpEEgbCQYEBpPEeA5
- J7xt/cDB8t5+WSvSc5HB1vbXdcdK9sHGKHtKyW+bGBSsy8/DlK0djymFolmFTINvIQFxOt
- PsUOwhhZ2e1Vw0318rHodBYeFV0RwC
+ a=VkNPw1HP01LnGYTKEx00:22 a=AZoGnDOZhPiq548KR6q9:22 a=6pjilUagrR-x8BKHJBT4:22
+ a=VwQbUJbxAAAA:8 a=6Ujbnq6iAAAA:8 a=QyXUC8HyAAAA:8 a=N54-gffFAAAA:8
+ a=v3ZZPjhaAAAA:8 a=x9V32qzu6Th7TP2ULLwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=-sNzveBoo8RYOSiOai2t:22
+X-Proofpoint-ORIG-GUID: Thx_naMPRs9CRS3V2fclcAuJP81fMl5x
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA4MyBTYWx0ZWRfX0qFN06gnLeLR
+ NbdLSK+4jPqrJFjEdGAC29A7hCtN9R3SN8RZUIDO/Qm/o3+nfkBsdR3zHFHKVNedICdVCXN+fdt
+ WF+sK2mAce4Epm1vXqbu/pHjjB0n6D6fVrgQgknp7w/5NdQG9ZYpOzOV0qVY+o0I1KMbuJnncwW
+ mU2L9TYeDxGSb3QWxwsdeYj+S0/rvbsVR7uj78dBF1U28KuZ9oDogR2LbVvCN8tvV/+1lNPBb9H
+ IGAcJvmAFHWOCUkHFcrBoW4X5saQyYpycao2MNpQUt9J0tdZTPmQ9GMCJ2d53IjcXVeI+L9WiSZ
+ wmDXaPiQOsCyUAQgynEwm+KrTHki0j17RqZE1G1kNk7d3RndeZnC62Xt4k5MFg=
+X-Proofpoint-GUID: Thx_naMPRs9CRS3V2fclcAuJP81fMl5x
+X-JNJ: AAAAAAABVxsDT+lbKE5CldfZ+tGsvEADGRjAbx2zkWG+42e4cWxxfaud+AQhkchXOGan4T
+ sks6ibMJ3LM2YzESHN4ljJ0QkqERGBqh7bAo54qClnaaZ9TgIqCpGfbvUVIieNRe+EJq/p
+ mnsPEP91ojOoN499FxYoZAl4ZZDtpUVZWk2yQ8KseHzPknpYLwY8eLIRnGsy+FRRH8Jq13
+ VC4BFw707ZHHvv+5UQa1xAp301DGhLCewdIa6EnJ5+bOwUbblwo5YDvNvqejatGL9wUP6T
+ Sqj4XfurI5dpDZmlQ6sNxBXcZ0MS8Q7fCgVm/Wl0UIvSYZIsi3jLodjnepEnbRami6KFll
+ PejauYXV6p+kQ0kHTuvmxvW90L4iM9EVeGO7k9dawZq1tOb+fMZzUGBH8P3WUt/MJCXttE
+ 9hTz2p4WE6qP/eBuoo7Y36CrJOcRapqFh0C2Qi2aNfSItgCxdZBMVjY4AhOD3JdoTxSI5K
+ jA92wLwa3vquCRcJf6xcaesj78IJH5iAHqeEyWojYtAAFK6hatGAGMDsaSGkAQUkBxSwI0
+ FAGIXIbPI4mMbsgKSWkVavjAfPrmptTo+ZwLx898fJFzbAQ2gPKsr29KY62fYU/MD7c7VI
+ qtHYdHUuRXrqf5JiBDm7u368bR0W9xQqtvEdkVy/4zJcDEvIQsHczfTyM8tSpXkFf4ZGm/
+ 2GfldX92zkQ9l3T6nDXuwOjdVZQxxONEON7yuWqfxWWcWEbccu36rbjvBKSWbLmx8Rz/zX
+ 7k8FnKqlM/sxwtx08Z17cH3c9XMrCoM5j7DdmfRL6faA4YDYGuzgeacnfUvE+kszJaxtEX
+ KrdN89wl1c9Il3KF1P2BpkDSTj8N
 
-Removing a card around power off or restart can hang or crash the system.
+mmc_bus_shutdown() waits for a running mmc_rescan() while the driver core
+holds the device lock of the card. If mmc_rescan() has just found that
+the card is gone, it needs that lock in device_del() to remove the card,
+and the system hangs at power off or restart:
 
-Patch 1 stops card detection before device_shutdown() takes any device
-lock. It replaces v1 and follows Bart's review.
+  init                              kworker
+  device_shutdown()                 mmc_rescan()
+    device_lock(card)                 mmc_sd_detect()
+    mmc_bus_shutdown()                  mmc_remove_card()
+      cancel_delayed_work_sync()          device_del()
+        waits for mmc_rescan()              device_lock(card)
 
-Patch 2 fixes a separate and older race that Bart pointed out: a host that
-is unplugged while device_shutdown() is running.
+If the lock is taken slightly later, there is no deadlock, but
+mmc_rescan() has cleared host->bus_ops by the time the wait is over, and
+mmc_bus_shutdown() dereferences a NULL pointer.
 
-Tested in QEMU only. Real hardware, SDIO and UHS-II were not tested. The
-test scripts and the result of every VM run, including failed and invalid
-ones, are at:
-https://github.com/mr-cicikus/linux-mmc-lab
+This is in the MMC core and does not depend on the host controller. It
+was first seen with mmc_spi, and then reproduced with an SD card and an
+eMMC on a standard PCI SD host controller (sdhci-pci).
 
-Changes since v1:
-- Use one reboot notifier for all hosts instead of one per host (Bart)
-- Don't start card detection on a host that is added after the notifier
-  has run (Bart)
-- Cancel the detect work on every call of __mmc_stop_host(), and protect
-  the function with a mutex (Bart)
-- Run the notifier after the one of the firmware loader, so that shutdown
-  does not wait for firmware requested by a card driver
-- Correct the changelog: the call to __mmc_stop_host() that is kept in
-  mmc_bus_shutdown() is only a fallback for when another notifier ends the
-  chain early. It can still deadlock then, as it does today.
-- New patch 2 for the unplug case
+Stop card detection on all hosts from a reboot notifier instead. It runs
+before device_shutdown() takes any device lock, so a running mmc_rescan()
+can finish. A host may still be added after that, as device_shutdown()
+only then waits for asynchronous probing. Hence also set a flag that keeps
+mmc_start_host() from enabling card detection.
 
-v1: https://lore.kernel.org/r/20261227170911.424618-1-paris.oss@icloud.com
+The notifier waits for a running mmc_rescan(), which may be probing a card
+driver that waits for firmware from user space. Give it a low priority, so
+that the notifier of the firmware loader cancels such a request first.
 
-As with the patches, Claude Code (Claude Opus 5.6) was used to write the
-tests, upon my supervision and direction.
+Keep the existing calls to __mmc_stop_host() as a fallback. Another
+notifier may fail and end the chain before this one is called, like the
+one of a watchdog that can't be stopped. The deadlock is then still
+possible, as it is today.
 
-Paris Sözbilir (2):
-  mmc: core: Stop card detection before devices are shut down
-  mmc: core: Don't shut down a card that is being removed
+Some host drivers may still queue the detect work from their own card
+detect interrupt. mmc_rescan() then returns without doing anything, but
+the work must not be pending when the host is freed, so let
+__mmc_stop_host() cancel it on every call. As it can now run at the same
+time as mmc_handle_undervoltage(), protect it with a mutex.
 
- drivers/mmc/core/bus.c  | 10 ++++++++++
- drivers/mmc/core/card.h |  1 +
+Simply not waiting for mmc_rescan() was proposed in [1]. The concern in
+review was that the card could then be powered off while mmc_rescan() is
+still using it. It also leaves the NULL pointer dereference in place: with
+that patch, 29 of 108 shutdowns with mmc_spi still oopsed.
+
+Tested in QEMU only, by removing the card at varying times around power
+off, one VM per try. Failed shutdowns:
+
+                              before               after
+  SD card, mmc_spi            32 hung, 34 oopsed   0 of 108
+                              of 108
+  SD card, sdhci-pci          2 hung, 9 oopsed     0 of 60
+                              of 60
+  eMMC, sdhci-pci             4 hung, 1 oopsed     0 of 60
+                              of 60
+
+A host that is added late only failed with delays added to widen the
+race: 12 of 14 before, 0 of 28 after. SDIO, as in the report in [1], was
+not tested.
+
+Claude Code (Claude Opus 5.6) was used to analyse the problem and to
+write the patch, the tests and this changelog.
+
+Fixes: 87a0d90fcd31 ("mmc: core: Further prevent card detect during shutdown")
+Cc: stable@vger.kernel.org
+Reported-by: Michael Wu <michael@allwinnertech.com>
+Link: https://lore.kernel.org/r/20251015060714.67558-1-michael@allwinnertech.com [1]
+Suggested-by: Adrian Hunter <adrian.hunter@intel.com>
+Suggested-by: Bart Van Assche <bvanassche@acm.org>
+Signed-off-by: Paris Sözbilir <paris.oss@icloud.com>
+---
+ drivers/mmc/core/bus.c  |  1 +
  drivers/mmc/core/core.c | 38 +++++++++++++++++++++++++++++++-------
  drivers/mmc/core/core.h |  1 +
  drivers/mmc/core/host.c | 38 +++++++++++++++++++++++++++++++++++++-
- 5 files changed, 80 insertions(+), 8 deletions(-)
+ 4 files changed, 70 insertions(+), 8 deletions(-)
 
-
-base-commit: 7cc687aec9c3ea7a341d9e3f691266c67ac5c2f3
+diff --git a/drivers/mmc/core/bus.c b/drivers/mmc/core/bus.c
+index 92ad39c0c..cc2bea658 100644
+--- a/drivers/mmc/core/bus.c
++++ b/drivers/mmc/core/bus.c
+@@ -150,6 +150,7 @@ static void mmc_bus_shutdown(struct device *dev)
+ 	if (dev->driver && drv->shutdown)
+ 		drv->shutdown(card);
+ 
++	/* Fallback, in case mmc_host_reboot_notify() was not called */
+ 	__mmc_stop_host(host);
+ 
+ 	if (host->bus_ops->shutdown) {
+diff --git a/drivers/mmc/core/core.c b/drivers/mmc/core/core.c
+index 9b1de79fe..c9fe13350 100644
+--- a/drivers/mmc/core/core.c
++++ b/drivers/mmc/core/core.c
+@@ -2355,13 +2355,32 @@ void mmc_rescan(struct work_struct *work)
+ 		mmc_schedule_delayed_work(&host->detect, HZ);
+ }
+ 
++/* Serializes starting and stopping card detection, for all hosts */
++static DEFINE_MUTEX(mmc_detect_lock);
++static bool mmc_shutting_down;
++
++/* From now on, mmc_start_host() leaves card detection disabled */
++void mmc_block_host_start(void)
++{
++	mutex_lock(&mmc_detect_lock);
++	mmc_shutting_down = true;
++	mutex_unlock(&mmc_detect_lock);
++}
++
+ void mmc_start_host(struct mmc_host *host)
+ {
+ 	bool power_up = !(host->caps2 &
+ 			 (MMC_CAP2_NO_PRESCAN_POWERUP | MMC_CAP2_SD_UHS2));
+ 
+ 	host->f_init = max(min(freqs[0], host->f_max), host->f_min);
++
++	mutex_lock(&mmc_detect_lock);
++	if (mmc_shutting_down) {
++		mutex_unlock(&mmc_detect_lock);
++		return;
++	}
+ 	host->rescan_disable = 0;
++	mutex_unlock(&mmc_detect_lock);
+ 
+ 	if (power_up) {
+ 		mmc_claim_host(host);
+@@ -2375,15 +2394,20 @@ void mmc_start_host(struct mmc_host *host)
+ 
+ void __mmc_stop_host(struct mmc_host *host)
+ {
+-	if (host->rescan_disable)
+-		return;
+-
+-	if (host->slot.cd_irq >= 0) {
+-		mmc_gpio_set_cd_wake(host, false);
+-		disable_irq(host->slot.cd_irq);
++	mutex_lock(&mmc_detect_lock);
++	if (!host->rescan_disable) {
++		if (host->slot.cd_irq >= 0) {
++			mmc_gpio_set_cd_wake(host, false);
++			disable_irq(host->slot.cd_irq);
++		}
++		host->rescan_disable = 1;
+ 	}
++	mutex_unlock(&mmc_detect_lock);
+ 
+-	host->rescan_disable = 1;
++	/*
++	 * Host drivers may still queue the work, which then does nothing. Hence
++	 * cancel it on every call, as the host may be about to be freed.
++	 */
+ 	cancel_delayed_work_sync(&host->detect);
+ }
+ 
+diff --git a/drivers/mmc/core/core.h b/drivers/mmc/core/core.h
+index d3a2ff00b..b4d5981b4 100644
+--- a/drivers/mmc/core/core.h
++++ b/drivers/mmc/core/core.h
+@@ -83,6 +83,7 @@ static inline void mmc_delay_us(unsigned int us)
+ }
+ 
+ void mmc_rescan(struct work_struct *work);
++void mmc_block_host_start(void);
+ void mmc_start_host(struct mmc_host *host);
+ void __mmc_stop_host(struct mmc_host *host);
+ void mmc_stop_host(struct mmc_host *host);
+diff --git a/drivers/mmc/core/host.c b/drivers/mmc/core/host.c
+index 238850a65..24975aecf 100644
+--- a/drivers/mmc/core/host.c
++++ b/drivers/mmc/core/host.c
+@@ -14,6 +14,7 @@
+ #include <linux/idr.h>
+ #include <linux/of.h>
+ #include <linux/pagemap.h>
++#include <linux/reboot.h>
+ #include <linux/export.h>
+ #include <linux/leds.h>
+ #include <linux/slab.h>
+@@ -98,13 +99,48 @@ static const struct class mmc_host_class = {
+ 	.pm		= pm_ptr(&mmc_host_class_dev_pm_ops),
+ };
+ 
++static int mmc_host_stop_detect(struct device *dev, void *data)
++{
++	__mmc_stop_host(cls_dev_to_mmc_host(dev));
++	return 0;
++}
++
++/*
++ * mmc_rescan() may need device locks that device_shutdown() holds, so stop card
++ * detection before device_shutdown() runs. This waits for a running scan, which
++ * may be probing a card driver that loads firmware. Hence use a low priority, to
++ * let the notifier of the firmware loader cancel such a request first.
++ */
++static int mmc_host_reboot_notify(struct notifier_block *nb,
++				  unsigned long action, void *data)
++{
++	mmc_block_host_start();
++	class_for_each_device(&mmc_host_class, NULL, NULL, mmc_host_stop_detect);
++	return NOTIFY_DONE;
++}
++
++static struct notifier_block mmc_host_reboot_nb = {
++	.notifier_call = mmc_host_reboot_notify,
++	.priority = -1,
++};
++
+ int mmc_register_host_class(void)
+ {
+-	return class_register(&mmc_host_class);
++	int err;
++
++	err = class_register(&mmc_host_class);
++	if (err)
++		return err;
++
++	err = register_reboot_notifier(&mmc_host_reboot_nb);
++	if (err)
++		class_unregister(&mmc_host_class);
++	return err;
+ }
+ 
+ void mmc_unregister_host_class(void)
+ {
++	unregister_reboot_notifier(&mmc_host_reboot_nb);
+ 	class_unregister(&mmc_host_class);
+ }
+ 
 -- 
 2.98.0
 
