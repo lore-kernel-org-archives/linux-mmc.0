@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.76.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.76.183
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798456579;
-	b=lgiMAiJQ/N+7gvLsPM+cFOL1fVi6a/L+eFy5iQbqc4vYwI+0HKCHVl1BEll/0ilr65cv
-	 mg/INenfpXRlLfLHJvIUR54fgwROTIRJFOtauVx9kru3EpAqKANPSVmr2tfTqlTeZaAf7
-	 kPgwgX0EOSdQhVOP3/Z7E5w4TWjfeA60uuIgvlbV5t+0m0/XNPE1KtpuXroJ41tMSEQkA
-	 4xNpprYgedBUOuo3z0ihPPy7gqcHoy+fjfZDQXconHPlT4iMbDHxT+h41zazF+jTSNQ1F
-	 YcsDa7Kmb2jVzbIMaHsDcfEH6LK5/nlIdxL7Gpzju6F8ge7sH3z+B2newUwtLlxrpvg==
+	t=1798456610;
+	b=YDFGY5oAejzZXKdQYz2YtPTwLM7RrD4BqCYulJ8kSXpo2TWaaQF4F5nin00DqAYD9iGa
+	 WEGdOugLiRL0bEGx2L3r0Wi3OmRVFBlyWe1wh/qVRRf5w+KPxbwpCQvxc3RTOwsSwrwme
+	 HUE1xjZKHjhU8ARhulwa+vAwxyOfbZ98eIgcY7EP5+dSHV/bpHY9bSn3/rgyTK/cy8mwC
+	 KpBHve2FIKIxfB9YbN3K9n1gdp9KglLFJtp85ExtrqVZH633jzHvBrMq2Hy3EMqrpJuJ/
+	 jyI3RNOT0H0tC2ZKJTK71/XkKxwp/r2aC2+8f/p4CWRQL8+Pgteej49I+ir1TJ8IuhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798456579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456610;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
 	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=GPEWTjr8YY0calWRzGb9iWPAghdhSP9xx6oQu9BcU7w=;
-	b=tIujFKmmpwx6P3/9U0n+LjsFUNWXS8NLPercmX5j2N9LD0Km4j1djxh/gPATMpCBozJV
-	 Q98eu2B7UmXJQQyY+d4sPCsG1E7MK7FZ0G+DedThtJxo46Ozoc9rxoFnn3lT2rN08dg0t
-	 fdh4P0RQQyz8gTIvQ3lSC8S5x9tLTTwHRn2DfaNSJ/BpIeAyxbqwJW8LOrGsV7TULx4n/
-	 vsIO4p40J2Um25g6ASuHW3/xQKxMZszxPQIWdmzc7D2roiUXiJOBoT7p0dTcK3q94diPq
-	 v/5VtjeM0K22wa9zC4pGhjwWkHi3Yp4nvc4QnjulgCfQlDxHAPYUxcRX8r/Z0Wysffg==
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Info-Out:X-Proofpoint-GUID:X-JNJ;
+	bh=JRzQuXd6gjhaQn3YnzOL53gzaMLunQvjAM+n9U1IYa0=;
+	b=GlYwM1S7QZJD1H6PpeSKeqOaXk/lXfEEeFj2k9z1I7IRQVNAu/ww7OH5XfIvegpfoj+W
+	 mAK+HFCraXUtOyuFRIaqUmQKnFq2VwdB95q/K6ym6a0D7bPlq8u/OT4WT4/uf48dACEgq
+	 6/7Lyu2WG8fg7kySgu5tV0Sgxd24AtrU+fw0D4bulGHjRkh/zjX5Qh3YRJpEh8cjitUYb
+	 L3XNLkMDi3MRu4dD1hRzXVWGHDRC0RXm8CS3KVft5CaHIneQ86nRH1B8oE/HMPN/Jj51i
+	 wyTC5K0nbAqDCzPoPl8dJPWeH0y2LD1qqcP5CiKeB4H7+qT0neJ4m0X/uAcN3M6oiLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=icloud.com;
 	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=tOv65Fe0;
-	arc=none smtp.remote-ip=57.103.76.141
-Received: from outbound.st.icloud.com (st-2006c-snip4-11.eps.apple.com [57.103.76.141])
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=fgO2bO05;
+	arc=none smtp.remote-ip=57.103.76.183
+Received: from outbound.st.icloud.com (st-2006b-snip4-2.eps.apple.com [57.103.76.183])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B072606A31F
-	for <linux-mmc@vger.kernel.org>; Mon, 28 Dec 2026 11:16:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B072606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA24606A31F
+	for <linux-mmc@vger.kernel.org>; Mon, 28 Dec 2026 11:16:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FA24606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=tOv65Fe0
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=fgO2bO05
 Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-4 (Postfix) with ESMTPS id E5490180027C;
-	Mon, 28 Dec 2026 11:16:14 +0000 (UTC)
-X-ICL-RepId: 01a2bc5d-834c-78bc-9c45-c025c7508b1f
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798456578; x=1829992578; bh=GPEWTjr8YY0calWRzGb9iWPAghdhSP9xx6oQu9BcU7w=; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:x-icloud-hme; b=tOv65Fe0rh7Wk8YsUJa9GEC4nyKuSZGBs3HbyHAVTj1WfLFk6Izsfok27ClbQgeO1MzylETVRMo+uiYZ+PjfujlZlsAA05dmySlujZxtxhBz35LUjyDq8l5JMxuX20W45VDX7TWK8PizEPDNBXf3oLmoMn8RfQQwPiTT97g3olwylImdCRcdJmw9YNRhv2nakC7PLFPbkVd6v/N1Gf8+0TqFpJTU4zXUsJyrb9Ek5F+gBp1QPgdBFWIjGuuti8upT68CSCu3cGPlVrQQXc6fHTk77O0tb0zWhQFzywFDr+jcv6hnTMFAbdkRfyCWB0Bgn1FGVMfwut/JFE4Infc98g==
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-6 (Postfix) with ESMTPS id DEC9F18001B6;
+	Mon, 28 Dec 2026 11:16:46 +0000 (UTC)
+X-ICL-RepId: 01a2bc5e-006e-7a10-9657-973ae8d1312e
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798456609; x=1829992609; bh=JRzQuXd6gjhaQn3YnzOL53gzaMLunQvjAM+n9U1IYa0=; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:x-icloud-hme; b=fgO2bO05j6RzL0g19h3a0WjIeL84czP8TPXLqrqFao9hcUL+pnNLdAPdMj/V4xXESIWfKoQzNWiajMvTj/VCQMycTlGjl1Tmo/iNZcrde1h964K2wEaKWIWrZsrr6T5soTsQaTXHrNPi8gTSXMcBae2KjP6FrW7ocgGqQe9FsLfV5F4z06QlWHwf5+/FT2vyduDuYKvO67ymbGF3lqQ/+AOphrRHx7vS4Ztfu/tT4TYyzhHbxU68BIhO9Ov/6W15fFT4PGRUozwn/49BS03wdc6P0hWAVOaAwj4QArAP6cB7cgIASAGdQP9/WUeiXuY1UTdNpMl+HPq9ctC785X0LQ==
 mail-alias-created-date: 1798386034529
 Received: from localhost (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-4 (Postfix) with ESMTPSA id 079591800425;
-	Mon, 28 Dec 2026 11:16:11 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-6 (Postfix) with ESMTPSA id DBE1F1800183;
+	Mon, 28 Dec 2026 11:16:44 +0000 (UTC)
 From: =?UTF-8?q?Paris=20S=C3=B6zbilir?= <paris.oss@icloud.com>
 To: bvanassche@acm.org
 Cc: ulfh@kernel.org,
 	linux-mmc@vger.kernel.org,
 	adrian.hunter@intel.com,
 	michael@allwinnertech.com
-Subject: Re: [PATCH v2 1/2] mmc: core: Stop card detection before devices are shut down
-Date: Mon, 28 Dec 2026 14:15:56 +0300
-Message-ID: <20261228111556.486549-1-paris.oss@icloud.com>
+Subject: Re: [PATCH v2 2/2] mmc: core: Don't shut down a card that is being removed
+Date: Mon, 28 Dec 2026 14:16:23 +0300
+Message-ID: <20261228111623.486786-1-paris.oss@icloud.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <b8f77bb0-81ed-4599-9af7-45d416d27c6f@acm.org>
-References: <20261227210328.774104-1-paris.oss@icloud.com> <20261227210328.774104-2-paris.oss@icloud.com> <b8f77bb0-81ed-4599-9af7-45d416d27c6f@acm.org>
+In-Reply-To: <04773e5e-9610-42ad-b06b-67f42f1b0536@acm.org>
+References: <20261227210328.774104-1-paris.oss@icloud.com> <20261227210328.774104-3-paris.oss@icloud.com> <04773e5e-9610-42ad-b06b-67f42f1b0536@acm.org>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -68,75 +68,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: fPaaO6xTneJbFWTxb66x7lIvQ0P47YiJ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0MyBTYWx0ZWRfXydC9QWX2Y/dC
- 7ZkBl2g8Y/BiiMuqQis+MfonUUD2dkrg35CfBWCRWPpTaz1g2ZZQw11yP+PdfMvd9nUN1xoE2fA
- ASiJQ+hf+CPz7Alm9Ge+Bg7hiFphLGw=
-X-Authority-Info-Out: v=2.4 cv=LMfz05W9 c=1 sm=1 tr=0 ts=6b3244ff
+X-Proofpoint-ORIG-GUID: QO8kVOEWar_h0dHlD6AvIZi_mfEDUcYt
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0MyBTYWx0ZWRfXzKceTpEl2//v
+ CczJ0zzGvoXCSDmI7cj9UydNMBj57q4r7ywwak9svnkX6W11nswVa9iIXTEmxLhSVCQgiFDVFaC
+ 8zL/9CXpi2JsQBTnlMJD8JJ6hDDtSRE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0MyBTYWx0ZWRfXywW/N708VsAG
+ E8Eg8Sks2mIQyp6DCPdRsTf8jVmW2tNLB0SxCPF74yzM3vJsVizZm+hO3ItFplhBWPv4ABoa+JE
+ r2dDgBn5nqG8YKse+TMroDCgP+1IevXOC+dvD1IS++zoajLS12XVvdSJuvFlRqnq/I/3at2wyIm
+ wrQamVD9P+PqfhZZFUP6h+iJ+/MTFCJ4lMqffw6lXlXAU/rcdzIWUgNJxrB2SawhJStbFwlUDuR
+ zHRj8x1YoskyE7KnKdhfUMOgTBD/rvlqpvDKBgCoKfR8WaQYTlHWVyOD8HamUH1efqOIJcO2g7V
+ UdT3QD7ELZ8BBOMUPkrr+U/MdOuA3RIWZJgz4DPaStxDNW4ZYntnH4gI7W5aqE=
+X-Authority-Info-Out: v=2.4 cv=IOGXmQvG c=1 sm=1 tr=0 ts=6b32451f
  cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=M51BFTxLslgA:10 a=x7bEGLp0ZPQA:10 a=F800Xm4j85IA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=EYaFdmsEC1CjpenOt5ir:22 a=DQNyVv6Damu5ko3fWwIu:22
- a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8 a=CTErWJ0uu5yLDabzcxEA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: fPaaO6xTneJbFWTxb66x7lIvQ0P47YiJ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0MyBTYWx0ZWRfXwKgp34FicVjv
- nE/+mC3wJxvHlXxRJ44kmPX0IOuSt19baZP8fEvEfUMBqZGQj2EPxZhFXe1PBHhQ+mFP1Z7KKju
- kCpxQxGoyWyhAseWEzojw5AuMIZsaxvo+P2kYVS0Bsfev7D/KiuCUOCVGwSHIAHKAfKoKA9+pXe
- BxKbB0XGbT+zTlqi/KJIPa4/DzvedR/HgR8v4a6Uj433imaZX1xhB29mx7mRw4eKxrfwYtsJldG
- pl7HpS1Ce/xebllSU8q0lIVUa4LS1m+N29SC65pwU9CyYyyUKGYMdRMRwLjVn8zT4Awme2/tgmE
- SBkpeu5XdNJjQNxz+dQ/f/oTzvY988s3zEH846z9xwRf32AEroWp3RUx234Xq4=
-X-JNJ: AAAAAAABtslct2Xh6FsO5EgFoTVWYd7+b/GIjNaCKJgsCXWFH8xXRDdFuV4AqoW07qJsTf
- 5MyO6DxBnTx/BFopvzgkCOJkqRFMNsqJ/OFtZig1V59INoFgwREoTLUQQtlTEvPk7LAXO+
- qkqQRdUgHbwakTPgnU9kwBy7Bfjk6ZPbLXviXSxOq269Aq+2ArFSl0C2BgQpDDzhIfjHGC
- jtPgI2L6YUXMQCDtcqyVS8OL+5yeWr7a8vQ8gyyRsBmVQ9S2nPYIXcLCCusq8gSdLfeYXm
- DbQJ5QJ1lGDf5zkcbtixIj0h/vxk/pMzmfIzw2rOqHF9yc4NiIfwe0rvLqFvUzeAkqEGbH
- Kr/ueqfJBuFXidsQt//GAzOBBhRGjAB9USmp9xc2GY5+665NDTk8Xap50Rt0E6caq7KOIr
- n3X8LQVMC8zs5JZjeHWcUwwbFPMhh+e4NQru5Fb8CoHwbin/1QWkxHghCuSh32/LDpAqJf
- 2IMLx/Vou8XlJ8t3EfrJxLcIUqU2aNCWGEOtpnR4uYVgFH3imv7zOaSD+Pn4vEceYe5i/Y
- 1RQ9TIb1fPqofkj3+N0OOhzxTY8kSIHtxtyYfnt6up8AhzUlsM4oMDfHQRNVuipIzAshPe
- JIrkLeyq7DfrHSyVWTUBHQzHMgJD9CkOpwJmzDgjFHc/CLrEXwLHRDb7XV0noENqy9pmOk
- 8fXgDEHhtQc0xd2OF2jPCsQLVCiHTRxglY86xLPL/Xg6xXX4oJ8I9xZ/+kan5QU9GGXIuC
- tHirmp6lzC+h+W0Y4tUsNIbfY5f9ll0TYyv+BomaKH9Ngx8aH5OWFQeSdk1GQ8wyqzF14b
- VFdsxR3H9yQrT5BcB+cWbazSzsQzOZ/UMiGgg5HjcdKmKgdommJlzsLU+Q1vVcUZSxDGtB
- OsIbYJFkASDCoQJdgz1ceNbeB/Sa0FvZjxGkohosk1fv6K4ye1ky9Bh6LzjKPt6DL/ha2H
- 5g+353RU6tSG289J9/rdS1TEokOmyJcz1BWUNmv3dFHMTRrS1B+EWlgzBrk0PZaDIuYI96
- eqNSMDpoX6ykD2fc2FnoFg8NwGofyofoPzY/u5uNUA8wJBMqUMUe4u55CnTW5ztnPLLqtF
- 1ZD0SIoCz9NvB1L6udcL1m78RkLruM1Dtu6bBgZ0d6MOnn4FlM9nI2nBjJ4PrLm1FQfGRZ
- BcObaaMkMGCu06c4zfJHQ7XfYSGsrOhsIUf/iQNdSkN9bKnYpT4HzxJ4npmVyR+uHPeKF1
- f0tQZIPotmgBtvshBaJ/grEQiwhTQSWKYSgokqBrKSjhGWn3JO9DxhmAvcrTk0qLQsQA4Q
- KUXTQRoFZ9lLLW2reTs6Ll9g==
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=PzO6kgHvDVgH5d8B:21 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=x7bEGLp0ZPQA:10 a=F800Xm4j85IA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22 a=Da-wPGOzCPo0rgK0bsWi:22
+ a=EZuVbDtorrq5C5K2_gMA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
+ a=zZCYzV9kfG8A:10
+X-Proofpoint-GUID: QO8kVOEWar_h0dHlD6AvIZi_mfEDUcYt
+X-JNJ: AAAAAAABAonTqOymBQwN8H6IIji4KVgEHLKqSyBFQvr+1tmMnfjLhG2eRwn3NWJpacQbUg
+ vq2ZIVYXiOfpunaDU2PSfN1O/YoxWHcZsrA6lffmIruSBHfuUZjiLmm95HGIeOCWwQL9g7
+ PJhUYJGPz+PbC/V9upe16hvVXuqhBNf49p/VRKUa/HYMe282ZKDdfp+AGaRcfVkLBW8mSE
+ 2wtxtWtMRUnll1wFtqa7EoKmfCI5O9FhgSGik7fNL9JCD7Ho0h1unBKn7QtLeQCGcN47Yo
+ l/sk+Lq9IbFM0QJgdQFMgUleazbbjc6MZbyX6Z9HfN0krbYZjNCdSqJLe29RCHWMmUMhW7
+ EemY8UZl7z7HSBglTPEXxmVVy1MHTAhbTttRlHV8aiR9Q2WstZNsqsg+hh7Mq/+FzFOoOa
+ bLiDam4CFtNJ2l4q3i3FMMpbQKaCJPTmXQY2+acMUMC1SGauJAFzkjlcoMiQmmTJuHunU4
+ lfQsEDYMZU73Z6roO8dOQYZRTwmzPwWucMytKCjVmbHtK2Sq+4Wh7FEM/h35c5pUHd6PPY
+ BiWMhTCTNLeurrFv0DipYGx82w8Y9pUjXprOU8suOwE3nbU9z5Mi+jDQ80Ot6b6itYiv2/
+ LXf7TTpkxUSQFQSqt0H5DY0lZCuwNuQTi+yPPd7uQb308VdN2QMEidcw8qwWXfVaoybj8y
+ g7pADeGaOClddQhxc+FHFLgDhm4kmJa1mGV5Vn+uw4vLULa3O4e61K4mSs8hHH+HJmBASI
+ xtfRp9ZB6CX8S92m8yohhR64dRpK24aLlfT+monYxBCqrosD6b8ANsdFnHrFq4grIx24Hc
+ zoVVACxl+CL15bsqdvdjpL+I0S9VA3rINpIXcHFNth2Uw2tqX95Sx3UbApgHlct0rJTKFf
+ ZVpmrDGUcbcAhT3/NGV1PsJKP9wnCcpSLO2oatmVYfnZWwKBsXy9N5oJXJVrkSJQ8Atjp+
+ k+Xdla4Ao3HeXGuYybJB6yD7rJJhdnkuqpUEM4QtU8w00lmed0sJlE0Ox2AZ+1PBRlRgCM
+ UGQQ9rI64Wrr3ztiNhMelj+ntU231sVWOL3uwFJ1gwIlGmu0xSiBNghXIcLeS18VafsMms
+ uMOxAazzBoe9NqleYNXeFW2tyAkCwVBQjGbbZcdPikHJohWK7T4+282s/znzQbWlKsg7sT
+ c7aDaGe5o2ff17eenRs9wKCBjVu9dTkWkrt7lpsbpTYlEUxfKYG+oVp05K6LS/hmNwk6YL
+ pmYkyz0K/40ETgvcnKRvzhi1ImWTFh+BI19L7PjgCT4hckwyq+nCM1w=
 
-On Sun, Dec 27, 2026 at 21:21:48 +0000, Bart Van Assche wrote:
-> There is still a race window here if mmc_host_reboot_notify() runs
-> after mmc_start_host() drops mmc_detect_lock and while mmc_power_up()
-> is sleeping:
+On Sun, Dec 27, 2026 at 21:22:32 +0000, Bart Van Assche wrote:
+> Using a dedicated bool in struct mmc_card (e.g. removing = true)
+> read and written only under device_lock(&card->dev) would avoid both
+> issues.
 
-Thank you for the heads-up. I have since improved my QEMU test setup. It
-can now vary the timing of two racing code paths in steps of less than a
-microsecond, and it can pause the kernel at a chosen statement and remove
-the card right there.
+Agreed, v3 does exactly that. I could reproduce both issues in QEMU:
 
-With that I can reproduce the race you describe. When I raced
-mmc_start_host() against the notifier on v2, without the power up delay,
-the card detect interrupt stayed enabled in 37,994 of 60,000 tries. I did
-not see mmc_rescan() get past its rescan_disable check afterwards.
+- With the two card->state updates racing in a loop, v2 lost 72 of them
+  in 2.8 million tries. With the bool, none were lost in 1.4 million.
+- With the notifier chain ended early and mmc_add_card() paused before
+  mmc_card_set_present(), v2 skipped the shutdown of the new card in 10
+  of 10 runs, and v3 in 0 of 10.
 
-v3 does what you suggested. mmc_start_host() keeps the first check and
-checks again after mmc_power_up(). The second check, clearing
-rescan_disable, requesting the interrupt and queueing the detect work
-share one mmc_detect_lock section. If shutdown came first, the slot is
-powered off again. mmc_rescan() reads rescan_disable under the same lock.
-The interrupt was not left enabled in 80,000 tries of the same race.
+v3 will also have a new patch for an older deadlock between undervoltage
+handling and card removal, which came up while reviewing this series.
 
-mmc_spi also requests the interrupt itself after mmc_add_host(), so there
-it can still stay enabled. The patch I sent separately [1] removes that.
-
-I am really grateful for the time and thought you have put into this. The
-single notifier, the flag for late hosts and now this check all came from
-you. You saw where this fix had to go well before I did, and I have
-learned a lot from your reviews.
-
-[1] https://lore.kernel.org/r/20261227155922.353107-1-paris.oss@icloud.com
+Thank you again. This patch only exists because you pointed out the
+unplug case in v1, and it is much better for your review.
 
 Thanks,
 Paris
