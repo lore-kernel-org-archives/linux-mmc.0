@@ -1,90 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798576267;
-	b=q5GuFIxxvp0nSbyQQ/7Ox3H65MXv8BnTiFPGoMqWI2eWEAvYUM8HFeB8BTCY2IdUFgD3
-	 zv9sWTPSSO1thyw9YalX1On/kU2Thumy5VVy2brYI2nBsH735tIfza70a5uheyg4DlhPg
-	 jHf8eRFBfD7OGVoxmF4QsM+yAzrTeKM39FkOUF0Feso2kd+t0xeoaNspqUF69gGKH5wU2
-	 V0rUODXRlOTl8wNPiA1nsfv6QEDDP8ADj6xa6lpJ9qkhDrDn8DJerdI2D47p0xF4WuESL
-	 SV8cQs9+/WDIKYmDTDdq8xwl1i8khfFYP4J4eoj1C3fWvCa1htFxs4Jenybciwb/IpQ==
+	t=1798576268;
+	b=JJbdE6b5Qt6V296XgF2AM8F90kCmzWFmdL67fgANT4/dtZ1O0eWz1vw1QtzP6CXDkFlV
+	 hJUbAh59msdXs8qejRTEXrLeg3dCFSjeGIo51qLYzhPQYk6zlXuACUX0RDRw6rpAX49Wa
+	 AFvx5T3Nusn8sd/3GgGWnbWBsZb/Qtmy9cJa1Uq2BmZkmU7GO02tWVQ/L8B68GhNUmohe
+	 xlS5ChctvtDreVZxwNL3uxs/nO1pRcwtnsUxNKZStgvAOH1Bt98jcLSVlyaHP86rup2WI
+	 dMVGCrQHmZsGFLPRiYqzi0MrA4z+3G3mjFgF175oJXGq+BOC7ZSs2BXCA2hdekRMwPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798576267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798576268;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=Wmcff9UKeQaGoYe9Hf+twn2LvmUQfzZx6JKUH7bUTUM=;
-	b=044zbuhDzBEtjimLHigV5qjqeTOpQswZgz2kJFA6AiY8+aUHPnS7bejbh+EEGo6rZDqj
-	 LgHJbufDvE/npeuAwUY3iH3XgEnaqkNswGx0w0IidIvW7cC7bnr68P3jSVBlLiK9XjPst
-	 md3+PpMwUsDJm92sEarHVjGpXsvN0EkbQVRM5MXpaOm69MvGjStttBm/piDAhns0bOG9u
-	 wk404ixgdgtbHRNOXLOGF2eWvHk2iPZxHnIyeHvvU0HCzGPGidHICfriqn2ORF3jfCQpM
-	 YiI9MJgqCcWkBNgxY5JzBbAtqMZsWmp0U9o6evwvi4BR6UBc6ZLarQ4YFGHA/zza0oQ==
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Lo7susDkHZqhNKocPtAE2jbpP219t/7kKWEqlrKochA=;
+	b=gWhCupjvlq5cprM6fiJ1naDjILjgXoB5JEN0FIcfFayHzY4C9ufpVWA239RFEObyi8at
+	 Vg1GC7yvJ8MgWrICwcHpL2pBqTMhEP+cmPCW4J0TOYEgsxny0PXML3OuGRAWRJCz4wpuw
+	 OmSNarVU/8hGC4jevQte2vD7UJFOIwhQfhxQ3Cq1Rw2PH8x8ruf38gZWYEzIMinFx+/km
+	 ADMLF1zoYY8IRLHxk8Mew3wjaL4yL80TQSQdtOzO/61MqItex8traquOvrtf34oTt7h02
+	 T0ypvnzIu+uQ9nXFVAnV/6Eurn4Hb3+9iyi98kw5M/h1Q60GDsZW8EsCve2eSaGpQuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ikotaslabs.com;
 	spf=pass smtp.mailfrom=ikotaslabs.com;
-	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=DCdg0SxO;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=edgjX9Se;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D0D606A31F
-	for <linux-mmc@vger.kernel.org>; Tue, 29 Dec 2026 20:31:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7D0D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7542A606A31F
+	for <linux-mmc@vger.kernel.org>; Tue, 29 Dec 2026 20:31:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7542A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=DCdg0SxO
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f156ce1844so3743799b3a.1
-        for <linux-mmc@vger.kernel.org>; Tue, 29 Dec 2026 12:31:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=edgjX9Se
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f712c0186cso38335835ad.3
+        for <linux-mmc@vger.kernel.org>; Tue, 29 Dec 2026 12:31:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ikotaslabs.com; s=google; t=1798576266; x=1799181066; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Wmcff9UKeQaGoYe9Hf+twn2LvmUQfzZx6JKUH7bUTUM=;
-        b=DCdg0SxOn3OkhFfFx3DIBGNKxO19CS95XVetB5FXTL/4vKEJrJS+CVG0cEBt3vJxF9
-         mpc0BljxojH7jWaq8rkbZQWQo7wKdCuWLkQqDO7d87sZrECIX+MGdwz/fiofXsQ11dkG
-         8sRiJSaFCln1VKUlsA3eMdH+01UXjU5+tSaQqk33bC+AdJNSnZR8DzPO1SjPxEabKaCv
-         /PoADamjfkN9nDhGSAzbMxUJXFH/yfLri2bsHsRj0r+TpcF8/27I0+38pbbtL9PpKh1w
-         mv6QU/KHvNI2msv8nexU8HOaM8cDJGeVE85p8cCwceh0yBaFWVJ3QyWE3TS2FdM6xkQZ
-         Ge9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798576266; x=1799181066;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=ikotaslabs.com; s=google; t=1798576268; x=1799181068; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Wmcff9UKeQaGoYe9Hf+twn2LvmUQfzZx6JKUH7bUTUM=;
-        b=qP1+eK8sfwM5qGNu/qnO2ZFIoupOdrOkDhDl6QBcEvBWhSsUmiKDnRpDpnOGu4jitz
-         bdsrV/yd7keuCMuLl5/UZYR3s+PYsz5JWO6nOy2Iyj4vX0++LcqdeZrDpTJlgdWErxgZ
-         4s8fKx4HXrgSwywpU4tq8Y2oB8gPVWfEQe4HATpqAbHhVBA/uHx0TGuHTb9OApmPsBXd
-         T34y/XUQBeNrkNeCyDh3CwXS8CX29NSLWTM0VK3xEgfgeZXfVg8DOTfc4pr90EHjNz5a
-         d3xuYCurDMPhREmZU/lorELbPR3tayj6jNJvf8oKQ40gi0WJt5BNecmarrd8gD55AAVx
-         eqHQ==
-X-Gm-Message-State: AB4q+uHFzCwyGOaf1c4ApAHfB3r2J31JPIyGZXcjl/rwh3HqoV6Goqas
-	GdLxuCPFZIsZcCxwTqwlKyPZUmhMT+Ssw+6mlOLLhn9gCSF0bpVsVX37QGDvoclTp0om
-X-Gm-Gg: AZFdTZfcQfVnQWcMMFVeZ2bYCeUjiUl9aNPsxVGTaK3NJ+4uiwEx3KRhTZ8WOIIVxcv
-	WHXsuTToXvi5A2nAAo4HcAwS/0OEyp1zDObjrRC2HQluXn6mEur9LHLaKc1iJGeKUPJ4Ko/lxkS
-	naWHb+2gnfzrrDyanS6dwDBKoL3wrn4BdrM7Fg4zswQqEJMJiitZNloFzmfm0TGAl1qYT/YB3iY
-	d0j44zwqQZjtR+k+8Y7Kjp5mrwIY7Tsk1feO2R9353IXcEjHnqqbw0GHq62j9D7RMRupQp4PTfd
-	PD2+nVWKIXOYZoBC0SjYNh8ROi1cUVOcbU8SmtE9v0aRH38a+PJuU130fv0x7YbyL2N8s0tZrHg
-	t49bXkYQ/cJFX2wYp8orKWDHAYEOKhd0jg2P7/WXvIqYXrm9Dt6kc+AgFc67Z8uPvE2f23LJIHC
-	3X5p2XFiVaFUEYmfiyjUicaFLGasTLi6ICxgMfz8pT2Cr1OII0tAqBhaI4BL2NuHWjiQE5CFxvg
-	YCho2pteII0MMmrqT5WVk0IsWGljICfvQQlO2p5gpDW3HVfbyMw6sRqcopN0/wpWGyjGvpL4tHs
-	LGBqNkXp3Xy1pYPCcBdpXAwkXqOD3Tq6yNtG3ske8ioz958bi1ohtZ9QKbABsGi5vTr1z/PO21S
-	h6i9Ae5ebFJ7VyfMNqerk1nWcA7lT0Pgm9WUDobuam0Do5jFTzgDZ4x1Q71QcVYJvdtxpOxAgBw
-	E+geHJjB9y9QGnXXBMyYLFlz1ZZFylde1GYw==
-X-Received: by 2002:a05:6a00:99c:b0:8e0:196e:9c98 with SMTP id d2e1a72fcca58-8f274d9d6d5mr19476586b3a.18.1798576266210;
-        Tue, 29 Dec 2026 12:31:06 -0800 (PST)
+        bh=Lo7susDkHZqhNKocPtAE2jbpP219t/7kKWEqlrKochA=;
+        b=edgjX9SeKqRXFsFlZ+GffKgwEpkemSeBk6YSCeugeCL0A0NkmTkLeyGTOQPWiptG9W
+         C+ly85xmfNlHGGenGefEuAVEIdoO34+hqnPyDnQbIPCDY0wn8hzLvy69CcH25KVFjxpn
+         wPddXFcFmnzmOsAOv+fWUPpL4gcQdzFwQgoQmqRj2DohHHUTGtvf+JlFPkMPsibmIm2h
+         Pr8UEtohM0XnpkId0UFxhNH3H8vGJL1D+Noq7yF0Jtrk3c//FPAbqUBGfy5tJmD3c0CR
+         prtF+TGiXaAHRt1iqhFQYoXU05B5MEmkkmSHvpuTKKCDlYZRviPoxAWQI5TUqXrni0dO
+         2EKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798576268; x=1799181068;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lo7susDkHZqhNKocPtAE2jbpP219t/7kKWEqlrKochA=;
+        b=g/KjiyLB1xpNkMOC9ma6tV+kVUhgtIFMsD1p6LQUmZWNZ6BDZKvciy3TH4AOuVoK7v
+         kvt6OBPyoqKQQyw0BcRcs95QR+cK21Jf9aT8dYzcZ9mv/JXcpsB9joXpzpNRSGQJPC2N
+         5sLYU9JLsajZWg928JisbDNFgKz9GJiv2Xhe6gxpcytFaNdyqkyqgnJTv/ozYmSJu4vZ
+         D4OHo55XsGF6TQ9HykBjZgd9H1x6AHvEXPWda7qQy+guwyuFG5rFXhr1qIV4nDvube+g
+         jfjKm8DMEKslgXKGzBTvfOkvWOPADo6wWPNNcW57sK1Pf/vIvCTZxMMD2xz6LhrxmGn/
+         +dVg==
+X-Gm-Message-State: AB4q+uEtM7ASsQrlFJdTVEzGhygpJXiRtXqkeVunFOml69b82LRkQHFA
+	gjgmw/hv5kw+1go8FZiq0wHkcx0BHpwuyBS7pXboywOzlrdBEFHSRL9JihOrb1ZlQNJjgU+CvDJ
+	L5OCtlm9B
+X-Gm-Gg: AZFdTZc/CHABiGNLse8/V2fynPkLm6ESgonfdTnKL78BM1pzrzblPxEzcBoIYXv9Nni
+	bz6FBMJ+6cMB9SS2X9f7wIu290VRUfysdzUjeAu+O8Z/0xk6sNZdd7vNQKA+Wh05p1jNIpAXaGH
+	8aGx436HUF6dLCFjJndOzp5jaHhAjgAOpL+OpBDeO3R9rxypp2I1V+eI2tyV7I6ObujBn1z/Vii
+	ApGDlNRbz5Pw6vHhQ10vpuMGvZd/naZ8ZLuai5JSGFlNrkyvo7F+GvXOzZQLnAd+IqrmqIu3Rg/
+	c1Vu6B46TXFf9uLcRocPqb7QmXsCD/J2vrC2i0rFFIfrSJU+wqt54s/xLDmdC4WSEw17n5vpNBC
+	lFq9VpDv/LT1NcGLqf7EWBPF2jeSiFGXE/MxQH5rUJT4L3q9/czHn8549Abv61rUPnuMR/zBgdf
+	+fef0dePuUGt3TX9b1sG6EM8GPy2wUwkxEdIUC58jGnugmifKxU2CC80PnrVOdaOisYXY6r6oSB
+	C9ksCBXNuUyT5kStxtdCVhQtnBPU60tT8zwxe0s4o48LCeEttV3pEBrtIBt74QfN4Www9Tjf4Kf
+	WsFbB74AeABRBvgOkCY07bx+1ynB0OsHD80ESsSHw2TuREOVtkCkU6EP46jBX9RiyoboN3XDAb/
+	qiC/8OcXI3AjblGwib01RiBCMTZvKAuSEmWpoUlDbuNUAIfR4XlLuCCxq9jJlL118myQ1KOzYHY
+	/hvYESeDrLeiwUIRpr7WtuzclD4/apimoh
+X-Received: by 2002:a17:902:d587:b0:2f7:7126:4ccd with SMTP id d9443c01a7336-2f77230e507mr183286945ad.58.1798576267629;
+        Tue, 29 Dec 2026 12:31:07 -0800 (PST)
 Received: from ikotaslabs.com ([240b:11:99c0:1c00:eabf:b8ff:fe73:98e4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628e3edsm23657239b3a.45.2026.12.29.12.31.04
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628e3edsm23657239b3a.45.2026.12.29.12.31.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 12:31:05 -0800 (PST)
+        Tue, 29 Dec 2026 12:31:07 -0800 (PST)
 From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
 To: Maxim Levitsky <maximlevitsky@gmail.com>,
 	Alex Dubov <oakad@yahoo.com>,
 	Ulf Hansson <ulfh@kernel.org>
 Cc: linux-mmc@vger.kernel.org
-Subject: [PATCH 1/2] memstick: mspro_block: use the media unit size for the request queue
-Date: Wed, 30 Dec 2026 05:30:56 +0900
-Message-ID: <20261229203057.2565239-1-ryosuke@ikotaslabs.com>
+Subject: [PATCH 2/2] memstick: mspro_block: reject partial units in scatterlist entries
+Date: Wed, 30 Dec 2026 05:30:57 +0900
+Message-ID: <20261229203057.2565239-2-ryosuke@ikotaslabs.com>
+In-Reply-To: <20261229203057.2565239-1-ryosuke@ikotaslabs.com>
+References: <20261229203057.2565239-1-ryosuke@ikotaslabs.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -96,27 +101,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-mspro_block_init_card() sets page_size to 512 for attribute reads.
-mspro_block_init_disk() copies that value into the queue limits before
-it reads the actual unit size from the system information attribute.
+Each long data request transfers one media unit using a single
+scatterlist entry. h_mspro_block_transfer_data() divides the entry
+length by the unit size to decide when to advance to the next entry.
 
-For cards with larger units, the block layer can then submit requests
-shorter than one unit. The driver rounds the transfer count down to
-zero when programming the card.
+This discards any trailing bytes. Worse, if the next entry is shorter
+than one unit, the driver still builds a full-sized transfer from it.
+A read can then overwrite memory beyond the entry and a write can read
+past the end.
 
-Validate the unit size before publishing it as the logical block size.
-In particular, the block layer treats zero as a request for its default
-size, but the driver uses the value as a divisor. Keep the segment
-limit in bytes based on the maximum number of 512-byte sectors.
+Check every mapped segment before programming the card. Reject the
+whole request if a segment cannot be split into complete units, so a
+bad layout cannot result in a partially issued write. Checking only
+the total length would miss a unit split across two segments.
 
-Fixes: 9f633ecd4304 ("mspro_block: pass queue_limits to blk_mq_alloc_disk")
+Fixes: baf8532a147d ("memstick: initial commit for Sony MemoryStick support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
 ---
-On x86-64, the queue reported a logical block size of 512 bytes for
-all tested units before this change. With the fix, it matched the
-media unit for sizes from 512 bytes through 32 KiB. The driver
-rejected zero, 256 and 1536 bytes before allocating a disk.
+This depends on patch 1 validating the unit as a nonzero power of
+two before the alignment check.
+
+With patch 1 alone, a request split across two partial units still
+reached the host. With both changes, the driver completed such reads
+and writes with BLK_STS_IOERR before notifying the host. Requests
+with whole units completed normally.
 
 Tested on Linux 7.3.11, 7.4 and ec4bfec84a86 with a synthetic
 Memory Stick host and real blk-mq requests in an x86-64 guest.
@@ -125,34 +134,38 @@ No physical media were tested.
 Codex helped identify the problem, develop and test the fix, and
 draft the patch description. Gemini reviewed the relevant code.
 
- drivers/memstick/core/mspro_block.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/memstick/core/mspro_block.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/memstick/core/mspro_block.c b/drivers/memstick/core/mspro_block.c
-index 7da1ca4c2268..fdd3c27e82e0 100644
+index fdd3c27e82e0..e5787130ba95 100644
 --- a/drivers/memstick/core/mspro_block.c
 +++ b/drivers/memstick/core/mspro_block.c
-@@ -1103,10 +1103,9 @@ static int mspro_block_init_disk(struct memstick_dev *card)
+@@ -621,7 +621,7 @@ static int mspro_block_issue_req(struct memstick_dev *card)
  {
  	struct mspro_block_data *msb = memstick_get_drvdata(card);
- 	struct queue_limits lim = {
--		.logical_block_size	= msb->page_size,
- 		.max_hw_sectors		= MSPRO_BLOCK_MAX_PAGES,
- 		.max_segments		= MSPRO_BLOCK_MAX_SEGS,
--		.max_segment_size	= MSPRO_BLOCK_MAX_PAGES * msb->page_size,
-+		.max_segment_size	= MSPRO_BLOCK_MAX_PAGES * SECTOR_SIZE,
- 	};
- 	struct mspro_devinfo *dev_info = NULL;
- 	struct mspro_sys_info *sys_info = NULL;
-@@ -1131,6 +1130,9 @@ static int mspro_block_init_disk(struct memstick_dev *card)
- 	msb->sectors_per_track = be16_to_cpu(dev_info->sectors_per_track);
+ 	u64 t_off;
+-	unsigned int count;
++	unsigned int count, i;
  
- 	msb->page_size = be16_to_cpu(sys_info->unit_size);
-+	if (blk_validate_block_size(msb->page_size))
-+		return -EINVAL;
-+	lim.logical_block_size = msb->page_size;
+ 	while (true) {
+ 		msb->current_page = 0;
+@@ -643,6 +643,18 @@ static int mspro_block_issue_req(struct memstick_dev *card)
+ 			return -EAGAIN;
+ 		}
  
- 	mutex_lock(&mspro_block_disk_lock);
- 	disk_id = idr_alloc(&mspro_block_disk_idr, card, 0, 256, GFP_KERNEL);
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
++		/* Each long data transfer uses one unit from a single segment. */
++		for (i = 0; i < msb->seg_count; i++) {
++			unsigned int len = msb->req_sg[i].length;
++
++			if (len && IS_ALIGNED(len, msb->page_size))
++				continue;
++
++			blk_mq_end_request(msb->block_req, BLK_STS_IOERR);
++			msb->block_req = NULL;
++			return -EAGAIN;
++		}
++
+ 		t_off = blk_rq_pos(msb->block_req);
+ 		t_off <<= 9;
+ 		count = blk_rq_bytes(msb->block_req);
