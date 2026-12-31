@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739174;
-	b=cKYlyEdWxkPSrc29sdFUhvgvFFWCD4EiAFRBRoHSCLqabn3fzkiW6gwekZiGkk1UlHkH
-	 r0yhpgYycHxKizo9XejZtFlh212TRQ5fEUm6iO02uHt4zceUqUF8HeJ0jsYl+K7sDt/gj
-	 Td6cJCpK55XR1GuW+zTJ3AEL+XSe+ghMIsH78jsYTbDul2UZf+E9xVLzi+gNFGp8Sns9D
-	 5hpSiMXSsDaQXU6mmhcTcqI6APFSCo9bRhpSnm1xTPEwGIElpG6Q/uW0Dcl6fLYT4y+zP
-	 IS21iObgwVeKFXqqO0DjML3/4jID1JVLDCx+E8lQZ8ZZ4kQL43CdMeIuZ3m4QZwQNgQ==
+	t=1798739175;
+	b=sLw3eaI14FB+xxl4P7FgXROizTtdGYhhUlxH6JyZGWCS9AbuoCUYoi5Iu8Rz/zx5KA9/
+	 eYD7ue0+IxtkqM2G0ZpKqwIrt1nS6tri1V2BdxdVLwJrCD/S/jA00KquqrSunc0OjAtF3
+	 FJNWUg1RVjGlTioxR7JONJiswBQ3+rBYSRNXnlNX3NxBmG9xh6M0QJ9nSwssvY+TC3DPJ
+	 oRrPpb2pLZQBwyySS0dfVEmhZ/SK8V1tcsJwIdmAo7ZHU86v43hIQHCI6xS9hqnl0wAOS
+	 bsRVUVrX2asuf+qmAaCoGTuo/Pmylbgrcd3rlpErixltgGS14u+FXH0FQB5xuCnuuJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739175;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Skw9PYgooJuKPP0t/y+4EjJyT00/V5+a3r8lWzuNrbI=;
-	b=FXBhcdpa/PmxZfa2Se1tOnjChSzxwIeGkzesM+iKDEpH6Xi5brjyHC6UKuHywsrKzjOX
-	 taM1b8dYxl/wte1F/RxZP+fgh7WppSt26xe/3od1bwa1PgYcsVX3Sb4WvE2qVht5g6z0i
-	 3ozUCxZPhI1j7Kfc6GvzGXlqWOOiAppv8iFBVPsAG+BpJDXwo/0frT3Qdxh0w09pMWNTI
-	 yw5ebtkr3bfRW/gSzAJY0WV2Rm4KgIE8OCCkrh6Lhj1EOkDzztFV8/I5KxiSuDK45Ylm7
-	 nIgD0VyQ0n0I1sN96/IKUpcWsoYmBKa4Kaz1RgTBg70Nv40iD+zOnr3NPdfXIVFNwYA==
+	bh=pTTVB4M6hzf61wk2Gvrozww/jEIK0mE+dWXX0SKeY4I=;
+	b=FfDVmKugy5I4puyl5ijagfKXpj1e38kDYsfa39nDiunuYRH5hBdZ/WXTDUQ9txzcnldj
+	 eGnNzKDz3nITUd4j5umz6Xvt1l0WjeYvBHXQg+bLntrjpqykewTVXb2cGW5W6FD5kZlT2
+	 EZN5lrRm3Xpza7wauHmy9/MwAgri+3LU2r2urKI+W0vAp2wGt2umBzxA6qMqn/X56JfJ0
+	 aU6xeTEXr9b9LBlw31n56znelQPLLBL0ip0Fx6P5IGpgvfImRHsf8tdz9VQcSEcthDdIJ
+	 HyFF3l/7QU21LbvzX91BO17N9YEs+otSDqm3uDFl8C2Yo/kVBkiZBL/9K2rqUCdJUBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sartura.hr;
 	spf=pass smtp.mailfrom=sartura.hr;
-	dkim=pass header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b="wKuHfe/1";
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=nAW9DdZS;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A71E0606A68C
-	for <linux-mmc@vger.kernel.org>; Thu, 31 Dec 2026 17:46:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A71E0606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B29C3606A31F
+	for <linux-mmc@vger.kernel.org>; Thu, 31 Dec 2026 17:46:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B29C3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sartura.hr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sartura.hr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=wKuHfe/1
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so58367685e9.0
-        for <linux-mmc@vger.kernel.org>; Thu, 31 Dec 2026 09:46:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=nAW9DdZS
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so65662765e9.3
+        for <linux-mmc@vger.kernel.org>; Thu, 31 Dec 2026 09:46:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sartura.hr; s=sartura; t=1798739172; x=1799343972; darn=vger.kernel.org;
+        d=sartura.hr; s=sartura; t=1798739173; x=1799343973; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Skw9PYgooJuKPP0t/y+4EjJyT00/V5+a3r8lWzuNrbI=;
-        b=wKuHfe/1h1LbMqTFfIZbOlWPWivv7J4zv6dhBjVmipUJFNmeBvihHcMH+3n6HLD311
-         UjJ3uNgyZI7anc2OwsbE9kYy8IhWyNP9xXmRPADZ4oqNQtRKqikb8RIwy/lJnfZ+pWfG
-         qqiS1WA06ZoEARgnSyZJ0JIYOMcvjWh33uZizTNKE1hkml5IShkao3/SL4C+47c2UID4
-         sI0YrP/VndbqeH06paSNyG9HHsd1MZn1SqD5AQL9wlOqNGmLoWw1tXEP52GQUnLdV2bm
-         CD65Rc38yiLQKdqeB8jEskk/nFVxV+xGN4IPm7sSaRjPS9+bJ646O+iMHi82cGFeBmg4
-         sSpQ==
+        bh=pTTVB4M6hzf61wk2Gvrozww/jEIK0mE+dWXX0SKeY4I=;
+        b=nAW9DdZSNjeTq6hWcpz15rBdpD/wOuCTwfxuyz4tv61nezimIG6Q9vKPLMPDBXDH46
+         Sd2NBgtMDwZkfbNRnefDZo+uTrzPTqpT80+M2sGcDiUZKtbIGJL6V4YziX8K2GQ40ZB0
+         nQQ/U3i5IVc38zFUiRCEsFLLMDjBGBpl0h9r9rJDFpTrjuKD1sJJCqPqWETniTFOo9ln
+         Kh3mHlre9kQp6+CXc9rD6CD3ZlmD55tF+ryE3u+5sGEf+QX1fonzVT/6WQPOglAtFlyo
+         bvtFmURfunaKr/Si0qhrGmKwlP8OUWEsQ2EerNoiD4ChKczx3pF/kZO0ui7zyBijFmq0
+         VsOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798739172; x=1799343972;
+        d=1e100.net; s=20260707; t=1798739173; x=1799343973;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Skw9PYgooJuKPP0t/y+4EjJyT00/V5+a3r8lWzuNrbI=;
-        b=wP+b8zPyiiDUlu7UhudohSeBuwCJfJpWOca3MPPLCJ0tSiemExZsZo9yclWmb7TGTS
-         naaUyAmwvic53bO3DBzBe/WAXjlWZgzA3FNb2s5R3tLQbqUN0eByca92OUAciCz1SPDw
-         hRttEUmIBrP718tvDqNu0jRlxp+5+QCAZ3b7FLdY52RWzYwNh+toPSMt5+Tj9GL/Djcy
-         gDe5l/NpPxIQzUVEsKX9HxU4X/daul7leYLjl/GxywU0llMm/DzE0NuT95NCqS58ZfVq
-         eI04RowwsAzMFqwucU6dyLLCj1NT26DvHUU5PxF9OFdbDGITy5XyPSMwlFFLIAkpLFGW
-         2/6Q==
-X-Forwarded-Encrypted: i=1; AL+hErFd/ShmXz2ZAOzPnNN0XwRl22CoeDDsOh9850ku8yVVMLg8AOG+DFLrSOsBxWoWBEPiTYqb0u1uXu8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGjOl6hp0yZsPQ0vLy1mysQi700AzFgFSxPhWVzY5QjveenSSW
-	aF7fWdM/bb26Hxq9pKoravOaDe8Au7fuzodrIalGVy6FSCuykkMn1EPSPfj0nSdhneY=
-X-Gm-Gg: AZFdTZcn4ltwnT1wcp+cQg4t8iO9B6mE/vTnZ8eDyIitXCFtl36mb5Fte90kC8+gK50
-	t6InQ8NOJGrtfLvKn+628H2j0hu4LHBW8UES4HueEcUsBVxwzJfEWojkyUFLkHPg85bcu7qN5+b
-	GTEQxit8tA99fpZaGvrBbJKsv/t/jESve0K55UdTZqginGfZK8nbbF71P47TGnn8YC3+Os68sGF
-	R/6aBQylgpi0MTc4haJibBHlMOqkJPbkpG9JCeQ7ZiR0umWvtkpJ5kctaXi59W7c5MBL+XIF2LT
-	F/WV0Wj95HcQYs19XhbOAAFWRyuzeXQD4rqNj/PX/ZISrOSmNKEsCkVMX4ro3Z9dSKu8YkIWHuU
-	75e2gzHZYh85uMPTId+Rmxym9HBzMzdoCf7dKQPril8MnAUpvAKfqSDWHL1rxEKeULs5mV2ZbWu
-	Yt4LS364UQuU4f7jq3Si8AoOGQlny9U4zBVkE2foZl8+ERpWCtbtJ86cqPJkYe94T5XJ/PTBAv/
-	5eLZ4Fk5YkhSQWZUVWmMddqGEZjXNJnCdgQVIaS+pvsltwHqwocXtxGz28/ZTvzxk59ztq5YuqB
-	P27whyK9Fh/GxHYJpDLPc2R3n04ULqKTI0AJ5H5Fcl0dzU2x/Dd6HXl4gARRs++4ZlE5tF+x5/H
-	7wo7jtTguSepqxHAGI1fEkZiKqm713xf3MW2FQL142CML9XV/9BKI4Aa7NrGzIlD7f0/E5oyxNy
-	QPit8mdu8MBw1QabrRRXk4nKu6NmQV+o4Sbyqh1K1oaPui
-X-Received: by 2002:a05:600c:a08b:b0:4bc:9068:fc5a with SMTP id 5b1f17b1804b1-4bdcf8d692bmr441573805e9.19.1798739172230;
-        Thu, 31 Dec 2026 09:46:12 -0800 (PST)
+        bh=pTTVB4M6hzf61wk2Gvrozww/jEIK0mE+dWXX0SKeY4I=;
+        b=10vYKECCgj9+z7q4BT7FGlM9vwYIWqO1zP8pgfZfvBk3u0xrPl0cBYSqRP0lRIk2Qe
+         ba5pLxGmZWftIQC4nUR7PO2OV8yW3dyOXbADSxnqctodVTWQzwNgqcpyhkaCp8vAZ0Yd
+         KrjXJQkLOGqktYOBz0jAnMc9dG8TurrkqXwGngH1XNFAQv3+GJUWWnjCglXA1QwaGhyP
+         /2aqGAcV3v72+SCSLgbLdpIlvImVDrtEBec+7p5TVk5NQ/Sp+BkWG1COgy9HLVzdX2EY
+         uypi4ftp9TVQ6vE4IoUeU2KAMUyGkZkqnZSIU/riJ3tnNIt1Y82QvKcKZY0W+ownXWUQ
+         tuAQ==
+X-Forwarded-Encrypted: i=1; AL+hErGy2sv15QF9QNXTh9ioVw/CNteCg9vA20gH1+S0sm8Kow9Y624lsuz6KyCw43dYq5AaH5CqkJfl4Mg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvFgW82w2QGzj9PN/uf4y2JAWDXIOw+njgXoiCi7RS/5GLt/PV
+	cCbL6uBYJLW8T2jZBbpzk0M1YYgVqXb6n1aZ8Dm6dH/L/l8W0raAZqieBWO6dRtzE90=
+X-Gm-Gg: AZFdTZe9qWL+LhpRP2pv7vgrlNVkXWrx8opHBL1cmG2TE5pz+a/lcedIq2gyK0WaQL0
+	cq4SzRlDx4MQA/p+DKj0Mkydl9qwu5cm9mhwd4+xgBBzXbULv8qgeu2R6ONYHL+uYQgpXCjHbpa
+	8zdlhvTSBc6jDLOdjRIO/exeRNCBQgD5R/iebcnJoZ00Z7T05SKKYAautIeAhzOWY5SBTAxIrdA
+	FeBCpRxv+kaXLig4wai7BBF2Fstl0CFGvGhg5kLjthht50FTK4ZcnPOrji2hMvSeBMm2MUZlHoa
+	dd95rRJkO7foVBM+Mw2JtOqkp5OQfr6ycMO3hSC0C/nsN3uK0zN76nHc36j4pb0B74HQ7U+aqGw
+	nmck45kRJ4+cjZT4z2dF0GA0eCudvW2dnW75/yn0xgWV+DJF9rw27DPY6fGsmWmlYFG1JFuGsdd
+	FJ33PcyiAtoWRby3dMpYECxe6o28Hx51L0Z0fd6zaEcxWaaDZ6igEpdFBbTbhptqb2z3VJ5Pyc0
+	Qk+IrbrYWu48ebVzD20NXc0OwRqqiOd7+sliEmwsynFYtXQejX7BXQV09eyIkXgkAYrXM+yysT2
+	KBZ0J4+VJZFrCzf6u+94PbgW34F9cp4sUb08wf9A8dnyQ2yF1xtTVJLY0B8K4mYFTupDXGJHWZZ
+	YTpXqDCunRboU6h10Tn7rZ7BnR+s8VZ4MZfwZfCXTSLkt8LsvOGbpxc4ajzaMxSS5NysSxevgga
+	GpPNgH5yEi/haPCChAADNlaNFdb9PDYlRy5zUZljgMiltG
+X-Received: by 2002:a05:600c:638f:b0:4bd:cbc9:5205 with SMTP id 5b1f17b1804b1-4bdcf8bea62mr460423315e9.32.1798739173252;
+        Thu, 31 Dec 2026 09:46:13 -0800 (PST)
 Received: from threadripper-fedora-workstation (d-zg2-125.globalnet.hr. [213.149.37.125])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm954853875e9.5.2026.12.31.09.46.11
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm954853875e9.5.2026.12.31.09.46.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 09:46:11 -0800 (PST)
+        Thu, 31 Dec 2026 09:46:12 -0800 (PST)
 From: Robert Marko <robert.marko@sartura.hr>
 To: ulfh@kernel.org,
 	robh@kernel.org,
@@ -96,9 +96,9 @@ To: ulfh@kernel.org,
 	linux-arm-kernel@lists.infradead.org
 Cc: luka.perkov@sartura.hr,
 	Robert Marko <robert.marko@sartura.hr>
-Subject: [PATCH v3 3/5] mmc: sdhci-of-at91: add LAN969x support
-Date: Thu, 31 Dec 2026 18:45:08 +0100
-Message-ID: <20261231174601.1011498-4-robert.marko@sartura.hr>
+Subject: [PATCH v3 4/5] arm64: dts: microchip: lan969x: add SDMMC nodes
+Date: Thu, 31 Dec 2026 18:45:09 +0100
+Message-ID: <20261231174601.1011498-5-robert.marko@sartura.hr>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261231174601.1011498-1-robert.marko@sartura.hr>
 References: <20261231174601.1011498-1-robert.marko@sartura.hr>
@@ -113,59 +113,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-LAN969x uses the same internally generated base clock layout as SAM9X60,
-but its SDMMC controller stops responding when runtime PM gates its clocks.
-Software resets then fail to complete and the internal SDHCI clock never
-stabilises, causing subsequent I/O requests to time out.
+Add nodes for both SDMMC controllers. Connect their bus interface clock to
+the fabric clock and their core clock to the corresponding generated clock.
 
-This behaviour is similar to the "GCLK cannot be stopped" erratum
-documented for SAMA7G5 in Microchip DS80001016.
+Configure SDMMC0 with a 100 MHz generated clock for 50 MHz eMMC DDR
+operation. Configure SDMMC1 with an exact 50 MHz generated clock so the
+integer base clock encoded in the SDHCI capabilities remains accurate and
+the identification clock does not exceed 400 kHz.
 
-Add LAN969x-specific SoC data using the SAM9X60 clock layout and keep
-its clocks enabled across runtime suspend.
+Keep both nodes ordered by unit address.
 
 Signed-off-by: Robert Marko <robert.marko@sartura.hr>
+Reviewed-by: Aubin Constans <aubin.constans@microchip.com>
+Reviewed-by: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 ---
 Changes in v3:
-* Set pm_runtime_disable_clks to false instead of setting keep_clks_on
-  to true.
-* Explain why LAN969x must keep its clocks running during runtime suspend
-  and reference the similar SAMA7G5 erratum (DS80001016).
+* Drop the SAM9X60 fallback from both SDMMC nodes.
+* Write both SDMMC register sizes as 0x300 instead of 0x00000300.
+* Add Reviewed-by tags from Aubin Constans and Claudiu Beznea.
 
 Changes in v2:
-* Add LAN969x match data to keep the SDMMC clocks enabled during runtime
-  suspend.
+* Use the fabric clock for the SDMMC bus interface clock.
+* Configure SDMMC1 with an exact 50 MHz generated clock.
+* Move the SDMMC1 node to preserve unit-address ordering.
+* Explain the selected clock rates in the commit description.
 
- drivers/mmc/host/sdhci-of-at91.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ arch/arm64/boot/dts/microchip/lan9691.dtsi | 22 +++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/drivers/mmc/host/sdhci-of-at91.c b/drivers/mmc/host/sdhci-of-at91.c
-index c0e73deed3d96..f7cb10edc616e 100644
---- a/drivers/mmc/host/sdhci-of-at91.c
-+++ b/drivers/mmc/host/sdhci-of-at91.c
-@@ -160,9 +160,22 @@ static const struct sdhci_at91_soc_data soc_data_sam9x60 = {
- 	.pm_runtime_disable_clks = true,
- };
+diff --git a/arch/arm64/boot/dts/microchip/lan9691.dtsi b/arch/arm64/boot/dts/microchip/lan9691.dtsi
+index f28db9c6b380a..1e6daa415c136 100644
+--- a/arch/arm64/boot/dts/microchip/lan9691.dtsi
++++ b/arch/arm64/boot/dts/microchip/lan9691.dtsi
+@@ -414,6 +414,17 @@ qspi0: spi@e0804000 {
+ 			status = "disabled";
+ 		};
  
-+static const struct sdhci_at91_soc_data soc_data_lan969x = {
-+	.pdata = &sdhci_sama5d2_pdata,
-+	.baseclk_is_generated_internally = true,
-+	/*
-+	 * Gating the clocks can prevent subsequent software resets,
-+	 * similar to the SAMA7G5 "GCLK cannot be stopped" erratum
-+	 * (DS80001016).
-+	 */
-+	.pm_runtime_disable_clks = false,
-+	.divider_for_baseclk = 2,
-+};
++		sdmmc0: mmc@e0830000 {
++			compatible = "microchip,lan9691-sdhci";
++			reg = <0xe0830000 0x300>;
++			interrupts = <GIC_SPI 64 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&fabric_clk>, <&clks GCK_ID_SDMMC0>;
++			clock-names = "hclock", "multclk";
++			assigned-clocks = <&clks GCK_ID_SDMMC0>;
++			assigned-clock-rates = <100000000>;
++			status = "disabled";
++		};
 +
- static const struct of_device_id sdhci_at91_dt_match[] = {
- 	{ .compatible = "atmel,sama5d2-sdhci", .data = &soc_data_sama5d2 },
- 	{ .compatible = "microchip,sam9x60-sdhci", .data = &soc_data_sam9x60 },
-+	{ .compatible = "microchip,lan9691-sdhci", .data = &soc_data_lan969x },
- 	{}
- };
- MODULE_DEVICE_TABLE(of, sdhci_at91_dt_match);
+ 		qspi2: spi@e0834000 {
+ 			compatible = "microchip,lan9691-qspi";
+ 			reg = <0xe0834000 0x00000100>,
+@@ -429,6 +440,17 @@ qspi2: spi@e0834000 {
+ 			status = "disabled";
+ 		};
+ 
++		sdmmc1: mmc@e0838000 {
++			compatible = "microchip,lan9691-sdhci";
++			reg = <0xe0838000 0x300>;
++			interrupts = <GIC_SPI 50 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&fabric_clk>, <&clks GCK_ID_SDMMC1>;
++			clock-names = "hclock", "multclk";
++			assigned-clocks = <&clks GCK_ID_SDMMC1>;
++			assigned-clock-rates = <50000000>;
++			status = "disabled";
++		};
++
+ 		reset: reset-controller@e201000c {
+ 			compatible = "microchip,lan9691-switch-reset",
+ 				     "microchip,lan966x-switch-reset";
 -- 
 2.98.0
 
