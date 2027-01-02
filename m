@@ -1,59 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798880431;
-	b=X4DrjxvgyQKHpufYO0C4M5THYJRe37OxD4vXyDzoCP49kbQNulPEJKVOOjRsgGhPZMmE
-	 3XpapEaXM78l3Ad/PFPlqzWq2agyCO4sUxwxOlFJRwq9Yfy36Ryyowb9/xCMeA+Z0y6Kp
-	 YtAc4Wx2ysquAaMF4YA46gJQkCUXbTWR2ifbYWdbg9Y5fY7prv6F+FFIUq/B/PIOUVrWC
-	 q/+PSbw/r5BmCHhpXfLsWa+3F5kesZdccQSrRzFncVUmFyRHCco4p/PCQYhm2fucMavTQ
-	 q3MtAK02JbwDWjlQdDxwz6LL/tWdV4YILJfaySW/ZHKjpq1g23BZVFyRX9vxteiR0cw==
+	t=1798884843;
+	b=V9PpukoDIIK9QOtRHJxK7FO2asWDlTkij1EhxTBqilF48fzwswECQlRsp4MadXeboV8H
+	 apcd2wo0lMF0h5CrxPdn/SCTe7WnSMhPHBlwLdNbMEYuDvWgbZFRRspMHF6nxx5T1Gwku
+	 +AXkoylgtS06L4k4qJ+dPDo3lOIh8ucu9LBQgILYGB72zEJs9cPsQK9zVKbJgZakOHG+0
+	 6Pb65jKPnAAswZxWz1sS6BGHRhkbXaZikoPaLnQHfJVBX4AuYq2uFX3JFLPtPGdgUILNr
+	 2OKV6VGsj25nUWpqEuxCz3Up5R9Mqv+z/zoDQwMVE8HzX5ioR3zBOYRzoQ3fY818KKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798880431;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Uvet4GcYfMGsxYXUjU52ufMg9D7pmzCdMfP8cW/b2Bg=;
-	b=n4+To70eaJbuCZqq7reYNARsRfgN6hCO8/3KqNjCqwUGrrCWen3K8eJmyhPt2iPoVklh
-	 vEAk3RhJbDqeU1iDueMiZgGVplM5IYZjx4kIQokWCovrvi93KQtTMZa8hlKLUHHwAbrah
-	 77ckTZ86nRnk2mFhFbjH7ABhUVLAPNuX/1F0BEh2WO+ycmH53ek2/+V6r3ObjM2pxXH5q
-	 exTEkKUxn4+auxV7Vnv5SEG58omDNubYhwMqRu7IfsY6IWC8rLLl7HFqpcMP2d0yYJ+uq
-	 +K4H+j21MnLLEwYXy+BJcK4+pXZP370CxUwVJFCnks0EkGm2oFbGO9eQPbvU5P7fo9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798884843;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=OqBWkf/Er0Tt0Tt1uUv3WD8aXRcS6+0vq4kLr7f7kAg=;
+	b=DbN3q/2wrbvmyindSw01L8kt0t2poEHCIu2GvlAY7+XpQWceJqTmeI8mIam+bYesTpwv
+	 XuycwLi4fhl1sei3Gk53L34EOjMdKYeLXjO2XCjeAu/uowCUT8oQUQlsFTb3heTenXIsu
+	 6FMxayM8UIc/4gi/7yF9l3w23/WN/IR3QVdq9bGK86UtRa79JtGMwTDM7WIMQhOTOjioF
+	 O9qOcAqwRaRdGd2YgrxcLnrXC/to0WfF0kKUSSrsF9+Dm8zFAD8wpxkTdXFVEUPASAMFs
+	 NZCOcv5pTlN/kbduIU8oG3kaakv3+xnF7clK2bo/vXrAEiU6l78qEfF994l/BwQkylQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOemDD0A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hjFAJk94;
+	arc=none smtp.remote-ip=203.205.221.252
+Received: from out203-205-221-252.mail.qq.com (out203-205-221-252.mail.qq.com [203.205.221.252])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D00606A684;
-	Sat,  2 Jan 2027 09:00:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97DE0606A31F;
+	Sat,  2 Jan 2027 10:14:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97DE0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOemDD0A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 306151F000C4;
-	Sat,  2 Jan 2027 09:00:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798880431;
-	bh=Uvet4GcYfMGsxYXUjU52ufMg9D7pmzCdMfP8cW/b2Bg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZOemDD0AL3+V9i0pjnAP87c2QfYrsWVtRf26fOuqnvOK9zxWEHYIIZLllMBii9Mcv
-	 bp/dPrD9+z66aIHV2rO6Lu1Nr5BMyxoI5e3TOMNwjg8ClvIVwoaQHY3ypIpiVdlXIg
-	 dHVO8g5nFPqjSxAkOjToOg1wV7lN0USxV79WRA0ZBGrDMJhOkXkjYw2gmKOGoua5lt
-	 xECruKn7l1fH/nujLQkBtw6SBMqPIKQXjzYPTjFTHXdrBBI/WMBb0z1MOPqeHGDvE/
-	 +dbsgwT/hhtNNJh9j/HwULtCwWYiMuCctLABfZt+Nqyr8D49mOQXaIU8WTuFTOYTOU
-	 pDVujTXoV0qqA==
-Date: Sat, 2 Jan 2027 10:00:26 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Monish Chunara <monish.chunara@oss.qualcomm.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	linux-mmc@vger.kernel.org, devicetree@vger.kernel.org, 
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Sachin Gupta <quic_sachgupt@quicinc.com>, 
-	Ram Prakash Gupta <quic_rampraka@quicinc.com>
-Subject: Re: [PATCH v8 1/4] dt-bindings: mmc: Add dll-presets values for
- HS400 and HS200 modes
-Message-ID: <20270102-sassy-vengeful-cicada-cc6c37@quoll>
-References: <20261231-sdhci_dll_presets-v8-0-e74ed06bbc97@oss.qualcomm.com>
- <20261231-sdhci_dll_presets-v8-1-e74ed06bbc97@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hjFAJk94
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798884832; bh=OqBWkf/Er0Tt0Tt1uUv3WD8aXRcS6+0vq4kLr7f7kAg=;
+	h=From:To:Cc:Subject:Date;
+	b=hjFAJk94lURsSEXnIivdkU9e3Q2Gy7qiHjpnZkd+Ju5uqvqCeJz+S7g6xwKxviX64
+	 gfwlsA17OL0nGL5aun0QkKVukkM3O5TfJj1mpXFNp+9aQzuqI8VjuVKJdwC/VgK0yk
+	 60Xc5b4VJkAcl4TmsWErgU5uGgHGbQIvAaROZ1VQ=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 36DBA057; Sat, 02 Jan 2027 18:13:45 +0800
+X-QQ-mid: xmsmtpt1798884825tzj8cio16
+Message-ID: <tencent_B967DC0D74D72B1C8598E1B1D0725BF84E09@qq.com>
+X-QQ-XMAILINFO: NnYhxYSyuBnLmyMCnm3AfQbTDMAGRVnilrKvEe+TLBwvifDUjEgaUzoSxkeme/
+	 T9VglOCUH9Ru7EjHh13/DVEy5H34rtDmIHe7UEcf2UccH66sWM9Tqq2PDZwQW/f32BvWCM2a2/7t
+	 Z2lbOOBKRZn5hPla13TiNT9tkzjwXrO/AsUrOziuStuuL1qsIGjeKQ+wnQBjCFqPexFqDlisUD+6
+	 JLhsVkFGntBbnZHwCGojUgufS2hNfVSSEQVPCmu/8tJ42ENtMKvcbaL6gAi5ZhSdndsfLRUfTUlH
+	 lXhBX7fQvL2RYfWdrKbQw9afzVy3iz4+2ZLiITaGZNXrdFcnVNjAPm2rpwW0n4raakdMSzhA7Km5
+	 DjJ9QT6Qi3+gGene8TqHgt/Su8+Obr2s5U1kqiFAjYFncTTnYMRFV/qjLVCVVKq4ylvgb+eOdsl9
+	 qYl9FLZthP8L2sNSE707zZ7Sa70usnnmf2LiehEop/g443TnnSTkY0Pu3Ex1ZAx9g3bWt+s4eT+M
+	 K96alzI9ypzqhlfld1kK/AhGZjiDK3v1hAdIRrOoksA4xebcpPCqt4KKTstLiHJqTueyqFfiYhtr
+	 5eRv21ASB1IPOfad8XlgSkk1mmQgJeOwl1ueumg0NwRnOBEX/GjYjh+lKiQod1wmjpaDQM8miWtq
+	 hB1D9IkF6eI0TvFtwEZN0nSmYiWvSRib/EmSC2ueJz2EcrF1OnMxPVSjho7/AYR/97C01oz6Cg14
+	 KvulLcLTJoJiB2VF/sggvRuOB2+U6S8UwDfn9TjwB1X22WEIxnQrtwjnxQ0O0LVRZSTj0EenTHvG
+	 XT3tPBPsJI3TXlwAciyxta/9ybKcXBEJL2ogj42EM2kJYsCpoxgO5OOTZ30uWfvrInSQg7toRNgT
+	 vxZF5wINtUsKKVKljgxYQvQg1kwxq7ztc44fQ9oyTnmPQRkwdJbeamRKdlfoW++9ST+gqOXsYv8Y
+	 Vk01HIdCUq0q9ExhVYHAHcytncs2EdcBPRhHp9Fq8Xsi/nWLaoIhXEZAnXkkpQupCdeuHPBb5Lzn
+	 81q9E9EbIbsw7qO8IxBuDTTPDK/+/Hs5/1pdP4Pk1SXIdJdLGtYaSq7FwKKDLlVwozxDujsA==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-USESPAMBG: true
+From: Jingyi Sun <1045704958@qq.com>
+To: Chaotian Jing <chaotian.jing@mediatek.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Thorsten Blum <thorsten.blum@toblux.com>,
+	linux-mmc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>
+Subject: [PATCH] mmc: mtk-sd: use min_t(u64, ...) when setting timeouts
+Date: Sat,  2 Jan 2027 18:13:25 +0800
+X-OQ-MSGID: <20270102101325.31189-1-1045704958@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -63,30 +85,51 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261231-sdhci_dll_presets-v8-1-e74ed06bbc97@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 06:05:08PM +0530, Monish Chunara wrote:
-> Document the 'dll-presets' property for MMC device tree bindings.
-> The 'dll-presets' property defines the DLL configurations for HS400
-> and HS200 modes.
-> 
-> QC SoCs can have 0 to 4 SDHCI instances, and each one may need
+msdc_timeout_cal() returns a u64 timeout value. Commit e634d9873bb1
+("mmc: mtk-sd: Improve data type in msdc_timeout_cal()") replaced the
+64-bit comparisons `(u32)(timeout > 255 ? 255 : timeout)` and
+`(u32)(timeout > 8191 ? 8191 : timeout)` with `min_t(u32, timeout, 255)`
+and `min_t(u32, timeout, 8191)`.
 
-Qualcomm?
+Because min_t(u32, ...) casts both operands to u32 before comparing, any
+u64 timeout exceeding U32_MAX has its upper 32 bits silently truncated
+prior to clamping, which can wrap a large timeout into a small value (or
+zero) instead of saturating at 255 or 8191.
 
-> different tuning.
+Use min_t(u64, ...) so the comparison is performed in 64-bit width before
+passing the bounded value to sdr_set_field().
 
-As v7 has shown, not really true.
+Fixes: e634d9873bb1 ("mmc: mtk-sd: Improve data type in msdc_timeout_cal()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
+---
+ drivers/mmc/host/mtk-sd.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Sorry, but review from v7 stays - I see no need for this property. I
-gave you already easy way to prove that is needed, so you had plenty of
-time to do that. No point in sending the same, you will just get
-annoyed:
-
-NAK
-
-Best regards,
-Krzysztof
+diff --git a/drivers/mmc/host/mtk-sd.c b/drivers/mmc/host/mtk-sd.c
+index c9c636755388..a8eece861ff0 100644
+--- a/drivers/mmc/host/mtk-sd.c
++++ b/drivers/mmc/host/mtk-sd.c
+@@ -930,7 +930,7 @@ static void msdc_set_timeout(struct msdc_host *host, u64 ns, u64 clks)
+ 
+ 	timeout = msdc_timeout_cal(host, ns, clks);
+ 	sdr_set_field(host->base + SDC_CFG, SDC_CFG_DTOC,
+-		      min_t(u32, timeout, 255));
++		      min_t(u64, timeout, 255));
+ }
+ 
+ static void msdc_set_busy_timeout(struct msdc_host *host, u64 ns, u64 clks)
+@@ -939,7 +939,7 @@ static void msdc_set_busy_timeout(struct msdc_host *host, u64 ns, u64 clks)
+ 
+ 	timeout = msdc_timeout_cal(host, ns, clks);
+ 	sdr_set_field(host->base + SDC_CFG, SDC_CFG_WRDTOC,
+-		      min_t(u32, timeout, 8191));
++		      min_t(u64, timeout, 8191));
+ }
+ 
+ static void msdc_gate_clock(struct msdc_host *host)
+-- 
+2.43.0
 
