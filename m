@@ -1,60 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798842754;
-	b=KlEwqWyPPWoH/gJ0PLsm/Mhcd6LxyMeXS3ZhB1DV5fGEbxbD+EhZRuigN86aNHAgHFEP
-	 Prt45QjKz5NzvMazL3/Qg/T8wrppeniQy3lk4MM59mFqpthoNw8YLuwyECQc5ylkuqqxR
-	 eFnEqsqNm+jm+KUUlPA3wQu13tYkvdYEj7NvXQbXyZJe+JNK9FEuCmQ7tFJCKc4LLlhrV
-	 2xb/iHEgM/9KNXuYEkvIS41EsPr47ONtzqtSclV04NrJ7QBDQ6MfY2Mm7x56+7Lle/iML
-	 yJgJ6zG6tswpOyjWrPFG9mM5bQBsisfYIZ51xWODFwn/OG7ka0j+Z5kJDNUa1giyM3A==
+	t=1798851237;
+	b=CISbgGY7M6iYJr1Nuvj0vI1+s23ayWNkOMtkbijMd9/EgmBgd1hBdWMQ+k03EYsYcRTw
+	 DgE+GC7hPjw2bfUuMGy3QZuTq9C32rWheljs3z662DCv0eeBy8hTSUQZOep245+d3pe5R
+	 j5G37M5W1tUgg+KCvbaesw+Ov30RJYJhTD9teulN/Ne9f1j1VWyH4wolQ+ss72YP5Qeo7
+	 PQBrBmld4R6IaQp7hymUV7ZJJCSQobgeYAMycMn7jTmy9O/HVzRSS8I//COV174Daibtg
+	 5ikD+FPTrj0yfpmAKKVcUgxyUAgf+D0Ivoh43PxFVv4EuCnhBWF9yp8RMucilpHwksA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798842754;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TvbMq228nsepVQ+LyspucCbmyb924LiNlr3UvjPY47I=;
-	b=t6sECv6H830ozQcVegA0N6gSvg/m0MdHbWQ/knFkk9vvJT3LcYGQp0KlGjQXe7quVK2G
-	 7vsQrK3hHYiCwZ1jTW29tVQjUEWQuZ53WkqTWNL8r1u1Mvemx3Sz2dNlmFQmBWjRZANLG
-	 s4S+3LWJnu+p+HpZlpiMy7pVHHMtenxrQAAT09Cb8ve+DP6gtaHVHM92qK6brsrzYI5jU
-	 M+LyU9ly29voZ66uf68p4Gqk8C8ClXNMm5GhPD4Sns6VeH3fQbXTxq7Lcc6AExMt3u59Z
-	 TnOUNzatDX0/+YDg9eqfA1ugbYs6dePkUX3ncpr1kUslgFTvit52yQpP2Pcoby7TZog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798851237;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=8DOE1YUo9NqAVvVyeirHBbPaDcB8jKdyvDdRELbS7jM=;
+	b=g8x84B8smddOX6qNkRNHgKw/KundWFhw6gRn3ALp3BEH8d9b0/f1Ap20kzbh9YC+Bq08
+	 yzYlF/m1SgVyCLIonqKhPd6tFZibGZ2HdoebU84R330QWIyNqjq+vdES29zwcJyldxLHk
+	 O95/xRhDCxzVGxvCo5YEEe09VttiDsSH6WOvf/LWRJKG9L9y9BRar8EzH7Q+iWyUv4D/J
+	 V9DpYJi11C/XVRtXFIwpNiuHWAQ8e8hAHyzG6VDQLgK33AkZWTs3zj36Pf/72fwUebScL
+	 xfuWNKReIi2YSBwPZb5GxpK/D5kwrsjugtOJiyHqz23m6krOXhnriDbc0MFSbFv1uvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zhwt620z;
-	arc=none smtp.remote-ip=109.224.244.17
-Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=KKGetuvq;
+	arc=none smtp.remote-ip=103.209.128.229
+Received: from mail-m128229.netease.com (mail-m128229.netease.com [103.209.128.229])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C379606A31F;
-	Fri,  1 Jan 2027 22:32:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C379606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 156D4606A685
+	for <linux-mmc@vger.kernel.org>; Sat,  2 Jan 2027 00:53:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 156D4606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zhwt620z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798842752; x=1799101952;
-	bh=TvbMq228nsepVQ+LyspucCbmyb924LiNlr3UvjPY47I=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=zhwt620zBPOEuYnjz9LVGf4sjnW7TTn7DIbIMg/LbzGEMDyIZ4xKZ1ZIG/0Kyy4uc
-	 jJngMrM4LPrrmXwiYtk3ZEgefAE6VqgZFMPFJ8rNeheMK7bXyDHXVyvQOVGUkIUTp5
-	 vT4dwdqBFupWANIpkNtZgVng2+JbR3/okLHPn221+G2bicxWgz09Qxp1Zkjf88c1V2
-	 0khgxiSDi49gYL5O4TAjWTw0cZ8FkqgrG3koX7agQJnVp86R+bITPeLc4v3Q30in8+
-	 ESP9v1ILcmXF9kOZ2aSlUG7UXLrjnNZg/23V/KebFEdP0hdERR5BJcCUVL+wVgC0Xy
-	 /KjfXCejeh/NQ==
-Date: Fri, 01 Jan 2027 22:32:27 +0000
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Chaotian Jing <chaotian.jing@mediatek.com>, Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Wenbin Mei <wenbin.mei@mediatek.com>, Pin-yen Lin <treapking@chromium.org>, linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH] mmc: mtk-sd: Do not warn about expected timeouts of card detection
-Message-ID: <eoW4kTsQorZJNs0RBWid6WygadNhHS9-KoSiyf8qGs14XTt3-Y11hZ-AjI9FHlENdQe_eHcU1gk-m2nPXnL16v8gLdarCnALw2coAL4JuQc=@protonmail.com>
-In-Reply-To: <20270101222334.160331-1-pmenzel@molgen.mpg.de>
-References: <20270101222334.160331-1-pmenzel@molgen.mpg.de>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 5a4c4be9240f4c38b401ecaf3e4deda0bcfbeaae
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=KKGetuvq
+Received: from localhost.localdomain (unknown [61.154.14.87])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72fac5fb0;
+	Sat, 2 Jan 2027 08:53:45 +0800 (GMT+08:00)
+From: Shawn Lin <shawn.lin@rock-chips.com>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: linux-mmc <linux-mmc@vger.kernel.org>,
+	Jaehoon Chung <jh80.chung@samsung.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	kernel test robot <lkp@intel.com>
+Subject: [PATCH] mmc: dw_mmc: Annotate dw_mci_wd_arm() with __must_hold()
+Date: Sat,  2 Jan 2027 08:53:16 +0800
+Message-Id: <20270102005316.776511-1-shawn.lin@rock-chips.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -64,107 +55,49 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2d3e3668e03a4kunm8c6e89c726b43c
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT0JLVhgaTk8fH0pMTR9DTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	9PT0hVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=KKGetuvqTlIRZQ+lssXtn+U/LWoSUYQvgIzEpbH33WLOefiaSd419yb+D1yXvBbzFxso6mQNZjtHqR75ygD7CZCTNIkKzpnvdir5eTN8mEGx0OcIE54U/JacCuCT1bHBM+tbTFOjsvzyegFpSEcLTG5ZP/QjV0v7gSH3iFzVbqc=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=8DOE1YUo9NqAVvVyeirHBbPaDcB8jKdyvDdRELbS7jM=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi,
+dw_mci_wd_arm() asserts that host->irq_lock is held via
+lockdep_assert_held(), but lacks the __must_hold() annotation required
+by the context analysis, triggering a coccinelle warning:
 
-On Saturday, January 2nd, 2027 at 12:24 AM, Paul Menzel <pmenzel@molgen.mpg=
-.de> wrote:
+  drivers/mmc/host/dw_mmc.c:97:1-20: dw_mci_wd_arm() asserts
+  &host->irq_lock is held but lacks __must_hold(&host->irq_lock) or
+  __must_hold_shared(&host->irq_lock)
 
-> To find out if an SDIO, SD or (e)MMC card is present, the MMC core sends
-> commands which only some of these types answer. The timeouts of the
-> others are expected, and the core handles them. Since
-> commit 9463571b29bf ("mmc: mtk-sd: Increase the verbosity of msdc_track_c=
-md_data")
-> the driver warns about each of them, for example on the Acer Chromebook
-> R13 (MT8173) with a working eMMC (11230000) and a working SDIO Wi-Fi
-> card (11260000):
->=20
->     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D00000C00; =
-host->error=3D0x00000002
->     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D80000C08; =
-host->error=3D0x00000002
->     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D8 arg=3D000001AA; h=
-ost->error=3D0x00000002
->     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D5 arg=3D00000000; h=
-ost->error=3D0x00000002
->     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D55 arg=3D00000000; =
-host->error=3D0x00000002
->     mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D00000C00; =
-host->error=3D0x00000002
->     mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D80000C08; =
-host->error=3D0x00000002
->     mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=3D8 arg=3D000001AA; h=
-ost->error=3D0x00000002
->=20
-> Device tree properties like `no-sdio` cannot avoid all of them. A slot
-> for SDIO cards needs the CMD52 reset, and mmc_sdio_pre_init() repeats it
-> and CMD8 each time it powers up the card again.
->=20
-> So, do not warn if the only error is a command timeout (REQ_CMD_TMO),
-> and the command is either a broadcast command with response
-> (MMC_CMD_BCR), which no card has to answer, or the CMD52 of
-> sdio_reset(). The type tells CMD5, CMD8 and CMD55 apart from
-> MMC_SLEEP_AWAKE, MMC_SEND_EXT_CSD and the CMD55 to a selected card,
-> which have the same opcodes. CRC errors, a busy controller, and timeouts
-> of all other commands are still reported, and if no card can be
-> initialized in the end, the MMC core says so. The debug message in
-> msdc_cmd_done() still covers the expected timeouts.
->=20
-> Tested on the Acer Chromebook R13: The warnings above are gone, and eMMC
-> (HS400) and Wi-Fi card (SDR104) work, also after suspend. An occasional
-> timeout of another CMD52, which wakes the Wi-Fi chip, is still reported:
->=20
->     mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D90000002; =
-host->error=3D0x00000002
->=20
-> Fixes: 9463571b29bf ("mmc: mtk-sd: Increase the verbosity of msdc_track_c=
-md_data")
+Add the annotation so sparse can verify that all callers hold the lock.
 
-Is this really a fix and not cosmetic change?
+Fixes: ce0043b9a30287 ("mmc: dw_mmc: add central watchdog and convert CTO onto it")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20270101182359.yV7AoEPU-lkp@intel.com/
+Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+---
 
-> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
-> ---
->=20
-> Notes:
->     Code and commit message were written by an LLM (Claude Opus 5.6 in Cl=
-aude
->     Code), which also ran the tests. The tested kernel was commit 4282ca8=
-931bb8
->     with this patch, further fixes, and an out-of-tree GPU driver.
->=20
->  drivers/mmc/host/mtk-sd.c | 20 ++++++++++++++++++++
->  1 file changed, 20 insertions(+)
->=20
-> diff --git a/drivers/mmc/host/mtk-sd.c b/drivers/mmc/host/mtk-sd.c
-> index b7a45d56d897f..755dda5cbaa8e 100644
-> --- a/drivers/mmc/host/mtk-sd.c
-> +++ b/drivers/mmc/host/mtk-sd.c
-> @@ -1345,8 +1345,28 @@ static void msdc_recheck_sdio_irq(struct msdc_host=
- *host)
->  =09}
->  }
->=20
-> +/*
-> + * To find out which type of card is present, the MMC core sends command=
-s which
-> + * only some types answer. No response to these is not an error.
-> + */
-> +static bool msdc_cmd_is_probe(struct mmc_command *cmd)
-> +{
-> +=09/* Broadcast, for example CMD5, CMD8, and CMD55 without a card addres=
-s */
-> +=09if (mmc_cmd_type(cmd) =3D=3D MMC_CMD_BCR)
-> +=09=09return true;
-> +
-> +=09/* sdio_reset() reads CCCR_ABORT of function 0, and writes it with RE=
-S */
-> +=09return cmd->opcode =3D=3D SD_IO_RW_DIRECT &&
-> +=09       (cmd->arg & GENMASK(30, 9)) =3D=3D SDIO_CCCR_ABORT << 9 &&
-> +=09       (!(cmd->arg & BIT(31)) || (cmd->arg & BIT(3)));
+ drivers/mmc/host/dw_mmc.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-What are these nameless BITs and GENMASK? Perhaps use #define?
+diff --git a/drivers/mmc/host/dw_mmc.c b/drivers/mmc/host/dw_mmc.c
+index 24caae7e8303..64b1fded990d 100644
+--- a/drivers/mmc/host/dw_mmc.c
++++ b/drivers/mmc/host/dw_mmc.c
+@@ -96,6 +96,7 @@ static void dw_mci_wd_deliver(struct dw_mci *host, unsigned long events)
+ static void dw_mci_wd_arm(struct dw_mci *host, unsigned long ms,
+ 			  unsigned long already, unsigned long events,
+ 			  unsigned long states)
++	__must_hold(&host->irq_lock)
+ {
+ 	lockdep_assert_held(&host->irq_lock);
+ 
+-- 
+2.25.1
 
-Best regards,
-Roman
