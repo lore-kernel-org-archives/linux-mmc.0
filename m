@@ -1,66 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798852592;
-	b=SRYbettfRFDLMEZO0X2c3XiNp4gYHB8IK+fGQTGGnqalQvPoDTngR8TgzwS8iGkVQ5Yv
-	 mOJa7vEjZIxlvyouTLZ7W1BMjF8OX4ud5ut+lZ6i81msO5V3KsbVTEAKDmzeBhd9vdYI2
-	 gLPAn6cWMiFln5e+gxwdk+w6p/VxwnIlNgRBI8UbYt35XEzSFXac80oEZpbYRaoPfWlyp
-	 I6Vtvb1g95BQMMbsZ2EvpnyDmHmxA8t7S1blEvDyp8cV2DdHCH52ZHrbAR57U2oCxUbXn
-	 u/I+mI1ALMpR/Jdrztg2ihxJ95jnn+t0AcTXZ6sbzuNC/oOlZeMTwPGlp5eXOzK4ogg==
+	t=1798880431;
+	b=X4DrjxvgyQKHpufYO0C4M5THYJRe37OxD4vXyDzoCP49kbQNulPEJKVOOjRsgGhPZMmE
+	 3XpapEaXM78l3Ad/PFPlqzWq2agyCO4sUxwxOlFJRwq9Yfy36Ryyowb9/xCMeA+Z0y6Kp
+	 YtAc4Wx2ysquAaMF4YA46gJQkCUXbTWR2ifbYWdbg9Y5fY7prv6F+FFIUq/B/PIOUVrWC
+	 q/+PSbw/r5BmCHhpXfLsWa+3F5kesZdccQSrRzFncVUmFyRHCco4p/PCQYhm2fucMavTQ
+	 q3MtAK02JbwDWjlQdDxwz6LL/tWdV4YILJfaySW/ZHKjpq1g23BZVFyRX9vxteiR0cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798852592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vuBjaxUdjON1fFqf2Wb2CiftFEi3MjCzSrnr2OEq454=;
-	b=i+Youo7HEClkZVgseYqz2+ZejthLyfc9+SRFZJ2ddrYG61nIv1cGPhPl3D8qeu4euNWG
-	 GxHjGfkve+f6umG/YEJC0XsxRUll4o+IwujWI3wRxdUVUsTYRS3psW+/ujEbskfyl5HGF
-	 +xpLqJqN1G2Muo1axz4iUewUYq2BP8Q/o7bj7OU3HShOeEF+jRNYihK1lpPBxIkdjs8nB
-	 drS+IB9GGWoFedripO8ZuDdoQqn/ecJ9A6RjaFY0U0olbwRAoyyeAP8/oD/bykc6/YqF0
-	 FKr/A0xXlTrNL1Cybqoro42Z/Ymqvl7DHU719vTsuu/sTreFi4egHG+Px1TIlS+Z1JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880431;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Uvet4GcYfMGsxYXUjU52ufMg9D7pmzCdMfP8cW/b2Bg=;
+	b=n4+To70eaJbuCZqq7reYNARsRfgN6hCO8/3KqNjCqwUGrrCWen3K8eJmyhPt2iPoVklh
+	 vEAk3RhJbDqeU1iDueMiZgGVplM5IYZjx4kIQokWCovrvi93KQtTMZa8hlKLUHHwAbrah
+	 77ckTZ86nRnk2mFhFbjH7ABhUVLAPNuX/1F0BEh2WO+ycmH53ek2/+V6r3ObjM2pxXH5q
+	 exTEkKUxn4+auxV7Vnv5SEG58omDNubYhwMqRu7IfsY6IWC8rLLl7HFqpcMP2d0yYJ+uq
+	 +K4H+j21MnLLEwYXy+BJcK4+pXZP370CxUwVJFCnks0EkGm2oFbGO9eQPbvU5P7fo9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=dbCu22Z8;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOemDD0A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB29C606A31F
-	for <linux-mmc@vger.kernel.org>; Sat,  2 Jan 2027 01:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB29C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D00606A684;
+	Sat,  2 Jan 2027 09:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=dbCu22Z8
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4k1N6v71rDzlfpMn;
-	Sat,  2 Jan 2027 01:16:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1798852582; x=1801444583; bh=vuBjaxUdjON1fFqf2Wb2Cift
-	FEi3MjCzSrnr2OEq454=; b=dbCu22Z8FhA6bzMu5vQRHr2skRON4HM43J7oce8/
-	Pa1NQHWcPnZJBZVdpzk8UejlofP/nvr6W6J0MxUydHLCQnrG58wBhL9RmIHPSvkq
-	n6QSxTGsAFb4MdvcGxKHMFySm1Ditm3g94kPvTvAJBUjSuLFnCC5PvySDGbcXl40
-	ZKG7hCIKxCW7t9XvcNXjxT6HE7eoyFmPL96eGUBAbMkPjF+iB5ymPe4hr77fR2qv
-	4tzH4VSI9udorDu1QZGZqy7m4UjVYee6C/iAD90ueIihLQ7LJx+yo2hFz/pTUy+r
-	h4RktpLcV4mEp/4/Le49oOLZXpXXmaHH5Tuic/SkIqnGxA==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id fzmaLVyoONsD; Sat,  2 Jan 2027 01:16:22 +0000 (UTC)
-Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4k1N6t48nXzlfvpt;
-	Sat,  2 Jan 2027 01:16:22 +0000 (UTC)
-Message-ID: <a42752e7-8a5c-4d4c-8f0d-62fd30849418@acm.org>
-Date: Fri, 1 Jan 2027 17:16:20 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOemDD0A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 306151F000C4;
+	Sat,  2 Jan 2027 09:00:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798880431;
+	bh=Uvet4GcYfMGsxYXUjU52ufMg9D7pmzCdMfP8cW/b2Bg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZOemDD0AL3+V9i0pjnAP87c2QfYrsWVtRf26fOuqnvOK9zxWEHYIIZLllMBii9Mcv
+	 bp/dPrD9+z66aIHV2rO6Lu1Nr5BMyxoI5e3TOMNwjg8ClvIVwoaQHY3ypIpiVdlXIg
+	 dHVO8g5nFPqjSxAkOjToOg1wV7lN0USxV79WRA0ZBGrDMJhOkXkjYw2gmKOGoua5lt
+	 xECruKn7l1fH/nujLQkBtw6SBMqPIKQXjzYPTjFTHXdrBBI/WMBb0z1MOPqeHGDvE/
+	 +dbsgwT/hhtNNJh9j/HwULtCwWYiMuCctLABfZt+Nqyr8D49mOQXaIU8WTuFTOYTOU
+	 pDVujTXoV0qqA==
+Date: Sat, 2 Jan 2027 10:00:26 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Monish Chunara <monish.chunara@oss.qualcomm.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-mmc@vger.kernel.org, devicetree@vger.kernel.org, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Sachin Gupta <quic_sachgupt@quicinc.com>, 
+	Ram Prakash Gupta <quic_rampraka@quicinc.com>
+Subject: Re: [PATCH v8 1/4] dt-bindings: mmc: Add dll-presets values for
+ HS400 and HS200 modes
+Message-ID: <20270102-sassy-vengeful-cicada-cc6c37@quoll>
+References: <20261231-sdhci_dll_presets-v8-0-e74ed06bbc97@oss.qualcomm.com>
+ <20261231-sdhci_dll_presets-v8-1-e74ed06bbc97@oss.qualcomm.com>
 X-Mailing-List: linux-mmc@vger.kernel.org
 List-Id: <linux-mmc.vger.kernel.org>
 List-Post: <mailto:linux-mmc@vger.kernel.org>
@@ -70,28 +63,30 @@ List-Unsubscribe: <mailto:linux-mmc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-mmc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mmc: dw_mmc: Annotate dw_mci_wd_arm() with __must_hold()
-To: Shawn Lin <shawn.lin@rock-chips.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-mmc <linux-mmc@vger.kernel.org>,
- Jaehoon Chung <jh80.chung@samsung.com>
-References: <20270102005316.776511-1-shawn.lin@rock-chips.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20270102005316.776511-1-shawn.lin@rock-chips.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261231-sdhci_dll_presets-v8-1-e74ed06bbc97@oss.qualcomm.com>
 
-On 1/1/27 4:53 PM, Shawn Lin wrote:
-> Add the annotation so sparse can verify that all callers hold the lock.
+On Thu, Dec 31, 2026 at 06:05:08PM +0530, Monish Chunara wrote:
+> Document the 'dll-presets' property for MMC device tree bindings.
+> The 'dll-presets' property defines the DLL configurations for HS400
+> and HS200 modes.
+> 
+> QC SoCs can have 0 to 4 SDHCI instances, and each one may need
 
-Sparse no longer checks lock context annotations. The compiler headers
-have been modified such that only very recent versions of Clang check
-lock context annotations. Additionally, Clang only checks these
-annotations if the CONTEXT_ANALYSIS variable has been set in the
-appropriate Makefile. See also
-https://docs.kernel.org/dev-tools/context-analysis.html.
+Qualcomm?
 
-Thanks,
+> different tuning.
 
-Bart.
+As v7 has shown, not really true.
+
+Sorry, but review from v7 stays - I see no need for this property. I
+gave you already easy way to prove that is needed, so you had plenty of
+time to do that. No point in sending the same, you will just get
+annoyed:
+
+NAK
+
+Best regards,
+Krzysztof
+
